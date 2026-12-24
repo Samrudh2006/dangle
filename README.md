@@ -39,6 +39,10 @@ Two numbers, kept separate: how much it finds, and how much noise it makes. Both
 | false positives | subjack | 0 of 388 | 0.0% | 0.0%-1.0% | run with -a |
 | false positives | nuclei | 0 of 388 | 0.0% | 0.0%-1.0% | http/takeovers templates |
 
+Read the two rows together with the corpus in mind: on this field corpus dangle had no candidates at all, so its zero there says the corpus holds no dangling records, not that dangle is precise. Its precision claim is the 37 confirmed findings on the labelled set, where every one was verified and all 66 are genuinely unclaimed by construction.
+
+The field corpus is 388 real hosts from the 25 corpus domains that completed before the free certificate-transparency source started answering HTTP 429; the sweep records that per domain in `bench/data/sweep-state.json` and the CLI prints it as an incomplete host list rather than as zero subdomains.
+
 Detection is measured on 66 labelled positives: one random unregistered label per provider, each a real dangling target, so every one of them is a takeover opportunity that exists right now. False positives are measured on 388 real subdomains of real companies, none of which is a dangling record, so every report there is a false positive.
 
 Fingerprint liveness on the same day: **66 of 66** entries matched the provider's live response, 0 drifted.
