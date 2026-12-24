@@ -54,7 +54,7 @@ def readme(results):
     lines.append("dangle scan example.com")
     lines.append("```")
     lines.append("")
-    lines.append("That is the whole setup: Python 3.8 or newer, no dependencies, no API key, no config file. "
+    lines.append("That is the whole setup: Python 3.9 or newer, no dependencies, no API key, no config file. "
                  "It runs the same way in Windows cmd or PowerShell, on Kali or any Linux, and in Termux.")
     lines.append("")
     lines.append("```")
