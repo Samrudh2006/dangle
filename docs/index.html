@@ -44,6 +44,15 @@ section p{max-width:74ch}
 .stat{flex:1 1 200px;padding:14px 18px 14px 0;border-right:1px solid var(--line)}
 .stat:last-child{border-right:none}
 @media (max-width:820px){section{grid-template-columns:1fr;gap:6px}.chain{flex-direction:column}.node{border-left:none;border-top:1px solid var(--line);padding:10px 0}.node:first-child{border-top:none}.node:after{content:"\2193";right:auto;left:0;top:auto;bottom:-9px}}
+html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none !important}
+</style>
+<style>/* shared motion */
+@media (prefers-reduced-motion: no-preference){
+  .mo{opacity:0;transform:translateY(10px);transition:opacity .3s ease-out,transform .3s ease-out}
+  .mo.in{opacity:1;transform:none}
+  .mo-w{display:inline-block;opacity:0;transform:translateY(6px);transition:opacity .28s ease-out,transform .28s ease-out}
+  .mo-w.in{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -227,4 +236,5 @@ python3 -m dangle fingerprints --verify                    # re-probe every prov
 </script>
 
 <script src="system.js" defer></script>
+<script>setTimeout(function(){document.documentElement.classList.add("mo-done")},600)</script>
 </body></html>
