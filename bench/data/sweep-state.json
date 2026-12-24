@@ -1,0 +1,180 @@
+{
+ "done": {
+  "igvita.com": {
+   "hosts": 3,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 3
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:11:27Z"
+  },
+  "insider.com": {
+   "hosts": 15,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 9
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 15
+    }
+   ],
+   "at": "2026-12-24T07:12:01Z"
+  },
+  "meteociel.fr": {
+   "hosts": 33,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 33
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:12:17Z"
+  },
+  "fdating.com": {
+   "hosts": 1,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": 404,
+     "error": "http_404",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:12:23Z"
+  },
+  "novinhabucetuda.com": {
+   "hosts": 3,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 3
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:13:33Z"
+  },
+  "huntington.com": {
+   "hosts": 313,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 313
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:14:21Z"
+  },
+  "claudpath.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:15:19Z"
+  },
+  "jsuol.com.br": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:16:30Z"
+  }
+ }
+}

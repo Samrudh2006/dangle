@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  schedule:
+    - cron: "41 3 * * *"   # the fingerprint list is checked against the live providers nightly
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: tests on ${{ matrix.os }} python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: install
+        run: python -m pip install --upgrade pip && python -m pip install -e .
+      - name: unit tests
+        run: python -m unittest discover -s tests -v
+      - name: the CLI answers on this platform
+        run: dangle --version
+      - name: a real scan runs on this platform
+        run: dangle check example.com --no-http --format json
+
+  fingerprints:
+    name: the fingerprint list still matches the providers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip && python -m pip install -e .
+      - name: every fingerprint is re-probed against the live provider
+        run: dangle fingerprints --verify
