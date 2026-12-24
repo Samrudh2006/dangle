@@ -175,6 +175,141 @@
     }
    ],
    "at": "2026-12-24T07:16:30Z"
+  },
+  "aacrjournals.org": {
+   "hosts": 19,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 19
+    }
+   ],
+   "at": "2026-12-24T07:17:07Z"
+  },
+  "cwi.re": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:17:19Z"
+  },
+  "mediapost.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:17:32Z"
+  },
+  "helium.io": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:17:44Z"
+  },
+  "erepublik.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:17:57Z"
+  },
+  "ngrok-free.dev": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": 403,
+     "error": "http_403",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:17:57Z"
+  },
+  "adpushup.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:18:09Z"
+  },
+  "bioone.org": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:18:22Z"
+  },
+  "tokomyy.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:18:34Z"
   }
  }
 }
