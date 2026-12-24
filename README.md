@@ -1,13 +1,19 @@
+<p align="center"><img src="docs/banner.png" alt="dangle - two observations, or it is not a finding" width="100%"></p>
+
 # dangle
 
 **A subdomain takeover checker that shows why it decided.**
 
+Site and browser demo: **https://samrudh2006.github.io/dangle/** · measured tables: [facts.html](facts.html)
+
 [![ci](https://github.com/Samrudh2006/dangle/actions/workflows/ci.yml/badge.svg)](https://github.com/Samrudh2006/dangle/actions/workflows/ci.yml) [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
 
 ```
-pip install dangle
-dangle scan example.com
+git clone https://github.com/Samrudh2006/dangle && cd dangle
+python3 -m dangle check blog.example.com
 ```
+
+Not on PyPI yet, so the clone line is the one that works.
 
 That is the whole setup: Python 3.9 or newer, no dependencies, no API key, no config file. It runs the same way in Windows cmd or PowerShell, on Kali or any Linux, and in Termux. CI runs the install and the CLI on ubuntu 22.04, windows-latest and macos-latest on Python 3.9 and 3.12, plus a Termux userland job that does `pkg install python` and `pip install .` inside `termux/termux-docker`; every one of those jobs has to pass before a change lands.
 
@@ -67,4 +73,17 @@ Read-only and passive: certificate transparency for names, DNS for records, a si
 - Why each design choice: `DECISIONS.md`
 - Fingerprint database: `dangle/fingerprints.json`
 - Licence: MIT
+
+## Rebuild it
+
+Everything the tables rest on is committed:
+
+```bash
+python3 bench/corpus.py        # writes bench/data/corpus.json
+python3 bench/sweep.py         # checks every host with dangle, writes bench/data/sweep.jsonl
+python3 bench/score.py         # scores sensitivity and quietness against bench/data/ground_truth.json
+python3 bench/render_docs.py   # regenerates this README, facts.html and the site tables from bench/results.json
+```
+
+`bench/data/` holds the corpus, the ground truth and every baseline tool's raw output (subzy, subjack, nuclei), so the table can be re-derived offline. Only the sweep needs the network, and its result is committed, so re-running it is a choice rather than a requirement.
 
