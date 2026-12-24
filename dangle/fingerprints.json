@@ -1,0 +1,1322 @@
+{
+ "schema": 1,
+ "probed_at": "2026-12-24",
+ "probe_source": "bench/data/probe-20261224.json",
+ "note": "Written from responses dangle itself captured from each provider with a random unregistered label (bench/probe_providers.py, bench/data/probe-20261224.json). `dangle fingerprints --verify` re-runs that probe and reports any entry whose response no longer matches.",
+ "entries": [
+  {
+   "id": "github-pages",
+   "service": "GitHub Pages",
+   "suffixes": [
+    "github.io"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "There isn't a GitHub Pages site here."
+    ]
+   },
+   "claimable": true,
+   "claim_note": "any GitHub account can publish a Pages site at <user>.github.io",
+   "reference": "https://docs.github.com/en/pages",
+   "probe_status": 404
+  },
+  {
+   "id": "heroku",
+   "service": "Heroku",
+   "suffixes": [
+    "herokuapp.com",
+    "herokussl.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "No such app"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "app names are first-come; a new app takes the name",
+   "reference": "https://devcenter.heroku.com/articles/rename-app",
+   "probe_status": 404
+  },
+  {
+   "id": "aws-s3",
+   "service": "Amazon S3 bucket",
+   "suffixes": [
+    "s3.amazonaws.com"
+   ],
+   "suffix_contains": [
+    ".s3."
+   ],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "NoSuchBucket"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "bucket names are globally unique; anyone can create the name in their own account",
+   "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingBucket.html",
+   "probe_status": 404
+  },
+  {
+   "id": "aws-s3-website",
+   "service": "Amazon S3 website endpoint",
+   "suffixes": [],
+   "suffix_contains": [
+    "s3-website"
+   ],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "NoSuchBucket"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "same as S3: the bucket name is the claimable thing",
+   "reference": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html",
+   "probe_status": 404,
+   "probe_suffix": "s3-website-us-east-1.amazonaws.com"
+  },
+  {
+   "id": "netlify",
+   "service": "Netlify",
+   "suffixes": [
+    "netlify.app",
+    "netlify.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Not Found - Request ID:",
+     "Build and deploy your own site"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "site names are free to register on a new Netlify account",
+   "reference": "https://docs.netlify.com/domains/overview/",
+   "probe_status": 404
+  },
+  {
+   "id": "vercel",
+   "service": "Vercel",
+   "suffixes": [
+    "vercel.app",
+    "now.sh"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "DEPLOYMENT_NOT_FOUND"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "project names are free to register on a new Vercel account",
+   "reference": "https://vercel.com/docs/projects/domains",
+   "probe_status": 404
+  },
+  {
+   "id": "firebase",
+   "service": "Firebase Hosting",
+   "suffixes": [
+    "web.app",
+    "firebaseapp.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Site Not Found",
+     "Why am I seeing this?"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "a new Firebase project can take the site id",
+   "reference": "https://firebase.google.com/docs/hosting/custom-domain",
+   "probe_status": 404
+  },
+  {
+   "id": "surge",
+   "service": "Surge",
+   "suffixes": [
+    "surge.sh"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "project not found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "project names are first-come on a free Surge account",
+   "reference": "https://surge.sh/help/adding-a-custom-domain",
+   "probe_status": 404
+  },
+  {
+   "id": "bitbucket",
+   "service": "Bitbucket Cloud",
+   "suffixes": [
+    "bitbucket.io"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Repository not found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "the repository name under the account decides it",
+   "reference": "https://support.atlassian.com/bitbucket-cloud/",
+   "probe_status": 404
+  },
+  {
+   "id": "shopify",
+   "service": "Shopify",
+   "suffixes": [
+    "myshopify.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Store unavailable"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "a closed shop's handle can be taken by a new store",
+   "reference": "https://help.shopify.com/en/manual/domains",
+   "probe_status": 404
+  },
+  {
+   "id": "ghost",
+   "service": "Ghost(Pro)",
+   "suffixes": [
+    "ghost.io"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Failed to resolve DNS path for this host"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "the publication slug is free to register",
+   "reference": "https://ghost.org/help/custom-domains/",
+   "probe_status": 404
+  },
+  {
+   "id": "pantheon",
+   "service": "Pantheon",
+   "suffixes": [
+    "pantheonsite.io",
+    "gotpantheon.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "404 - Unknown site"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "the site machine name is free to create",
+   "reference": "https://docs.pantheon.io/guides/domains/",
+   "probe_status": 404
+  },
+  {
+   "id": "wpengine",
+   "service": "WP Engine",
+   "suffixes": [
+    "wpengine.com",
+    "wpenginepowered.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Site is not available",
+     "not associated with any active site"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "the install name can be created on another account",
+   "reference": "https://wpengine.com/support/domains/",
+   "probe_status": 404
+  },
+  {
+   "id": "railway",
+   "service": "Railway",
+   "suffixes": [
+    "up.railway.app",
+    "railway.app"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Application not found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "the service subdomain is free to claim in a new project",
+   "reference": "https://docs.railway.com/guides/public-networking",
+   "probe_status": 404
+  },
+  {
+   "id": "canny",
+   "service": "Canny",
+   "suffixes": [
+    "canny.io"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Workspace not found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "a workspace url is free to register",
+   "reference": "https://help.canny.io/en/articles/",
+   "probe_status": 404
+  },
+  {
+   "id": "helpscout",
+   "service": "Help Scout Docs",
+   "suffixes": [
+    "helpscoutdocs.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "No settings were found for this company"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "the docs site subdomain is free to create",
+   "reference": "https://docs.helpscout.com/article/949-docs-sites",
+   "probe_status": 404
+  },
+  {
+   "id": "uservoice",
+   "service": "UserVoice",
+   "suffixes": [
+    "uservoice.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "This UserVoice instance does not exist"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "the account subdomain is free to register",
+   "reference": "https://help.uservoice.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "uberflip",
+   "service": "Uberflip",
+   "suffixes": [
+    "uberflip.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Non-hub domain"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "the hub name is free to create",
+   "reference": "https://help.uberflip.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "mashery",
+   "service": "Mashery",
+   "suffixes": [
+    "mashery.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Unrecognized domain"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "the API domain is registered by the account owner",
+   "reference": "https://support.mashery.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "squarespace",
+   "service": "Squarespace",
+   "suffixes": [
+    "squarespace.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "No Such Website",
+     "No such website"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "the site slug is free to register",
+   "reference": "https://support.squarespace.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "ngrok",
+   "service": "ngrok",
+   "suffixes": [
+    "ngrok.io",
+    "ngrok.app",
+    "ngrok-free.app"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "is offline. (ERR_NGROK_3200)"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "a free account can reserve the same subdomain",
+   "reference": "https://ngrok.com/docs/agent/errors/",
+   "probe_status": 404
+  },
+  {
+   "id": "kayako",
+   "service": "Kayako",
+   "suffixes": [
+    "kayako.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     490
+    ],
+    "body_all": [
+     "Either this Kayako instance does not exist"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "the instance name is free to register",
+   "reference": "https://support.kayako.com/",
+   "probe_status": 490
+  },
+  {
+   "id": "hatenablog",
+   "service": "Hatena Blog",
+   "suffixes": [
+    "hatenablog.com",
+    "hatenablog.jp"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "404 Blog is not found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "the blog id is free to register",
+   "reference": "https://help.hatenablog.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "helpjuice",
+   "service": "Helpjuice",
+   "suffixes": [
+    "helpjuice.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "We could not find what you're looking for"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "the knowledge base subdomain is free to create",
+   "reference": "https://help.helpjuice.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "freshdesk",
+   "service": "Freshdesk",
+   "suffixes": [
+    "freshdesk.com"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "You can claim it now at"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "Freshdesk's own page invites claiming the name",
+   "reference": "https://support.freshdesk.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "readme",
+   "service": "Readme.io",
+   "suffixes": [
+    "readme.io"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Not Found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "generic not-found body; cannot separate unclaimed from a missing page",
+   "reference": "https://docs.readme.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "render",
+   "service": "Render",
+   "suffixes": [
+    "onrender.com"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Not Found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "generic not-found body",
+   "reference": "https://render.com/docs/custom-domains",
+   "probe_status": 404
+  },
+  {
+   "id": "intercom",
+   "service": "Intercom",
+   "suffixes": [
+    "intercom.help"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Not found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "generic not-found body",
+   "reference": "https://www.intercom.com/help/en/articles/",
+   "probe_status": 404
+  },
+  {
+   "id": "tilda",
+   "service": "Tilda",
+   "suffixes": [
+    "tilda.ws"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "404 Page Not Found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "generic not-found body",
+   "reference": "https://help-ru.tilda.cc/",
+   "probe_status": 404
+  },
+  {
+   "id": "webflow",
+   "service": "Webflow",
+   "suffixes": [
+    "webflow.io"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "404 - Page not found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "generic not-found body",
+   "reference": "https://help.webflow.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "wix",
+   "service": "Wix",
+   "suffixes": [
+    "wixsite.com"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "404 Error: Page Not Found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "generic not-found body",
+   "reference": "https://support.wix.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "bigcartel",
+   "service": "Big Cartel",
+   "suffixes": [
+    "bigcartel.com"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Page Not Found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "generic not-found body",
+   "reference": "https://help.bigcartel.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "leadpages",
+   "service": "Leadpages",
+   "suffixes": [
+    "leadpages.co",
+    "lppages.co"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "404 Error"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "generic not-found body",
+   "reference": "https://www.leadpages.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "launchrock",
+   "service": "Launchrock",
+   "suffixes": [
+    "launchrock.com"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Oops! Page not found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "generic not-found body",
+   "reference": "https://help.launchrock.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "unbounce",
+   "service": "Unbounce",
+   "suffixes": [
+    "unbouncepages.com"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "The requested URL was not found on this server."
+    ]
+   },
+   "claimable": true,
+   "claim_note": "generic server not-found body",
+   "reference": "https://help.unbounce.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "smugmug",
+   "service": "SmugMug",
+   "suffixes": [
+    "smugmug.com"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Photo Sharing"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "marketing page on an unclaimed name; no unclaimed marker",
+   "reference": "https://help.smugmug.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "anima",
+   "service": "Anima",
+   "suffixes": [
+    "animaapp.io"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     200
+    ],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "200 with a not-found page that varies between responses; status only, so ambiguous",
+   "reference": "https://help.animaapp.com/",
+   "probe_status": 200
+  },
+  {
+   "id": "bettermode",
+   "service": "Bettermode",
+   "suffixes": [
+    "bettermode.io"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "generic not-found body whose wording changed between two probes; status only",
+   "reference": "https://community.bettermode.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "frontify",
+   "service": "Frontify",
+   "suffixes": [
+    "frontify.com"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "empty 404 body; status only, so ambiguous",
+   "reference": "https://help.frontify.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "tumblr",
+   "service": "Tumblr",
+   "suffixes": [
+    "tumblr.com"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "There's nothing here."
+    ]
+   },
+   "claimable": true,
+   "claim_note": "generic not-found body",
+   "reference": "https://help.tumblr.com/",
+   "probe_status": 404
+  },
+  {
+   "id": "zendesk",
+   "service": "Zendesk",
+   "suffixes": [
+    "zendesk.com"
+   ],
+   "suffix_contains": [],
+   "class": "blocked",
+   "match": {
+    "status": [
+     403
+    ],
+    "body_all": [
+     "Just a moment..."
+    ]
+   },
+   "claimable": true,
+   "claim_note": "bot challenge on the probe; unverifiable",
+   "reference": "https://support.zendesk.com/",
+   "probe_status": 403
+  },
+  {
+   "id": "agilecrm",
+   "service": "Agile CRM",
+   "suffixes": [
+    "agilecrm.com"
+   ],
+   "suffix_contains": [],
+   "class": "blocked",
+   "match": {
+    "status": [
+     403
+    ],
+    "body_all": [
+     "Just a moment..."
+    ]
+   },
+   "claimable": true,
+   "claim_note": "bot challenge on the probe; unverifiable",
+   "reference": "https://www.agilecrm.com/",
+   "probe_status": 403
+  },
+  {
+   "id": "wordpress",
+   "service": "WordPress.com",
+   "suffixes": [
+    "wordpress.com"
+   ],
+   "suffix_contains": [],
+   "class": "blocked",
+   "match": {
+    "status": [
+     403
+    ],
+    "body_all": [
+     "Checking your browser"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "bot challenge on the probe; unverifiable",
+   "reference": "https://wordpress.com/support/",
+   "probe_status": 403
+  },
+  {
+   "id": "strikingly",
+   "service": "Strikingly",
+   "suffixes": [
+    "strikingly.com"
+   ],
+   "suffix_contains": [],
+   "class": "blocked",
+   "match": {
+    "status": [
+     403
+    ],
+    "body_all": [
+     "Request blocked"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "WAF block on the probe; unverifiable",
+   "reference": "https://support.strikingly.com/",
+   "probe_status": 403
+  },
+  {
+   "id": "thinkific",
+   "service": "Thinkific",
+   "suffixes": [
+    "thinkific.com"
+   ],
+   "suffix_contains": [],
+   "class": "ambiguous",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "first probe hit a WAF block, a later probe got a plain 404; status only, so ambiguous",
+   "reference": "https://support.thinkific.com/",
+   "probe_status": 403
+  },
+  {
+   "id": "azure-app-service",
+   "service": "Azure App Service",
+   "suffixes": [
+    "azurewebsites.net"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "an app name is free to create in any Azure subscription",
+   "reference": "https://learn.microsoft.com/azure/app-service/",
+   "probe_status": null
+  },
+  {
+   "id": "azure-cloudapp",
+   "service": "Azure Cloudapp",
+   "suffixes": [
+    "cloudapp.azure.com"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "the cloudapp dns label is free to claim",
+   "reference": "https://learn.microsoft.com/azure/cloud-services/",
+   "probe_status": null
+  },
+  {
+   "id": "azure-traffic-manager",
+   "service": "Azure Traffic Manager",
+   "suffixes": [
+    "trafficmanager.net"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "the profile name is free to create",
+   "reference": "https://learn.microsoft.com/azure/traffic-manager/",
+   "probe_status": null
+  },
+  {
+   "id": "cloudfront",
+   "service": "Amazon CloudFront",
+   "suffixes": [
+    "cloudfront.net"
+   ],
+   "suffix_contains": [],
+   "class": "wildcard",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": false,
+   "claim_note": "the provider answers every name under cloudfront.net with NOERROR and no address, so a missing name cannot be read from DNS",
+   "reference": "https://docs.aws.amazon.com/cloudfront/",
+   "probe_status": null
+  },
+  {
+   "id": "elb",
+   "service": "AWS Elastic Load Balancer",
+   "suffixes": [
+    "elb.amazonaws.com"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": false,
+   "claim_note": "load balancer names are unique inside an account, not claimable by a stranger",
+   "reference": "https://docs.aws.amazon.com/elasticloadbalancing/",
+   "probe_status": null
+  },
+  {
+   "id": "fastly",
+   "service": "Fastly",
+   "suffixes": [
+    "fastly.net",
+    "fastlylb.net"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": false,
+   "claim_note": "the service id is issued by Fastly, not chosen by a stranger",
+   "reference": "https://www.fastly.com/documentation/",
+   "probe_status": null
+  },
+  {
+   "id": "digitalocean-spaces",
+   "service": "DigitalOcean Spaces",
+   "suffixes": [
+    "digitaloceanspaces.com"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "space names are unique per region and free to create",
+   "reference": "https://docs.digitalocean.com/products/spaces/",
+   "probe_status": null
+  },
+  {
+   "id": "digitalocean-app",
+   "service": "DigitalOcean App Platform",
+   "suffixes": [
+    "ondigitalocean.app"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "app names are free to create",
+   "reference": "https://docs.digitalocean.com/products/app-platform/",
+   "probe_status": null
+  },
+  {
+   "id": "fly",
+   "service": "Fly.io",
+   "suffixes": [
+    "fly.dev"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "app names are globally unique and free to take",
+   "reference": "https://fly.io/docs/apps/",
+   "probe_status": null
+  },
+  {
+   "id": "discourse",
+   "service": "Discourse",
+   "suffixes": [
+    "trydiscourse.com"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "the forum name is free to create",
+   "reference": "https://meta.discourse.org/",
+   "probe_status": null
+  },
+  {
+   "id": "cargocollective",
+   "service": "Cargo",
+   "suffixes": [
+    "cargocollective.com"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "the portfolio name is free to register",
+   "reference": "https://support.cargo.site/",
+   "probe_status": null
+  },
+  {
+   "id": "jetbrains-space",
+   "service": "JetBrains Space",
+   "suffixes": [
+    "jetbrains.space"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "the organization key is free to create",
+   "reference": "https://www.jetbrains.com/help/space/",
+   "probe_status": null
+  },
+  {
+   "id": "elasticbeanstalk",
+   "service": "AWS Elastic Beanstalk",
+   "suffixes": [
+    "elasticbeanstalk.com"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "the environment cname is chosen when the environment is created",
+   "reference": "https://docs.aws.amazon.com/elasticbeanstalk/",
+   "probe_status": null
+  },
+  {
+   "id": "short-io",
+   "service": "Short.io",
+   "suffixes": [
+    "short.io"
+   ],
+   "suffix_contains": [],
+   "class": "wildcard",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": false,
+   "claim_note": "the provider answers every name under short.io with NOERROR and no address",
+   "reference": "https://support.short.io/",
+   "probe_status": null
+  },
+  {
+   "id": "tierranet",
+   "service": "Tierranet",
+   "suffixes": [
+    "tierranet.com"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "the site name is free to create",
+   "reference": "https://www.tierranet.com/",
+   "probe_status": null
+  },
+  {
+   "id": "brightcove",
+   "service": "Brightcove",
+   "suffixes": [
+    "brightcove.com"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "the player subdomain is assigned per account",
+   "reference": "https://support.brightcove.com/",
+   "probe_status": null
+  },
+  {
+   "id": "pingdom",
+   "service": "Pingdom",
+   "suffixes": [
+    "pingdom.com"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "the check subdomain is free to create",
+   "reference": "https://www.pingdom.com/",
+   "probe_status": null
+  },
+  {
+   "id": "simplebooklet",
+   "service": "Simplebooklet",
+   "suffixes": [
+    "simplebooklet.com"
+   ],
+   "suffix_contains": [],
+   "class": "wildcard",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": false,
+   "claim_note": "the provider wildcards every name to the apex address",
+   "reference": "https://simplebooklet.com/",
+   "probe_status": null
+  },
+  {
+   "id": "instapage",
+   "service": "Instapage",
+   "suffixes": [
+    "instapage.com"
+   ],
+   "suffix_contains": [],
+   "class": "nxdomain",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": true,
+   "claim_note": "the page subdomain is free to create",
+   "reference": "https://help.instapage.com/",
+   "probe_status": null
+  },
+  {
+   "id": "worksites",
+   "service": "Worksites",
+   "suffixes": [
+    "worksites.net"
+   ],
+   "suffix_contains": [],
+   "class": "wildcard",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": false,
+   "claim_note": "the provider wildcards every name to a shared Cloudflare address",
+   "reference": "https://worksites.net/",
+   "probe_status": null
+  },
+  {
+   "id": "zoho-forms",
+   "service": "Zoho Forms",
+   "suffixes": [
+    "zohopublic.in",
+    "zohopublic.com"
+   ],
+   "suffix_contains": [],
+   "class": "wildcard",
+   "match": {
+    "status": [],
+    "body_all": []
+   },
+   "claimable": false,
+   "claim_note": "the provider wildcards every name to a regional edge",
+   "reference": "https://www.zoho.com/forms/",
+   "probe_status": null
+  }
+ ]
+}

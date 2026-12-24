@@ -1,0 +1,222 @@
+"""The verdict engine.
+
+A takeover claim is a claim about the world, so dangle will only make one when
+two independent observations agree:
+
+  1. DNS says the host is a CNAME into a provider that hands out names
+     (the record exists and points somewhere it should not).
+  2. The provider itself says the resource is not there (its own "no such app"
+     page, or the name does not resolve at all).
+
+Everything short of that is reported as what it is: a candidate that needs a
+human, an unverifiable host behind a WAF, or a dead record that nobody can
+claim. That is the whole design: the tool is quiet on purpose, and the evidence
+for every verdict is in the report so a reviewer can disagree with it.
+"""
+from __future__ import annotations
+
+import json
+import os
+import time
+from importlib import resources
+
+from . import dns, http
+
+FINDING = "dangling"
+CANDIDATE = "candidate"
+CLAIMED = "claimed"
+UNVERIFIABLE = "unverifiable"
+DEAD = "dead_cname"
+NOT_A_CANDIDATE = "not_a_candidate"
+UNRESOLVED = "unresolved"
+
+VERDICT_ORDER = [FINDING, CANDIDATE, UNVERIFIABLE, DEAD, CLAIMED, NOT_A_CANDIDATE, UNRESOLVED]
+
+
+def load_fingerprints(path: str | None = None) -> dict:
+    if path:
+        with open(path, "r", encoding="utf-8") as fh:
+            return json.load(fh)
+    with resources.files("dangle").joinpath("fingerprints.json").open("r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def match_provider(chain: dict, fpdb: dict) -> dict | None:
+    """Find the provider entry whose suffix a CNAME target belongs to.
+
+    Only CNAME targets are considered. An A record into a provider's address
+    space is not a takeover condition, and treating it as one is how a scanner
+    ends up flagging a working site.
+    """
+    targets = [hop["target"] for hop in chain.get("hops", []) if hop.get("target")]
+    for target in targets:
+        for entry in fpdb["entries"]:
+            for suffix in entry.get("suffixes", []):
+                if target == suffix or target.endswith("." + suffix):
+                    return dict(entry, matched_target=target, matched_on="suffix:%s" % suffix)
+            for frag in entry.get("suffix_contains", []):
+                if frag in target:
+                    return dict(entry, matched_target=target, matched_on="contains:%s" % frag)
+    return None
+
+
+def _body_markers(entry: dict, body: str) -> tuple[list, list]:
+    markers = entry.get("match", {}).get("body_all", []) or []
+    hit = [m for m in markers if m and m in body]
+    missing = [m for m in markers if m and m not in body]
+    return hit, missing
+
+
+def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.0) -> dict:
+    """Run the full check for one hostname and return a verdict with its evidence."""
+    started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    chain = dns.cname_chain(host, timeout=min(timeout, 8.0))
+    record = {
+        "host": host.lower().rstrip("."),
+        "checked_at": started,
+        "dns": chain,
+        "verdict": UNRESOLVED,
+        "reason": None,
+        "provider": None,
+        "http": None,
+        "evidence": {},
+    }
+    if not chain.get("answered"):
+        record["reason"] = "resolver_unreachable"
+        record["evidence"]["note"] = "no DoH resolver answered; the host is unknown, not missing"
+        return record
+
+    provider = match_provider(chain, fpdb)
+    if provider is None:
+        record["verdict"] = NOT_A_CANDIDATE
+        record["reason"] = "no_cname_into_a_takeover_prone_provider"
+        return record
+    record["provider"] = {k: provider.get(k) for k in
+                          ("id", "service", "class", "claimable", "claim_note", "reference",
+                           "matched_target", "matched_on")}
+
+    target_status = chain.get("target_status")
+    # Case 1: the CNAME target itself does not exist.
+    if target_status == "NXDOMAIN":
+        record["evidence"]["dns"] = "CNAME target %s does not resolve (NXDOMAIN)" % chain.get("target")
+        if not provider.get("claimable"):
+            record["verdict"] = DEAD
+            record["reason"] = "cname_target_missing_but_a_stranger_cannot_claim_that_name"
+        elif provider["class"] in ("nxdomain", "confirming"):
+            record["verdict"] = FINDING
+            record["reason"] = "cname_target_missing_and_name_is_claimable"
+        else:
+            record["verdict"] = CANDIDATE
+            record["reason"] = "cname_target_missing_at_a_provider_whose_names_are_not_plainly_claimable"
+        return record
+
+    if not do_http:
+        record["verdict"] = CANDIDATE
+        record["reason"] = "dns_only_run"
+        return record
+
+    site = http.fetch_site(host, timeout)
+    chosen = site["chosen"]
+    record["http"] = {
+        "attempts": [{k: v for k, v in a.items() if k != "body"} for a in site["attempts"]],
+        "status": chosen["status"],
+        "final_url": chosen["final_url"],
+        "body_sha256": chosen["body_sha256"],
+        "body_bytes": chosen["body_bytes"],
+        "tls_error": site["tls_error"],
+    }
+    if chosen["status"] is None:
+        record["verdict"] = UNVERIFIABLE
+        record["reason"] = "no_http_answer: %s" % (chosen.get("error") or "unknown")
+        return record
+
+    hit, missing = _body_markers(provider, chosen["body"])
+    status_ok = chosen["status"] in (provider.get("match", {}).get("status") or [])
+    record["evidence"]["markers_matched"] = hit
+    record["evidence"]["markers_missing"] = missing
+    record["evidence"]["status_expected"] = provider.get("match", {}).get("status")
+    record["evidence"]["body_snippet"] = " ".join(chosen["body"].split())[:280]
+
+    klass = provider["class"]
+    if klass == "blocked":
+        record["verdict"] = UNVERIFIABLE
+        record["reason"] = "provider answered with a bot challenge; nothing can be concluded"
+        return record
+    if klass == "confirming":
+        if status_ok and hit and not missing:
+            record["verdict"] = FINDING
+            record["reason"] = "provider says the resource does not exist: %s" % ", ".join(hit)
+            record["evidence"]["matched_fingerprint"] = provider["id"]
+            return record
+        if status_ok and missing:
+            record["verdict"] = CANDIDATE
+            record["reason"] = ("status %s matched but the provider's body changed; "
+                                "fingerprint may be stale" % chosen["status"])
+            return record
+        record["verdict"] = CLAIMED
+        record["reason"] = "provider answered with something other than its unclaimed page"
+        return record
+    if klass == "ambiguous":
+        if status_ok and not (provider.get("match", {}).get("body_all") or []):
+            record["verdict"] = CANDIDATE
+            record["reason"] = "generic not-found status; a live site with a missing page looks the same"
+            return record
+        if status_ok and hit and not missing:
+            record["verdict"] = CANDIDATE
+            record["reason"] = ("only a generic not-found page matched; a live site with a "
+                                "missing page looks the same")
+            return record
+        record["verdict"] = CLAIMED
+        record["reason"] = "no unclaimed marker on a generic provider page"
+        return record
+    if klass == "wildcard":
+        record["verdict"] = UNVERIFIABLE
+        record["reason"] = "provider answers every name with a wildcard; the resource state cannot be read"
+        return record
+    if klass == "nxdomain":
+        record["verdict"] = CLAIMED
+        record["reason"] = "the provider resolved the name, so the resource exists"
+        return record
+    record["verdict"] = CANDIDATE
+    record["reason"] = "unclassified_provider"
+    return record
+
+
+def scan(hosts: list, fpdb: dict, concurrency: int = 8, timeout: float = 10.0,
+         do_http: bool = True, progress=None) -> list:
+    """Check many hosts. Order of results follows the input order."""
+    from concurrent.futures import ThreadPoolExecutor
+    results = [None] * len(hosts)
+
+    def work(index_host):
+        index, host = index_host
+        try:
+            res = check_host(host, fpdb, do_http=do_http, timeout=timeout)
+        except Exception as exc:  # a single host must never abort a scan
+            res = {"host": host, "verdict": UNRESOLVED, "reason": "check_failed: %s: %s" % (type(exc).__name__, exc),
+                   "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "dns": None,
+                   "provider": None, "http": None, "evidence": {}}
+        results[index] = res
+        if progress:
+            progress(res)
+        return res
+
+    with ThreadPoolExecutor(max_workers=max(1, concurrency)) as pool:
+        list(pool.map(work, list(enumerate(hosts))))
+    return results
+
+
+def summarise(results: list) -> dict:
+    counts = {}
+    for res in results:
+        counts[res["verdict"]] = counts.get(res["verdict"], 0) + 1
+    return {
+        "hosts_checked": len(results),
+        "findings": counts.get(FINDING, 0),
+        "candidates": counts.get(CANDIDATE, 0),
+        "unverifiable": counts.get(UNVERIFIABLE, 0),
+        "dead_cnames": counts.get(DEAD, 0),
+        "claimed": counts.get(CLAIMED, 0),
+        "not_a_candidate": counts.get(NOT_A_CANDIDATE, 0),
+        "unresolved": counts.get(UNRESOLVED, 0),
+    }

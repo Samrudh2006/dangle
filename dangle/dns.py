@@ -1,0 +1,160 @@
+"""DNS over HTTPS, standard library only.
+
+Every verdict in dangle rests on the DNS answer, so the resolver here is
+deliberately boring and explicit: it asks two independent DoH resolvers, keeps
+which one answered, and never turns "the resolver did not answer" into
+"the name does not exist".
+
+No third-party resolver library is used. That is a decision, not an accident:
+the tool has to install and run on Windows, on Kali and in Termux with nothing
+but a Python interpreter, and a C-extension resolver is the usual reason a
+security tool fails to install on one of the three.
+"""
+from __future__ import annotations
+
+import json
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+RESOLVERS = [
+    ("cloudflare", "https://cloudflare-dns.com/dns-query"),
+    ("google", "https://dns.google/resolve"),
+]
+
+TYPE_NAMES = {1: "A", 2: "NS", 5: "CNAME", 6: "SOA", 15: "MX", 16: "TXT", 28: "AAAA", 257: "CAA"}
+STATUS = {0: "NOERROR", 1: "FORMERR", 2: "SERVFAIL", 3: "NXDOMAIN", 4: "NOTIMP", 5: "REFUSED"}
+
+UA = "dangle/1.0 (+https://github.com/Samrudh2006/dangle)"
+
+# Answers are cached for the life of the process. A scan asks about the same
+# provider hostnames and resolvers thousands of times; asking the resolver once
+# keeps the scan polite and cuts the wall clock by more than half.
+_CACHE: dict = {}
+_CACHE_TTL = 600.0
+_LOCK = threading.Lock()
+
+
+def _query(name: str, rrtype: int, resolver: str, timeout: float) -> dict:
+    url = "%s?%s" % (resolver, urllib.parse.urlencode({"name": name, "type": TYPE_NAMES.get(rrtype, str(rrtype))}))
+    req = urllib.request.Request(url, headers={"accept": "application/dns-json", "user-agent": UA})
+    started = time.time()
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        payload = json.loads(resp.read().decode("utf-8", "replace"))
+    payload["_elapsed_ms"] = int((time.time() - started) * 1000)
+    return payload
+
+
+def query(name: str, rrtype: int = 1, timeout: float = 8.0) -> dict:
+    """Ask each resolver in turn. Returns the first usable answer.
+
+    A transport failure is recorded, not converted into an answer. If every
+    resolver fails, the result says `answered=False` and the caller must treat
+    the name as unknown rather than as missing.
+    """
+    key = (name.lower().rstrip("."), rrtype)
+    with _LOCK:
+        hit = _CACHE.get(key)
+    if hit and (time.time() - hit[0]) < _CACHE_TTL:
+        return dict(hit[1], cached=True)
+
+    attempts = []
+    for resolver_name, resolver_url in RESOLVERS:
+        try:
+            payload = _query(name, rrtype, resolver_url, timeout)
+        except Exception as exc:  # transport, TLS, JSON
+            attempts.append({"resolver": resolver_name, "error": "%s: %s" % (type(exc).__name__, exc)})
+            continue
+        status = payload.get("Status", 0)
+        attempts.append({
+            "resolver": resolver_name,
+            "status": STATUS.get(status, str(status)),
+            "elapsed_ms": payload.get("_elapsed_ms"),
+        })
+        result = {
+            "name": name,
+            "type": TYPE_NAMES.get(rrtype, str(rrtype)),
+            "answered": True,
+            "status": STATUS.get(status, str(status)),
+            "records": _records(payload, rrtype),
+            "resolver": resolver_name,
+            "attempts": attempts,
+            "raw_answer_count": len(payload.get("Answer", []) or []),
+        }
+        with _LOCK:
+            _CACHE[key] = (time.time(), result)
+        return result
+    return {"name": name, "type": TYPE_NAMES.get(rrtype, str(rrtype)), "answered": False,
+            "status": "UNANSWERED", "records": [], "resolver": None, "attempts": attempts}
+
+
+def _records(payload: dict, rrtype: int) -> list:
+    out = []
+    for answer in payload.get("Answer", []) or []:
+        if answer.get("type") != rrtype:
+            continue
+        data = answer.get("data", "")
+        if rrtype == 16 and data.startswith('"'):
+            data = data.strip('"')
+        out.append({"name": answer.get("name", "").rstrip(".").lower(), "data": data.rstrip(".").lower()
+                    if rrtype != 16 else data, "ttl": answer.get("TTL")})
+    return out
+
+
+def cname_chain(name: str, timeout: float = 8.0, max_hops: int = 10) -> dict:
+    """Follow the CNAME chain and record every hop with its own evidence.
+
+    The chain is the first half of a takeover verdict, so each hop keeps the
+    resolver that answered and whether it was NOERROR or NXDOMAIN. The final
+    target's own existence is recorded separately (`target_status`): a CNAME
+    whose target does not exist is a different finding from a CNAME whose target
+    exists but points at an unclaimed resource.
+    """
+    hops = []
+    seen = set()
+    current = name.lower().rstrip(".")
+    addresses = []
+    target_status = None
+    last = None
+    for _ in range(max_hops):
+        if current in seen:
+            hops.append({"name": current, "note": "loop"})
+            break
+        seen.add(current)
+        res = query(current, 5, timeout)
+        last = res
+        if not res["answered"]:
+            hops.append({"name": current, "status": "UNANSWERED", "attempts": res["attempts"]})
+            return {"name": name, "hops": hops, "target": current, "target_status": "UNANSWERED",
+                    "addresses": addresses, "resolver": None, "answered": False}
+        if res["status"] == "NXDOMAIN":
+            hops.append({"name": current, "status": "NXDOMAIN", "resolver": res["resolver"]})
+            target_status = "NXDOMAIN"
+            break
+        if res["records"]:
+            nxt = res["records"][0]["data"]
+            hops.append({"name": current, "status": "CNAME", "target": nxt, "ttl": res["records"][0].get("ttl"),
+                         "resolver": res["resolver"]})
+            current = nxt
+            continue
+        # no CNAME at this hop: it is the end of the chain, resolve it to addresses
+        a = query(current, 1, timeout)
+        for rec in a.get("records", []):
+            addresses.append(rec["data"])
+        target_status = a["status"] if a["answered"] else "UNANSWERED"
+        hops.append({"name": current, "status": target_status, "addresses": [r["data"] for r in a.get("records", [])],
+                     "resolver": a["resolver"]})
+        break
+    else:
+        target_status = "TOO_MANY_HOPS"
+    return {
+        "name": name,
+        "hops": hops,
+        "target": current,
+        "target_status": target_status or "UNKNOWN",
+        "addresses": addresses,
+        "resolver": last["resolver"] if last else None,
+        "answered": True,
+    }

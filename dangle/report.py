@@ -1,0 +1,129 @@
+"""Output. Every verdict carries the evidence that produced it."""
+from __future__ import annotations
+
+import csv
+import io
+import json
+
+from . import __version__, engine
+
+
+def to_document(results: list, meta: dict) -> dict:
+    summary = engine.summarise(results)
+    return {
+        "schema": 1,
+        "tool": "dangle",
+        "version": __version__,
+        "started_at": meta.get("started_at"),
+        "finished_at": meta.get("finished_at"),
+        "duration_ms": meta.get("duration_ms"),
+        "inputs": meta.get("inputs", []),
+        "sources": meta.get("sources", []),
+        "summary": summary,
+        "results": sorted(results, key=lambda r: (engine.VERDICT_ORDER.index(r["verdict"])
+                                                  if r["verdict"] in engine.VERDICT_ORDER else 99,
+                                                  r["host"])),
+    }
+
+
+def _dns_line(record: dict) -> str:
+    chain = record.get("dns") or {}
+    hops = chain.get("hops") or []
+    if not hops:
+        return "no dns answer"
+    parts = []
+    for hop in hops:
+        if hop.get("status") == "CNAME":
+            parts.append("%s -CNAME-> %s" % (hop["name"], hop.get("target")))
+        elif hop.get("status") in ("NXDOMAIN", "UNANSWERED"):
+            parts.append("%s %s" % (hop["name"], hop["status"]))
+        else:
+            parts.append("%s %s" % (hop["name"], hop.get("status")))
+    return " | ".join(parts)
+
+
+def _http_line(record: dict) -> str:
+    h = record.get("http") or {}
+    if not h:
+        return ""
+    bits = ["status %s" % h.get("status")]
+    if h.get("tls_error"):
+        bits.append("tls: %s" % h["tls_error"][:80])
+    if h.get("body_sha256"):
+        bits.append("body sha256 %s" % h["body_sha256"][:16])
+    return ", ".join(bits)
+
+
+def render_text(doc: dict, show_candidates: bool = False) -> str:
+    out = []
+    results = doc["results"]
+    findings = [r for r in results if r["verdict"] == engine.FINDING]
+    candidates = [r for r in results if r["verdict"] == engine.CANDIDATE]
+    others = [r for r in results if r["verdict"] not in (engine.FINDING, engine.CANDIDATE)]
+
+    out.append("dangle %s  %s" % (doc["version"], doc.get("finished_at") or ""))
+    out.append("")
+    if findings:
+        out.append("FINDINGS (%d)" % len(findings))
+        for r in findings:
+            p = r.get("provider") or {}
+            out.append("  %s" % r["host"])
+            out.append("    provider   %s (%s) [%s]" % (p.get("service"), p.get("matched_target"), p.get("class")))
+            out.append("    why        %s" % r.get("reason"))
+            out.append("    dns        %s" % _dns_line(r))
+            http_line = _http_line(r)
+            if http_line:
+                out.append("    http       %s" % http_line)
+            markers = (r.get("evidence") or {}).get("markers_matched") or []
+            if markers:
+                out.append("    matched    %s" % " ; ".join(markers))
+            if p.get("claimable"):
+                out.append("    claimable  %s" % p.get("claim_note"))
+            out.append("    fix        remove the dangling record, or claim the name at the provider")
+            out.append("")
+    if candidates:
+        label = "CANDIDATES (%d)" % len(candidates)
+        if not show_candidates:
+            label += "  - not findings; rerun with --show-candidates for the evidence"
+        out.append(label)
+        if show_candidates:
+            for r in candidates:
+                p = r.get("provider") or {}
+                out.append("  %s  [%s]  %s" % (r["host"], p.get("service"), r.get("reason")))
+                out.append("    dns        %s" % _dns_line(r))
+                http_line = _http_line(r)
+                if http_line:
+                    out.append("    http       %s" % http_line)
+        out.append("")
+
+    s = doc["summary"]
+    out.append("SUMMARY  %d hosts checked: %d dangling, %d candidate, %d unverifiable, %d dead, %d clean, %d unresolved"
+               % (s["hosts_checked"], s["findings"], s["candidates"], s["unverifiable"],
+                  s["dead_cnames"], s["claimed"] + s["not_a_candidate"], s["unresolved"]))
+    if not findings:
+        out.append("No dangling records found. A clean run is the normal result.")
+    if doc.get("sources"):
+        for src in doc["sources"]:
+            if src.get("ok") is False:
+                out.append("NOTE  source %s failed (%s); the host list is incomplete"
+                           % (src.get("source"), src.get("error") or src.get("status")))
+    return "\n".join(out)
+
+
+def render_csv(doc: dict) -> str:
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["host", "verdict", "provider", "service", "reason", "cname_target",
+                     "http_status", "body_sha256", "checked_at"])
+    for r in doc["results"]:
+        p = r.get("provider") or {}
+        chain = r.get("dns") or {}
+        h = r.get("http") or {}
+        writer.writerow([r["host"], r["verdict"], p.get("id", ""), p.get("service", ""), r.get("reason", ""),
+                         chain.get("target", ""), h.get("status", ""), h.get("body_sha256", ""),
+                         r.get("checked_at", "")])
+    return buf.getvalue()
+
+
+def render_json(doc: dict, pretty: bool = True) -> str:
+    return json.dumps(doc, indent=1 if pretty else None, sort_keys=False)

@@ -1,0 +1,243 @@
+"""Command line entry point.
+
+One command to run, on Windows cmd or PowerShell, on Kali or any Linux, and in
+Termux:
+
+    dangle scan example.com
+
+Nothing here needs a config file, a key, or a service running anywhere.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+import time
+
+from . import __version__, engine, enumerate as enum_mod, report
+
+
+def _stdout_utf8() -> None:
+    """Make output safe on a Windows console with a legacy code page."""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
+
+def _read_hosts(path: str) -> list:
+    hosts = []
+    with open(path, "r", encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            hosts.append(line.lower())
+    return hosts
+
+
+def _dedupe(seq) -> list:
+    seen, out = set(), []
+    for item in seq:
+        if item and item not in seen:
+            seen.add(item)
+            out.append(item)
+    return out
+
+
+def _scan(args) -> int:
+    started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    t0 = time.time()
+    fpdb = engine.load_fingerprints(args.fingerprints)
+    inputs, hosts, sources = [], [], []
+
+    for domain in args.domains or []:
+        inputs.append({"type": "domain", "value": domain})
+        found = enum_mod.enumerate_domain(domain, tuple(args.sources), timeout=args.enumerate_timeout)
+        sources.extend([dict(s, domain=domain) for s in found["sources"]])
+        hosts.extend(found["hosts"])
+        if not args.quiet:
+            total = sum(1 for s in found["sources"] if s["ok"])
+            print("enumerated %d hosts for %s from %d source(s)" % (len(found["hosts"]), domain, total),
+                  file=sys.stderr)
+    for path in args.from_file or []:
+        inputs.append({"type": "file", "value": os.path.abspath(path)})
+        hosts.extend(_read_hosts(path))
+    hosts.extend([h.lower() for h in (args.hosts or [])])
+    hosts = _dedupe(hosts)
+    if args.limit:
+        hosts = hosts[:args.limit]
+    if not hosts:
+        print("no hosts to check: give a domain, --from-file or a host", file=sys.stderr)
+        return 2
+
+    def progress(record):
+        if args.verbose:
+            print("  %-50s %s" % (record["host"], record["verdict"]), file=sys.stderr)
+
+    results = engine.scan(hosts, fpdb, concurrency=args.concurrency, timeout=args.timeout,
+                          do_http=not args.no_http, progress=progress)
+    doc = report.to_document(results, {
+        "started_at": started_at,
+        "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "duration_ms": int((time.time() - t0) * 1000),
+        "inputs": inputs,
+        "sources": sources,
+    })
+    _emit(doc, args)
+    return _exit_code(doc, args.fail_on)
+
+
+def _check(args) -> int:
+    started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    t0 = time.time()
+    fpdb = engine.load_fingerprints(args.fingerprints)
+    hosts = _dedupe([h.lower() for h in args.hosts])
+    results = engine.scan(hosts, fpdb, concurrency=args.concurrency, timeout=args.timeout,
+                          do_http=not args.no_http,
+                          progress=(lambda r: print("  %-50s %s" % (r["host"], r["verdict"]), file=sys.stderr))
+                          if args.verbose else None)
+    doc = report.to_document(results, {
+        "started_at": started_at,
+        "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "duration_ms": int((time.time() - t0) * 1000),
+        "inputs": [{"type": "host", "value": h} for h in hosts],
+        "sources": [],
+    })
+    _emit(doc, args)
+    return _exit_code(doc, args.fail_on)
+
+
+def _explain(args) -> int:
+    fpdb = engine.load_fingerprints(args.fingerprints)
+    record = engine.check_host(args.host.lower(), fpdb, do_http=not args.no_http, timeout=args.timeout)
+    print(report.render_json({"schema": 1, "tool": "dangle", "version": __version__,
+                              "summary": engine.summarise([record]), "results": [record]}))
+    return 0
+
+
+def _fingerprints(args) -> int:
+    from . import verify
+    fpdb = engine.load_fingerprints(args.fingerprints)
+    if args.verify:
+        result = verify.verify_all(fpdb, concurrency=args.concurrency, timeout=args.timeout,
+                                   only=args.only)
+        if args.json:
+            print(report.render_json(result))
+        else:
+            print(verify.render_text(result))
+        return 0 if result["summary"]["mismatched"] == 0 else 1
+    if args.json:
+        print(report.render_json(fpdb))
+        return 0
+    counts = {}
+    for entry in fpdb["entries"]:
+        counts[entry["class"]] = counts.get(entry["class"], 0) + 1
+    print("dangle fingerprints, probed %s" % fpdb.get("probed_at"))
+    print("%d entries: %s" % (len(fpdb["entries"]),
+                              ", ".join("%d %s" % (v, k) for k, v in sorted(counts.items()))))
+    print("")
+    for entry in fpdb["entries"]:
+        print("  %-22s %-28s %-11s claimable=%s" % (entry["id"], entry["service"], entry["class"],
+                                                    "yes" if entry["claimable"] else "no"))
+    print("")
+    print("run `dangle fingerprints --verify` to re-probe every provider and prove the list still matches")
+    return 0
+
+
+def _emit(doc: dict, args) -> None:
+    if args.out:
+        text = report.render_json(doc) if args.format == "json" else (
+            report.render_csv(doc) if args.format == "csv" else report.render_text(doc, args.show_candidates))
+        with open(args.out, "w", encoding="utf-8", newline="") as fh:
+            fh.write(text + ("\n" if not text.endswith("\n") else ""))
+        if not args.quiet:
+            print("wrote %s" % args.out, file=sys.stderr)
+        if args.format == "json" and not args.print_report:
+            return
+    if args.format == "json":
+        print(report.render_json(doc))
+    elif args.format == "csv":
+        sys.stdout.write(report.render_csv(doc))
+    else:
+        print(report.render_text(doc, args.show_candidates))
+
+
+def _exit_code(doc: dict, fail_on: str) -> int:
+    if fail_on == "never":
+        return 0
+    if doc["summary"]["findings"] > 0:
+        return 1
+    if fail_on == "candidate" and doc["summary"]["candidates"] > 0:
+        return 1
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="dangle",
+        description="Subdomain takeover checker that shows why it decided.",
+        epilog="Every verdict carries its evidence. Findings need DNS and the provider's own word.",
+    )
+    parser.add_argument("--version", action="version", version="dangle %s" % __version__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    def common(p):
+        p.add_argument("--json", action="store_true", help="print the JSON report instead of text")
+        p.add_argument("--format", choices=["text", "json", "csv"], default="text", help="report format")
+        p.add_argument("--out", help="also write the report to this file")
+        p.add_argument("--print-report", action="store_true", help="print the report as well as writing it")
+        p.add_argument("--fingerprints", help="use this fingerprint file instead of the packaged one")
+        p.add_argument("--timeout", type=float, default=10.0, help="per-request timeout in seconds (default 10)")
+        p.add_argument("--concurrency", type=int, default=8, help="hosts checked in parallel (default 8)")
+        p.add_argument("--no-http", action="store_true", help="DNS only; do not send any HTTP request")
+        p.add_argument("--show-candidates", action="store_true", help="show candidates with their evidence")
+        p.add_argument("--fail-on", choices=["dangling", "candidate", "never"], default="dangling",
+                       help="exit 1 when this verdict is present (default dangling)")
+        p.add_argument("--verbose", action="store_true", help="print each host as it is checked")
+        p.add_argument("--quiet", action="store_true", help="only the report, no progress notes")
+
+    scan_p = sub.add_parser("scan", help="enumerate a domain from certificate transparency and check every subdomain")
+    scan_p.add_argument("domains", nargs="*", help="apex domains to scan")
+    scan_p.add_argument("--from-file", action="append", help="file of hostnames to check (repeatable)")
+    scan_p.add_argument("--hosts", nargs="*", help="extra hostnames to check")
+    scan_p.add_argument("--sources", nargs="*", default=["certspotter", "crt.sh"],
+                        choices=["certspotter", "crt.sh"], help="certificate transparency sources")
+    scan_p.add_argument("--enumerate-timeout", type=float, default=60.0)
+    scan_p.add_argument("--limit", type=int, help="stop after this many hosts (for a quick look)")
+    common(scan_p)
+    scan_p.set_defaults(func=_scan)
+
+    check_p = sub.add_parser("check", help="check explicit hostnames")
+    check_p.add_argument("hosts", nargs="+")
+    common(check_p)
+    check_p.set_defaults(func=_check)
+
+    explain_p = sub.add_parser("explain", help="one host, full evidence, JSON")
+    explain_p.add_argument("host")
+    explain_p.add_argument("--fingerprints")
+    explain_p.add_argument("--timeout", type=float, default=10.0)
+    explain_p.add_argument("--no-http", action="store_true")
+    explain_p.set_defaults(func=_explain)
+
+    fp_p = sub.add_parser("fingerprints", help="list the fingerprint database, or verify it against the providers")
+    fp_p.add_argument("--verify", action="store_true", help="re-probe every provider and report drift")
+    fp_p.add_argument("--only", nargs="*", help="verify only these entry ids")
+    fp_p.add_argument("--json", action="store_true")
+    fp_p.add_argument("--fingerprints")
+    fp_p.add_argument("--timeout", type=float, default=12.0)
+    fp_p.add_argument("--concurrency", type=int, default=8)
+    fp_p.set_defaults(func=_fingerprints)
+    return parser
+
+
+def main(argv=None) -> int:
+    _stdout_utf8()
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
