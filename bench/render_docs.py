@@ -49,13 +49,21 @@ def readme(results):
     lines.append("")
     lines.append("**A subdomain takeover checker that shows why it decided.**")
     lines.append("")
+    lines.append("[![ci](https://github.com/Samrudh2006/dangle/actions/workflows/ci.yml/badge.svg)]"
+                 "(https://github.com/Samrudh2006/dangle/actions/workflows/ci.yml) "
+                 "[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) "
+                 "[![python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)")
+    lines.append("")
     lines.append("```")
     lines.append("pip install dangle")
     lines.append("dangle scan example.com")
     lines.append("```")
     lines.append("")
     lines.append("That is the whole setup: Python 3.9 or newer, no dependencies, no API key, no config file. "
-                 "It runs the same way in Windows cmd or PowerShell, on Kali or any Linux, and in Termux.")
+                 "It runs the same way in Windows cmd or PowerShell, on Kali or any Linux, and in Termux. "
+                 "CI runs the install and the CLI on ubuntu 22.04, windows-latest and macos-latest on Python 3.9 "
+                 "and 3.12, plus a Termux userland job that does `pkg install python` and `pip install .` inside "
+                 "`termux/termux-docker`; every one of those jobs has to pass before a change lands.")
     lines.append("")
     lines.append("```")
     lines.append("dangle check blog.example.com api.example.com   # check explicit hostnames")
