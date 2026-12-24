@@ -45,9 +45,13 @@ def readme(results):
     s, q = results["sensitivity"], results["quietness"]
     fp = results.get("fingerprint_liveness") or {}
     lines = []
+    lines.append('<p align="center"><img src="docs/banner.png" alt="dangle - two observations, or it is not a finding" width="100%"></p>')
+    lines.append("")
     lines.append("# dangle")
     lines.append("")
     lines.append("**A subdomain takeover checker that shows why it decided.**")
+    lines.append("")
+    lines.append("Site and browser demo: **https://samrudh2006.github.io/dangle/** · measured tables: [facts.html](facts.html)")
     lines.append("")
     lines.append("[![ci](https://github.com/Samrudh2006/dangle/actions/workflows/ci.yml/badge.svg)]"
                  "(https://github.com/Samrudh2006/dangle/actions/workflows/ci.yml) "
@@ -55,9 +59,11 @@ def readme(results):
                  "[![python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)")
     lines.append("")
     lines.append("```")
-    lines.append("pip install dangle")
-    lines.append("dangle scan example.com")
+    lines.append("git clone https://github.com/Samrudh2006/dangle && cd dangle")
+    lines.append("python3 -m dangle check blog.example.com")
     lines.append("```")
+    lines.append("")
+    lines.append("Not on PyPI yet, so the clone line is the one that works.")
     lines.append("")
     lines.append("That is the whole setup: Python 3.9 or newer, no dependencies, no API key, no config file. "
                  "It runs the same way in Windows cmd or PowerShell, on Kali or any Linux, and in Termux. "
@@ -142,6 +148,21 @@ def readme(results):
     lines.append("- Why each design choice: `DECISIONS.md`")
     lines.append("- Fingerprint database: `dangle/fingerprints.json`")
     lines.append("- Licence: MIT")
+    lines.append("")
+    lines.append("## Rebuild it")
+    lines.append("")
+    lines.append("Everything the tables rest on is committed:")
+    lines.append("")
+    lines.append("```bash")
+    lines.append("python3 bench/corpus.py        # writes bench/data/corpus.json")
+    lines.append("python3 bench/sweep.py         # checks every host with dangle, writes bench/data/sweep.jsonl")
+    lines.append("python3 bench/score.py         # scores sensitivity and quietness against bench/data/ground_truth.json")
+    lines.append("python3 bench/render_docs.py   # regenerates this README, facts.html and the site tables from bench/results.json")
+    lines.append("```")
+    lines.append("")
+    lines.append("`bench/data/` holds the corpus, the ground truth and every baseline tool's raw output "
+                 "(subzy, subjack, nuclei), so the table can be re-derived offline. Only the sweep needs the "
+                 "network, and its result is committed, so re-running it is a choice rather than a requirement.")
     lines.append("")
     return "\n".join(lines)
 
@@ -235,7 +256,7 @@ def main() -> int:
     targets = {os.path.join(ROOT, "README.md"): readme_text,
                os.path.join(ROOT, "facts.html"): facts_text,
                os.path.join(ROOT, "site", "index.html"): facts_text,
-               os.path.join(ROOT, "docs", "index.html"): facts_text}
+               os.path.join(ROOT, "docs", "facts.html"): facts_text}
     if "--check" in sys.argv:
         stale = [path for path, text in targets.items()
                  if (not os.path.exists(path)) or open(path, encoding="utf-8").read() != text]
