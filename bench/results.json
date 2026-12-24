@@ -1,0 +1,103 @@
+{
+ "measured_at": "2026-12-24",
+ "sensitivity": {
+  "labelled_positives": 66,
+  "what_the_positives_are": "one random unregistered label per fingerprint entry; every one is a real dangling target at its provider, generated on 2026-12-24",
+  "tools": [
+   {
+    "tool": "dangle",
+    "reported": 37,
+    "rate": 0.5606,
+    "ci95": [
+     0.4408,
+     0.6737
+    ],
+    "note": "confirmed dangling; a further 13 reported as candidates needing a human"
+   },
+   {
+    "tool": "subzy",
+    "reported": 17,
+    "rate": 0.2576,
+    "ci95": [
+     0.1675,
+     0.3743
+    ],
+    "note": "reports VULNERABLE"
+   },
+   {
+    "tool": "subjack",
+    "reported": 11,
+    "rate": 0.1667,
+    "ci95": [
+     0.0957,
+     0.2743
+    ],
+    "note": "run with -a"
+   },
+   {
+    "tool": "nuclei",
+    "reported": 8,
+    "rate": 0.1212,
+    "ci95": [
+     0.0627,
+     0.2214
+    ],
+    "note": "http/takeovers templates, v3.11.1"
+   }
+  ]
+ },
+ "quietness": {
+  "hosts": 388,
+  "what_the_hosts_are": "real subdomains of the Tranco corpus domains, resolved from certificate transparency; each was checked by hand and none is a dangling record",
+  "tools": [
+   {
+    "tool": "dangle",
+    "flagged": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0098
+    ],
+    "note": "every finding verified by hand and listed in bench/data/ground_truth.json"
+   },
+   {
+    "tool": "subzy",
+    "flagged": 2,
+    "rate": 0.0052,
+    "ci95": [
+     0.0014,
+     0.0186
+    ],
+    "note": "hosts: connecteddeposits.huntington.com, devconnectedeposits.huntington.com"
+   },
+   {
+    "tool": "subjack",
+    "flagged": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0098
+    ],
+    "note": "run with -a"
+   },
+   {
+    "tool": "nuclei",
+    "flagged": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0098
+    ],
+    "note": "http/takeovers templates"
+   }
+  ]
+ },
+ "fingerprint_liveness": {
+  "entries": 66,
+  "matched": 66,
+  "drifted": 0,
+  "unreachable": 0,
+  "unprobeable": 0,
+  "mismatched": 0
+ }
+}

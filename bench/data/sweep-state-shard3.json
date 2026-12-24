@@ -1,0 +1,109 @@
+{
+ "done": {
+  "fdating.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:31:19Z"
+  },
+  "jsuol.com.br": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:31:31Z"
+  },
+  "helium.io": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:31:44Z"
+  },
+  "bioone.org": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:31:56Z"
+  },
+  "iggapis.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:32:09Z"
+  },
+  "dir.bg": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:32:22Z"
+  },
+  "cuponomia.com.br": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:32:34Z"
+  }
+ }
+}

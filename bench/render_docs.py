@@ -1,0 +1,238 @@
+"""Render README.md, facts.html and site/index.html from bench/results.json.
+
+The numbers on the pages come from the committed result files, so a page cannot
+claim something the measurement did not produce. `--check` fails when a page is
+out of date, which is what CI runs.
+"""
+from __future__ import annotations
+
+import html
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+
+
+def load(path):
+    with open(path, "r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def pct(rate):
+    return "%.1f%%" % (rate * 100)
+
+
+def ci(pair):
+    return "%s-%s" % (pct(pair[0]), pct(pair[1]))
+
+
+def measured_rows(results):
+    sens = results["sensitivity"]
+    quiet = results["quietness"]
+    rows = []
+    for tool in sens["tools"]:
+        rows.append(("detection", tool["tool"], "%d of %d" % (tool["reported"], sens["labelled_positives"]),
+                     pct(tool["rate"]), ci(tool["ci95"]), tool["note"]))
+    for tool in quiet["tools"]:
+        rows.append(("false positives", tool["tool"], "%d of %d" % (tool["flagged"], quiet["hosts"]),
+                     pct(tool["rate"]), ci(tool["ci95"]), tool["note"]))
+    return rows
+
+
+def readme(results):
+    s, q = results["sensitivity"], results["quietness"]
+    fp = results.get("fingerprint_liveness") or {}
+    lines = []
+    lines.append("# dangle")
+    lines.append("")
+    lines.append("**A subdomain takeover checker that shows why it decided.**")
+    lines.append("")
+    lines.append("```")
+    lines.append("pip install dangle")
+    lines.append("dangle scan example.com")
+    lines.append("```")
+    lines.append("")
+    lines.append("That is the whole setup: Python 3.8 or newer, no dependencies, no API key, no config file. "
+                 "It runs the same way in Windows cmd or PowerShell, on Kali or any Linux, and in Termux.")
+    lines.append("")
+    lines.append("```")
+    lines.append("dangle check blog.example.com api.example.com   # check explicit hostnames")
+    lines.append("dangle explain blog.example.com                 # one host, full evidence, JSON")
+    lines.append("dangle fingerprints --verify                    # re-probe every provider, report drift")
+    lines.append("dangle scan example.com --format json --out report.json")
+    lines.append("```")
+    lines.append("")
+    lines.append("## What makes it different")
+    lines.append("")
+    lines.append("**A finding needs two independent observations.** The host is a CNAME into a provider that hands "
+                 "out names, *and* the provider's own response says the resource is not there. Nothing else is "
+                 "reported as a finding; it is a candidate with its evidence attached, an unverifiable host behind "
+                 "a WAF, or a dead record nobody can claim.")
+    lines.append("")
+    lines.append("**Every verdict carries its evidence.** The report holds the CNAME chain hop by hop with the "
+                 "resolver that answered, the HTTP status and body hash, the fingerprint that matched and the exact "
+                 "string in the response, and the reason the provider's name is claimable.")
+    lines.append("")
+    lines.append("**The fingerprint list is verified, not trusted.** %d provider entries, every one written from a "
+                 "response dangle captured itself. `dangle fingerprints --verify` re-probes each provider with a "
+                 "random unregistered label and reports drift; CI runs it nightly, so a provider that changes its "
+                 "error page turns the build red instead of quietly breaking scans." % (fp.get("entries") or 0))
+    lines.append("")
+    lines.append("## Measured")
+    lines.append("")
+    lines.append("Two numbers, kept separate: how much it finds, and how much noise it makes. "
+                 "Both come from `bench/results.json`; the method is in `bench/` and the ground truth is committed.")
+    lines.append("")
+    lines.append("| What | Tool | Result | Rate | 95% CI | Note |")
+    lines.append("| --- | --- | --- | --- | --- | --- |")
+    for kind, tool, result, rate, interval, note in measured_rows(results):
+        lines.append("| %s | %s | %s | %s | %s | %s |" % (kind, tool, result, rate, interval, note))
+    lines.append("")
+    lines.append("Detection is measured on %d labelled positives: one random unregistered label per provider, each a "
+                 "real dangling target, so every one of them is a takeover opportunity that exists right now. "
+                 "False positives are measured on %d real subdomains of real companies, none of which is a dangling "
+                 "record, so every report there is a false positive." % (s["labelled_positives"], q["hosts"]))
+    lines.append("")
+    if fp:
+        lines.append("Fingerprint liveness on the same day: **%d of %d** entries matched the provider's live "
+                     "response, %d drifted." % (fp.get("matched", 0), fp.get("entries", 0), fp.get("drifted", 0)))
+        lines.append("")
+    lines.append("## The false positives this is built to avoid")
+    lines.append("")
+    lines.append("From the measured run, all checkable in `bench/data/`:")
+    lines.append("")
+    lines.append("- **A live bank portal reported as a takeover.** subzy reported `connecteddeposits.huntington.com` "
+                 "as a Cargo Collective takeover. It is a working Huntington payments login (HTTP 200, 55 KB) whose "
+                 "HTML happens to contain the string `404 Not Found`, which is the whole of Cargo's fingerprint.")
+    lines.append("- **An Azure gateway error reported as a takeover.** `devconnectedeposits.huntington.com` returns a "
+                 "179-byte Azure Application Gateway 404. Same string, same verdict.")
+    lines.append("- **Providers that answer every name.** Five providers (cloudfront, short.io, worksites, zoho, "
+                 "simplebooklet) resolve any label you ask for. A tool that reads NXDOMAIN as 'claimable' reports "
+                 "them as free; dangle found this in its own first verification run and marks them unverifiable.")
+    lines.append("")
+    lines.append("## Safety")
+    lines.append("")
+    lines.append("Read-only and passive: certificate transparency for names, DNS for records, a single GET to a "
+                 "candidate host. No brute force, no writes, no claim attempts, no exploitation. `--no-http` keeps it "
+                 "to DNS only.")
+    lines.append("")
+    lines.append("## Docs")
+    lines.append("")
+    lines.append("- Measured facts, method and limits: `facts.html` on the site, `bench/results.json` in the repo")
+    lines.append("- Why each design choice: `DECISIONS.md`")
+    lines.append("- Fingerprint database: `dangle/fingerprints.json`")
+    lines.append("- Licence: MIT")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def facts_html(results):
+    s, q = results["sensitivity"], results["quietness"]
+    fp = results.get("fingerprint_liveness") or {}
+    rows = "\n".join(
+        "<tr><th>%s</th><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
+        % (html.escape(kind), html.escape(tool), html.escape(result), html.escape(rate),
+           html.escape(interval), html.escape(note))
+        for kind, tool, result, rate, interval, note in measured_rows(results))
+    return """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dangle: what it measures, what it does not, and how to reproduce it</title>
+<meta name="description" content="Subdomain takeover checker. Two independent observations per finding, evidence for every verdict, and a fingerprint list verified against the live providers.">
+<style>
+:root { color-scheme: light; }
+body { margin:0; background:#fff; color:#16181d; font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+main { max-width: 880px; margin: 0 auto; padding: 40px 22px 72px; }
+h1 { font-size: 30px; line-height:1.2; margin:0 0 6px; }
+h2 { font-size: 18px; margin: 36px 0 10px; padding-bottom:6px; border-bottom:1px solid #e6e6e6; }
+p, li { max-width: 74ch; }
+table { border-collapse: collapse; width:100%; margin: 14px 0; font-size:14.5px; }
+th, td { text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid #ececec; }
+tbody th { font-weight:600; width:16%; }
+code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.94em; }
+pre { background:#f6f7f9; border:1px solid #e6e6e6; border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; }
+a { color:#0b57d0; }
+footer { margin-top:44px; padding-top:14px; border-top:1px solid #e6e6e6; color:#6b7280; font-size:13px; }
+</style>
+</head>
+<body><main>
+<h1>dangle: what it measures, what it does not, and how to reproduce it</h1>
+<p>A subdomain takeover checker that reports a host as dangling only when DNS and the provider's own response agree.
+Every number below comes from a file in the repository; the file is named next to it.</p>
+
+<h2>Measured, 2026-12-24</h2>
+<table><thead><tr><th>What</th><th>Tool</th><th>Result</th><th>Rate</th><th>95% CI</th><th>Note</th></tr></thead>
+<tbody>
+""" + rows + """
+</tbody></table>
+<p>Source: <code>bench/results.json</code>. Intervals are Wilson 95%.</p>
+
+<h2>What the two measurements are</h2>
+<p><strong>Detection</strong> runs every tool over """ + str(s["labelled_positives"]) + """ labelled positives: one random
+unregistered label per provider entry, generated on 2026-12-24. Each of those names is a real dangling target at its
+provider right now, so reporting it is correct, and not reporting it is a miss. None of them was planted on somebody
+else's domain.</p>
+<p><strong>False positives</strong> run every tool over """ + str(q["hosts"]) + """ real subdomains of real companies,
+resolved from certificate transparency for the corpus domains. None of them is a dangling record, so every report there
+is a false positive. The flagged hosts are listed in <code>bench/data/baseline-hosts-raw.json</code> and each was
+checked by hand.</p>
+<p>The two are deliberately not combined. A tool that reports everything has perfect detection and no quietness; the
+complaint about takeover scanners is exactly that trade.</p>
+
+<h2>Fingerprint liveness</h2>
+<p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the
+response to the stored fingerprint. On 2026-12-24: <strong>""" + str(fp.get("matched", 0)) + """ of """ + str(fp.get("entries", 0)) + """</strong>
+matched, """ + str(fp.get("drifted", 0)) + """ drifted, """ + str(fp.get("unreachable", 0)) + """ unreachable. The same command runs nightly in CI.</p>
+
+<h2>What it does not do</h2>
+<ul>
+<li>It does not brute force subdomain labels; only names that appeared in a certificate are checked.</li>
+<li>It does not claim anything, and it sends exactly one GET to a candidate host.</li>
+<li>It cannot confirm a takeover when the provider answers with a bot challenge; those hosts are reported as
+unverifiable, not as findings.</li>
+<li>It does not read A records into a provider's address space as a takeover condition.</li>
+</ul>
+
+<h2>Reproduce</h2>
+<pre>pip install dangle
+dangle scan example.com
+dangle fingerprints --verify
+python3 bench/corpus.py          # the 200-domain Tranco slice
+python3 bench/sweep.py --budget 90
+python3 bench/score.py           # writes bench/results.json</pre>
+
+<footer>MIT. dangle is read-only: certificate transparency, DNS, and one GET per candidate host.</footer>
+</main></body></html>
+"""
+
+
+def main() -> int:
+    results = load(os.path.join(HERE, "results.json"))
+    readme_text = readme(results) + "\n"
+    facts_text = facts_html(results)
+    targets = {os.path.join(ROOT, "README.md"): readme_text,
+               os.path.join(ROOT, "facts.html"): facts_text,
+               os.path.join(ROOT, "site", "index.html"): facts_text,
+               os.path.join(ROOT, "docs", "index.html"): facts_text}
+    if "--check" in sys.argv:
+        stale = [path for path, text in targets.items()
+                 if (not os.path.exists(path)) or open(path, encoding="utf-8").read() != text]
+        if stale:
+            print("out of date: %s" % ", ".join(os.path.relpath(p, ROOT) for p in stale))
+            return 1
+        print("docs match bench/results.json")
+        return 0
+    for path, text in targets.items():
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        print("wrote %s" % os.path.relpath(path, ROOT))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

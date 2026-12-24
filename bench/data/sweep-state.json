@@ -310,6 +310,126 @@
     }
    ],
    "at": "2026-12-24T07:18:34Z"
+  },
+  "keyx0.net": {
+   "hosts": 1,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1
+    }
+   ],
+   "at": "2026-12-24T07:24:17Z"
+  },
+  "koselarab.plus": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:24:29Z"
+  },
+  "iggapis.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:24:42Z"
+  },
+  "newarab.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:24:54Z"
+  },
+  "joyreels.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:25:07Z"
+  },
+  "amzndns.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:25:19Z"
+  },
+  "dir.bg": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:25:32Z"
+  },
+  "verywellfamily.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:25:44Z"
   }
  }
 }

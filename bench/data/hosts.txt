@@ -170,6 +170,7 @@ insider.com
 irc.meteociel.fr
 ironline.huntington.com
 ironline.qa.huntington.com
+keyx0.net
 koreai.huntington.com
 lbxonline.qa.huntington.com
 lbxwebex.huntington.com

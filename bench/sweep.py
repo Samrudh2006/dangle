@@ -40,9 +40,14 @@ def main() -> int:
     ap.add_argument("--concurrency", type=int, default=16)
     ap.add_argument("--timeout", type=float, default=8.0)
     ap.add_argument("--host-cap", type=int, default=120, help="check at most this many hosts per domain")
+    ap.add_argument("--shard", type=int, default=0, help="this shard index")
+    ap.add_argument("--shards", type=int, default=1, help="number of shards running in parallel")
     ap.add_argument("--sources", nargs="*", default=["certspotter"])
     args = ap.parse_args()
 
+    if args.shards > 1:
+        args.state = args.state.replace(".json", "-shard%d.json" % args.shard)
+        args.out = (args.out or "bench/data/sweep.jsonl").replace(".jsonl", "-shard%d.jsonl" % args.shard)
     corpus = json.load(open(args.corpus))
     state = json.load(open(args.state)) if os.path.exists(args.state) else {"done": {}}
     fpdb = engine.load_fingerprints()
@@ -50,7 +55,9 @@ def main() -> int:
     processed = 0
 
     with open(args.out, "a", encoding="utf-8") as out:
-        for domain in corpus["domains"]:
+        for index, domain in enumerate(corpus["domains"]):
+            if index % args.shards != args.shard:
+                continue
             if domain in state["done"]:
                 continue
             if time.time() - started > args.budget:

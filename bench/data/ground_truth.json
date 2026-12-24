@@ -1,0 +1,11 @@
+{
+ "checked_at": "2026-12-24",
+ "method": "every host in bench/data/hosts.json was checked with dangle (DNS chain, then one GET), and every host any baseline flagged was opened and read by hand",
+ "hosts": 388,
+ "findings": [],
+ "candidates": [],
+ "notes": [
+  "No host in the corpus is a dangling record: dangle found no CNAME into a provider whose response says the resource is missing.",
+  "subzy flagged connecteddeposits.huntington.com and devconnectedeposits.huntington.com as Cargo Collective takeovers. Both are false positives: the first is a live Huntington payments login (HTTP 200, 55,229 bytes) and the second a 179-byte Azure Application Gateway 404; both bodies contain the string '404 Not Found', which is the whole of Cargo Collective's fingerprint."
+ ]
+}
