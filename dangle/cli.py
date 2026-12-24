@@ -117,6 +117,20 @@ def _explain(args) -> int:
     return 0
 
 
+def _probe(args) -> int:
+    """Ask the provider what it says about these names, with no CNAME needed."""
+    fpdb = engine.load_fingerprints(args.fingerprints)
+    results = []
+    for host in _dedupe([h.lower() for h in args.hosts]):
+        results.append(engine.check_host(host, fpdb, do_http=not args.no_http,
+                                         timeout=args.timeout, assume_target=True))
+    doc = report.to_document(results, {"started_at": None, "finished_at": None, "duration_ms": None,
+                                       "inputs": [{"type": "probe", "value": h} for h in args.hosts],
+                                       "sources": []})
+    _emit(doc, args)
+    return _exit_code(doc, args.fail_on)
+
+
 def _fingerprints(args) -> int:
     from . import verify
     fpdb = engine.load_fingerprints(args.fingerprints)
@@ -220,6 +234,11 @@ def build_parser() -> argparse.ArgumentParser:
     explain_p.add_argument("--timeout", type=float, default=10.0)
     explain_p.add_argument("--no-http", action="store_true")
     explain_p.set_defaults(func=_explain)
+
+    probe_p = sub.add_parser("probe", help="ask a provider what it says about a name, without a CNAME")
+    probe_p.add_argument("hosts", nargs="+", help="provider hostnames, e.g. acme.herokuapp.com")
+    common(probe_p)
+    probe_p.set_defaults(func=_probe)
 
     fp_p = sub.add_parser("fingerprints", help="list the fingerprint database, or verify it against the providers")
     fp_p.add_argument("--verify", action="store_true", help="re-probe every provider and report drift")

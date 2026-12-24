@@ -60,6 +60,18 @@ def match_provider(chain: dict, fpdb: dict) -> dict | None:
     return None
 
 
+def _match_host_as_target(host: str, fpdb: dict) -> dict | None:
+    host = host.lower().rstrip(".")
+    for entry in fpdb["entries"]:
+        for suffix in entry.get("suffixes", []):
+            if host == suffix or host.endswith("." + suffix):
+                return dict(entry, matched_target=host, matched_on="suffix:%s" % suffix)
+        for frag in entry.get("suffix_contains", []):
+            if frag in host:
+                return dict(entry, matched_target=host, matched_on="contains:%s" % frag)
+    return None
+
+
 def _body_markers(entry: dict, body: str) -> tuple[list, list]:
     markers = entry.get("match", {}).get("body_all", []) or []
     hit = [m for m in markers if m and m in body]
@@ -67,7 +79,8 @@ def _body_markers(entry: dict, body: str) -> tuple[list, list]:
     return hit, missing
 
 
-def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.0) -> dict:
+def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.0,
+               assume_target: bool = False) -> dict:
     """Run the full check for one hostname and return a verdict with its evidence."""
     started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     chain = dns.cname_chain(host, timeout=min(timeout, 8.0))
@@ -87,6 +100,10 @@ def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.
         return record
 
     provider = match_provider(chain, fpdb)
+    if provider is None and assume_target:
+        # `dangle probe`: the host is the provider name itself, so there is no CNAME to
+        # follow. This answers "if a record pointed here, would the name be claimable?"
+        provider = _match_host_as_target(host, fpdb)
     if provider is None:
         record["verdict"] = NOT_A_CANDIDATE
         record["reason"] = "no_cname_into_a_takeover_prone_provider"
@@ -95,7 +112,7 @@ def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.
                           ("id", "service", "class", "claimable", "claim_note", "reference",
                            "matched_target", "matched_on")}
 
-    target_status = chain.get("target_status")
+    target_status = chain.get("target_status") if chain.get("hops") else None
     # Case 1: the CNAME target itself does not exist.
     if target_status == "NXDOMAIN":
         record["evidence"]["dns"] = "CNAME target %s does not resolve (NXDOMAIN)" % chain.get("target")

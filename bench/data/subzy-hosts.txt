@@ -1,0 +1,18 @@
+[ * ] Fingerprints found; checking integrity with an upstream
+[ * ] Loaded 388 targets
+[ * ] Loaded 76 fingerprints
+[ No ] HTTPS by default (--https)
+[ 10 ] Concurrent requests (--concurrency)
+[ No ] Check target only if SSL is valid (--verify_ssl)
+[ 8 ] HTTP request timeout (in seconds) (--timeout)
+[ Yes ] Show only potentially vulnerable subdomains (--hide_fails)
+-----------------
+[ [32mVULNERABLE[0m ]  -  connecteddeposits.huntington.com  [ Cargo Collective ]
+[ [34mDISCUSSION[0m ]  -  [Issue #152](https://github.com/EdOverflow/can-i-take-over-xyz/issues/152)
+[ [34mDOCUMENTATION[0m ]  -  [Cargo Support Page](https://support.2.cargocollective.com/Using-a-Third-Party-Domain)
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  devconnectedeposits.huntington.com  [ Cargo Collective ]
+[ [34mDISCUSSION[0m ]  -  [Issue #152](https://github.com/EdOverflow/can-i-take-over-xyz/issues/152)
+[ [34mDOCUMENTATION[0m ]  -  [Cargo Support Page](https://support.2.cargocollective.com/Using-a-Third-Party-Domain)
+-----------------

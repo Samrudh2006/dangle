@@ -1,0 +1,139 @@
+{
+ "done": {
+  "insider.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:28:07Z"
+  },
+  "huntington.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:28:19Z"
+  },
+  "cwi.re": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:28:32Z"
+  },
+  "ngrok-free.dev": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": 403,
+     "error": "http_403",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:28:32Z"
+  },
+  "keyx0.net": {
+   "hosts": 1,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1
+    }
+   ],
+   "at": "2026-12-24T07:28:40Z"
+  },
+  "joyreels.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:28:53Z"
+  },
+  "pornoperso.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:29:05Z"
+  },
+  "utiqcontent.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:29:18Z"
+  },
+  "rirki.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:29:30Z"
+  }
+ }
+}

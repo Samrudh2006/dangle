@@ -1,0 +1,93 @@
+[ * ] Fingerprints not found; saving them to "/home/sandbox/subzy/fingerprints.json"
+[ * ] Loaded 66 targets
+[ * ] Loaded 76 fingerprints
+[ No ] HTTPS by default (--https)
+[ 10 ] Concurrent requests (--concurrency)
+[ No ] Check target only if SSL is valid (--verify_ssl)
+[ 10 ] HTTP request timeout (in seconds) (--timeout)
+[ Yes ] Show only potentially vulnerable subdomains (--hide_fails)
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-hz57rbu7ka9a.github.io  [ Github ]
+[ [34mDISCUSSION[0m ]  -  [Issue #37](https://github.com/EdOverflow/can-i-take-over-xyz/issues/37) [Issue #68](https://github.com/EdOverflow/can-i-take-over-xyz/issues/68)
+[ [34mDOCUMENTATION[0m ]  -  
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-ii37ciu8cpku.s3.amazonaws.com  [ AWS/S3 ]
+[ [34mDISCUSSION[0m ]  -  [Issue #36](https://github.com/EdOverflow/can-i-take-over-xyz/issues/36)
+[ [34mDOCUMENTATION[0m ]  -  
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-nfott6n9oi1u.herokuapp.com  [ Heroku ]
+[ [34mDISCUSSION[0m ]  -  [Issue #38](https://github.com/EdOverflow/can-i-take-over-xyz/issues/38)
+[ [34mDOCUMENTATION[0m ]  -  
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-1flro5n0xja0.netlify.app  [ Netlify ]
+[ [34mDISCUSSION[0m ]  -  [Issue #40](https://github.com/EdOverflow/can-i-take-over-xyz/issues/40)
+[ [34mDOCUMENTATION[0m ]  -  
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-l948ame4qezi.surge.sh  [ Surge.sh ]
+[ [34mDISCUSSION[0m ]  -  [Issue #198](https://github.com/EdOverflow/can-i-take-over-xyz/issues/198)
+[ [34mDOCUMENTATION[0m ]  -  [Surge Documentation](https://surge.sh/help/adding-a-custom-domain)
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-wcq4w718qzuy.bitbucket.io  [ Bitbucket ]
+[ [34mDISCUSSION[0m ]  -  [Issue #97](https://github.com/EdOverflow/can-i-take-over-xyz/issues/97)
+[ [34mDOCUMENTATION[0m ]  -  
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-j84kjwhjnqsi.uberflip.com  [ Uberflip ]
+[ [34mDISCUSSION[0m ]  -  [Issue #150](https://github.com/EdOverflow/can-i-take-over-xyz/issues/150)
+[ [34mDOCUMENTATION[0m ]  -  [Uberflip Documentation](https://help.uberflip.com/hc/en-us/articles/360018786372-Custom-Domain-Set-up-Your-Hub-on-a-Subdomain)
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-qfyheqrjkfvk.helpscoutdocs.com  [ Help Scout ]
+[ [34mDISCUSSION[0m ]  -  
+[ [34mDOCUMENTATION[0m ]  -  [HelpScout Docs](https://docs.helpscout.net/article/42-setup-custom-domain)
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-4je7vs5c6ekk.mashery.com  [ Mashery ]
+[ [34mDISCUSSION[0m ]  -  [Issue #14](https://github.com/EdOverflow/can-i-take-over-xyz/issues/14)
+[ [34mDOCUMENTATION[0m ]  -  [HackerOne](https://hackerone.com/reports/275714)
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-46d5hbdvpy6y.helpjuice.com  [ Help Juice ]
+[ [34mDISCUSSION[0m ]  -  
+[ [34mDOCUMENTATION[0m ]  -  [Help Juice Support Page](https://help.helpjuice.com/en_US/using-your-custom-domain/how-to-set-up-a-custom-domain)
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-ilg65au4acjt.hatenablog.com  [ HatenaBlog ]
+[ [34mDISCUSSION[0m ]  -  
+[ [34mDOCUMENTATION[0m ]  -  
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-1oikabfstq94.launchrock.com  [ Cargo Collective ]
+[ [34mDISCUSSION[0m ]  -  [Issue #152](https://github.com/EdOverflow/can-i-take-over-xyz/issues/152)
+[ [34mDOCUMENTATION[0m ]  -  [Cargo Support Page](https://support.2.cargocollective.com/Using-a-Third-Party-Domain)
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-zcc3wbexxrcn.unbouncepages.com  [ Unbounce ]
+[ [34mDISCUSSION[0m ]  -  [Issue #11](https://github.com/EdOverflow/can-i-take-over-xyz/issues/11)
+[ [34mDOCUMENTATION[0m ]  -  
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com  [ AWS/S3 ]
+[ [34mDISCUSSION[0m ]  -  [Issue #36](https://github.com/EdOverflow/can-i-take-over-xyz/issues/36)
+[ [34mDOCUMENTATION[0m ]  -  
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-azyzjtln0qwp.bettermode.io  [ Webflow ]
+[ [34mDISCUSSION[0m ]  -  [Issue #44](https://github.com/EdOverflow/can-i-take-over-xyz/issues/44)
+[ [34mDOCUMENTATION[0m ]  -  [forum webflow](https://forum.webflow.com/t/hosting-a-subdomain-on-webflow/59201)
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-4zx892xhciva.tumblr.com  [ Tumblr ]
+[ [34mDISCUSSION[0m ]  -  [Issue #240](https://github.com/EdOverflow/can-i-take-over-xyz/issues/240)
+[ [34mDOCUMENTATION[0m ]  -  [Tumblr Custom Domains](https://www.tumblr.com/docs/en/custom_domains)
+-----------------
+-----------------
+[ [32mVULNERABLE[0m ]  -  dangle-rz30wu9uzgfp.animaapp.io  [ Anima ]
+[ [34mDISCUSSION[0m ]  -  [Issue #126](https://github.com/EdOverflow/can-i-take-over-xyz/issues/126)
+[ [34mDOCUMENTATION[0m ]  -  [Anima Documentation](https://docs.animaapp.com/v1/launchpad/08-custom-domain.html)
+-----------------

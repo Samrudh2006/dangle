@@ -1,0 +1,109 @@
+{
+ "done": {
+  "igvita.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:26:23Z"
+  },
+  "novinhabucetuda.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:26:35Z"
+  },
+  "aacrjournals.org": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:26:48Z"
+  },
+  "erepublik.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:27:00Z"
+  },
+  "tokomyy.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:27:13Z"
+  },
+  "newarab.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:27:26Z"
+  },
+  "verywellfamily.com": {
+   "hosts": 0,
+   "findings": 0,
+   "candidates": 0,
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0
+    }
+   ],
+   "at": "2026-12-24T07:27:38Z"
+  }
+ }
+}

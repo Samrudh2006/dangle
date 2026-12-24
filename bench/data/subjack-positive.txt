@@ -1,0 +1,66 @@
+[[31;1mNot Vulnerable[0m] dangle-bs7e8xmmsuhe.web.app
+[[31;1mNot Vulnerable[0m] dangle-ot0nh44dnzl0.pantheonsite.io
+[[31;1mNot Vulnerable[0m] dangle-wfmg5pb0sbew.wpengine.com
+[[31;1mNot Vulnerable[0m] dangle-7qeu45vuqrui.vercel.app
+[[32;1mGITHUB[0m] dangle-hz57rbu7ka9a.github.io
+[[31;1mNot Vulnerable[0m] dangle-mn93wxgsnviz.up.railway.app
+[[31;1mNot Vulnerable[0m] dangle-ywugxvntbh9g.uservoice.com
+[[31;1mNot Vulnerable[0m] dangle-1flro5n0xja0.netlify.app
+[[31;1mNot Vulnerable[0m] dangle-2n7as48dd3fd.squarespace.com
+[[32;1mHELPSCOUT[0m] dangle-qfyheqrjkfvk.helpscoutdocs.com
+[[31;1mNot Vulnerable[0m] dangle-ri63y6juj2lw.canny.io
+[[32;1mS3 BUCKET[0m] dangle-ii37ciu8cpku.s3.amazonaws.com
+[[31;1mNot Vulnerable[0m] dangle-nfott6n9oi1u.herokuapp.com
+[[31;1mNot Vulnerable[0m] dangle-4je7vs5c6ekk.mashery.com
+[[31;1mNot Vulnerable[0m] dangle-uwi7yb1nzmgc.ngrok.io
+[[31;1mNot Vulnerable[0m] dangle-nh3s47669137.myshopify.com
+[[32;1mUBERFLIP[0m] dangle-j84kjwhjnqsi.uberflip.com
+[[32;1mGHOST[0m] dangle-4ukjfyn0fgvj.ghost.io
+[[32;1mBITBUCKET[0m] dangle-wcq4w718qzuy.bitbucket.io
+[[31;1mNot Vulnerable[0m] dangle-onnzr07hv3u9.readme.io
+[[31;1mNot Vulnerable[0m] dangle-36rbyam9d91v.bigcartel.com
+[[31;1mNot Vulnerable[0m] dangle-v9zbi6da2dvo.wixsite.com
+[[31;1mNot Vulnerable[0m] dangle-ywyxzkjidn8t.kayako.com
+[[31;1mNot Vulnerable[0m] dangle-goemvfhfgg5m.webflow.io
+[[31;1mNot Vulnerable[0m] dangle-n4jh6toz0d2w.onrender.com
+[[32;1mSURGE[0m] dangle-l948ame4qezi.surge.sh
+[[31;1mNot Vulnerable[0m] dangle-zcc3wbexxrcn.unbouncepages.com
+[[32;1mHELPJUICE[0m] dangle-46d5hbdvpy6y.helpjuice.com
+[[31;1mNot Vulnerable[0m] dangle-tulzykxooyp3.intercom.help
+[[31;1mNot Vulnerable[0m] dangle-usp6ai1razoo.azurewebsites.net
+[[32;1mTUMBLR[0m] dangle-4zx892xhciva.tumblr.com
+[[31;1mNot Vulnerable[0m] dangle-ugid4borqot8.cloudfront.net
+[[31;1mNot Vulnerable[0m] dangle-c56od7jcpgbg.strikingly.com
+[[31;1mNot Vulnerable[0m] dangle-74ue1q293hh6.trafficmanager.net
+[[31;1mNot Vulnerable[0m] dangle-txbs7hk75wf9.cloudapp.azure.com
+[[31;1mNot Vulnerable[0m] dangle-5ul218oa7873.elb.amazonaws.com
+[[31;1mNot Vulnerable[0m] dangle-gktjhh9fzka0.fastly.net
+[[31;1mNot Vulnerable[0m] dangle-nrss9egsqv3e.thinkific.com
+[[31;1mNot Vulnerable[0m] dangle-x3uvieqesv1a.wordpress.com
+[[31;1mNot Vulnerable[0m] dangle-e6lbvcszlbdc.digitaloceanspaces.com
+[[31;1mNot Vulnerable[0m] dangle-blouysit61z9.ondigitalocean.app
+[[31;1mNot Vulnerable[0m] dangle-pweqe626qnbz.agilecrm.com
+[[31;1mNot Vulnerable[0m] dangle-fhaa46ngr8ld.tilda.ws
+[[31;1mNot Vulnerable[0m] dangle-p5acjldyz0hm.fly.dev
+[[31;1mNot Vulnerable[0m] dangle-3mtmbj8xxim1.leadpages.co
+[[31;1mNot Vulnerable[0m] dangle-azyzjtln0qwp.bettermode.io
+[[31;1mNot Vulnerable[0m] dangle-w05g53gblv3y.frontify.com
+[[31;1mNot Vulnerable[0m] dangle-l0aph6x2xm5x.zendesk.com
+[[31;1mNot Vulnerable[0m] dangle-hnegiedefov8.jetbrains.space
+[[31;1mNot Vulnerable[0m] dangle-ep1i8gw0z2h5.short.io
+[[31;1mNot Vulnerable[0m] dangle-5rd64j3j2ib2.elasticbeanstalk.com
+[[31;1mNot Vulnerable[0m] dangle-nrilg3utxw3d.brightcove.com
+[[31;1mNot Vulnerable[0m] dangle-i2ycjm5xybmg.pingdom.com
+[[31;1mNot Vulnerable[0m] dangle-mg5lc8l1rlgq.trydiscourse.com
+[[31;1mNot Vulnerable[0m] dangle-7bccd46s0bxn.cargocollective.com
+[[31;1mNot Vulnerable[0m] dangle-9jyeptaabmrg.instapage.com
+[[32;1mANIMA[0m] dangle-rz30wu9uzgfp.animaapp.io
+[[31;1mNot Vulnerable[0m] dangle-1oikabfstq94.launchrock.com
+[[32;1mHATENABLOG[0m] dangle-ilg65au4acjt.hatenablog.com
+[[31;1mNot Vulnerable[0m] dangle-4gvz4su4tk06.smugmug.com
+[[31;1mNot Vulnerable[0m] dangle-76bmj27psivb.tierranet.com
+[[31;1mNot Vulnerable[0m] dangle-fwgfxy0n87sk.simplebooklet.com
+[[31;1mNot Vulnerable[0m] dangle-mplp4dhy83nw.freshdesk.com
+[[31;1mNot Vulnerable[0m] dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com
+[[31;1mNot Vulnerable[0m] dangle-bphypiwak0od.zohopublic.in
+[[31;1mNot Vulnerable[0m] dangle-wfit0q7bab1t.worksites.net

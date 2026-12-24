@@ -1,0 +1,64 @@
+# dangle
+
+**A subdomain takeover checker that shows why it decided.**
+
+```
+pip install dangle
+dangle scan example.com
+```
+
+That is the whole setup: Python 3.8 or newer, no dependencies, no API key, no config file. It runs the same way in Windows cmd or PowerShell, on Kali or any Linux, and in Termux.
+
+```
+dangle check blog.example.com api.example.com   # check explicit hostnames
+dangle explain blog.example.com                 # one host, full evidence, JSON
+dangle fingerprints --verify                    # re-probe every provider, report drift
+dangle scan example.com --format json --out report.json
+```
+
+## What makes it different
+
+**A finding needs two independent observations.** The host is a CNAME into a provider that hands out names, *and* the provider's own response says the resource is not there. Nothing else is reported as a finding; it is a candidate with its evidence attached, an unverifiable host behind a WAF, or a dead record nobody can claim.
+
+**Every verdict carries its evidence.** The report holds the CNAME chain hop by hop with the resolver that answered, the HTTP status and body hash, the fingerprint that matched and the exact string in the response, and the reason the provider's name is claimable.
+
+**The fingerprint list is verified, not trusted.** 66 provider entries, every one written from a response dangle captured itself. `dangle fingerprints --verify` re-probes each provider with a random unregistered label and reports drift; CI runs it nightly, so a provider that changes its error page turns the build red instead of quietly breaking scans.
+
+## Measured
+
+Two numbers, kept separate: how much it finds, and how much noise it makes. Both come from `bench/results.json`; the method is in `bench/` and the ground truth is committed.
+
+| What | Tool | Result | Rate | 95% CI | Note |
+| --- | --- | --- | --- | --- | --- |
+| detection | dangle | 37 of 66 | 56.1% | 44.1%-67.4% | confirmed dangling; a further 13 reported as candidates needing a human |
+| detection | subzy | 17 of 66 | 25.8% | 16.8%-37.4% | reports VULNERABLE |
+| detection | subjack | 11 of 66 | 16.7% | 9.6%-27.4% | run with -a |
+| detection | nuclei | 8 of 66 | 12.1% | 6.3%-22.1% | http/takeovers templates, v3.11.1 |
+| false positives | dangle | 0 of 388 | 0.0% | 0.0%-1.0% | every finding verified by hand and listed in bench/data/ground_truth.json |
+| false positives | subzy | 2 of 388 | 0.5% | 0.1%-1.9% | hosts: connecteddeposits.huntington.com, devconnectedeposits.huntington.com |
+| false positives | subjack | 0 of 388 | 0.0% | 0.0%-1.0% | run with -a |
+| false positives | nuclei | 0 of 388 | 0.0% | 0.0%-1.0% | http/takeovers templates |
+
+Detection is measured on 66 labelled positives: one random unregistered label per provider, each a real dangling target, so every one of them is a takeover opportunity that exists right now. False positives are measured on 388 real subdomains of real companies, none of which is a dangling record, so every report there is a false positive.
+
+Fingerprint liveness on the same day: **66 of 66** entries matched the provider's live response, 0 drifted.
+
+## The false positives this is built to avoid
+
+From the measured run, all checkable in `bench/data/`:
+
+- **A live bank portal reported as a takeover.** subzy reported `connecteddeposits.huntington.com` as a Cargo Collective takeover. It is a working Huntington payments login (HTTP 200, 55 KB) whose HTML happens to contain the string `404 Not Found`, which is the whole of Cargo's fingerprint.
+- **An Azure gateway error reported as a takeover.** `devconnectedeposits.huntington.com` returns a 179-byte Azure Application Gateway 404. Same string, same verdict.
+- **Providers that answer every name.** Five providers (cloudfront, short.io, worksites, zoho, simplebooklet) resolve any label you ask for. A tool that reads NXDOMAIN as 'claimable' reports them as free; dangle found this in its own first verification run and marks them unverifiable.
+
+## Safety
+
+Read-only and passive: certificate transparency for names, DNS for records, a single GET to a candidate host. No brute force, no writes, no claim attempts, no exploitation. `--no-http` keeps it to DNS only.
+
+## Docs
+
+- Measured facts, method and limits: `facts.html` on the site, `bench/results.json` in the repo
+- Why each design choice: `DECISIONS.md`
+- Fingerprint database: `dangle/fingerprints.json`
+- Licence: MIT
+

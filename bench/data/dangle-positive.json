@@ -1,0 +1,468 @@
+{
+ "run_at": "2026-12-24T07:22:26Z",
+ "tool": "dangle",
+ "results": [
+  {
+   "host": "dangle-hz57rbu7ka9a.github.io",
+   "provider": "github-pages",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: There isn't a GitHub Pages site here."
+  },
+  {
+   "host": "dangle-nfott6n9oi1u.herokuapp.com",
+   "provider": "heroku",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: No such app"
+  },
+  {
+   "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
+   "provider": "aws-s3",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: NoSuchBucket"
+  },
+  {
+   "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
+   "provider": "aws-s3-website",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: NoSuchBucket"
+  },
+  {
+   "host": "dangle-1flro5n0xja0.netlify.app",
+   "provider": "netlify",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: Not Found - Request ID:, Build and deploy your own site"
+  },
+  {
+   "host": "dangle-7qeu45vuqrui.vercel.app",
+   "provider": "vercel",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: DEPLOYMENT_NOT_FOUND"
+  },
+  {
+   "host": "dangle-bs7e8xmmsuhe.web.app",
+   "provider": "firebase",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: Site Not Found, Why am I seeing this?"
+  },
+  {
+   "host": "dangle-l948ame4qezi.surge.sh",
+   "provider": "surge",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: project not found"
+  },
+  {
+   "host": "dangle-wcq4w718qzuy.bitbucket.io",
+   "provider": "bitbucket",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: Repository not found"
+  },
+  {
+   "host": "dangle-nh3s47669137.myshopify.com",
+   "provider": "shopify",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: Store unavailable"
+  },
+  {
+   "host": "dangle-4ukjfyn0fgvj.ghost.io",
+   "provider": "ghost",
+   "class": "confirming",
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists"
+  },
+  {
+   "host": "dangle-ot0nh44dnzl0.pantheonsite.io",
+   "provider": "pantheon",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: 404 - Unknown site"
+  },
+  {
+   "host": "dangle-wfmg5pb0sbew.wpengine.com",
+   "provider": "wpengine",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: Site is not available, not associated with any active site"
+  },
+  {
+   "host": "dangle-mn93wxgsnviz.up.railway.app",
+   "provider": "railway",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: Application not found"
+  },
+  {
+   "host": "dangle-ri63y6juj2lw.canny.io",
+   "provider": "canny",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: Workspace not found"
+  },
+  {
+   "host": "dangle-qfyheqrjkfvk.helpscoutdocs.com",
+   "provider": "helpscout",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: No settings were found for this company"
+  },
+  {
+   "host": "dangle-ywugxvntbh9g.uservoice.com",
+   "provider": "uservoice",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: This UserVoice instance does not exist"
+  },
+  {
+   "host": "dangle-j84kjwhjnqsi.uberflip.com",
+   "provider": "uberflip",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: Non-hub domain"
+  },
+  {
+   "host": "dangle-4je7vs5c6ekk.mashery.com",
+   "provider": "mashery",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: Unrecognized domain"
+  },
+  {
+   "host": "dangle-2n7as48dd3fd.squarespace.com",
+   "provider": "squarespace",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: No Such Website, No such website"
+  },
+  {
+   "host": "dangle-uwi7yb1nzmgc.ngrok.io",
+   "provider": "ngrok",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: is offline. (ERR_NGROK_3200)"
+  },
+  {
+   "host": "dangle-ywyxzkjidn8t.kayako.com",
+   "provider": "kayako",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: Either this Kayako instance does not exist"
+  },
+  {
+   "host": "dangle-ilg65au4acjt.hatenablog.com",
+   "provider": "hatenablog",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: 404 Blog is not found"
+  },
+  {
+   "host": "dangle-46d5hbdvpy6y.helpjuice.com",
+   "provider": "helpjuice",
+   "class": "confirming",
+   "verdict": "unverifiable",
+   "reason": "provider answers every name with a wildcard; the resource state cannot be read"
+  },
+  {
+   "host": "dangle-mplp4dhy83nw.freshdesk.com",
+   "provider": "freshdesk",
+   "class": "confirming",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: You can claim it now at"
+  },
+  {
+   "host": "dangle-onnzr07hv3u9.readme.io",
+   "provider": "readme",
+   "class": "ambiguous",
+   "verdict": "candidate",
+   "reason": "only a generic not-found page matched; a live site with a missing page looks the same"
+  },
+  {
+   "host": "dangle-n4jh6toz0d2w.onrender.com",
+   "provider": "render",
+   "class": "ambiguous",
+   "verdict": "candidate",
+   "reason": "only a generic not-found page matched; a live site with a missing page looks the same"
+  },
+  {
+   "host": "dangle-tulzykxooyp3.intercom.help",
+   "provider": "intercom",
+   "class": "ambiguous",
+   "verdict": "candidate",
+   "reason": "only a generic not-found page matched; a live site with a missing page looks the same"
+  },
+  {
+   "host": "dangle-fhaa46ngr8ld.tilda.ws",
+   "provider": "tilda",
+   "class": "ambiguous",
+   "verdict": "candidate",
+   "reason": "only a generic not-found page matched; a live site with a missing page looks the same"
+  },
+  {
+   "host": "dangle-goemvfhfgg5m.webflow.io",
+   "provider": "webflow",
+   "class": "ambiguous",
+   "verdict": "candidate",
+   "reason": "only a generic not-found page matched; a live site with a missing page looks the same"
+  },
+  {
+   "host": "dangle-v9zbi6da2dvo.wixsite.com",
+   "provider": "wix",
+   "class": "ambiguous",
+   "verdict": "candidate",
+   "reason": "only a generic not-found page matched; a live site with a missing page looks the same"
+  },
+  {
+   "host": "dangle-36rbyam9d91v.bigcartel.com",
+   "provider": "bigcartel",
+   "class": "ambiguous",
+   "verdict": "candidate",
+   "reason": "only a generic not-found page matched; a live site with a missing page looks the same"
+  },
+  {
+   "host": "dangle-3mtmbj8xxim1.leadpages.co",
+   "provider": "leadpages",
+   "class": "ambiguous",
+   "verdict": "candidate",
+   "reason": "only a generic not-found page matched; a live site with a missing page looks the same"
+  },
+  {
+   "host": "dangle-1oikabfstq94.launchrock.com",
+   "provider": "launchrock",
+   "class": "ambiguous",
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists"
+  },
+  {
+   "host": "dangle-zcc3wbexxrcn.unbouncepages.com",
+   "provider": "unbounce",
+   "class": "ambiguous",
+   "verdict": "candidate",
+   "reason": "only a generic not-found page matched; a live site with a missing page looks the same"
+  },
+  {
+   "host": "dangle-4gvz4su4tk06.smugmug.com",
+   "provider": "smugmug",
+   "class": "ambiguous",
+   "verdict": "unverifiable",
+   "reason": "provider answers every name with a wildcard; the resource state cannot be read"
+  },
+  {
+   "host": "dangle-rz30wu9uzgfp.animaapp.io",
+   "provider": "anima",
+   "class": "ambiguous",
+   "verdict": "unverifiable",
+   "reason": "provider answers every name with a wildcard; the resource state cannot be read"
+  },
+  {
+   "host": "dangle-azyzjtln0qwp.bettermode.io",
+   "provider": "bettermode",
+   "class": "ambiguous",
+   "verdict": "candidate",
+   "reason": "generic not-found status; a live site with a missing page looks the same"
+  },
+  {
+   "host": "dangle-w05g53gblv3y.frontify.com",
+   "provider": "frontify",
+   "class": "ambiguous",
+   "verdict": "candidate",
+   "reason": "generic not-found status; a live site with a missing page looks the same"
+  },
+  {
+   "host": "dangle-4zx892xhciva.tumblr.com",
+   "provider": "tumblr",
+   "class": "ambiguous",
+   "verdict": "candidate",
+   "reason": "only a generic not-found page matched; a live site with a missing page looks the same"
+  },
+  {
+   "host": "dangle-l0aph6x2xm5x.zendesk.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded"
+  },
+  {
+   "host": "dangle-pweqe626qnbz.agilecrm.com",
+   "provider": "agilecrm",
+   "class": "blocked",
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded"
+  },
+  {
+   "host": "dangle-x3uvieqesv1a.wordpress.com",
+   "provider": "wordpress",
+   "class": "blocked",
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded"
+  },
+  {
+   "host": "dangle-c56od7jcpgbg.strikingly.com",
+   "provider": "strikingly",
+   "class": "blocked",
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded"
+  },
+  {
+   "host": "dangle-nrss9egsqv3e.thinkific.com",
+   "provider": "thinkific",
+   "class": "ambiguous",
+   "verdict": "candidate",
+   "reason": "generic not-found status; a live site with a missing page looks the same"
+  },
+  {
+   "host": "dangle-usp6ai1razoo.azurewebsites.net",
+   "provider": "azure-app-service",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-txbs7hk75wf9.cloudapp.azure.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-74ue1q293hh6.trafficmanager.net",
+   "provider": "azure-traffic-manager",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-ugid4borqot8.cloudfront.net",
+   "provider": "cloudfront",
+   "class": "wildcard",
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>"
+  },
+  {
+   "host": "dangle-5ul218oa7873.elb.amazonaws.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "verdict": "dead_cname",
+   "reason": "cname_target_missing_but_a_stranger_cannot_claim_that_name"
+  },
+  {
+   "host": "dangle-gktjhh9fzka0.fastly.net",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "verdict": "dead_cname",
+   "reason": "cname_target_missing_but_a_stranger_cannot_claim_that_name"
+  },
+  {
+   "host": "dangle-e6lbvcszlbdc.digitaloceanspaces.com",
+   "provider": "digitalocean-spaces",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-blouysit61z9.ondigitalocean.app",
+   "provider": "digitalocean-app",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-p5acjldyz0hm.fly.dev",
+   "provider": "fly",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-mg5lc8l1rlgq.trydiscourse.com",
+   "provider": "discourse",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-7bccd46s0bxn.cargocollective.com",
+   "provider": "cargocollective",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-hnegiedefov8.jetbrains.space",
+   "provider": "jetbrains-space",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-5rd64j3j2ib2.elasticbeanstalk.com",
+   "provider": "elasticbeanstalk",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-ep1i8gw0z2h5.short.io",
+   "provider": "short-io",
+   "class": "wildcard",
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>"
+  },
+  {
+   "host": "dangle-76bmj27psivb.tierranet.com",
+   "provider": "tierranet",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-nrilg3utxw3d.brightcove.com",
+   "provider": "brightcove",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-i2ycjm5xybmg.pingdom.com",
+   "provider": "pingdom",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-fwgfxy0n87sk.simplebooklet.com",
+   "provider": "simplebooklet",
+   "class": "wildcard",
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'dangle-fwgfxy0n87sk.simplebooklet.com'. (_ssl.c:1009)>"
+  },
+  {
+   "host": "dangle-9jyeptaabmrg.instapage.com",
+   "provider": "instapage",
+   "class": "nxdomain",
+   "verdict": "dangling",
+   "reason": "cname_target_missing_and_name_is_claimable"
+  },
+  {
+   "host": "dangle-wfit0q7bab1t.worksites.net",
+   "provider": "worksites",
+   "class": "wildcard",
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: TimeoutError: timed out"
+  },
+  {
+   "host": "dangle-bphypiwak0od.zohopublic.in",
+   "provider": "zoho-forms",
+   "class": "wildcard",
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>"
+  }
+ ]
+}
