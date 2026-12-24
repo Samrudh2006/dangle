@@ -5,15 +5,64 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="theme.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<style>.sys-skip{position:absolute;left:-9999px;top:8px;z-index:90;background:var(--card);color:var(--ink);border:1px solid var(--line2);padding:10px 16px;font:500 12px/1 var(--mono)}
+.sys-skip:focus{left:12px}
+.sys-prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60;pointer-events:none}
+.sys-top{position:fixed;right:20px;bottom:20px;z-index:55;width:42px;height:42px;display:none;align-items:center;justify-content:center;cursor:pointer;font:500 15px/1 var(--mono);background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+.sys-top[data-show="1"]{display:flex}
+.sys-theme,.searchbtn{margin-left:10px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--line2);color:var(--ink);cursor:pointer;font:400 15px/1 var(--mono)}
+.syssearch{position:fixed;inset:0;z-index:80;background:rgba(20,18,16,.55);display:none;padding:14vh 16px 0}
+.syssearch[open]{display:block}
+.syssearch .box{max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--line2);padding:14px}
+.syssearch input{width:100%;box-sizing:border-box;font:400 15px/1.4 var(--sans);padding:11px 12px;border:1px solid var(--line2);background:var(--paper);color:var(--ink)}
+.syssearch ul{list-style:none;margin:10px 0 0;padding:0;max-height:52vh;overflow:auto}
+.syssearch li a{display:block;padding:9px 10px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.syssearch li a b{display:block;font:500 13px/1.3 var(--sans)}
+.syssearch li a span{display:block;font:400 11.5px/1.4 var(--mono);color:var(--muted);margin-top:3px}
+.syssearch .hint{font:400 10.5px/1 var(--mono);color:var(--muted);letter-spacing:.06em;margin:10px 0 0}
+html[data-theme="dark"]{--paper:#141210;--card:#1c1917;--ink:#f4efe2;--soft:#ded7c6;--muted:#a49c8b;--line:#2f2b27;--line2:#4a453f;--accent:#9DB6DE;--ochre:#D9A86F;--brick:#E08A5C}
+@media (max-width:720px){.sys-theme,.searchbtn{width:30px;height:30px;margin-left:6px}.syssearch{padding-top:9vh}}
+.hero{display:block;padding:40px 0 26px}
+.hero .panel{margin-top:24px}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:24px 0 6px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:14px 0}
+.node{flex:1 1 200px;padding:10px 18px;border-left:1px solid var(--line);position:relative}
+.node:first-child{border-left:none}
+.node b{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.node span{display:block;font:12.5px/1.5 var(--mono);margin-top:6px;color:var(--ink);word-break:break-all}
+.node i{display:block;font:11px/1.5 var(--mono);color:var(--muted);margin-top:4px;font-style:normal}
+.node:after{content:"\2192";position:absolute;right:-7px;top:50%;transform:translateY(-50%);color:var(--line2);font-size:13px;background:var(--paper);padding:0 2px}
+.node:last-child:after{display:none}
+section{display:grid;grid-template-columns:132px minmax(0,1fr);gap:26px;padding:22px 0;border-top:1px solid var(--line)}
+.rtype{font:500 10.5px/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding-top:4px}
+section.hero,section.stats{display:block;border-top:none}
+section h2{font-size:26px;margin:0 0 8px}
+section p{max-width:74ch}
+.stats{display:flex;flex-wrap:wrap;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.stat{flex:1 1 200px;padding:14px 18px 14px 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+@media (max-width:820px){section{grid-template-columns:1fr;gap:6px}.chain{flex-direction:column}.node{border-left:none;border-top:1px solid var(--line);padding:10px 0}.node:first-child{border-top:none}.node:after{content:"\2193";right:auto;left:0;top:auto;bottom:-9px}}
+</style>
 </head>
 <body>
-<header class="topbar"><div class="wrap">
+<a class="sys-skip" href="#top">Skip to content</a>
+<header class="topbar"><div class="wrap sys-wrap">
   <a class="brand" href="#top"><b>dangle</b></a>
   <nav><a href="#rule">The rule</a><a href="#measured">Measured</a><a href="#limits">Limits</a><a href="facts.html">Facts</a>
     <a class="src" href="https://github.com/Samrudh2006/dangle">Source</a></nav>
 </div></header>
 
-<main class="wrap" id="top">
+<main class="wrap" id="top" tabindex="-1">
+<div class="chain" aria-label="the two observations a finding needs, drawn as a chain">
+<div class="node"><b>host</b><span>blog.example.com</span><i>the name you asked about</i></div>
+<div class="node"><b>cname</b><span>vendor.herokuapp.com</span><i>the resolver that answered is recorded</i></div>
+<div class="node"><b>provider</b><span>404 &middot; sha256 5f2c&hellip;a91</span><i>"There is nothing here, yet."</i></div>
+<div class="node"><b>verdict</b><span>DANGLING</span><i>both observations agree</i></div>
+</div>
+<p style="font:11px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 6px">The chain is the example verdict this page prints, drawn as a chain. A finding needs the CNAME into a provider and that provider saying the name is unclaimed; anything less is printed as a candidate with its evidence.</p>
+
   <section class="hero">
     <div>
       <p class="kicker">Subdomain takeover &middot; DNS only</p>
@@ -29,7 +78,7 @@
         <p class="formula">finding = cname_into_provider(host)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;&amp; provider_says_unclaimed(host)<br>anything less is a candidate, printed with its evidence</p>
         <div class="row"><div><b>cname</b><div class="sub">blog.example.com &rarr; vendor.herokuapp.com</div></div><div class="big">1</div></div>
         <div class="row"><div><b>provider</b><div class="sub">404 &middot; sha256 5f2c&hellip;a91 &middot; "There is nothing here, yet."</div></div><div class="big">1</div></div>
-        <div class="row"><div><b>verdict</b><div class="sub">two observations agree</div></div><div class="big" style="color:#24543c">DANGLING</div></div>
+        <div class="row"><div><b>verdict</b><div class="sub">two observations agree</div></div><div class="big" style="color:var(--accent)">DANGLING</div></div>
         <div class="row"><div><b>detection</b><div class="sub">of 66 labelled dangling targets</div></div><div class="big">37</div></div>
         <div class="row"><div><b>false positives</b><div class="sub">of 388 real hosts, none dangling</div></div><div class="big">0</div></div>
       </div>
@@ -43,7 +92,7 @@
     <div class="stat"><b>13</b><span>more reported as<br>candidates, not findings</span></div>
   </section>
 
-  <section id="rule">
+  <section id="rule"><div class="rtype">CNAME</div><div>
     <div class="shead">
       <p class="kicker">01 &mdash; The rule</p>
       <div><h2>One observation is a guess. Two is a finding.</h2>
@@ -55,9 +104,9 @@
       <div class="card"><h3>What it refuses to call a finding</h3>
         <p>A host behind a WAF that answers for everything, a record nobody can claim, and a candidate whose provider response did not confirm the name is free. Those are reported as candidates needing a human, with the evidence attached, not as takeovers.</p></div>
     </div>
-  </section>
+  </div></section>
 
-  <section id="measured">
+  <section id="measured"><div class="rtype">MEASURED</div><div>
     <div class="shead">
       <p class="kicker">02 &mdash; Measured</p>
       <div><h2>How much it finds, and how much noise it makes.</h2>
@@ -73,9 +122,9 @@
       </table>
     </div>
     <p class="note"><b>Read the two dangle columns together with the corpus in mind.</b> On the field corpus dangle had no candidates at all, so its zero there says the corpus holds no dangling records, not that dangle is precise. Its precision claim is the 37 confirmed findings on the labelled set, where every one was verified by hand and all 66 positives are genuinely unclaimed by construction.</p>
-  </section>
+  </div></section>
 
-  <section id="fp">
+  <section id="fp"><div class="rtype">FALSE POSITIVE</div><div>
     <div class="shead">
       <p class="kicker">03 &mdash; What it is built to avoid</p>
       <div><h2>The false positives, named.</h2>
@@ -91,9 +140,9 @@
       <div class="card"><h3>Fingerprints that drift</h3>
         <p>66 provider entries, every one written from a response dangle captured itself. <span class="mono">dangle fingerprints --verify</span> re-probes each provider with a random unregistered label and reports drift; CI runs it nightly. On the measured day: 66 of 66 matched, 0 drifted.</p></div>
     </div>
-  </section>
+  </div></section>
 
-  <section id="limits">
+  <section id="limits"><div class="rtype">LIMITS</div><div>
     <div class="shead">
       <p class="kicker">04 &mdash; Limits</p>
       <div><h2>What this does not claim.</h2>
@@ -105,9 +154,9 @@
       <li><b>Five providers cannot be decided.</b> Where the provider answers any label, no HTTP response can tell a claimable name from a live one, and dangle says so instead of guessing.</li>
       <li><b>Read-only and passive.</b> Certificate transparency for names, DNS for records, a single GET to a candidate host. No brute force, no writes, no claim attempts, no exploitation. <span class="mono">--no-http</span> keeps it to DNS only, and then it reports candidates rather than findings.</li>
     </ul></div>
-  </section>
+  </div></section>
 
-  <section id="run">
+  <section id="run"><div class="rtype">RUN</div><div>
     <div class="shead">
       <p class="kicker">05 &mdash; Run it</p>
       <div><h2>Python 3.9 or newer. No dependencies, no key, no config.</h2>
@@ -119,11 +168,63 @@ python3 -m dangle check blog.example.com api.example.com   # explicit hostnames
 python3 -m dangle explain blog.example.com                 # one host, full evidence, JSON
 python3 -m dangle scan example.com --format json --out report.json
 python3 -m dangle fingerprints --verify                    # re-probe every provider</pre>
-  </section>
+  </div></section>
 
   <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
     <p style="margin:0">dangle 1.0.0 &middot; MIT &middot; Python 3.9+ &middot; measured 2026-12-24</p>
     <p style="margin:0"><a href="facts.html">facts.html</a> &middot; <a href="https://github.com/Samrudh2006/dangle">github.com/Samrudh2006/dangle</a> &middot; corpus and ground truth committed</p>
   </div></footer>
 </main>
+<div class="syssearch" id="syssearch" role="dialog" aria-modal="true" aria-label="Search this page">
+  <div class="box">
+    <input type="search" id="sysq" placeholder="Search this page: cname, provider, false positives, limits..." aria-label="Search this page" autocomplete="off">
+    <ul id="syslist"></ul>
+    <p class="hint">ESC closes &middot; ENTER opens the first match &middot; / or Cmd-K opens this</p>
+  </div>
+</div>
+<script>
+(function(){
+  var panel=document.getElementById('syssearch'),q=document.getElementById('sysq'),list=document.getElementById('syslist');
+  if(!panel||!q) return;
+  var items=[];
+  document.querySelectorAll('main section[id]').forEach(function(sec){
+    var h=sec.querySelector('h2'),p=sec.querySelector('p');
+    if(!h) return;
+    items.push({id:sec.id,title:h.textContent.trim().replace(/\s+/g,' '),
+      blurb:(p?p.textContent:'').trim().replace(/\s+/g,' ').slice(0,110),
+      hay:sec.textContent.toLowerCase().replace(/\s+/g,' ')});
+  });
+  var btn=document.createElement('button');
+  btn.type='button'; btn.className='searchbtn'; btn.setAttribute('aria-label','search this page');
+  btn.innerHTML='<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var bar=document.querySelector('.topbar .sys-wrap');
+  var nv=bar&&bar.querySelector('nav'); if(nv){bar.insertBefore(btn,nv.nextSibling);} else if(bar){bar.appendChild(btn);}
+  function render(v){
+    var t=v.trim().toLowerCase(); list.innerHTML='';
+    items.filter(function(it){return !t||it.title.toLowerCase().indexOf(t)>-1||it.hay.indexOf(t)>-1;})
+      .forEach(function(it){
+        var li=document.createElement('li'),a=document.createElement('a');
+        a.href='#'+it.id; var b=document.createElement('b'); b.textContent=it.title;
+        var sp=document.createElement('span'); sp.textContent=it.blurb;
+        a.appendChild(b); a.appendChild(sp); li.appendChild(a); list.appendChild(li);
+      });
+    if(!list.children.length){var li=document.createElement('li');li.innerHTML='<a><b>No section matches</b><span>try a word from a heading</span></a>';list.appendChild(li);}
+  }
+  function open(){panel.setAttribute('open','');render('');q.value='';q.focus();}
+  function close(){panel.removeAttribute('open');btn.focus();}
+  btn.addEventListener('click',open);
+  q.addEventListener('input',function(){render(q.value);});
+  q.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){close();return;}
+    if(e.key==='Enter'){var a=list.querySelector('a');if(a){a.click();close();}}
+  });
+  panel.addEventListener('click',function(e){if(e.target===panel)close();});
+  list.addEventListener('click',function(e){var a=e.target.closest('a');if(a)close();});
+  document.addEventListener('keydown',function(e){
+    if((e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))&&!panel.hasAttribute('open')){e.preventDefault();open();}
+  });
+})();
+</script>
+
+<script src="system.js" defer></script>
 </body></html>
