@@ -90,6 +90,16 @@ def readme(results):
     for kind, tool, result, rate, interval, note in measured_rows(results):
         lines.append("| %s | %s | %s | %s | %s | %s |" % (kind, tool, result, rate, interval, note))
     lines.append("")
+    lines.append("Read the two rows together with the corpus in mind: on this field corpus dangle had no candidates at "
+                 "all, so its zero there says the corpus holds no dangling records, not that dangle is precise. Its "
+                 "precision claim is the %d confirmed findings on the labelled set, where every one was verified and "
+                 "all %d are genuinely unclaimed by construction." % (s["tools"][0]["reported"], s["labelled_positives"]))
+    lines.append("")
+    lines.append("The field corpus is %d real hosts from the %d corpus domains that completed before the free "
+                 "certificate-transparency source started answering HTTP 429; the sweep records that per domain in "
+                 "`bench/data/sweep-state.json` and the CLI prints it as an incomplete host list rather than as zero "
+                 "subdomains." % (q["hosts"], 25))
+    lines.append("")
     lines.append("Detection is measured on %d labelled positives: one random unregistered label per provider, each a "
                  "real dangling target, so every one of them is a takeover opportunity that exists right now. "
                  "False positives are measured on %d real subdomains of real companies, none of which is a dangling "
