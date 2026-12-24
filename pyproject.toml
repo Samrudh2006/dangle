@@ -7,7 +7,7 @@ name = "dangle"
 dynamic = ["version"]
 description = "Subdomain takeover checker that shows why it decided: DNS evidence, the provider's own unclaimed response, and a measured false-positive rate"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Samrudh Dwivedula" }]
 keywords = ["security", "subdomain-takeover", "dns", "recon", "bug-bounty", "osint", "cname"]

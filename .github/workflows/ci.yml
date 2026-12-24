@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  schedule:
+    - cron: "41 3 * * *"   # every fingerprint is re-probed against the live provider nightly
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the package the way a user would
+        run: python -m pip install .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: The CLI answers on this platform
+        shell: bash
+        run: |
+          dangle --version
+          dangle check example.com --no-http --format json > check.json
+          python -c "import json;d=json.load(open('check.json'));print(d['summary'])"
+      - name: Three real fingerprints still match their providers
+        shell: bash
+        run: dangle fingerprints --verify --only github-pages heroku aws-s3
+
+  termux:
+    name: termux (aarch64 userland via docker)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run inside a Termux userland
+        run: |
+          docker run --rm -v "$PWD:/src:ro" termux/termux-docker:x86_64 bash -lc '
+            set -e
+            pkg install -y python >/dev/null 2>&1 || pkg install -y python
+            mkdir -p "$HOME/build" && cp -r /src/. "$HOME/build"
+            cd "$HOME/build"
+            python -m pip install --no-cache-dir . >"$HOME/pip.log" 2>&1 || { tail -30 "$HOME/pip.log"; exit 1; }
+            dangle --version
+            dangle check example.com --no-http
+            dangle fingerprints --verify --only github-pages
+          '
+
+  fingerprints:
+    name: the fingerprint list still matches the providers
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install .
+      - name: Every fingerprint is re-probed against the live provider
+        run: dangle fingerprints --verify

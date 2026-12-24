@@ -7,7 +7,7 @@ pip install dangle
 dangle scan example.com
 ```
 
-That is the whole setup: Python 3.8 or newer, no dependencies, no API key, no config file. It runs the same way in Windows cmd or PowerShell, on Kali or any Linux, and in Termux.
+That is the whole setup: Python 3.9 or newer, no dependencies, no API key, no config file. It runs the same way in Windows cmd or PowerShell, on Kali or any Linux, and in Termux.
 
 ```
 dangle check blog.example.com api.example.com   # check explicit hostnames
@@ -64,6 +64,5 @@ Read-only and passive: certificate transparency for names, DNS for records, a si
 - Measured facts, method and limits: `facts.html` on the site, `bench/results.json` in the repo
 - Why each design choice: `DECISIONS.md`
 - Fingerprint database: `dangle/fingerprints.json`
-- CI workflow, ready to enable: `docs/ci-workflow.yml` (it needs the `workflow` scope on the deploy token, which this repository's token does not have)
 - Licence: MIT
 
