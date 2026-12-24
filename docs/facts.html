@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dangle: what it measures, what it does not, and how to reproduce it</title>
+<meta name="description" content="Subdomain takeover checker. Two independent observations per finding, evidence for every verdict, and a fingerprint list verified against the live providers.">
+<style>
+:root { color-scheme: light; }
+body { margin:0; background:#fff; color:#16181d; font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+main { max-width: 880px; margin: 0 auto; padding: 40px 22px 72px; }
+h1 { font-size: 30px; line-height:1.2; margin:0 0 6px; }
+h2 { font-size: 18px; margin: 36px 0 10px; padding-bottom:6px; border-bottom:1px solid #e6e6e6; }
+p, li { max-width: 74ch; }
+table { border-collapse: collapse; width:100%; margin: 14px 0; font-size:14.5px; }
+th, td { text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid #ececec; }
+tbody th { font-weight:600; width:16%; }
+code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.94em; }
+pre { background:#f6f7f9; border:1px solid #e6e6e6; border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; }
+a { color:#0b57d0; }
+footer { margin-top:44px; padding-top:14px; border-top:1px solid #e6e6e6; color:#6b7280; font-size:13px; }
+</style>
+</head>
+<body><main>
+<h1>dangle: what it measures, what it does not, and how to reproduce it</h1>
+<p>A subdomain takeover checker that reports a host as dangling only when DNS and the provider's own response agree.
+Every number below comes from a file in the repository; the file is named next to it.</p>
+
+<h2>Measured, 2026-12-24</h2>
+<table><thead><tr><th>What</th><th>Tool</th><th>Result</th><th>Rate</th><th>95% CI</th><th>Note</th></tr></thead>
+<tbody>
+<tr><th>detection</th><td>dangle</td><td>37 of 66</td><td>56.1%</td><td>44.1%-67.4%</td><td>confirmed dangling; a further 13 reported as candidates needing a human</td></tr>
+<tr><th>detection</th><td>subzy</td><td>17 of 66</td><td>25.8%</td><td>16.8%-37.4%</td><td>reports VULNERABLE</td></tr>
+<tr><th>detection</th><td>subjack</td><td>11 of 66</td><td>16.7%</td><td>9.6%-27.4%</td><td>run with -a</td></tr>
+<tr><th>detection</th><td>nuclei</td><td>8 of 66</td><td>12.1%</td><td>6.3%-22.1%</td><td>http/takeovers templates, v3.11.1</td></tr>
+<tr><th>false positives</th><td>dangle</td><td>0 of 388</td><td>0.0%</td><td>0.0%-1.0%</td><td>every finding verified by hand and listed in bench/data/ground_truth.json</td></tr>
+<tr><th>false positives</th><td>subzy</td><td>2 of 388</td><td>0.5%</td><td>0.1%-1.9%</td><td>hosts: connecteddeposits.huntington.com, devconnectedeposits.huntington.com</td></tr>
+<tr><th>false positives</th><td>subjack</td><td>0 of 388</td><td>0.0%</td><td>0.0%-1.0%</td><td>run with -a</td></tr>
+<tr><th>false positives</th><td>nuclei</td><td>0 of 388</td><td>0.0%</td><td>0.0%-1.0%</td><td>http/takeovers templates</td></tr>
+</tbody></table>
+<p>Source: <code>bench/results.json</code>. Intervals are Wilson 95%.</p>
+
+<h2>What the two measurements are</h2>
+<p><strong>Detection</strong> runs every tool over 66 labelled positives: one random
+unregistered label per provider entry, generated on 2026-12-24. Each of those names is a real dangling target at its
+provider right now, so reporting it is correct, and not reporting it is a miss. None of them was planted on somebody
+else's domain.</p>
+<p><strong>False positives</strong> run every tool over 388 real subdomains of real companies,
+resolved from certificate transparency for the corpus domains. None of them is a dangling record, so every report there
+is a false positive. The flagged hosts are listed in <code>bench/data/baseline-hosts-raw.json</code> and each was
+checked by hand.</p>
+<p>The two are deliberately not combined. A tool that reports everything has perfect detection and no quietness; the
+complaint about takeover scanners is exactly that trade.</p>
+
+<h2>Fingerprint liveness</h2>
+<p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the
+response to the stored fingerprint. On 2026-12-24: <strong>66 of 66</strong>
+matched, 0 drifted, 0 unreachable. The same command runs nightly in CI.</p>
+
+<h2>What it does not do</h2>
+<ul>
+<li>It does not brute force subdomain labels; only names that appeared in a certificate are checked.</li>
+<li>It does not claim anything, and it sends exactly one GET to a candidate host.</li>
+<li>It cannot confirm a takeover when the provider answers with a bot challenge; those hosts are reported as
+unverifiable, not as findings.</li>
+<li>It does not read A records into a provider's address space as a takeover condition.</li>
+</ul>
+
+<h2>Reproduce</h2>
+<pre>pip install dangle
+dangle scan example.com
+dangle fingerprints --verify
+python3 bench/corpus.py          # the 200-domain Tranco slice
+python3 bench/sweep.py --budget 90
+python3 bench/score.py           # writes bench/results.json</pre>
+
+<footer>MIT. dangle is read-only: certificate transparency, DNS, and one GET per candidate host.</footer>
+</main></body></html>

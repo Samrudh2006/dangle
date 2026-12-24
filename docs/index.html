@@ -1,78 +1,128 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dangle: what it measures, what it does not, and how to reproduce it</title>
-<meta name="description" content="Subdomain takeover checker. Two independent observations per finding, evidence for every verdict, and a fingerprint list verified against the live providers.">
-<style>
-:root { color-scheme: light; }
-body { margin:0; background:#fff; color:#16181d; font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-main { max-width: 880px; margin: 0 auto; padding: 40px 22px 72px; }
-h1 { font-size: 30px; line-height:1.2; margin:0 0 6px; }
-h2 { font-size: 18px; margin: 36px 0 10px; padding-bottom:6px; border-bottom:1px solid #e6e6e6; }
-p, li { max-width: 74ch; }
-table { border-collapse: collapse; width:100%; margin: 14px 0; font-size:14.5px; }
-th, td { text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid #ececec; }
-tbody th { font-weight:600; width:16%; }
-code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.94em; }
-pre { background:#f6f7f9; border:1px solid #e6e6e6; border-radius:8px; padding:12px 14px; overflow-x:auto; font-size:13px; }
-a { color:#0b57d0; }
-footer { margin-top:44px; padding-top:14px; border-top:1px solid #e6e6e6; color:#6b7280; font-size:13px; }
-</style>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dangle - a subdomain takeover checker that shows why it decided</title>
+<meta name="description" content="dangle finds dangling DNS records and shows the two observations behind every finding, with a measured false-positive rate.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="theme.css">
 </head>
-<body><main>
-<h1>dangle: what it measures, what it does not, and how to reproduce it</h1>
-<p>A subdomain takeover checker that reports a host as dangling only when DNS and the provider's own response agree.
-Every number below comes from a file in the repository; the file is named next to it.</p>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="#top"><b>dangle</b></a>
+  <nav><a href="#rule">The rule</a><a href="#measured">Measured</a><a href="#limits">Limits</a><a href="facts.html">Facts</a>
+    <a class="src" href="https://github.com/Samrudh2006/dangle">Source</a></nav>
+</div></header>
 
-<h2>Measured, 2026-12-24</h2>
-<table><thead><tr><th>What</th><th>Tool</th><th>Result</th><th>Rate</th><th>95% CI</th><th>Note</th></tr></thead>
-<tbody>
-<tr><th>detection</th><td>dangle</td><td>37 of 66</td><td>56.1%</td><td>44.1%-67.4%</td><td>confirmed dangling; a further 13 reported as candidates needing a human</td></tr>
-<tr><th>detection</th><td>subzy</td><td>17 of 66</td><td>25.8%</td><td>16.8%-37.4%</td><td>reports VULNERABLE</td></tr>
-<tr><th>detection</th><td>subjack</td><td>11 of 66</td><td>16.7%</td><td>9.6%-27.4%</td><td>run with -a</td></tr>
-<tr><th>detection</th><td>nuclei</td><td>8 of 66</td><td>12.1%</td><td>6.3%-22.1%</td><td>http/takeovers templates, v3.11.1</td></tr>
-<tr><th>false positives</th><td>dangle</td><td>0 of 388</td><td>0.0%</td><td>0.0%-1.0%</td><td>every finding verified by hand and listed in bench/data/ground_truth.json</td></tr>
-<tr><th>false positives</th><td>subzy</td><td>2 of 388</td><td>0.5%</td><td>0.1%-1.9%</td><td>hosts: connecteddeposits.huntington.com, devconnectedeposits.huntington.com</td></tr>
-<tr><th>false positives</th><td>subjack</td><td>0 of 388</td><td>0.0%</td><td>0.0%-1.0%</td><td>run with -a</td></tr>
-<tr><th>false positives</th><td>nuclei</td><td>0 of 388</td><td>0.0%</td><td>0.0%-1.0%</td><td>http/takeovers templates</td></tr>
-</tbody></table>
-<p>Source: <code>bench/results.json</code>. Intervals are Wilson 95%.</p>
+<main class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <p class="kicker">Subdomain takeover &middot; DNS only</p>
+      <h1>A takeover checker<br>that shows <em>why</em><br>it decided.</h1>
+      <p class="lede">Most tools call a host vulnerable the moment a CNAME points at a provider. dangle needs two independent observations before it reports a finding, and prints both of them: the CNAME chain with the resolver that answered, and the provider's own response saying the name is unclaimed.</p>
+      <div class="btns"><a class="btn" href="#measured">See the measurement</a>
+        <a class="btn alt" href="https://github.com/Samrudh2006/dangle">Read the source</a></div>
+      <div class="inst">python3 -m dangle check blog.example.com &nbsp;&middot;&nbsp; no dependencies</div>
+    </div>
+    <div class="panel">
+      <div class="pbar"><span>verdict</span><span>blog.example.com</span><span class="tag">2 observations</span></div>
+      <div class="score">
+        <p class="formula">finding = cname_into_provider(host)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;&amp; provider_says_unclaimed(host)<br>anything less is a candidate, printed with its evidence</p>
+        <div class="row"><div><b>cname</b><div class="sub">blog.example.com &rarr; vendor.herokuapp.com</div></div><div class="big">1</div></div>
+        <div class="row"><div><b>provider</b><div class="sub">404 &middot; sha256 5f2c&hellip;a91 &middot; "There is nothing here, yet."</div></div><div class="big">1</div></div>
+        <div class="row"><div><b>verdict</b><div class="sub">two observations agree</div></div><div class="big" style="color:#24543c">DANGLING</div></div>
+        <div class="row"><div><b>detection</b><div class="sub">of 66 labelled dangling targets</div></div><div class="big">37</div></div>
+        <div class="row"><div><b>false positives</b><div class="sub">of 388 real hosts, none dangling</div></div><div class="big">0</div></div>
+      </div>
+    </div>
+  </section>
 
-<h2>What the two measurements are</h2>
-<p><strong>Detection</strong> runs every tool over 66 labelled positives: one random
-unregistered label per provider entry, generated on 2026-12-24. Each of those names is a real dangling target at its
-provider right now, so reporting it is correct, and not reporting it is a miss. None of them was planted on somebody
-else's domain.</p>
-<p><strong>False positives</strong> run every tool over 388 real subdomains of real companies,
-resolved from certificate transparency for the corpus domains. None of them is a dangling record, so every report there
-is a false positive. The flagged hosts are listed in <code>bench/data/baseline-hosts-raw.json</code> and each was
-checked by hand.</p>
-<p>The two are deliberately not combined. A tool that reports everything has perfect detection and no quietness; the
-complaint about takeover scanners is exactly that trade.</p>
+  <section class="stats">
+    <div class="stat"><b>37</b><span>of 66 labelled<br>targets found</span></div>
+    <div class="stat"><b>0</b><span>of 388 real hosts<br>reported</span></div>
+    <div class="stat"><b>66/66</b><span>fingerprints matched<br>the live response</span></div>
+    <div class="stat"><b>13</b><span>more reported as<br>candidates, not findings</span></div>
+  </section>
 
-<h2>Fingerprint liveness</h2>
-<p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the
-response to the stored fingerprint. On 2026-12-24: <strong>66 of 66</strong>
-matched, 0 drifted, 0 unreachable. The same command runs nightly in CI.</p>
+  <section id="rule">
+    <div class="shead">
+      <p class="kicker">01 &mdash; The rule</p>
+      <div><h2>One observation is a guess. Two is a finding.</h2>
+      <p>A dangling CNAME proves the record exists. It does not prove the name is claimable: providers answer every label, WAFs answer instead of the origin, and a dead record can belong to a service nobody can register at any more. dangle asks the provider directly and keeps the reply.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>What a finding carries</h3>
+        <p>The CNAME chain hop by hop with the resolver that answered, the HTTP status and a hash of the body, the fingerprint that matched and the exact string in the response, and the reason the provider's name is claimable. <span class="mono">dangle explain</span> prints all of it as JSON.</p></div>
+      <div class="card"><h3>What it refuses to call a finding</h3>
+        <p>A host behind a WAF that answers for everything, a record nobody can claim, and a candidate whose provider response did not confirm the name is free. Those are reported as candidates needing a human, with the evidence attached, not as takeovers.</p></div>
+    </div>
+  </section>
 
-<h2>What it does not do</h2>
-<ul>
-<li>It does not brute force subdomain labels; only names that appeared in a certificate are checked.</li>
-<li>It does not claim anything, and it sends exactly one GET to a candidate host.</li>
-<li>It cannot confirm a takeover when the provider answers with a bot challenge; those hosts are reported as
-unverifiable, not as findings.</li>
-<li>It does not read A records into a provider's address space as a takeover condition.</li>
-</ul>
+  <section id="measured">
+    <div class="shead">
+      <p class="kicker">02 &mdash; Measured</p>
+      <div><h2>How much it finds, and how much noise it makes.</h2>
+      <p>Two numbers, kept apart, both from <span class="mono">bench/results.json</span> with the ground truth committed. Detection is measured on 66 labelled positives: one random unregistered label per provider entry, each a real dangling target that exists right now. False positives are measured on 388 real subdomains of real companies, none of which is a dangling record.</p></div>
+    </div>
+    <div class="tscroll fit">
+      <table>
+        <tr><th>Tool</th><th class="num">Detected / 66</th><th class="num">Rate</th><th class="num">95% CI</th><th class="num">False pos. / 388</th><th class="num">Rate</th></tr>
+        <tr><td><b>dangle</b></td><td data-label="Detected / 66" class="num"><b>37</b></td><td data-label="Rate" class="num"><b>56.1%</b></td><td data-label="95% CI" class="num">44.1&ndash;67.4%</td><td data-label="False pos. / 388" class="num"><b>0</b></td><td data-label="Rate" class="num">0.0%</td></tr>
+        <tr><td>subzy</td><td data-label="Detected / 66" class="num">17</td><td data-label="Rate" class="num">25.8%</td><td data-label="95% CI" class="num">16.8&ndash;37.4%</td><td data-label="False pos. / 388" class="num">2</td><td data-label="Rate" class="num">0.5%</td></tr>
+        <tr><td>subjack <span class="mono">-a</span></td><td data-label="Detected / 66" class="num">11</td><td data-label="Rate" class="num">16.7%</td><td data-label="95% CI" class="num">9.6&ndash;27.4%</td><td data-label="False pos. / 388" class="num">0</td><td data-label="Rate" class="num">0.0%</td></tr>
+        <tr><td>nuclei <span class="mono">http/takeovers</span></td><td data-label="Detected / 66" class="num">8</td><td data-label="Rate" class="num">12.1%</td><td data-label="95% CI" class="num">6.3&ndash;22.1%</td><td data-label="False pos. / 388" class="num">0</td><td data-label="Rate" class="num">0.0%</td></tr>
+      </table>
+    </div>
+    <p class="note"><b>Read the two dangle columns together with the corpus in mind.</b> On the field corpus dangle had no candidates at all, so its zero there says the corpus holds no dangling records, not that dangle is precise. Its precision claim is the 37 confirmed findings on the labelled set, where every one was verified by hand and all 66 positives are genuinely unclaimed by construction.</p>
+  </section>
 
-<h2>Reproduce</h2>
-<pre>pip install dangle
-dangle scan example.com
-dangle fingerprints --verify
-python3 bench/corpus.py          # the 200-domain Tranco slice
-python3 bench/sweep.py --budget 90
-python3 bench/score.py           # writes bench/results.json</pre>
+  <section id="fp">
+    <div class="shead">
+      <p class="kicker">03 &mdash; What it is built to avoid</p>
+      <div><h2>The false positives, named.</h2>
+      <p>From the measured run, every one checkable in <span class="mono">bench/data/</span>.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>A live bank portal, reported as a takeover</h3>
+        <p>subzy reported <span class="mono">connecteddeposits.huntington.com</span> as a Cargo Collective takeover. It is a working Huntington payments login, HTTP 200, 55 KB, whose HTML happens to contain the string <span class="mono">404 Not Found</span> &mdash; the whole of Cargo's fingerprint.</p></div>
+      <div class="card"><h3>An Azure gateway error, same verdict</h3>
+        <p><span class="mono">devconnectedeposits.huntington.com</span> returns a 179-byte Azure Application Gateway 404. Same string, same verdict. dangle reads status and body together and does not treat an edge error page as a provider saying a name is free.</p></div>
+      <div class="card"><h3>Providers that answer every name</h3>
+        <p>Five providers &mdash; cloudfront, short.io, worksites, zoho, simplebooklet &mdash; resolve any label you ask for. A tool that reads NXDOMAIN as "claimable" reports them as free. dangle found this in its own first verification run and marks those hosts unverifiable.</p></div>
+      <div class="card"><h3>Fingerprints that drift</h3>
+        <p>66 provider entries, every one written from a response dangle captured itself. <span class="mono">dangle fingerprints --verify</span> re-probes each provider with a random unregistered label and reports drift; CI runs it nightly. On the measured day: 66 of 66 matched, 0 drifted.</p></div>
+    </div>
+  </section>
 
-<footer>MIT. dangle is read-only: certificate transparency, DNS, and one GET per candidate host.</footer>
-</main></body></html>
+  <section id="limits">
+    <div class="shead">
+      <p class="kicker">04 &mdash; Limits</p>
+      <div><h2>What this does not claim.</h2>
+      <p>Kept as the measurement left it.</p></div>
+    </div>
+    <div class="limits"><ul>
+      <li><b>The field corpus is 388 hosts, not a survey.</b> They come from the 25 corpus domains that completed before the free certificate-transparency source started answering HTTP 429. The sweep records that per domain in <span class="mono">bench/data/sweep-state.json</span>, and the CLI prints an incomplete host list rather than pretending it found zero subdomains.</li>
+      <li><b>The 66 positives are constructed, not found.</b> One random unregistered label per provider entry: each is a real dangling target, which makes them useful for detection and useless for estimating how often takeovers occur in the wild.</li>
+      <li><b>Five providers cannot be decided.</b> Where the provider answers any label, no HTTP response can tell a claimable name from a live one, and dangle says so instead of guessing.</li>
+      <li><b>Read-only and passive.</b> Certificate transparency for names, DNS for records, a single GET to a candidate host. No brute force, no writes, no claim attempts, no exploitation. <span class="mono">--no-http</span> keeps it to DNS only, and then it reports candidates rather than findings.</li>
+    </ul></div>
+  </section>
+
+  <section id="run">
+    <div class="shead">
+      <p class="kicker">05 &mdash; Run it</p>
+      <div><h2>Python 3.9 or newer. No dependencies, no key, no config.</h2>
+      <p>Not on PyPI yet: install from source. CI runs the install and the CLI on ubuntu 22.04, windows-latest and macos-latest across Python 3.9 and 3.12, plus a Termux userland job that does <span class="mono">pkg install python</span> and <span class="mono">pip install .</span>.</p></div>
+    </div>
+    <pre>git clone https://github.com/Samrudh2006/dangle &amp;&amp; cd dangle
+
+python3 -m dangle check blog.example.com api.example.com   # explicit hostnames
+python3 -m dangle explain blog.example.com                 # one host, full evidence, JSON
+python3 -m dangle scan example.com --format json --out report.json
+python3 -m dangle fingerprints --verify                    # re-probe every provider</pre>
+  </section>
+
+  <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <p style="margin:0">dangle 1.0.0 &middot; MIT &middot; Python 3.9+ &middot; measured 2026-12-24</p>
+    <p style="margin:0"><a href="facts.html">facts.html</a> &middot; <a href="https://github.com/Samrudh2006/dangle">github.com/Samrudh2006/dangle</a> &middot; corpus and ground truth committed</p>
+  </div></footer>
+</main>
+</body></html>
