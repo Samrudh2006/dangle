@@ -164,6 +164,24 @@ def readme(results):
                  "(subzy, subjack, nuclei), so the table can be re-derived offline. Only the sweep needs the "
                  "network, and its result is committed, so re-running it is a choice rather than a requirement.")
     lines.append("")
+    # Emitted here rather than appended to README.md by hand: this function
+    # rewrites the whole file, so anything added outside it is deleted the next
+    # time anyone regenerates the docs, and the identity rule would quietly
+    # disappear from the one place a new contributor reads first.
+    lines.append("## Before you commit")
+    lines.append("")
+    lines.append("Every commit in this repository must be authored and committed by")
+    lines.append("Venkata Satya Samrudh Dwivedula <samrudhdwivedula12@gmail.com>, with no agent, bot or")
+    lines.append("tool name in either field. A fresh clone resolves whatever identity the environment")
+    lines.append("gives it, so set it once per clone:")
+    lines.append("")
+    lines.append('    git config user.name "Venkata Satya Samrudh Dwivedula"')
+    lines.append('    git config user.email "samrudhdwivedula12@gmail.com"')
+    lines.append("")
+    lines.append("`scripts/check_commit_identity.py` reads the last fifty commits, the identity the next")
+    lines.append("commit would use, and the pre-commit hook, and fails on anything that is not his. CI")
+    lines.append("runs it on every push.")
+    lines.append("")
     return "\n".join(lines)
 
 
