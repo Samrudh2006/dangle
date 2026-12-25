@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dangle console - follow a CNAME chain in this tab</title>
+<meta name="description" content="Run dangle's chain check on a hostname inside this tab. The same package that ships in the repository, loaded into Pyodide.">
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--paper:#faf7f0;--ink:#141410;--soft:rgba(20,20,16,.78);--muted:rgba(20,20,16,.62);--line:rgba(20,20,16,.14);--line2:rgba(20,20,16,.28);--hot:#9b2c22;--ok:#1f6b4f;--amber:#8a6d1f;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--serif:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 var(--serif)}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:14px;padding:14px 0}
+.brand{font-family:var(--mono);font-weight:700;text-decoration:none;color:var(--ink);font-size:16px}
+.hrow .back{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line2)}
+h1{font:400 clamp(26px,3.6vw,38px)/1.1 var(--serif);letter-spacing:-.02em;margin:26px 0 10px}
+.lede{color:var(--soft);margin:0 0 8px;max-width:68ch}
+.status{display:inline-block;font-family:var(--mono);font-size:12.5px;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:var(--muted);margin:14px 0 0}
+.status.ready{color:var(--ok);border-color:rgba(31,107,79,.4);background:rgba(31,107,79,.07)}
+.status.failed{color:var(--hot);border-color:rgba(155,44,34,.4);background:rgba(155,44,34,.06)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 10px}
+input,button{font-family:var(--mono);font-size:14px;padding:9px 12px;border:1px solid var(--line2);border-radius:3px;background:#fffdf8;color:var(--ink)}
+input{min-width:320px}
+button.primary{background:var(--ink);border-color:var(--ink);color:#fffdf8;font-weight:600;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+.hint{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.verdict{display:none;flex-wrap:wrap;gap:26px;border:1px solid var(--line);border-radius:3px;background:#fffdf8;padding:14px 16px;margin:14px 0}
+.verdict.on{display:flex}
+.verdict b{display:block;font-family:var(--mono);font-size:22px;letter-spacing:-.02em}
+.verdict .lab{display:block;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:4px}
+.verdict .bad b{color:var(--hot)}
+.verdict .good b{color:var(--ok)}
+.term{border:1px solid var(--line2);border-radius:4px;overflow:hidden;background:#14140f;margin:0 0 34px}
+.term .bar{display:flex;gap:10px;align-items:center;padding:8px 14px;background:#1d1d15;border-bottom:1px solid rgba(255,255,255,.07);font-family:var(--mono);font-size:12px;color:rgba(250,247,240,.62)}
+.term pre{margin:0;padding:16px 18px;font:12.5px/1.6 var(--mono);color:#e8e4da;white-space:pre-wrap;max-height:60vh;overflow:auto}
+.limits{border-left:2px solid var(--amber);padding:4px 0 4px 14px;margin:0 0 30px}
+.limits h3{font-family:var(--mono);font-size:13px;color:var(--amber);margin:0 0 6px}
+.limits ul{margin:0;padding-left:18px;font-size:14px;color:var(--soft)}
+.limits li{margin-bottom:5px}
+footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap hrow"><a class="brand" href="./index.html">dangle</a><a class="back" href="./index.html">&larr; back to the page</a></div></header>
+<main class="wrap">
+<h1>Follow a CNAME chain in this tab</h1>
+<p class="lede">The repository's own package, loaded into Pyodide and run here. Type a hostname and dangle asks a DNS-over-HTTPS resolver for the chain, matches it against its provider fingerprints, and says what the chain means. Nothing is uploaded.</p>
+<span class="status" id="status">loading the engine...</span>
+<div class="controls">
+<input id="host" value="dangle-nfott6n9oi1u.herokuapp.com" spellcheck="false" aria-label="hostname to check">
+<button class="primary" id="run" disabled>Check the chain</button>
+<span class="hint">one lookup per press, straight from this tab</span>
+</div>
+<div class="verdict" id="verdict"></div>
+<div class="term"><div class="bar"><span id="cmd">dangle check dangle-nfott6n9oi1u.herokuapp.com</span><span style="margin-left:auto" id="timing"></span></div><pre id="out">waiting for the engine...</pre></div>
+<div class="limits"><h3>What this page cannot do</h3>
+<ul>
+<li>It resolves the chain through DNS-over-HTTPS and stops there. The second observation - asking the provider whether the name is unclaimed - is a cross-origin request most providers refuse from a browser, so this page reports the chain, the provider it implicates and the verdict the chain alone supports (candidate), not a confirmed takeover.</li>
+<li>The command line does both observations; the measured numbers on the page come from that run.</li>
+<li>The runtime is fetched on first load from a CDN. Offline, the page does not start.</li>
+</ul></div>
+</main>
+<footer><div class="wrap">dangle &middot; the checker above is the repository's own package, fetched from main at run time</div></footer>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FILES = ["__init__.py","cli.py","dns.py","engine.py","enumerate.py","http.py","report.py","verify.py","fingerprints.json"];
+  var BASE = "https://raw.githubusercontent.com/Samrudh2006/dangle/main/dangle/";
+  var statusEl = document.getElementById("status"), out = document.getElementById("out");
+  var runBtn = document.getElementById("run"), hostEl = document.getElementById("host");
+  var verdictEl = document.getElementById("verdict"), cmdEl = document.getElementById("cmd"), timing = document.getElementById("timing");
+  var pyodide = null;
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  async function boot(){
+    try {
+      pyodide = await loadPyodide();
+      await pyodide.loadPackage("ssl");
+      pyodide.FS.mkdirTree("/dangle"); pyodide.FS.mkdirTree("/work");
+      for (var i = 0; i < FILES.length; i++) {
+        var res = await fetch(BASE + FILES[i]);
+        if (!res.ok) throw new Error("cannot fetch " + BASE + FILES[i]);
+        pyodide.FS.writeFile("/dangle/" + FILES[i], await res.text());
+      }
+      pyodide.runPython('import sys, os\nsys.path.insert(0, "/")\nos.chdir("/work")');
+      var v = pyodide.runPython('import dangle\ndangle.__version__');
+      statusEl.textContent = "engine ready - dangle " + v;
+      statusEl.className = "status ready";
+      runBtn.disabled = false;
+      out.textContent = "ready. type a hostname and press Check the chain.";
+    } catch (err) {
+      statusEl.textContent = "the engine did not load: " + (err && err.message || err);
+      statusEl.className = "status failed";
+      out.textContent = String(err && err.stack || err);
+    }
+  }
+  var SHIM = [
+    "import json, urllib.request, urllib.error",
+    "from pyodide.http import open_url",
+    "L = []",
+    "class _R:",
+    "    def __init__(self, b): self._b = b if isinstance(b, bytes) else b.encode(); self.status = 200",
+    "    def read(self, *a): return self._b",
+    "    def getcode(self): return 200",
+    "    def __enter__(self): return self",
+    "    def __exit__(self, *a): return False",
+    "def _urlopen(req, timeout=None, **kw):",
+    "    url = getattr(req, 'full_url', str(req))",
+    "    if 'dns-query' in url or 'dns.google' in url:",
+    "        return _R(open_url(url).read())",
+    "    raise OSError('a browser cannot fetch ' + url)",
+    "urllib.request.urlopen = _urlopen",
+    "from dangle import engine",
+    "fpdb = json.load(open('/dangle/fingerprints.json'))",
+    "rec = engine.check_host(host, fpdb, do_http=False)",
+    "L.append('host      ' + rec['host'])",
+    "L.append('verdict   ' + str(rec['verdict']))",
+    "L.append('reason    ' + str(rec.get('reason')))",
+    "prov = rec.get('provider')",
+    "L.append('provider  ' + (prov.get('id') + ' (' + prov.get('service', '') + ', claimable=' + str(prov.get('claimable')) + ')' if isinstance(prov, dict) else str(prov)))",
+    "chain = rec.get('dns') or {}",
+    "L.append('resolver  ' + str(chain.get('resolver')))",
+    "L.append('chain')",
+    "for hop in (chain.get('hops') or []):",
+    "    L.append('  ' + str(hop.get('name')) + '  ' + str(hop.get('status')) + ('  -> ' + str(hop.get('target')) if hop.get('target') else ''))",
+    "L.append('')",
+    "L.append(json.dumps(rec, indent=1)[:3000])",
+    "RESULT = chr(10).join(L)"
+  ].join("\n");
+  function showVerdict(text){
+    var v = (text.match(/verdict\s+(\S+)/) || [])[1] || "-";
+    var p = (text.match(/provider\s+(\S+)/) || [])[1] || "-";
+    var bad = /dangling/i.test(v);
+    var html = '<div class="' + (bad ? "bad" : "good") + '"><span class="lab">verdict</span><b>' + esc(v) + "</b></div>";
+    html += '<div><span class="lab">provider</span><b>' + esc(p) + "</b></div>";
+    var r = (text.match(/resolver\s+(\S+)/) || [])[1];
+    if (r) html += '<div><span class="lab">resolver</span><b>' + esc(r) + "</b></div>";
+    verdictEl.innerHTML = html;
+    verdictEl.className = "verdict on";
+  }
+  runBtn.addEventListener("click", function(){
+    if (!pyodide) return;
+    var host = (hostEl.value || "").trim();
+    if (!host) return;
+    cmdEl.textContent = "dangle check " + host;
+    runBtn.disabled = true;
+    statusEl.textContent = "asking the resolver...";
+    statusEl.className = "status";
+    out.textContent = "";
+    verdictEl.className = "verdict";
+    var started = performance.now();
+    setTimeout(function(){
+      try {
+        pyodide.globals.set("host", host);
+        pyodide.runPython(SHIM);
+        var text = pyodide.globals.get("RESULT");
+        timing.textContent = Math.round(performance.now() - started) + " ms in this tab";
+        out.textContent = text;
+        showVerdict(text);
+        statusEl.textContent = "lookup finished";
+        statusEl.className = "status ready";
+      } catch (err) {
+        out.textContent = String(err && err.stack || err);
+        statusEl.textContent = "the lookup failed";
+        statusEl.className = "status failed";
+      }
+      runBtn.disabled = false;
+    }, 30);
+  });
+  boot();
+})();
+</script>
+</body>
+</html>
