@@ -54,7 +54,23 @@ html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none 
   .mo-w.in{opacity:1;transform:none}
 }
 </style>
-</head>
+<style>
+/* Two faults of the same kind.
+
+   1. The hero. section.hero is display:block, so the claim and the verdict panel
+      stacked and the claim sat alone in a narrow left column with the right half of
+      the band empty. Claim left, panel right at the container edge, claim first in
+      the DOM.
+   2. The figures row. section.stats outranks .stats and sets display:block, so the
+      four figures stacked in a column instead of sitting in the row the stylesheet
+      asks for. */
+section.stats{display:flex;flex-wrap:wrap}
+@media(min-width:901px){
+  section.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,504px);gap:44px;
+    align-items:start;padding:52px 0 34px}
+  section.hero .panel{margin-top:0}
+}
+</style></head>
 <body>
 <a class="sys-skip" href="#top">Skip to content</a>
 <header class="topbar"><div class="wrap sys-wrap">
