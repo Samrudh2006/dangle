@@ -93,8 +93,9 @@ section.stats{display:flex;flex-wrap:wrap}
       <p class="kicker">Subdomain takeover &middot; DNS only</p>
       <h1>A takeover checker<br>that shows <em>why</em><br>it decided.</h1>
       <p class="lede">Most tools call a host vulnerable the moment a CNAME points at a provider. dangle needs two independent observations before it reports a finding, and prints both of them: the CNAME chain with the resolver that answered, and the provider's own response saying the name is unclaimed.</p>
-      <div class="btns"><a class="btn" href="#measured">See the measurement</a>
+      <div class="btns"><a class="btn" href="./console.html">Use now</a><a class="btn alt" href="#measured">See the measurement</a>
         <a class="btn alt" href="https://github.com/Samrudh2006/dangle">Read the source</a></div>
+      <p class="note" style="margin:8px 0 0">Use now follows a CNAME chain in this tab and stops where a browser has to: it reports the chain, the provider it implicates and the verdict the chain alone supports.</p>
       <div class="inst">python3 -m dangle check blog.example.com &nbsp;&middot;&nbsp; no dependencies</div>
     </div>
     <div class="panel">
