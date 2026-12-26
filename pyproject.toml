@@ -9,7 +9,7 @@ description = "Subdomain takeover checker that shows why it decided: DNS evidenc
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "Samrudh Dwivedula" }]
+authors = [{ name = "Venkata Satya Samrudh Dwivedula", email = "samrudhdwivedula12@gmail.com" }]
 keywords = ["security", "subdomain-takeover", "dns", "recon", "bug-bounty", "osint", "cname"]
 classifiers = [
   "Programming Language :: Python :: 3",
