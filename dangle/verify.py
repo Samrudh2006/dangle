@@ -56,6 +56,10 @@ def verify_entry(entry: dict, timeout: float = 12.0) -> dict:
         result["result"] = "match" if status == "NXDOMAIN" else "drift"
         return result
 
+    # A one-shot probe turns a transient page into a false drift: on 26 Dec a
+    # provider served a rate-limited variant once and the entry read as drifted,
+    # while the same host answered with the recorded marker seconds later. So a
+    # drifted entry is probed once more before it is reported as drift.
     site = http.fetch_site(host, timeout)
     chosen = site["chosen"]
     expected_status = entry.get("match", {}).get("status") or []
@@ -77,6 +81,19 @@ def verify_entry(entry: dict, timeout: float = 12.0) -> dict:
         # A blocked entry is verified when the provider still refuses to answer.
         result["result"] = "match" if chosen["status"] in (401, 403, 429, 503) else "drift"
         return result
+    if chosen["status"] is not None and chosen["status"] in expected_status and missing:
+        retry = http.fetch_site(host, timeout)["chosen"]
+        if retry["status"] in expected_status and all(m in retry["body"] for m in markers):
+            chosen = retry
+            hit = list(markers)
+            missing = []
+            result["detail"]["retried"] = True
+            result["detail"].update({
+                "url": retry["url"], "status": retry["status"],
+                "markers_hit": hit, "markers_missing": [],
+                "body_sha256": retry["body_sha256"],
+                "snippet": " ".join(retry["body"].split())[:200],
+            })
     if chosen["status"] is None:
         result["result"] = "unreachable"
         return result
