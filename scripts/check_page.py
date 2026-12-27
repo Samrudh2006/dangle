@@ -167,10 +167,10 @@ def main(argv: list[str] | None = None) -> int:
     # reply, so the page may only state that count if the fingerprint file has it.
     with open(FINGERPRINTS) as fh:
         fps = json.load(fh)
-    undecidable = sum(1 for e in fps["entries"] if str(e.get("probe_status")) == "403")
+    undecidable = sum(1 for e in fps["entries"] if e.get("class") == "wildcard")
     checks += 1
     if "%d providers undecided" % undecidable not in page:
-        problems.append("the fingerprint file has %d entries answering 403 to every label and "
+        problems.append("the fingerprint file has %d entries whose provider answers every label and "
                         "the page does not state '%d providers undecided'"
                         % (undecidable, undecidable))
 

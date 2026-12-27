@@ -82,18 +82,25 @@ def verify_entry(entry: dict, timeout: float = 12.0) -> dict:
         result["result"] = "match" if chosen["status"] in (401, 403, 429, 503) else "drift"
         return result
     if chosen["status"] is not None and chosen["status"] in expected_status and missing:
-        retry = http.fetch_site(host, timeout)["chosen"]
-        if retry["status"] in expected_status and all(m in retry["body"] for m in markers):
-            chosen = retry
-            hit = list(markers)
-            missing = []
-            result["detail"]["retried"] = True
-            result["detail"].update({
-                "url": retry["url"], "status": retry["status"],
-                "markers_hit": hit, "markers_missing": [],
-                "body_sha256": retry["body_sha256"],
-                "snippet": " ".join(retry["body"].split())[:200],
-            })
+        # A second look is not always enough: on 2026-12-27 freshdesk served a
+        # variant without its claim marker twice in a row and answered with the
+        # marker immediately afterwards from the same host. Three attempts with a
+        # short pause separate a transient variant from a real change.
+        for attempt in range(3):
+            time.sleep(1.5)
+            retry = http.fetch_site(host, timeout)["chosen"]
+            if retry["status"] in expected_status and all(m in retry["body"] for m in markers):
+                chosen = retry
+                hit = list(markers)
+                missing = []
+                result["detail"]["retried"] = attempt + 1
+                result["detail"].update({
+                    "url": retry["url"], "status": retry["status"],
+                    "markers_hit": hit, "markers_missing": [],
+                    "body_sha256": retry["body_sha256"],
+                    "snippet": " ".join(retry["body"].split())[:200],
+                })
+                break
     if chosen["status"] is None:
         result["result"] = "unreachable"
         return result

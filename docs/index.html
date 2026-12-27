@@ -221,7 +221,7 @@ section.stats{display:flex;flex-wrap:wrap}
       <li><div><h3>Measured against subzy, subjack and nuclei</h3><p>on the same 66 labelled positives this tool confirms 37, subzy 17, subjack 11 and nuclei 8, each at the settings written down beside it.</p></div><div class="proof">37 &middot; 17 &middot; 11 &middot; 8 of 66</div></li>
       <li><div><h3>False positives, named</h3><p>none of 388 real company subdomains came back as a finding, and the two hosts subzy flagged are printed on this page so the method can be checked rather than believed.</p></div><div class="proof">0 of 388</div></li>
       <li class="beat"><p>And the zero that proves less than it looks.</p></li>
-      <li><div><h3>What it refuses to call a finding</h3><p>a host behind a WAF that answers for everything, a record nobody can claim, and the five providers where no HTTP reply can decide it are reported as undecided, never as takeovers.</p></div><div class="proof">5 providers undecided</div></li>
+      <li><div><h3>What it refuses to call a finding</h3><p>a host behind a WAF that answers for everything, a record nobody can claim, and the six providers where no HTTP reply can decide it are reported as undecided, never as takeovers.</p></div><div class="proof">6 providers undecided</div></li>
     </ol>
   </div></section>
 
@@ -234,7 +234,7 @@ section.stats{display:flex;flex-wrap:wrap}
     <div class="limits"><ul>
       <li><b>The field corpus is 388 hosts, not a survey.</b> They come from the 25 corpus domains that completed before the free certificate-transparency source started answering HTTP 429. The sweep records that per domain in <span class="mono">bench/data/sweep-state.json</span>, and the CLI prints an incomplete host list rather than pretending it found zero subdomains.</li>
       <li><b>The 66 positives are constructed, not found.</b> One random unregistered label per provider entry: each is a real dangling target, which makes them useful for detection and useless for estimating how often takeovers occur in the wild.</li>
-      <li><b>Five providers cannot be decided.</b> Where the provider answers any label, no HTTP response can tell a claimable name from a live one, and dangle says so instead of guessing.</li>
+      <li><b>Six providers cannot be decided.</b> Where the provider answers any label, no HTTP response can tell a claimable name from a live one, and dangle says so instead of guessing.</li>
       <li><b>Read-only and passive.</b> Certificate transparency for names, DNS for records, a single GET to a candidate host. No brute force, no writes, no claim attempts, no exploitation. <span class="mono">--no-http</span> keeps it to DNS only, and then it reports candidates rather than findings.</li>
     </ul></div>
   </div></section>

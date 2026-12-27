@@ -360,19 +360,15 @@
     "uservoice.com"
    ],
    "suffix_contains": [],
-   "class": "confirming",
+   "class": "wildcard",
    "match": {
-    "status": [
-     404
-    ],
-    "body_all": [
-     "This UserVoice instance does not exist"
-    ]
+    "status": [],
+    "body_all": []
    },
-   "claimable": true,
-   "claim_note": "the account subdomain is free to register",
+   "claimable": false,
+   "claim_note": "the provider now answers every subdomain with the same 200 documentation page (three random labels returned byte-identical bodies on 2026-12-27), so a missing name can no longer be read from the response",
    "reference": "https://help.uservoice.com/",
-   "probe_status": 404
+   "probe_status": 200
   },
   {
    "id": "uberflip",
