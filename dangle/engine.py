@@ -79,9 +79,9 @@ def _body_markers(entry: dict, body: str) -> tuple[list, list]:
     return hit, missing
 
 
-def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.0,
-               assume_target: bool = False) -> dict:
-    """Run the full check for one hostname and return a verdict with its evidence."""
+def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.0,
+                       assume_target: bool = False) -> dict:
+    """The table's answer for one hostname, with its evidence."""
     started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     chain = dns.cname_chain(host, timeout=min(timeout, 8.0))
     record = {
@@ -199,8 +199,49 @@ def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.
     return record
 
 
+def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.0,
+               assume_target: bool = False, discover: bool = False, discover_fetch=None) -> dict:
+    """The table's answer, then - when asked - the measured one.
+
+    The table is a set of claims somebody measured once, so it is silent about a
+    provider nobody has written an entry for. With `discover` on, a host the
+    table did not confirm is measured against the provider's own
+    unregistered-name page instead: two random names in the provider's zone, a
+    certificate-transparency name as the allocated control, then the host. That
+    is a second, independent channel to the same conclusion, and it needs no
+    entry. The table's answer is kept in the evidence either way, so a reader can
+    see when the two disagree.
+    """
+    record = _fingerprint_check(host, fpdb, do_http=do_http, timeout=timeout,
+                                assume_target=assume_target)
+    record.setdefault("decided_by", "fingerprint")
+    if not discover or not do_http or record["verdict"] == FINDING:
+        return record
+    chain = record.get("dns") or {}
+    target = chain.get("target")
+    if not chain.get("answered") or not target:
+        return record
+    from . import discover as discover_mod
+    measured = discover_mod.measure(record["host"], target, timeout=timeout, fetch=discover_fetch)
+    record["evidence"]["discovery"] = measured
+    record["evidence"]["table_answer"] = {"verdict": record["verdict"], "reason": record["reason"]}
+    if measured["decision"] == discover_mod.MATCH:
+        record["verdict"] = FINDING
+        record["decided_by"] = "differential"
+        record["reason"] = measured["reason"]
+        if not record.get("provider"):
+            record["provider"] = {
+                "id": "not_in_the_table", "service": measured["zone"], "class": "measured",
+                "claimable": True,
+                "claim_note": "no fingerprint entry for this provider; the page it serves an "
+                              "unregistered name was measured at scan time",
+                "matched_target": measured["target"], "matched_on": "zone:%s" % measured["zone"],
+            }
+    return record
+
+
 def scan(hosts: list, fpdb: dict, concurrency: int = 8, timeout: float = 10.0,
-         do_http: bool = True, progress=None) -> list:
+         do_http: bool = True, progress=None, discover: bool = False) -> list:
     """Check many hosts. Order of results follows the input order."""
     from concurrent.futures import ThreadPoolExecutor
     results = [None] * len(hosts)
@@ -208,7 +249,7 @@ def scan(hosts: list, fpdb: dict, concurrency: int = 8, timeout: float = 10.0,
     def work(index_host):
         index, host = index_host
         try:
-            res = check_host(host, fpdb, do_http=do_http, timeout=timeout)
+            res = check_host(host, fpdb, do_http=do_http, timeout=timeout, discover=discover)
         except Exception as exc:  # a single host must never abort a scan
             res = {"host": host, "verdict": UNRESOLVED, "reason": "check_failed: %s: %s" % (type(exc).__name__, exc),
                    "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "dns": None,

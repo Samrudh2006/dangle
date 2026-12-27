@@ -122,5 +122,37 @@
   ],
   "lost_since_the_published_row": [],
   "note": "the wider set adds the dns/ takeover templates; nothing matched there, and the one extra host came from a http template that was added to nuclei-templates after 2026-12-24"
+ },
+ "discovery": {
+  "measured_at": "2026-12-27T17:16:33Z",
+  "what_it_is": "the table switched off: every host checked with an empty fingerprint database, so a confirmation can only come from the page the provider serves a name nobody registered",
+  "positives": {
+   "hosts": 66,
+   "confirmed": 22,
+   "decisions": {
+    "no_unowned_page_measured": 30,
+    "host_matches_unowned_page": 22,
+    "host_differs_from_unowned_page": 13,
+    "unregistered_name_answered_with_success": 1
+   }
+  },
+  "field": {
+   "hosts": 387,
+   "confirmed": 0,
+   "decisions": {
+    "no_unowned_page_measured": 380,
+    "unregistered_name_answered_with_success": 1,
+    "host_differs_from_unowned_page": 5,
+    "host_did_not_answer": 1
+   }
+  },
+  "field_incomplete": [
+   "muleservices.qa.huntington.com"
+  ],
+  "ct_control": {
+   "refused": true,
+   "reason": "certspotter_403"
+  },
+  "record": "bench/data/discover.json"
  }
 }

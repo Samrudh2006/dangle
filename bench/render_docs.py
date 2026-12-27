@@ -135,6 +135,42 @@ def readme(results):
                  "random unregistered label and reports drift; CI runs it nightly, so a provider that changes its "
                  "error page turns the build red instead of quietly breaking scans." % (fp.get("entries") or 0))
     lines.append("")
+    disc = results.get("discovery") or {}
+    if disc:
+        pos, fld = disc["positives"], disc["field"]
+        lines.append("## Measured, not looked up")
+        lines.append("")
+        lines.append("`dangle check --discover` answers a host the fingerprint table has no entry for by "
+                     "measuring the provider instead of looking it up: it fetches the page the provider "
+                     "serves for a name nobody has registered in its own zone, twice, learns the part of "
+                     "that page the provider varies per request, and compares the host against it. The "
+                     "same page, from a provider that serves its allocated names something else, is a "
+                     "finding; and the table's own entry is not consulted at all.")
+        lines.append("")
+        lines.append("That claim is measured with the table switched off - an empty fingerprint database, "
+                     "so nothing can be confirmed from a table:")
+        lines.append("")
+        lines.append("| Corpus | Hosts | Confirmed by the measured channel alone | Rate |")
+        lines.append("| --- | --- | --- | --- |")
+        lines.append("| the %d labelled positives | %d | %d | %s |"
+                     % (pos["hosts"], pos["hosts"], pos["confirmed"],
+                        pct(pos["confirmed"] / float(pos["hosts"])) if pos["hosts"] else "-"))
+        lines.append("| the %d real hosts of the field corpus | %d | %d | %s |"
+                     % (fld["hosts"], fld["hosts"], fld["confirmed"],
+                        pct(fld["confirmed"] / float(fld["hosts"])) if fld["hosts"] else "-"))
+        lines.append("")
+        lines.append("The second row is the one that matters for noise: every host in the field corpus is a "
+                     "real subdomain of a real company and none of them is a dangling record, so every "
+                     "confirmation there would be a false positive. The record is `bench/data/discover.json`, "
+                     "one row per host with the zone it measured, the status of the unregistered-name page "
+                     "and the decision it reached; the certificate-transparency control was refused (403) for "
+                     "the whole run, so every decision above rests on the unregistered-name page, its noise "
+                     "and the error-status rule alone.")
+        lines.append("")
+        lines.append("The channel refuses more than it confirms, and says why: %s."
+                     % ", ".join("%d %s" % (v, k.replace("_", " ")) for k, v in
+                                 sorted(pos["decisions"].items()) if k != "host_matches_unowned_page"))
+        lines.append("")
     lines.append("## Measured")
     lines.append("")
     lines.append("Two numbers, kept separate: how much it finds, and how much noise it makes. "

@@ -98,3 +98,42 @@ positives on real subdomains (none of which is dangling).
 
 **Why.** A single score hides the trade the tool is making. Anyone can have perfect
 sensitivity by reporting everything; the question is what it costs in noise.
+
+---
+
+## D-7 - The provider's behaviour is measured, so the table is not the ceiling
+
+**Decision.** `dangle check --discover` answers a host the fingerprint table has
+no entry for by measuring the provider: two names nobody has registered in the
+provider's own zone, the part of that page the provider varies per request
+learned from the pair, then the host. Same page and same status as the
+unregistered name, from a provider that serves its allocated names something
+else, is a finding. The table is not consulted for that decision, and its answer
+is kept in the evidence beside the measured one.
+
+**Alternatives.** Add more entries. That is what every tool in this category
+does, nuclei included, and it is why their coverage is a function of how many
+templates somebody has written: a provider nobody has written an entry for is
+invisible, and an entry that has gone stale is worse than none.
+
+**Why this one.** The page a provider serves for a name that does not exist is
+not a fact about the tool's author, it is a fact about the provider, and it can
+be read at scan time. Doing so removes the table as a ceiling without asking
+anybody to write anything, and it turns the one thing this category cannot do -
+decide a provider it has never seen - into a measurement.
+
+**Cost, measured.** With the table switched off, the measured channel confirms
+22 of the 66 labelled positives and 0 of the 387 field hosts it completed. It
+refuses the rest with a reason rather than a guess: 30 of the 66 providers did
+not answer a name nobody registered at all (S3, CloudFront, Fastly and the
+Azure families answer no such name over HTTP), 13 hosts served something other
+than the unregistered page, and one provider answered 200 for a name nobody had
+registered, which is the signature of a provider that serves every name alike
+and is refused outright.
+
+**What it still cannot do.** A provider that serves the same 4xx page for names
+it has allocated and names it has not is undecidable by any HTTP response, and
+the control that catches it is certificate transparency, which refused (403)
+for the whole measured run. The apex of the provider's zone is recorded as a
+weak anchor rather than acted on, because on a provider whose own apex is not a
+site (herokuapp.com is not an app) it legitimately gets the same not-found page.

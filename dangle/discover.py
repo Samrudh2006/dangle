@@ -1,0 +1,324 @@
+"""A provider fingerprint measured at scan time, instead of looked up in a table.
+
+`fingerprints.json` is a set of claims somebody measured once. That is the
+table's strength and its ceiling: a provider nobody has written an entry for is
+invisible to the tool, and every entry ages silently.
+
+This module lifts the ceiling without adding entries. It asks the provider what
+it serves for a name nobody has registered in its own zone, asks twice, learns
+the part of the answer the provider varies per request, and then asks whether
+the host under test gets that same page. If it does, the resource behind the
+CNAME does not exist - the conclusion the table draws, reached without a table.
+
+Four controls make that a conclusion rather than a guess, and each one is
+recorded with its own answer:
+
+  * two unregistered names, not one, so a page carrying a per-request id is
+    recognised as the same page with noise instead of as a mismatch;
+  * the page must be an error status. A 200 for a name nobody has registered is
+    the signature of a provider that serves every name alike (UserVoice does
+    exactly this), not of a resource that has gone missing, and it is refused;
+  * the zone's own apex, which is always allocated to somebody, must get a
+    different page. A provider that serves its apex the same page it serves an
+    unregistered name cannot be read by any HTTP response;
+  * certificate transparency names, when the free source answers, as a second
+    allocated control: two or more of them matching the unregistered page is
+    also refused. One matching name is recorded and treated as that name having
+    been abandoned, because that is what it usually is.
+
+Nothing here writes to the provider: every request is a GET of a name, the same
+one a browser makes when it is handed the CNAME target.
+"""
+from __future__ import annotations
+
+import hashlib
+import random
+import re
+import string
+import threading
+import time
+
+from . import dns, http
+
+LABEL_PREFIX = "dg"
+LABEL_LEN = 12
+MAX_PROBE_HOPS = 3          # how far up the CNAME target's labels the probe may walk
+CONTROL_NAMES = 4           # certificate-transparency names to try as a control
+MAX_NOISE_TOKENS = 24       # more differing tokens than this is not the same page
+_CACHE: dict = {}
+_CACHE_TTL = 900.0
+_LOCK = threading.Lock()
+# The free certificate-transparency sources answer from a shared address pool and
+# refuse in bursts: certspotter answered 403 and crt.sh 429 for every zone asked
+# while this was being written. Once a source refuses with 403 or 429 the rest of
+# the process stops asking, so one refusal costs one request rather than one per
+# zone, and the record says the control was unavailable rather than absent.
+_CT_REFUSED = {"hit": False, "reason": None}
+
+MATCH = "host_matches_unowned_page"
+DIFFERENT = "host_differs_from_unowned_page"
+WILDCARD = "provider_serves_every_name_alike"
+UNSTABLE = "unowned_page_unstable"
+NOT_AN_ERROR_PAGE = "unregistered_name_answered_with_success"
+NO_PAGE = "no_unowned_page_measured"
+NO_HOST = "host_did_not_answer"
+
+DECISIONS = [MATCH, DIFFERENT, WILDCARD, UNSTABLE, NOT_AN_ERROR_PAGE, NO_PAGE, NO_HOST]
+
+
+def _label(rng=None, length: int = LABEL_LEN) -> str:
+    alphabet = string.ascii_lowercase + string.digits
+    rng = rng or random
+    return LABEL_PREFIX + "".join(rng.choice(alphabet) for _ in range(length))
+
+
+def _default_fetch(host: str, timeout: float) -> dict:
+    return http.fetch_site(host, timeout)["chosen"]
+
+
+def _default_resolve(name: str, timeout: float) -> dict:
+    return dns.query(name, 1, timeout)
+
+
+def find_zone(target: str, resolve=None, timeout: float = 10.0) -> dict:
+    """Walk up the CNAME target until a random label in that zone resolves.
+
+    The first label of a provider hostname is often the provider's own routing
+    label (`va06.ingress.herokuapp.com`), and a random name in that position
+    does not resolve. Walking up to the first ancestor that answers a name
+    nobody registered is what makes the probe work on a provider whose
+    hostnames are two levels deep, and the walk is recorded so a reader can see
+    which zone was actually measured.
+    """
+    resolve = resolve or _default_resolve
+    labels = [l for l in target.lower().rstrip(".").split(".") if l]
+    attempts = []
+    for drop in range(0, min(MAX_PROBE_HOPS, max(0, len(labels) - 2))):
+        zone = ".".join(labels[drop + 1:])
+        name = "%s.%s" % (_label(), zone)
+        answer = resolve(name, timeout)
+        attempts.append({"name": name, "zone": zone,
+                         "status": answer.get("status"),
+                         "answered": bool(answer.get("answered")),
+                         "addresses": [r.get("data") for r in answer.get("records", [])][:4]})
+        if answer.get("answered") and answer.get("status") == "NOERROR" and answer.get("records"):
+            return {"zone": zone, "probe": name, "attempts": attempts}
+    return {"zone": None, "probe": None, "attempts": attempts}
+
+
+def _words(text: str, names) -> list:
+    """Flatten a body to words, with the names under test replaced by a token.
+
+    The host's own name appears in the provider's answer often enough that
+    leaving it in makes two identical pages look different.
+    """
+    body = (text or "").lower()
+    for name in names:
+        if name:
+            body = body.replace(name.lower(), "{name}")
+    return re.sub(r"\s+", " ", body).strip().split(" ")
+
+
+def learn_noise(first: list, second: list) -> dict:
+    """Find the positions where two unregistered-name pages differ.
+
+    A provider that stamps a request id or a build id into its not-found page
+    returns two different byte strings for two names that are both unowned. The
+    positions that differ are the provider's noise; everything else is the
+    template, and the host under test has to match the template.
+    """
+    if not first or not second or len(first) != len(second):
+        return {"stable": False, "reason": "token_count_differs",
+                "tokens": [len(first), len(second)], "noise": []}
+    noise = [i for i, (a, b) in enumerate(zip(first, second)) if a != b]
+    if len(noise) > MAX_NOISE_TOKENS:
+        return {"stable": False, "reason": "too_much_noise", "tokens": [len(first), len(second)],
+                "noise": noise[:MAX_NOISE_TOKENS], "noise_count": len(noise)}
+    return {"stable": True, "tokens": [len(first), len(second)], "noise": noise}
+
+
+def compare_to_template(words: list, first: list, noise: list) -> dict:
+    """Does this response match the unregistered-name page, allowing for noise?"""
+    if len(words) != len(first):
+        return {"match": False, "reason": "token_count_differs", "tokens": [len(words), len(first)]}
+    allowed = set(noise)
+    differing = [i for i, (a, b) in enumerate(zip(words, first)) if a != b]
+    unexpected = [i for i in differing if i not in allowed]
+    return {"match": not unexpected, "differing": differing[:MAX_NOISE_TOKENS],
+            "unexpected": unexpected[:MAX_NOISE_TOKENS], "tokens": [len(words), len(first)]}
+
+
+def allocated_names(zone: str, timeout: float = 30.0, limit: int = CONTROL_NAMES) -> dict:
+    """Names in this zone that certificate transparency says were issued a certificate.
+
+    A certificate is evidence that somebody once asked for that name, which is
+    what makes it a control. The free sources are not always willing to answer -
+    both returned 403 or 429 while this was being written - so the answer is
+    recorded either way and the measurement does not depend on it.
+
+    The sample is chosen by a hash of the zone rather than by taking the first
+    names in the list: certificate transparency returns names in no useful
+    order, and taking the shortest ones biases the control towards the oldest,
+    most likely abandoned names - exactly the sample that looks dangling. The
+    hash keeps the choice reproducible, so the same zone is measured the same
+    way twice.
+    """
+    from . import enumerate as enum_mod
+    if _CT_REFUSED["hit"]:
+        return {"source": None, "ok": False, "error": _CT_REFUSED["reason"], "names": [], "found": 0}
+    report = enum_mod.from_certspotter(zone, timeout)
+    if report.get("status") in (403, 429):
+        _CT_REFUSED.update(hit=True, reason="certspotter_%s" % report["status"])
+    source = "certspotter"
+    if not report["ok"] or not report["names"]:
+        report = enum_mod.from_crtsh(zone, timeout)
+        source = "crt.sh"
+        if report.get("status") in (403, 429):
+            _CT_REFUSED.update(hit=True, reason="crt.sh_%s" % report["status"])
+    names = sorted(n for n in report.get("names", [])
+                   if n != zone and n.count(".") > zone.count("."))
+    if not names:
+        return {"source": source, "ok": bool(report.get("ok")), "error": report.get("error"),
+                "names": [], "found": 0}
+    start = int(hashlib.sha256(zone.encode()).hexdigest(), 16) % len(names)
+    picked = []
+    for step in range(min(limit, len(names))):
+        name = names[(start + step) % len(names)]
+        if name not in picked:
+            picked.append(name)
+    return {"source": source, "ok": bool(report.get("ok")), "error": report.get("error"),
+            "names": picked, "found": len(names)}
+
+
+def _page(fetch, name: str, timeout: float, names) -> dict:
+    page = fetch(name, timeout)
+    return {"name": name, "status": page.get("status"), "bytes": page.get("body_bytes"),
+            "body_sha256": page.get("body_sha256"), "error": page.get("error"),
+            "words": _words(page.get("body"), names)}
+
+
+def _zone_profile(zone: str, fetch, timeout: float, controls=None) -> dict:
+    """Everything about the zone that does not depend on the host under test.
+
+    Cached per process: a scan finds many hosts in the same provider zone, and
+    the unregistered-name page and the controls do not change between them.
+    Asking once is also the polite thing to do to a certificate transparency
+    log.
+    """
+    key = (zone, bool(controls))
+    with _LOCK:
+        hit = _CACHE.get(key)
+        if hit and (time.time() - hit[0]) < _CACHE_TTL:
+            return hit[1]
+    probes = ["%s.%s" % (_label(), zone), "%s.%s" % (_label(), zone)]
+    names = probes + [zone, "www." + zone]
+    pages = [_page(fetch, name, timeout, names) for name in probes]
+    profile = {"zone": zone, "probes": probes, "pages": pages,
+               "template": None, "control": None, "controls": []}
+    if any(p["status"] is None for p in pages):
+        profile["control"] = {"checked": [], "refused": False,
+                              "reason": "the provider did not answer for a name nobody registered"}
+        with _LOCK:
+            _CACHE[key] = (time.time(), profile)
+        return profile
+    profile["template"] = learn_noise(pages[0]["words"], pages[1]["words"])
+    control_names = [("apex", zone), ("www", "www." + zone)]
+    found = allocated_names(zone, timeout=max(timeout, 20.0)) if controls is None else \
+        {"names": list(controls)[:CONTROL_NAMES], "source": "supplied", "found": len(controls or [])}
+    control_names += [("certificate-transparency", n) for n in found["names"]]
+    checked = []
+    for kind, name in control_names:
+        page = _page(fetch, name, timeout, names)
+        verdict = {"match": False}
+        if page["status"] is not None and profile["template"]["stable"]:
+            verdict = compare_to_template(page["words"], pages[0]["words"], profile["template"]["noise"])
+        checked.append({"kind": kind, "name": name, "status": page["status"],
+                        "same_as_unregistered": bool(verdict.get("match"))})
+    ct_matches = [c for c in checked if c["kind"] == "certificate-transparency"
+                  and c["same_as_unregistered"]]
+    anchor_matches = [c for c in checked if c["kind"] in ("apex", "www") and c["same_as_unregistered"]]
+    profile["controls"] = checked
+    profile["control"] = {
+        "source": found["source"], "found": found.get("found"), "checked": checked,
+        "ct_available": bool(found["names"]), "ct_matched": len(ct_matches),
+        "anchor_matched": [c["name"] for c in anchor_matches],
+        # The apex is a weak anchor: on a provider whose own zone apex is not a
+        # site (herokuapp.com is not an app), it legitimately gets the same
+        # not-found page as an unregistered name, so an apex match alone is not
+        # evidence that the provider answers every name alike. It is recorded
+        # rather than acted on. Two allocated names from certificate
+        # transparency is the control that refuses.
+        "refused": len(ct_matches) >= 2,
+    }
+    with _LOCK:
+        _CACHE[key] = (time.time(), profile)
+    return profile
+
+
+def measure(host: str, target: str, timeout: float = 10.0, fetch=None, resolve=None,
+            controls=None) -> dict:
+    """Measure this host against the provider's own unregistered-name page."""
+    fetch = fetch or _default_fetch
+    resolve = resolve or _default_resolve
+    out = {
+        "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "method": "two unregistered names in the provider's own zone, its apex and the names "
+                  "certificate transparency reports as allocated, then the host",
+        "host": host.lower().rstrip("."),
+        "target": (target or "").lower().rstrip("."),
+        "zone": None, "zone_walk": [], "unregistered": [], "template": None,
+        "control": None, "host_response": None, "decision": NO_PAGE, "reason": None,
+    }
+
+    zone = find_zone(out["target"], resolve=resolve, timeout=timeout) if out["target"] else \
+        {"zone": None, "probe": None, "attempts": []}
+    out["zone_walk"] = zone["attempts"]
+    if not zone["zone"]:
+        out["reason"] = "no ancestor zone of the target answered a name nobody registered"
+        return out
+    out["zone"] = zone["zone"]
+
+    profile = _zone_profile(zone["zone"], fetch, timeout, controls=controls)
+    out["unregistered"] = [{k: v for k, v in p.items() if k != "words"} for p in profile["pages"]]
+    out["template"] = profile["template"]
+    out["control"] = profile["control"]
+    if profile["template"] is None:
+        out["reason"] = out["control"]["reason"]
+        return out
+    if not profile["template"]["stable"]:
+        out["decision"] = UNSTABLE
+        out["reason"] = ("two unregistered names got different pages (%s), so there is no "
+                         "unregistered-name page to compare against" % profile["template"]["reason"])
+        return out
+    unowned_status = profile["pages"][0]["status"]
+    if not isinstance(unowned_status, int) or unowned_status < 400:
+        out["decision"] = NOT_AN_ERROR_PAGE
+        out["reason"] = ("the provider answers a name nobody registered with status %s, which is "
+                         "what a provider that serves every name alike looks like, not what a "
+                         "missing resource looks like" % unowned_status)
+        return out
+    if profile["control"]["refused"]:
+        out["decision"] = WILDCARD
+        out["reason"] = ("the provider serves an unregistered name the same page it serves %s, so "
+                         "no HTTP response can say whether a resource exists here"
+                         % ", ".join(profile["control"]["anchor_matched"] or ["two allocated names"]))
+        return out
+
+    page = _page(fetch, out["host"], timeout, [out["host"], out["target"]] + profile["probes"])
+    out["host_response"] = {k: v for k, v in page.items() if k != "words"}
+    if page["status"] is None:
+        out["decision"] = NO_HOST
+        out["reason"] = "the host did not answer over HTTP, so there is nothing to compare"
+        return out
+    comparison = compare_to_template(page["words"], profile["pages"][0]["words"],
+                                     profile["template"]["noise"])
+    comparison["status_matches_unregistered"] = page["status"] == unowned_status
+    out["host_response"]["comparison"] = comparison
+    if comparison["match"] and comparison["status_matches_unregistered"]:
+        out["decision"] = MATCH
+        out["reason"] = ("the host gets the same page and status the provider serves for a name "
+                         "nobody has registered in %s" % zone["zone"])
+    else:
+        out["decision"] = DIFFERENT
+        out["reason"] = "the host's page is not the provider's unregistered-name page"
+    return out

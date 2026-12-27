@@ -64,6 +64,21 @@ flowchart LR
 
 **The fingerprint list is verified, not trusted.** 66 provider entries, every one written from a response dangle captured itself. `dangle fingerprints --verify` re-probes each provider with a random unregistered label and reports drift; CI runs it nightly, so a provider that changes its error page turns the build red instead of quietly breaking scans.
 
+## Measured, not looked up
+
+`dangle check --discover` answers a host the fingerprint table has no entry for by measuring the provider instead of looking it up: it fetches the page the provider serves for a name nobody has registered in its own zone, twice, learns the part of that page the provider varies per request, and compares the host against it. The same page, from a provider that serves its allocated names something else, is a finding; and the table's own entry is not consulted at all.
+
+That claim is measured with the table switched off - an empty fingerprint database, so nothing can be confirmed from a table:
+
+| Corpus | Hosts | Confirmed by the measured channel alone | Rate |
+| --- | --- | --- | --- |
+| the 66 labelled positives | 66 | 22 | 33.3% |
+| the 387 real hosts of the field corpus | 387 | 0 | 0.0% |
+
+The second row is the one that matters for noise: every host in the field corpus is a real subdomain of a real company and none of them is a dangling record, so every confirmation there would be a false positive. The record is `bench/data/discover.json`, one row per host with the zone it measured, the status of the unregistered-name page and the decision it reached; the certificate-transparency control was refused (403) for the whole run, so every decision above rests on the unregistered-name page, its noise and the error-status rule alone.
+
+The channel refuses more than it confirms, and says why: 13 host differs from unowned page, 30 no unowned page measured, 1 unregistered name answered with success.
+
 ## Measured
 
 Two numbers, kept separate: how much it finds, and how much noise it makes. Both come from `bench/results.json`; the method is in `bench/` and the ground truth is committed.

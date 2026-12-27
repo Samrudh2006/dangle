@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Measure the measured channel: what discovery decides with the table switched off.
+
+Two corpora, both already in this repository:
+
+  * the 66 labelled positives, one unregistered name per provider, checked with
+    an empty fingerprint database so nothing can be confirmed from a table;
+  * the 388 real hosts of the field corpus, checked the same way, where every
+    finding is a false positive because none of them is a dangling record.
+
+The run is resumable: results are appended to the output file as they land, and
+a re-run skips hosts already recorded.
+
+    python3 bench/discover_bench.py --out bench/data/discover.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from dangle import discover, engine  # noqa: E402
+
+EMPTY_TABLE = {"schema": 1, "entries": []}
+
+
+def load_hosts(path):
+    with open(path, "r", encoding="utf-8") as fh:
+        return [line.strip() for line in fh if line.strip() and not line.startswith("#")]
+
+
+def load_done(path):
+    done = {}
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    row = json.loads(line)
+                except Exception:
+                    continue
+                done[row["host"]] = row
+    return done
+
+
+def row_for(host):
+    record = engine.check_host(host, EMPTY_TABLE, discover=True, timeout=10.0)
+    measured = (record.get("evidence") or {}).get("discovery") or {}
+    return {
+        "host": host,
+        "verdict": record["verdict"],
+        "decided_by": record.get("decided_by"),
+        "discovery": measured.get("decision"),
+        "zone": measured.get("zone"),
+        "reason": measured.get("reason"),
+        "unregistered_status": [p.get("status") for p in measured.get("unregistered", [])],
+        "control": {k: v for k, v in (measured.get("control") or {}).items() if k != "checked"},
+        "host_status": (measured.get("host_response") or {}).get("status"),
+        "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=os.path.join(ROOT, "bench", "data", "discover.json"))
+    ap.add_argument("--positive-set", default=os.path.join(ROOT, "bench", "data", "positive-set.txt"))
+    ap.add_argument("--field-corpus", default=os.path.join(ROOT, "bench", "data", "hosts.txt"))
+    ap.add_argument("--corpus", choices=["positives", "field", "both"], default="both")
+    ap.add_argument("--concurrency", type=int, default=8)
+    ap.add_argument("--limit", type=int)
+    args = ap.parse_args(argv)
+
+    out_jsonl = args.out.replace(".json", ".jsonl")
+    done = load_done(out_jsonl)
+    targets = []
+    if args.corpus in ("positives", "both"):
+        targets += [("positive", h) for h in load_hosts(args.positive_set)]
+    if args.corpus in ("field", "both"):
+        targets += [("field", h) for h in load_hosts(args.field_corpus)]
+    todo = [(k, h) for k, h in targets if h not in done]
+    if args.limit:
+        todo = todo[:args.limit]
+    print("%d hosts, %d already recorded, %d to check" % (len(targets), len(done), len(todo)), flush=True)
+
+    with open(out_jsonl, "a", encoding="utf-8") as fh, ThreadPoolExecutor(max_workers=args.concurrency) as pool:
+        def work(item):
+            kind, host = item
+            try:
+                row = row_for(host)
+            except Exception as exc:
+                row = {"host": host, "verdict": "error", "discovery": "error",
+                       "reason": "%s: %s" % (type(exc).__name__, exc)}
+            row["corpus"] = kind
+            fh.write(json.dumps(row) + "\n")
+            fh.flush()
+            print("  %-44s %-22s %s" % (host, row.get("discovery"), row.get("verdict")), flush=True)
+            return row
+        list(pool.map(work, todo))
+
+    rows = list(load_done(out_jsonl).values())
+    summary = {
+        "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "method": "every host checked with an empty fingerprint database and --discover, so nothing "
+                  "is confirmed from a table: the decision comes from the provider's own "
+                  "unregistered-name page and its controls",
+        "positives": summarise([r for r in rows if r.get("corpus") == "positive"]),
+        "field": summarise([r for r in rows if r.get("corpus") == "field"]),
+        "ct_control": {"refused": discover._CT_REFUSED["hit"], "reason": discover._CT_REFUSED["reason"]},
+        "rows": sorted(rows, key=lambda r: (r.get("corpus", ""), r["host"])),
+    }
+    with open(args.out, "w", encoding="utf-8") as fh:
+        json.dump(summary, fh, indent=1, sort_keys=False)
+        fh.write("\n")
+    print(json.dumps({k: v for k, v in summary.items() if k != "rows"}, indent=1))
+    return 0
+
+
+def summarise(rows):
+    by = {}
+    for row in rows:
+        key = row.get("discovery") or "none"
+        by[key] = by.get(key, 0) + 1
+    return {
+        "hosts": len(rows),
+        "confirmed": by.get(discover.MATCH, 0),
+        "decisions": by,
+    }
+
+
+if __name__ == "__main__":
+    sys.exit(main())

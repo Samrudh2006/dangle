@@ -77,7 +77,7 @@ def _scan(args) -> int:
             print("  %-50s %s" % (record["host"], record["verdict"]), file=sys.stderr)
 
     results = engine.scan(hosts, fpdb, concurrency=args.concurrency, timeout=args.timeout,
-                          do_http=not args.no_http, progress=progress)
+                          do_http=not args.no_http, progress=progress, discover=args.discover)
     doc = report.to_document(results, {
         "started_at": started_at,
         "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -95,7 +95,7 @@ def _check(args) -> int:
     fpdb = engine.load_fingerprints(args.fingerprints)
     hosts = _dedupe([h.lower() for h in args.hosts])
     results = engine.scan(hosts, fpdb, concurrency=args.concurrency, timeout=args.timeout,
-                          do_http=not args.no_http,
+                          do_http=not args.no_http, discover=args.discover,
                           progress=(lambda r: print("  %-50s %s" % (r["host"], r["verdict"]), file=sys.stderr))
                           if args.verbose else None)
     doc = report.to_document(results, {
@@ -111,7 +111,8 @@ def _check(args) -> int:
 
 def _explain(args) -> int:
     fpdb = engine.load_fingerprints(args.fingerprints)
-    record = engine.check_host(args.host.lower(), fpdb, do_http=not args.no_http, timeout=args.timeout)
+    record = engine.check_host(args.host.lower(), fpdb, do_http=not args.no_http, timeout=args.timeout,
+                               discover=args.discover)
     print(report.render_json({"schema": 1, "tool": "dangle", "version": __version__,
                               "summary": engine.summarise([record]), "results": [record]}))
     return 0
@@ -123,7 +124,8 @@ def _probe(args) -> int:
     results = []
     for host in _dedupe([h.lower() for h in args.hosts]):
         results.append(engine.check_host(host, fpdb, do_http=not args.no_http,
-                                         timeout=args.timeout, assume_target=True))
+                                         timeout=args.timeout, assume_target=True,
+                                         discover=args.discover))
     doc = report.to_document(results, {"started_at": None, "finished_at": None, "duration_ms": None,
                                        "inputs": [{"type": "probe", "value": h} for h in args.hosts],
                                        "sources": []})
@@ -206,6 +208,9 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--timeout", type=float, default=10.0, help="per-request timeout in seconds (default 10)")
         p.add_argument("--concurrency", type=int, default=8, help="hosts checked in parallel (default 8)")
         p.add_argument("--no-http", action="store_true", help="DNS only; do not send any HTTP request")
+        p.add_argument("--discover", action="store_true",
+                       help="for a host the fingerprint table did not confirm, measure the provider's own "
+                            "unregistered-name page and decide from that instead of from the table")
         p.add_argument("--show-candidates", action="store_true", help="show candidates with their evidence")
         p.add_argument("--fail-on", choices=["dangling", "candidate", "never"], default="dangling",
                        help="exit 1 when this verdict is present (default dangling)")
@@ -233,6 +238,8 @@ def build_parser() -> argparse.ArgumentParser:
     explain_p.add_argument("--fingerprints")
     explain_p.add_argument("--timeout", type=float, default=10.0)
     explain_p.add_argument("--no-http", action="store_true")
+    explain_p.add_argument("--discover", action="store_true",
+                           help="also measure the provider's unregistered-name page")
     explain_p.set_defaults(func=_explain)
 
     probe_p = sub.add_parser("probe", help="ask a provider what it says about a name, without a CNAME")
