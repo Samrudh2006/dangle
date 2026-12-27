@@ -87,7 +87,7 @@ The channel refuses more than it confirms, and says why: 12 host differs from un
 
 ## One run of the command the page tells you to run
 
-`dangle scan huntington.com --limit 30`, recorded in bench/data/scan-run.json on 2026-12-27 23:05: certspotter (648 names) answered, 648 hosts in total, and the first 30 were checked in 1.1 seconds. The run spent 0 HTTP requests - every host in that sample resolves in its own zone, so there was nothing for the measured channel to probe. The source that did not answer: crt.sh (TimeoutError: The read operation timed out). What each contributed: certspotter returned 648 names, 648 of them unique.
+`dangle scan huntington.com --limit 30`, recorded in bench/data/scan-run.json on 2026-12-27 23:17: certspotter (314 names) and crt.sh (731 names) answered, 848 hosts in total, and the first 30 were checked in 0.9 seconds. The run spent 0 HTTP requests - every host in that sample resolves in its own zone, so there was nothing for the measured channel to probe. What each contributed: certspotter returned 314 names, 117 of them unique, and crt.sh returned 731 names, 534 of them unique.
 
 ## Measured
 
