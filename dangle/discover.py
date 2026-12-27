@@ -88,8 +88,11 @@ UNSTABLE = "unowned_page_unstable"
 NOT_AN_ERROR_PAGE = "unregistered_name_answered_with_success"
 NO_PAGE = "no_unowned_page_measured"
 NO_HOST = "host_did_not_answer"
+SILENT_RESOLVES = "silent_zone_host_resolves"
+SILENT_NXDOMAIN = "silent_zone_host_does_not_resolve"
 
-DECISIONS = [MATCH, DIFFERENT, WILDCARD, UNSTABLE, NOT_AN_ERROR_PAGE, NO_PAGE, NO_HOST]
+DECISIONS = [MATCH, DIFFERENT, WILDCARD, UNSTABLE, NOT_AN_ERROR_PAGE, NO_PAGE, NO_HOST,
+             SILENT_RESOLVES, SILENT_NXDOMAIN]
 
 
 def _label(rng=None, length: int = LABEL_LEN) -> str:
@@ -129,6 +132,22 @@ def find_zone(target: str, resolve=None, timeout: float = 10.0) -> dict:
                          "addresses": [r.get("data") for r in answer.get("records", [])][:4]})
         if answer.get("answered") and answer.get("status") == "NOERROR" and answer.get("records"):
             return {"zone": zone, "probe": name, "attempts": attempts}
+    for drop in range(0, min(MAX_PROBE_HOPS, max(0, len(labels) - 2))):
+        zone = ".".join(labels[drop + 1:])
+        soa = dns.query(zone, 6, timeout)
+        if not (soa.get("answered") and soa.get("status") == "NOERROR" and soa.get("records")):
+            continue
+        silent = []
+        for _ in range(2):
+            name = "%s.%s" % (_label(), zone)
+            answer = resolve(name, timeout)
+            silent.append({"name": name, "status": answer.get("status"),
+                           "answered": bool(answer.get("answered"))})
+            attempts.append(dict(silent[-1], zone=zone, soa=True))
+        if all(a["status"] == "NXDOMAIN" for a in silent):
+            return {"zone": zone, "probe": silent[0]["name"], "attempts": attempts,
+                    "silent": True, "silent_probes": silent}
+        return {"zone": None, "probe": None, "attempts": attempts, "silent": False}
     return {"zone": None, "probe": None, "attempts": attempts}
 
 
@@ -355,6 +374,27 @@ def measure(host: str, target: str, timeout: float = 10.0, fetch=None, resolve=N
     zone = find_zone(out["target"], resolve=resolve, timeout=timeout) if out["target"] else \
         {"zone": None, "probe": None, "attempts": []}
     out["zone_walk"] = zone["attempts"]
+    if zone.get("silent"):
+        answer = resolve(out["host"], timeout)
+        out["zone"] = zone["zone"]
+        out["zone_dns"] = {"zone": zone["zone"], "silent": True,
+                           "probes": zone.get("silent_probes"),
+                           "host_status": answer.get("status"),
+                           "host_answered": bool(answer.get("answered")),
+                           "host_records": [r.get("data") for r in answer.get("records", [])][:4]}
+        if answer.get("answered") and answer.get("status") == "NOERROR" and answer.get("records"):
+            out["decision"] = SILENT_RESOLVES
+            out["reason"] = ("%s answers a name nobody registered with NXDOMAIN, and this host "
+                             "resolves, so the name was created at the provider" % zone["zone"])
+        elif answer.get("status") == "NXDOMAIN":
+            out["decision"] = SILENT_NXDOMAIN
+            out["reason"] = ("%s answers a name nobody registered with NXDOMAIN, and this host "
+                             "does not resolve either, so there is no resource to take over"
+                             % zone["zone"])
+        else:
+            out["reason"] = ("%s is a silent zone but the resolver did not settle the host's own "
+                             "status (%s)" % (zone["zone"], answer.get("status")))
+        return out
     if not zone["zone"]:
         out["reason"] = "no ancestor zone of the target answered a name nobody registered"
         return out

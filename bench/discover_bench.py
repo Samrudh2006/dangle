@@ -118,7 +118,13 @@ def main(argv=None):
         "table": "shipped fingerprints" if args.with_table else "empty",
         "positives": summarise([r for r in rows if r.get("corpus") == "positive"]),
         "field": summarise([r for r in rows if r.get("corpus") == "field"]),
-        "ct_control": {"refused": discover._CT_REFUSED["hit"], "reason": discover._CT_REFUSED["reason"]},
+        # Per source, because the sources have different populations: certspotter
+        # refuses private suffixes by plan and crt.sh rate-limits under load, and a
+        # single flag for both hid that (commit fad9477). This bench still read the
+        # old single-flag shape, so it crashed at the end of every run after that
+        # fix - the record it wrote was the one from before it.
+        "ct_control": {"refused": {name: reason for name, reason in discover._CT_REFUSED.items() if reason},
+                       "any_refused": any(discover._CT_REFUSED.values())},
         "rows": sorted(rows, key=lambda r: (r.get("corpus", ""), r["host"])),
     }
     with open(args.out, "w", encoding="utf-8") as fh:
