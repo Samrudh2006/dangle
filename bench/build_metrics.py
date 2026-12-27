@@ -31,6 +31,7 @@ SOURCES = [
     ("discover", "bench/data/discover.json"),
     ("discover_with_table", "bench/data/discover-with-table.json"),
     ("console", "bench/data/console-inputs.json"),
+    ("control_experiment", "bench/data/control-experiment.json"),
 ]
 
 
@@ -90,6 +91,11 @@ def figures(data: dict) -> dict:
             "confirmed_by_measurement": wt.get("confirmed_by_measurement"),
             "confirmed_total": wt.get("confirmed_total"),
             "could_not_be_measured": wt.get("could_not_be_measured"),
+        },
+        "control_experiment": {
+            "wrong_refusals": len(data["control_experiment"].get("refused_wrongly") or []),
+            "confirmed_with_the_veto": (data["control_experiment"].get("result") or {}).get("confirmed"),
+            "veto_withdrawn": "withdrawn" in (data["control_experiment"].get("conclusion") or ""),
         },
         "console": {
             "inputs": len(con.get("inputs") or []),

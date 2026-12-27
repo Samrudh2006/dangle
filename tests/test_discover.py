@@ -130,10 +130,17 @@ class DecisionTests(Clean):
                                   controls=("real." + ZONE,))
         self.assertEqual(result["decision"], discover.UNSTABLE)
 
-    def test_two_allocated_names_matching_the_unregistered_page_is_refused(self):
+    def test_allocated_names_that_are_themselves_abandoned_do_not_refuse_a_finding(self):
+        # Measured, not assumed: on real providers the names passive DNS lists in
+        # a zone are mostly abandoned, so an allocated name matching the
+        # unregistered page says that name is dead, not that the provider answers
+        # every name alike. bench/data/control-experiment.json is the run that
+        # withdrew the veto after it refused github.io, vercel.app and web.app.
         provider = Provider(control=None)
         result = measure(provider, controls=("real." + ZONE, "other." + ZONE))
-        self.assertEqual(result["decision"], discover.WILDCARD)
+        self.assertEqual(result["decision"], discover.MATCH)
+        self.assertEqual(result["control"]["ct_matched"], 2)
+        self.assertFalse(result["control"]["refused"])
 
     def test_one_abandoned_allocated_name_does_not_stop_the_measurement(self):
         provider = Provider(control=None)

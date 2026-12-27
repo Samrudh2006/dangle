@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-27T17:46:38Z",
+ "built_at": "2026-12-27T17:51:09Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -26,6 +26,10 @@
   "console": {
    "path": "bench/data/console-inputs.json",
    "sha256": "7d7a3eb5501676ee7ab34791958479f5de421c0a4fce6b8af35bee67c245fe25"
+  },
+  "control_experiment": {
+   "path": "bench/data/control-experiment.json",
+   "sha256": "b00263a8139e1df4e89007412beaa87fd42a995b695c44aadfb18fe8bf9f6379"
   }
  },
  "figures": {
@@ -62,6 +66,11 @@
    "confirmed_by_measurement": 21,
    "confirmed_total": 26,
    "could_not_be_measured": 27
+  },
+  "control_experiment": {
+   "wrong_refusals": 3,
+   "confirmed_with_the_veto": 20,
+   "veto_withdrawn": true
   },
   "console": {
    "inputs": 3,
@@ -9736,6 +9745,44 @@
     ],
     "conclusion": "no measurable change. The ten files are small and served from a CDN cache, so the round trips were not the wait; Pyodide loading is. The change is kept because it cannot be slower on a cold link, and it is not described anywhere as a speed-up."
    }
+  },
+  "control_experiment": {
+   "measured_at": "2026-12-27T17:50:34Z",
+   "what": "the allocated-name control used as a veto, measured on the 66 labelled positives with the fingerprint table switched off and passive DNS answering where the certificate logs refused",
+   "source_order": [
+    "certspotter (refused: private suffix not in the free plan)",
+    "crt.sh (did not answer)",
+    "hackertarget hostsearch (answered)"
+   ],
+   "result": {
+    "confirmed": 20,
+    "decisions": {
+     "no_unowned_page_measured": 30,
+     "host_matches_unowned_page": 20,
+     "host_differs_from_unowned_page": 10,
+     "unregistered_name_answered_with_success": 1,
+     "provider_serves_every_name_alike": 3,
+     "unowned_page_unstable": 2
+    }
+   },
+   "refused_wrongly": [
+    {
+     "host": "dangle-7qeu45vuqrui.vercel.app",
+     "why": "the provider does distinguish: a live site in this zone serves its own page",
+     "control_source": "hackertarget"
+    },
+    {
+     "host": "dangle-bs7e8xmmsuhe.web.app",
+     "why": "the provider does distinguish: a live site in this zone serves its own page",
+     "control_source": "hackertarget"
+    },
+    {
+     "host": "dangle-hz57rbu7ka9a.github.io",
+     "why": "the provider does distinguish: a live site in this zone serves its own page",
+     "control_source": "hackertarget"
+    }
+   ],
+   "conclusion": "withdrawn as a veto. The names passive DNS lists in a provider zone are mostly abandoned ones, so an allocated name matching the unregistered page is evidence that that name is dead, not that the provider answers every name alike. The rule that catches a provider serving everything the same way is the status rule: such a provider answers an unregistered name with a 200 page, and the measurement refuses that outright (uservoice)."
   }
  }
 }

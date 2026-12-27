@@ -1,0 +1,38 @@
+{
+ "measured_at": "2026-12-27T17:50:34Z",
+ "what": "the allocated-name control used as a veto, measured on the 66 labelled positives with the fingerprint table switched off and passive DNS answering where the certificate logs refused",
+ "source_order": [
+  "certspotter (refused: private suffix not in the free plan)",
+  "crt.sh (did not answer)",
+  "hackertarget hostsearch (answered)"
+ ],
+ "result": {
+  "confirmed": 20,
+  "decisions": {
+   "no_unowned_page_measured": 30,
+   "host_matches_unowned_page": 20,
+   "host_differs_from_unowned_page": 10,
+   "unregistered_name_answered_with_success": 1,
+   "provider_serves_every_name_alike": 3,
+   "unowned_page_unstable": 2
+  }
+ },
+ "refused_wrongly": [
+  {
+   "host": "dangle-7qeu45vuqrui.vercel.app",
+   "why": "the provider does distinguish: a live site in this zone serves its own page",
+   "control_source": "hackertarget"
+  },
+  {
+   "host": "dangle-bs7e8xmmsuhe.web.app",
+   "why": "the provider does distinguish: a live site in this zone serves its own page",
+   "control_source": "hackertarget"
+  },
+  {
+   "host": "dangle-hz57rbu7ka9a.github.io",
+   "why": "the provider does distinguish: a live site in this zone serves its own page",
+   "control_source": "hackertarget"
+  }
+ ],
+ "conclusion": "withdrawn as a veto. The names passive DNS lists in a provider zone are mostly abandoned ones, so an allocated name matching the unregistered page is evidence that that name is dead, not that the provider answers every name alike. The rule that catches a provider serving everything the same way is the status rule: such a provider answers an unregistered name with a 200 page, and the measurement refuses that outright (uservoice)."
+}

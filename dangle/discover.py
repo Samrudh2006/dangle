@@ -54,6 +54,13 @@ _LOCK = threading.Lock()
 # the process stops asking, so one refusal costs one request rather than one per
 # zone, and the record says the control was unavailable rather than absent.
 _CT_REFUSED = {"hit": False, "reason": None}
+# Passive DNS is a third source, and a different kind of one: it lists names that
+# actually resolved, which is closer to "the provider allocated this" than a
+# certificate is. The free endpoint allows about fifty lookups a day from one
+# address, so it is a last resort with a cap, and the record says when the cap
+# was reached rather than pretending the source had nothing.
+PASSIVE_DNS_CAP = 10
+_PASSIVE_DNS = {"used": 0}
 
 MATCH = "host_matches_unowned_page"
 DIFFERENT = "host_differs_from_unowned_page"
@@ -175,6 +182,12 @@ def allocated_names(zone: str, timeout: float = 30.0, limit: int = CONTROL_NAMES
         source = "crt.sh"
         if report.get("status") in (403, 429):
             _CT_REFUSED.update(hit=True, reason="crt.sh_%s" % report["status"])
+    # A refused certificate source does not close the passive-DNS route: they are
+    # different services with different limits, and the refusal flag only stops
+    # this process asking the certificate logs again.
+    if not report.get("names"):
+        report = _from_passive_dns(zone, timeout)
+        source = report.get("source") or source
     names = sorted(n for n in report.get("names", [])
                    if n != zone and n.count(".") > zone.count("."))
     if not names:
@@ -188,6 +201,31 @@ def allocated_names(zone: str, timeout: float = 30.0, limit: int = CONTROL_NAMES
             picked.append(name)
     return {"source": source, "ok": bool(report.get("ok")), "error": report.get("error"),
             "names": picked, "found": len(names)}
+
+
+def _from_passive_dns(zone: str, timeout: float) -> dict:
+    """Names in this zone that a public passive-DNS service has seen resolve."""
+    if _PASSIVE_DNS["used"] >= PASSIVE_DNS_CAP:
+        return {"source": "hackertarget", "ok": False, "error": "cap_reached", "names": []}
+    _PASSIVE_DNS["used"] += 1
+    import urllib.parse
+    import urllib.request
+    url = "https://api.hackertarget.com/hostsearch?" + urllib.parse.urlencode({"q": zone})
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "dangle/1.0"})
+        with urllib.request.urlopen(req, timeout=max(timeout, 20.0)) as resp:
+            body = resp.read(200_000).decode("utf-8", "replace")
+    except Exception as exc:
+        return {"source": "hackertarget", "ok": False,
+                "error": "%s: %s" % (type(exc).__name__, exc), "names": []}
+    if body.strip().lower().startswith("error"):
+        return {"source": "hackertarget", "ok": False, "error": body.strip()[:120], "names": []}
+    names = set()
+    for line in body.splitlines():
+        name = line.split(",")[0].strip().lower().rstrip(".")
+        if name and (name == zone or name.endswith("." + zone)) and "*" not in name:
+            names.add(name)
+    return {"source": "hackertarget", "ok": True, "error": None, "names": sorted(names)}
 
 
 def _page(fetch, name: str, timeout: float, names) -> dict:
@@ -242,13 +280,19 @@ def _zone_profile(zone: str, fetch, timeout: float, controls=None) -> dict:
         "source": found["source"], "found": found.get("found"), "checked": checked,
         "ct_available": bool(found["names"]), "ct_matched": len(ct_matches),
         "anchor_matched": [c["name"] for c in anchor_matches],
-        # The apex is a weak anchor: on a provider whose own zone apex is not a
-        # site (herokuapp.com is not an app), it legitimately gets the same
-        # not-found page as an unregistered name, so an apex match alone is not
-        # evidence that the provider answers every name alike. It is recorded
-        # rather than acted on. Two allocated names from certificate
-        # transparency is the control that refuses.
-        "refused": len(ct_matches) >= 2,
+        # Neither the apex nor the allocated names refuse a decision, and that is a
+        # measured choice rather than a cautious one. Both were tried as a veto:
+        # a provider whose apex gets the same page as an unregistered name would
+        # be undecidable, and so would one where two allocated names match. Run
+        # against the 66 positives with passive DNS answering (the certificate
+        # logs refuse private suffixes outright), the allocated-name veto refused
+        # three hosts whose providers demonstrably do distinguish - github.io,
+        # vercel.app and web.app - because the names passive DNS lists in those
+        # zones are mostly abandoned, so four of four matched and the veto fired.
+        # The record is bench/data/control-experiment.json. What actually catches
+        # a provider that answers every name alike is the status rule above: such
+        # a provider answers a name nobody registered with a 200 page, not a 404.
+        "refused": False,
     }
     with _LOCK:
         _CACHE[key] = (time.time(), profile)
