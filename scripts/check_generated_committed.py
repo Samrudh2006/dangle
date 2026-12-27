@@ -18,7 +18,12 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GENERATED = ["README.md", "facts.html", "site/index.html", "docs/facts.html"]
+# The three page copies must always move together: they are the same text on the site
+# and on GitHub Pages, so a split is a page that says one thing in one place and
+# another elsewhere. README.md is not in this set: it carries sections the pages do
+# not (the recorded run, the limits), so a README-only change is normal work, and
+# `bench/render_docs.py --check` proves it matches the render.
+GENERATED = ["facts.html", "site/index.html", "docs/facts.html"]
 
 
 def changed() -> list:
@@ -32,7 +37,7 @@ def changed() -> list:
 def main() -> int:
     dirty = changed()
     if not dirty or len(dirty) == len(GENERATED):
-        print("%d generated files, %s" % (len(GENERATED),
+        print("%d generated page copies, %s" % (len(GENERATED),
                                           "all committed" if not dirty else "all changed together"))
         return 0
     missing = [name for name in GENERATED if name not in dirty]
