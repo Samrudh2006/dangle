@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-27T22:32:32Z",
+ "built_at": "2026-12-27T22:44:28Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -45,7 +45,7 @@
   },
   "fingerprint_drift": {
    "path": "bench/data/fingerprint-drift.json",
-   "sha256": "f19ebe8d6c83af721d44f700bd07ddfe8567f7092d7db63e23f13dc4fd3111ad"
+   "sha256": "a4ccfc95b958f588156f0551b7dd209f96be686cfc0e1bb29f7053de599d99e7"
   },
   "refusal_census": {
    "path": "bench/data/refusal-census.json",
@@ -57,7 +57,7 @@
   },
   "discovery_timing": {
    "path": "bench/data/discovery-timing.json",
-   "sha256": "84f07b2d3d135be90949a57deb3c6462d6b4ae016b3569c92c04aadb067f3eea"
+   "sha256": "9aec478c4f2d83be50c73b1ba804338cf3dc7dedcd93ddb97cf694f439893c55"
   }
  },
  "figures": {
@@ -103,9 +103,9 @@
    "unmatched": 0
   },
   "discovery_timing": {
-   "control_lookup_seconds": 9.6,
+   "control_lookup_seconds": 11.0,
    "control_lookup_baseline_seconds": 69.4,
-   "five_hosts_seconds": 4.4,
+   "five_hosts_seconds": 8.8,
    "five_hosts_baseline_seconds": 40.8,
    "timeout_seconds": 8.0
   },
@@ -10496,7 +10496,7 @@
      "recognised": true,
      "status": "recognised",
      "targets": [
-      "va01.ingress.herokuapp.com"
+      "va06.ingress.herokuapp.com"
      ]
     },
     {
@@ -11178,8 +11178,8 @@
      ]
     }
    ],
-   "seconds": 1.2,
-   "taken_at": "2026-12-27T22:04:06Z",
+   "seconds": 0.7,
+   "taken_at": "2026-12-27T22:44:04Z",
    "timeout_seconds": 6.0
   },
   "refusal_census": {
@@ -13276,23 +13276,23 @@
    },
    "caveat": "the five-host run and the host classes both follow the control lookup in the same process, so the zone profiles are warm and they measure the repeat cost. The cold figures, measured in a fresh process, were 23.4 s for the five hosts (baseline 40.8 s, also cold) and 0.5 s / 0.4 s / 9.6 s / 0.1 s for the four host classes. What the classes show is a fact about control flow rather than about timing: the two hosts the table confirms return before discovery runs and ask certificate transparency nothing, and the one it cannot confirm pays for the measurement.",
    "control_lookup": {
-    "seconds": 9.6,
+    "seconds": 11.0,
     "zones": [
      {
-      "names": 0,
-      "seconds": 4.8,
+      "names": 50,
+      "seconds": 5.4,
       "source": "hackertarget",
       "zone": "github.io"
      },
      {
-      "names": 0,
-      "seconds": 4.4,
+      "names": 50,
+      "seconds": 4.9,
       "source": "hackertarget",
       "zone": "netlify.app"
      },
      {
-      "names": 0,
-      "seconds": 0.4,
+      "names": 50,
+      "seconds": 0.7,
       "source": "hackertarget",
       "zone": "vercel.app"
      }
@@ -13306,7 +13306,7 @@
      "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
      "dangle-1flro5n0xja0.netlify.app"
     ],
-    "seconds": 4.4,
+    "seconds": 8.8,
     "verdicts": [
      "dangling",
      "dangling",
@@ -13349,7 +13349,7 @@
      "verdict": "not_a_candidate"
     }
    ],
-   "measured_at": "2026-12-27T21:25:30Z",
+   "measured_at": "2026-12-27T22:44:24Z",
    "timeout_seconds": 8.0
   }
  }
