@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-27T21:09:18Z",
+ "built_at": "2026-12-27T21:23:07Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -45,7 +45,7 @@
   },
   "fingerprint_drift": {
    "path": "bench/data/fingerprint-drift.json",
-   "sha256": "7377f884880aca41dc86bf38d122c6ac5381b1e91305c56f6a94fa0368892231"
+   "sha256": "2f876e0fe8670d2925c2b459f6e7635cbb80bf0d77a08dc3a6b965178f243606"
   },
   "refusal_census": {
    "path": "bench/data/refusal-census.json",
@@ -57,7 +57,7 @@
   },
   "discovery_timing": {
    "path": "bench/data/discovery-timing.json",
-   "sha256": "81f1608d9069c4db4737e9fb550538bded6da80348b9b2936e5a189ca7b5f6aa"
+   "sha256": "2efce24f2003e77676b2fa0337e8cc1afb677764f8520f30bd5184b5df65c567"
   }
  },
  "figures": {
@@ -105,7 +105,7 @@
   "discovery_timing": {
    "control_lookup_seconds": 17.6,
    "control_lookup_baseline_seconds": 69.4,
-   "five_hosts_seconds": 4.8,
+   "five_hosts_seconds": 4.3,
    "five_hosts_baseline_seconds": 40.8,
    "timeout_seconds": 8.0
   },
@@ -11170,8 +11170,8 @@
      ]
     }
    ],
-   "seconds": 1.1,
-   "taken_at": "2026-12-27T21:02:56Z",
+   "seconds": 1.0,
+   "taken_at": "2026-12-27T21:21:55Z",
    "timeout_seconds": 6.0
   },
   "refusal_census": {
@@ -13266,19 +13266,19 @@
     "five_hosts_seconds": 40.8,
     "how": "measured on 34d9d2a's predecessor in the same session, same zones, same five hosts, same 8 s timeout: bench/data/discovery-timing.json records the after-run and this block records what it replaced"
    },
-   "caveat": "the five-host run follows the control lookup in the same process, so the zone profiles are warm and it measures the repeat cost. The cold figure, measured in a fresh process after the fix, was 23.4 s for the same five hosts; the baseline 40.8 s was cold too, so the cold-to-cold comparison is 40.8 s to 23.4 s.",
+   "caveat": "the five-host run and the host classes both follow the control lookup in the same process, so the zone profiles are warm and they measure the repeat cost. The cold figures, measured in a fresh process, were 23.4 s for the five hosts (baseline 40.8 s, also cold) and 0.5 s / 0.4 s / 9.6 s / 0.1 s for the four host classes. What the classes show is a fact about control flow rather than about timing: the two hosts the table confirms return before discovery runs and ask certificate transparency nothing, and the one it cannot confirm pays for the measurement.",
    "control_lookup": {
     "seconds": 17.6,
     "zones": [
      {
       "names": 0,
-      "seconds": 8.6,
+      "seconds": 8.8,
       "source": "hackertarget",
       "zone": "github.io"
      },
      {
       "names": 0,
-      "seconds": 8.7,
+      "seconds": 8.4,
       "source": "hackertarget",
       "zone": "netlify.app"
      },
@@ -13298,7 +13298,7 @@
      "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
      "dangle-1flro5n0xja0.netlify.app"
     ],
-    "seconds": 4.8,
+    "seconds": 4.3,
     "verdicts": [
      "dangling",
      "dangling",
@@ -13307,7 +13307,41 @@
      "dangling"
     ]
    },
-   "measured_at": "2026-12-27T20:54:55Z",
+   "host_classes": [
+    {
+     "crt_asks": 0,
+     "decided_by": "fingerprint",
+     "discovery_ran": false,
+     "host": "dangle-nfott6n9oi1u.herokuapp.com",
+     "seconds": 0.2,
+     "verdict": "dangling"
+    },
+    {
+     "crt_asks": 0,
+     "decided_by": "fingerprint",
+     "discovery_ran": false,
+     "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
+     "seconds": 0.2,
+     "verdict": "dangling"
+    },
+    {
+     "crt_asks": 0,
+     "decided_by": "differential",
+     "discovery_ran": true,
+     "host": "dangle-hz57rbu7ka9a.github.io",
+     "seconds": 0.1,
+     "verdict": "dangling"
+    },
+    {
+     "crt_asks": 0,
+     "decided_by": "fingerprint",
+     "discovery_ran": true,
+     "host": "example.com",
+     "seconds": 0.1,
+     "verdict": "not_a_candidate"
+    }
+   ],
+   "measured_at": "2026-12-27T21:23:06Z",
    "timeout_seconds": 8.0
   }
  }

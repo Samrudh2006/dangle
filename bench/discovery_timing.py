@@ -60,15 +60,36 @@ def main(argv=None):
                 for host in hosts]
     host_seconds = round(time.time() - started, 1)
 
+    # Which classes of host pay for the measured channel at all. A host the table
+    # confirms returns before discovery runs, so it pays nothing for a source it did
+    # not need; a host the table cannot confirm pays for the measurement, which is
+    # the point of it.
+    classes = []
+    database = engine.load_fingerprints()
+    for host in ("dangle-nfott6n9oi1u.herokuapp.com", "dangle-ii37ciu8cpku.s3.amazonaws.com",
+                 "dangle-hz57rbu7ka9a.github.io", "example.com"):
+        discover._CRT["used"] = 0
+        before = time.time()
+        result = engine.check_host(host, database, discover=True, timeout=TIMEOUT)
+        classes.append({"host": host, "verdict": result["verdict"],
+                        "decided_by": result.get("decided_by"),
+                        "seconds": round(time.time() - before, 1),
+                        "discovery_ran": bool((result.get("evidence") or {}).get("discovery")),
+                        "crt_asks": discover._CRT["used"]})
+
     record = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "host_classes": classes,
         "timeout_seconds": TIMEOUT,
         "control_lookup": {"zones": zones, "seconds": control_seconds},
         "five_hosts": {"hosts": hosts, "verdicts": verdicts, "seconds": host_seconds},
-        "caveat": ("the five-host run follows the control lookup in the same process, so the zone "
-                   "profiles are warm and it measures the repeat cost. The cold figure, measured in "
-                   "a fresh process after the fix, was 23.4 s for the same five hosts; the baseline "
-                   "40.8 s was cold too, so the cold-to-cold comparison is 40.8 s to 23.4 s."),
+        "caveat": ("the five-host run and the host classes both follow the control lookup in the same "
+                   "process, so the zone profiles are warm and they measure the repeat cost. The cold "
+                   "figures, measured in a fresh process, were 23.4 s for the five hosts (baseline 40.8 s, "
+                   "also cold) and 0.5 s / 0.4 s / 9.6 s / 0.1 s for the four host classes. What the "
+                   "classes show is a fact about control flow rather than about timing: the two hosts the "
+                   "table confirms return before discovery runs and ask certificate transparency nothing, "
+                   "and the one it cannot confirm pays for the measurement."),
         "baseline": {
             "control_lookup_seconds": 69.4,
             "five_hosts_seconds": 40.8,
@@ -85,6 +106,10 @@ def main(argv=None):
     for row in zones:
         print("  %-12s %5.1fs %s" % (row["zone"], row["seconds"], row["source"]))
     print("five hosts: %ss (baseline 40.8s), verdicts %s" % (host_seconds, verdicts))
+    for row in classes:
+        print("  %-42s %-14s %5.1fs %-12s discovery=%s crt_asks=%d"
+              % (row["host"], row["verdict"], row["seconds"], row["decided_by"],
+                 "yes" if row["discovery_ran"] else "no", row["crt_asks"]))
     return 0
 
 

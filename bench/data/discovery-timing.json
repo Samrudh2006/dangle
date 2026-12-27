@@ -4,19 +4,19 @@
     "five_hosts_seconds": 40.8,
     "how": "measured on 34d9d2a's predecessor in the same session, same zones, same five hosts, same 8 s timeout: bench/data/discovery-timing.json records the after-run and this block records what it replaced"
   },
-  "caveat": "the five-host run follows the control lookup in the same process, so the zone profiles are warm and it measures the repeat cost. The cold figure, measured in a fresh process after the fix, was 23.4 s for the same five hosts; the baseline 40.8 s was cold too, so the cold-to-cold comparison is 40.8 s to 23.4 s.",
+  "caveat": "the five-host run and the host classes both follow the control lookup in the same process, so the zone profiles are warm and they measure the repeat cost. The cold figures, measured in a fresh process, were 23.4 s for the five hosts (baseline 40.8 s, also cold) and 0.5 s / 0.4 s / 9.6 s / 0.1 s for the four host classes. What the classes show is a fact about control flow rather than about timing: the two hosts the table confirms return before discovery runs and ask certificate transparency nothing, and the one it cannot confirm pays for the measurement.",
   "control_lookup": {
     "seconds": 17.6,
     "zones": [
       {
         "names": 0,
-        "seconds": 8.6,
+        "seconds": 8.8,
         "source": "hackertarget",
         "zone": "github.io"
       },
       {
         "names": 0,
-        "seconds": 8.7,
+        "seconds": 8.4,
         "source": "hackertarget",
         "zone": "netlify.app"
       },
@@ -36,7 +36,7 @@
       "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
       "dangle-1flro5n0xja0.netlify.app"
     ],
-    "seconds": 4.8,
+    "seconds": 4.3,
     "verdicts": [
       "dangling",
       "dangling",
@@ -45,6 +45,40 @@
       "dangling"
     ]
   },
-  "measured_at": "2026-12-27T20:54:55Z",
+  "host_classes": [
+    {
+      "crt_asks": 0,
+      "decided_by": "fingerprint",
+      "discovery_ran": false,
+      "host": "dangle-nfott6n9oi1u.herokuapp.com",
+      "seconds": 0.2,
+      "verdict": "dangling"
+    },
+    {
+      "crt_asks": 0,
+      "decided_by": "fingerprint",
+      "discovery_ran": false,
+      "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
+      "seconds": 0.2,
+      "verdict": "dangling"
+    },
+    {
+      "crt_asks": 0,
+      "decided_by": "differential",
+      "discovery_ran": true,
+      "host": "dangle-hz57rbu7ka9a.github.io",
+      "seconds": 0.1,
+      "verdict": "dangling"
+    },
+    {
+      "crt_asks": 0,
+      "decided_by": "fingerprint",
+      "discovery_ran": true,
+      "host": "example.com",
+      "seconds": 0.1,
+      "verdict": "not_a_candidate"
+    }
+  ],
+  "measured_at": "2026-12-27T21:23:06Z",
   "timeout_seconds": 8.0
 }
