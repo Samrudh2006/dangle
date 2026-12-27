@@ -263,7 +263,10 @@ def _zone_profile(zone: str, fetch, timeout: float, controls=None) -> dict:
     control_names = [("apex", zone), ("www", "www." + zone)]
     found = allocated_names(zone, timeout=max(timeout, 20.0)) if controls is None else \
         {"names": list(controls)[:CONTROL_NAMES], "source": "supplied", "found": len(controls or [])}
-    control_names += [("certificate-transparency", n) for n in found["names"]]
+    # The label carries the source, because the three sources are not the same
+    # thing: a certificate says somebody asked for the name, passive DNS says it
+    # resolved. Recording which one answered is what made the veto's fault visible.
+    control_names += [("allocated:%s" % (found["source"] or "unknown"), n) for n in found["names"]]
     checked = []
     for kind, name in control_names:
         page = _page(fetch, name, timeout, names)
@@ -272,7 +275,7 @@ def _zone_profile(zone: str, fetch, timeout: float, controls=None) -> dict:
             verdict = compare_to_template(page["words"], pages[0]["words"], profile["template"]["noise"])
         checked.append({"kind": kind, "name": name, "status": page["status"],
                         "same_as_unregistered": bool(verdict.get("match"))})
-    ct_matches = [c for c in checked if c["kind"] == "certificate-transparency"
+    ct_matches = [c for c in checked if str(c["kind"]).startswith("allocated:")
                   and c["same_as_unregistered"]]
     anchor_matches = [c for c in checked if c["kind"] in ("apex", "www") and c["same_as_unregistered"]]
     profile["controls"] = checked

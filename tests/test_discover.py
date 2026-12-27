@@ -167,6 +167,20 @@ def chain():
                      {"name": TARGET, "status": "NOERROR", "addresses": ["203.0.113.7"], "resolver": "test"}]}
 
 
+class ReportTests(Clean):
+    def test_a_measured_finding_shows_its_working_in_the_text_report(self):
+        from dangle import report
+        provider = Provider()
+        with mock.patch.object(engine.dns, "cname_chain", return_value=chain()), \
+                mock.patch.object(discover, "measure", return_value=measure(provider)):
+            record = engine.check_host(HOST, {"schema": 1, "entries": []}, discover=True)
+        text = report.render_text(report.to_document([record], {}))
+        self.assertIn("measured   zone " + ZONE, text)
+        self.assertIn("unregistered", text)
+        self.assertIn("template     stable", text)
+        self.assertIn("because", text)
+
+
 class EngineChannelTests(Clean):
     def setUp(self):
         super().setUp()

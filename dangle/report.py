@@ -54,6 +54,35 @@ def _http_line(record: dict) -> str:
     return ", ".join(bits)
 
 
+def _discovery_lines(record: dict) -> list:
+    """The measured channel's evidence, in the same shape as the table's.
+
+    A finding decided by measurement has to show its working in the terminal the
+    same way a fingerprint finding does: which zone was probed, what the provider
+    served for two names nobody registered, and what it served a name it has
+    allocated. Otherwise the reader has to open the JSON to see why.
+    """
+    measured = (record.get("evidence") or {}).get("discovery")
+    if not measured:
+        return []
+    out = ["    measured   zone %s, %s" % (measured.get("zone"), measured.get("decision"))]
+    for page in measured.get("unregistered") or []:
+        out.append("               unregistered %s -> status %s, %s bytes"
+                   % (page.get("name"), page.get("status"), page.get("bytes")))
+    template = measured.get("template") or {}
+    if template:
+        out.append("               template     %s, %d differing token(s) between the two"
+                   % ("stable" if template.get("stable") else "unstable", len(template.get("noise") or [])))
+    control = measured.get("control") or {}
+    for entry in (control.get("checked") or [])[:4]:
+        out.append("               control      %s (%s) status %s, same page as unregistered: %s"
+                   % (entry.get("name"), entry.get("kind"), entry.get("status"),
+                      "yes" if entry.get("same_as_unregistered") else "no"))
+    if measured.get("reason"):
+        out.append("               because      %s" % measured["reason"])
+    return out
+
+
 def render_text(doc: dict, show_candidates: bool = False) -> str:
     out = []
     results = doc["results"]
@@ -74,6 +103,7 @@ def render_text(doc: dict, show_candidates: bool = False) -> str:
             http_line = _http_line(r)
             if http_line:
                 out.append("    http       %s" % http_line)
+            out.extend(_discovery_lines(r))
             markers = (r.get("evidence") or {}).get("markers_matched") or []
             if markers:
                 out.append("    matched    %s" % " ; ".join(markers))
@@ -94,6 +124,7 @@ def render_text(doc: dict, show_candidates: bool = False) -> str:
                 http_line = _http_line(r)
                 if http_line:
                     out.append("    http       %s" % http_line)
+                out.extend(_discovery_lines(r))
         out.append("")
 
     s = doc["summary"]
