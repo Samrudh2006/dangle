@@ -22,23 +22,33 @@ UA = "dangle/1.0 (+https://github.com/Samrudh2006/dangle)"
 
 
 def _get(url: str, timeout: float, tries: int = 3) -> tuple:
-    """GET with backoff. Returns (payload, status, error)."""
+    """GET with backoff, bounded by `timeout` in total. Returns (payload, status, error).
+
+    `timeout` used to be per attempt, so three tries against a source that was
+    timing out cost 3 x timeout plus 2+4 s of backoff: a caller asking for 8 s got
+    32.9 s, measured on github.io, and one zone could take a third of a scan. The
+    budget is the deadline now, and the retries fit inside it or do not happen.
+    """
     last = None
+    deadline = time.time() + max(timeout, 0.0)
     for attempt in range(tries):
+        remaining = deadline - time.time()
+        if remaining <= 0.5:
+            break
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with urllib.request.urlopen(req, timeout=remaining) as resp:
                 return json.loads(resp.read().decode("utf-8", "replace")), resp.status, None
         except urllib.error.HTTPError as exc:
             last = "http_%s" % exc.code
             if exc.code in (429, 500, 502, 503, 504):
-                time.sleep(2 * (attempt + 1))
+                time.sleep(min(2 * (attempt + 1), max(deadline - time.time(), 0)))
                 continue
             return None, exc.code, last
         except Exception as exc:
             last = "%s: %s" % (type(exc).__name__, exc)
-            time.sleep(2 * (attempt + 1))
-    return None, None, last
+            time.sleep(min(2 * (attempt + 1), max(deadline - time.time(), 0)))
+    return None, None, last or "timeout_budget_exhausted"
 
 
 def from_crtsh(domain: str, timeout: float = 60.0) -> dict:

@@ -248,7 +248,7 @@ def _from_passive_dns(zone: str, timeout: float) -> dict:
     url = "https://api.hackertarget.com/hostsearch?" + urllib.parse.urlencode({"q": zone})
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "dangle/1.0"})
-        with urllib.request.urlopen(req, timeout=max(timeout, 20.0)) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             body = resp.read(200_000).decode("utf-8", "replace")
     except Exception as exc:
         return {"source": "hackertarget", "ok": False,
@@ -296,7 +296,11 @@ def _zone_profile(zone: str, fetch, timeout: float, controls=None) -> dict:
         return profile
     profile["template"] = learn_noise(pages[0]["words"], pages[1]["words"])
     control_names = [("apex", zone), ("www", "www." + zone)]
-    found = allocated_names(zone, timeout=max(timeout, 20.0)) if controls is None else \
+    # The caller's timeout, not a floor of 20 s. The allocated-name control is
+    # evidence, not a veto - the veto was withdrawn - so it must not cost more than
+    # the rest of the measurement put together: with the floor, three zones cost
+    # 37.8 s of a 40.8 s five-host run.
+    found = allocated_names(zone, timeout=timeout) if controls is None else \
         {"names": list(controls)[:CONTROL_NAMES], "source": "supplied", "found": len(controls or [])}
     # The label carries the source, because the three sources are not the same
     # thing: a certificate says somebody asked for the name, passive DNS says it

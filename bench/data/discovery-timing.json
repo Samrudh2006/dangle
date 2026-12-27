@@ -1,0 +1,50 @@
+{
+  "baseline": {
+    "control_lookup_seconds": 69.4,
+    "five_hosts_seconds": 40.8,
+    "how": "measured on 34d9d2a's predecessor in the same session, same zones, same five hosts, same 8 s timeout: bench/data/discovery-timing.json records the after-run and this block records what it replaced"
+  },
+  "caveat": "the five-host run follows the control lookup in the same process, so the zone profiles are warm and it measures the repeat cost. The cold figure, measured in a fresh process after the fix, was 23.4 s for the same five hosts; the baseline 40.8 s was cold too, so the cold-to-cold comparison is 40.8 s to 23.4 s.",
+  "control_lookup": {
+    "seconds": 17.6,
+    "zones": [
+      {
+        "names": 0,
+        "seconds": 8.6,
+        "source": "hackertarget",
+        "zone": "github.io"
+      },
+      {
+        "names": 0,
+        "seconds": 8.7,
+        "source": "hackertarget",
+        "zone": "netlify.app"
+      },
+      {
+        "names": 0,
+        "seconds": 0.4,
+        "source": "hackertarget",
+        "zone": "vercel.app"
+      }
+    ]
+  },
+  "five_hosts": {
+    "hosts": [
+      "dangle-hz57rbu7ka9a.github.io",
+      "dangle-nfott6n9oi1u.herokuapp.com",
+      "dangle-ii37ciu8cpku.s3.amazonaws.com",
+      "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
+      "dangle-1flro5n0xja0.netlify.app"
+    ],
+    "seconds": 4.8,
+    "verdicts": [
+      "dangling",
+      "dangling",
+      "not_a_candidate",
+      "not_a_candidate",
+      "dangling"
+    ]
+  },
+  "measured_at": "2026-12-27T20:54:55Z",
+  "timeout_seconds": 8.0
+}
