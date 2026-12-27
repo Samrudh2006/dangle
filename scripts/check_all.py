@@ -8,6 +8,12 @@ tomorrow is picked up without touching this file.
     python3 scripts/check_all.py            # run everything, exit non-zero on drift
     python3 scripts/check_all.py --self-test  # prove each guard fails on a broken number
 
+Never chain a guard into a commit with &&. `guard && grep && git commit` takes the
+commit decision from grep's exit status, so a guard that failed earlier in the same
+line is invisible: on 2026-12-28 a commit was pushed while check_readme_render was
+red on a transient network fetch, because the && chain ran it, then grep succeeded.
+Run the guards, read the exit status, and only then commit.
+
 The self-test matters more than the run: a guard that cannot fail is a script
 that prints OK. It copies the page, breaks a number in the copy, and requires the
 guard to reject it.

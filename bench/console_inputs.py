@@ -231,6 +231,11 @@ def main(argv=None):
         "shipped_engine": engine_check,
         "page": args.url,
         "console_sha256": console_sha,
+        "verdict_note": ("the verdicts are what the provider zones answered at the time, not a "
+                        "constant: on 2026-12-28 the S3 input read candidate at 00:12 and unverifiable "
+                        "at 00:38 on the same engine commit, because us-east-1.amazonaws.com began "
+                        "answering a name nobody registered. Each input's reason is recorded beside "
+                        "it, so a verdict that moves can be traced to the zone rather than the code."),
         "method": "headless Chrome over the DevTools protocol: open the page, type the hostname into "
                   "the input, press the button, wait for the verdict element, read the console output "
                   "and the screenshot",

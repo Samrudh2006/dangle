@@ -91,6 +91,8 @@ def main() -> int:
         for problem in problems:
             print("FAIL " + problem)
         return 1
+    if len(distinct) < 3 and record.get("verdict_note"):
+        print("     %d distinct verdicts: %s" % (len(distinct), record["verdict_note"]))
     print("%d inputs, %d distinct verdicts (%s), console %s, %d screenshots, %d page errors"
           % (len(inputs), len(distinct), ", ".join(sorted(distinct)), console_sha[:12],
              len(inputs), sum(len(r.get("page_errors") or []) for r in inputs)))
