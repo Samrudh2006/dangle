@@ -6,11 +6,11 @@
   },
   "caveat": "the five-host run and the host classes both follow the control lookup in the same process, so the zone profiles are warm and they measure the repeat cost. The cold figures, measured in a fresh process, were 23.4 s for the five hosts (baseline 40.8 s, also cold) and 0.5 s / 0.4 s / 9.6 s / 0.1 s for the four host classes. What the classes show is a fact about control flow rather than about timing: the two hosts the table confirms return before discovery runs and ask certificate transparency nothing, and the one it cannot confirm pays for the measurement.",
   "control_lookup": {
-    "seconds": 11.0,
+    "seconds": 11.1,
     "zones": [
       {
         "names": 50,
-        "seconds": 5.4,
+        "seconds": 5.5,
         "source": "hackertarget",
         "zone": "github.io"
       },
@@ -22,7 +22,7 @@
       },
       {
         "names": 50,
-        "seconds": 0.7,
+        "seconds": 0.8,
         "source": "hackertarget",
         "zone": "vercel.app"
       }
@@ -36,7 +36,7 @@
       "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
       "dangle-1flro5n0xja0.netlify.app"
     ],
-    "seconds": 8.8,
+    "seconds": 5.1,
     "verdicts": [
       "dangling",
       "dangling",
@@ -51,7 +51,7 @@
       "decided_by": "fingerprint",
       "discovery_ran": false,
       "host": "dangle-nfott6n9oi1u.herokuapp.com",
-      "seconds": 0.2,
+      "seconds": 0.4,
       "verdict": "dangling"
     },
     {
@@ -79,6 +79,6 @@
       "verdict": "not_a_candidate"
     }
   ],
-  "measured_at": "2026-12-27T22:44:24Z",
+  "measured_at": "2026-12-27T23:46:00Z",
   "timeout_seconds": 8.0
 }
