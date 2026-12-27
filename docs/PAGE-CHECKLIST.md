@@ -1,5 +1,20 @@
 # Page checklist
 
+## 0. Run the one command first
+
+```
+python3 scripts/check_all.py            # every guard this repo has, enumerated not listed
+python3 scripts/check_all.py --self-test  # prove a guard still fails when a number is broken
+```
+
+`check_all.py` finds every `scripts/check_*.py` and every `bench/check_*.py`, runs any
+`render_*.py` that knows a `--check` mode, then runs the suite. A guard added later is picked
+up without editing it. If it prints "all guards pass" and the self-test passes, the rest of this
+file is about what the guards cannot see.
+
+Run it in a clean checkout: a local `node_modules` will trip the assets guard in repositories
+that scan the working tree.
+
 Five defects found on these pages were invisible to a DOM check and obvious in pixels or in a
 flattened text. Run this before saying a page is done. Every step is a command, not an opinion.
 
