@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""The console has to answer the visitor's own input, and the record has to prove it.
+
+The console is the only part of dangle a stranger runs with their own data, so
+"the result is a function of the input" is a claim like any other here: it needs
+a measurement in the repository and a guard that fails when the measurement
+stops being true.
+
+The record in bench/data/console-inputs.json is written by bench/console_inputs.py,
+which drives the live page in a real browser. This guard fails when:
+
+  * the record is missing, or has fewer than two inputs;
+  * the inputs do not produce at least two different verdicts - the test the bar
+    actually names, two different inputs and two different results;
+  * a recorded verdict is not one the engine can produce, which is how a
+    hardcoded string would get in;
+  * the console file has changed since the record was taken, so the proof is of
+    a page that no longer exists;
+  * a screenshot the record names is missing.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from dangle import engine  # noqa: E402
+
+RECORD = os.path.join(ROOT, "bench", "data", "console-inputs.json")
+CONSOLE = os.path.join(ROOT, "docs", "console.html")
+
+
+def main() -> int:
+    if not os.path.exists(RECORD):
+        print("FAIL no record at bench/data/console-inputs.json - run bench/console_inputs.py")
+        return 1
+    with open(RECORD, "r", encoding="utf-8") as fh:
+        record = json.load(fh)
+    with open(CONSOLE, "rb") as fh:
+        console_sha = hashlib.sha256(fh.read()).hexdigest()
+    problems = []
+    inputs = record.get("inputs") or []
+    if len(inputs) < 2:
+        problems.append("only %d input(s) recorded; the test needs at least two" % len(inputs))
+    verdicts = [row.get("verdict") for row in inputs]
+    distinct = set(v for v in verdicts if v)
+    if len(distinct) < 2:
+        problems.append("the recorded inputs produced %d distinct verdict(s) (%s); two different "
+                        "inputs have to produce two different results"
+                        % (len(distinct), ", ".join(sorted(str(v) for v in distinct)) or "none"))
+    for verdict in distinct:
+        if verdict not in engine.VERDICT_ORDER:
+            problems.append("%r is not a verdict the engine can produce" % verdict)
+    if record.get("console_sha256") != console_sha:
+        problems.append("docs/console.html has changed since the record was taken; re-run "
+                        "bench/console_inputs.py against the live page")
+    for row in inputs:
+        shot = row.get("screenshot")
+        if not shot or not os.path.exists(os.path.join(ROOT, shot)):
+            problems.append("screenshot missing for %s: %s" % (row.get("host"), shot))
+    if problems:
+        for problem in problems:
+            print("FAIL " + problem)
+        return 1
+    print("%d inputs, %d distinct verdicts (%s), console %s, %d screenshots"
+          % (len(inputs), len(distinct), ", ".join(sorted(distinct)), console_sha[:12],
+             len(inputs)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
