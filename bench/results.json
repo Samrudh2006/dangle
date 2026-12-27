@@ -154,5 +154,16 @@
    "reason": "certspotter_403"
   },
   "record": "bench/data/discover.json"
+ },
+ "discovery_with_table": {
+  "measured_at": "2026-12-27T17:38:24Z",
+  "what_it_is": "the same 66 labelled positives re-checked with the shipped fingerprint table and --discover, so the two channels can be compared on the same hosts on the same day",
+  "positives": 66,
+  "confirmed_by_the_table": 5,
+  "confirmed_by_measurement": 21,
+  "confirmed_total": 26,
+  "could_not_be_measured": 27,
+  "note": "the positives were generated on 2026-12-24 and are three days old here; the table confirms fewer of them than on the day they were made because the chains have moved (S3 now answers from s3-w.us-east-1.amazonaws.com, which no entry matches), and the measured channel does not care where the chain ends as long as the provider answers a name nobody registered",
+  "record": "bench/data/discover-with-table.json"
  }
 }

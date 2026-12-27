@@ -16,7 +16,9 @@ which drives the live page in a real browser. This guard fails when:
     hardcoded string would get in;
   * the console file has changed since the record was taken, so the proof is of
     a page that no longer exists;
-  * a screenshot the record names is missing.
+  * a screenshot the record names is missing;
+  * the page threw, or logged an error, while it was being driven - a verdict
+    rendered on top of an exception is working by accident.
 """
 from __future__ import annotations
 
@@ -59,6 +61,10 @@ def main() -> int:
         problems.append("docs/console.html has changed since the record was taken; re-run "
                         "bench/console_inputs.py against the live page")
     for row in inputs:
+        if row.get("page_errors"):
+            problems.append("%s threw or logged %d error(s) while it was driven: %s"
+                            % (row.get("host"), len(row["page_errors"]),
+                               row["page_errors"][0].get("text")))
         shot = row.get("screenshot")
         if not shot or not os.path.exists(os.path.join(ROOT, shot)):
             problems.append("screenshot missing for %s: %s" % (row.get("host"), shot))
@@ -66,9 +72,9 @@ def main() -> int:
         for problem in problems:
             print("FAIL " + problem)
         return 1
-    print("%d inputs, %d distinct verdicts (%s), console %s, %d screenshots"
+    print("%d inputs, %d distinct verdicts (%s), console %s, %d screenshots, %d page errors"
           % (len(inputs), len(distinct), ", ".join(sorted(distinct)), console_sha[:12],
-             len(inputs)))
+             len(inputs), sum(len(r.get("page_errors") or []) for r in inputs)))
     return 0
 
 

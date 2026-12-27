@@ -59,8 +59,10 @@ class Browser:
         target = json.loads(urllib.request.urlopen(req, timeout=5).read())
         self.ws = websocket.create_connection(target["webSocketDebuggerUrl"], timeout=60)
         self.id = 0
+        self.events = []
         self.send("Page.enable")
         self.send("Runtime.enable")
+        self.send("Log.enable")
         self.send("Emulation.setDeviceMetricsOverride", width=width, height=height,
                   deviceScaleFactor=1, mobile=False)
 
@@ -69,6 +71,15 @@ class Browser:
         self.ws.send(json.dumps({"id": self.id, "method": method, "params": params}))
         while True:
             msg = json.loads(self.ws.recv())
+            if "id" not in msg:
+                # Page errors are evidence too: a console that renders a verdict
+                # while throwing in the background is not working, it is working
+                # by accident.
+                if msg.get("method") in ("Runtime.exceptionThrown", "Log.entryAdded"):
+                    self.events.append(msg)
+                    if len(self.events) > 200:
+                        del self.events[:100]
+                continue
             if msg.get("id") == self.id:
                 if "error" in msg:
                     raise RuntimeError("%s: %s" % (method, msg["error"]))
@@ -115,6 +126,7 @@ def wait_for(browser, expression, timeout, label):
 
 
 def run_host(browser, host, shot_path, ready_timeout=180, run_timeout=120):
+    browser.events = []
     browser.goto(browser.url)
     wait_for(browser, "document.getElementById('status').textContent.indexOf('engine ready') >= 0",
              ready_timeout, "the engine to load")
@@ -137,7 +149,24 @@ def run_host(browser, host, shot_path, ready_timeout=180, run_timeout=120):
     return {"host": host, "verdict": field("verdict"), "chain_only": field("chainonly"),
             "zone": field("zone"), "provider": field("provider"), "reason": field("reason"),
             "timing": timing, "screenshot": os.path.relpath(shot_path, ROOT),
+            "page_errors": summarise_errors(browser.events),
             "console_output": output}
+
+
+def summarise_errors(events) -> list:
+    """What the page threw or logged as an error while it was being driven."""
+    out = []
+    for event in events:
+        if event.get("method") == "Runtime.exceptionThrown":
+            detail = event.get("params", {}).get("exceptionDetails", {})
+            out.append({"kind": "exception",
+                        "text": (detail.get("exception") or {}).get("description")
+                        or detail.get("text") or "exception"})
+        else:
+            entry = event.get("params", {}).get("entry", {})
+            if entry.get("level") in ("error", "warning"):
+                out.append({"kind": "log:" + str(entry.get("level")), "text": entry.get("text")})
+    return out[:20]
 
 
 def main(argv=None):
@@ -163,6 +192,7 @@ def main(argv=None):
     finally:
         browser.close()
     verdicts = [r["verdict"] for r in rows]
+    errors = sum(len(r.get("page_errors") or []) for r in rows)
     doc = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "page": args.url,
@@ -173,13 +203,14 @@ def main(argv=None):
         "inputs": rows,
         "distinct_verdicts": len(set(verdicts)),
         "verdicts": verdicts,
+        "page_errors": errors,
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1)
         fh.write("\n")
     print(json.dumps({k: v for k, v in doc.items() if k != "inputs"}, indent=1))
-    return 0 if doc["distinct_verdicts"] >= 2 else 1
+    return 0 if doc["distinct_verdicts"] >= 2 and doc["page_errors"] == 0 else 1
 
 
 if __name__ == "__main__":

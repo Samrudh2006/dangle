@@ -48,8 +48,8 @@ def load_done(path):
     return done
 
 
-def row_for(host):
-    record = engine.check_host(host, EMPTY_TABLE, discover=True, timeout=10.0)
+def row_for(host, table=None):
+    record = engine.check_host(host, table or EMPTY_TABLE, discover=True, timeout=10.0)
     measured = (record.get("evidence") or {}).get("discovery") or {}
     return {
         "host": host,
@@ -71,11 +71,16 @@ def main(argv=None):
     ap.add_argument("--positive-set", default=os.path.join(ROOT, "bench", "data", "positive-set.txt"))
     ap.add_argument("--field-corpus", default=os.path.join(ROOT, "bench", "data", "hosts.txt"))
     ap.add_argument("--corpus", choices=["positives", "field", "both"], default="both")
+    ap.add_argument("--with-table", action="store_true",
+                    help="use the shipped fingerprint table instead of an empty one, which measures "
+                         "what a user gets from `dangle check --discover` rather than what the "
+                         "measured channel does alone")
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--limit", type=int)
     args = ap.parse_args(argv)
 
     out_jsonl = args.out.replace(".json", ".jsonl")
+    table = engine.load_fingerprints() if args.with_table else None
     done = load_done(out_jsonl)
     targets = []
     if args.corpus in ("positives", "both"):
@@ -91,7 +96,7 @@ def main(argv=None):
         def work(item):
             kind, host = item
             try:
-                row = row_for(host)
+                row = row_for(host, table=table)
             except Exception as exc:
                 row = {"host": host, "verdict": "error", "discovery": "error",
                        "reason": "%s: %s" % (type(exc).__name__, exc)}
@@ -105,9 +110,12 @@ def main(argv=None):
     rows = list(load_done(out_jsonl).values())
     summary = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "method": "every host checked with an empty fingerprint database and --discover, so nothing "
-                  "is confirmed from a table: the decision comes from the provider's own "
-                  "unregistered-name page and its controls",
+        "method": ("every host checked with the shipped fingerprint table and --discover, so the "
+                   "number is what a user gets from the command" if args.with_table else
+                   "every host checked with an empty fingerprint database and --discover, so nothing "
+                   "is confirmed from a table: the decision comes from the provider's own "
+                   "unregistered-name page and its controls"),
+        "table": "shipped fingerprints" if args.with_table else "empty",
         "positives": summarise([r for r in rows if r.get("corpus") == "positive"]),
         "field": summarise([r for r in rows if r.get("corpus") == "field"]),
         "ct_control": {"refused": discover._CT_REFUSED["hit"], "reason": discover._CT_REFUSED["reason"]},

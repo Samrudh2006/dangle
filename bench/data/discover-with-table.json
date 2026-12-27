@@ -1,0 +1,1260 @@
+{
+ "measured_at": "2026-12-27T17:38:24Z",
+ "method": "every host checked with the shipped fingerprint table and --discover, so the number is what a user gets from the command",
+ "table": "shipped fingerprints",
+ "positives": {
+  "hosts": 66,
+  "confirmed": 21,
+  "decisions": {
+   "no_unowned_page_measured": 27,
+   "none": 5,
+   "host_matches_unowned_page": 21,
+   "host_differs_from_unowned_page": 10,
+   "unregistered_name_answered_with_success": 1,
+   "unowned_page_unstable": 1,
+   "provider_serves_every_name_alike": 1
+  }
+ },
+ "field": {
+  "hosts": 0,
+  "confirmed": 0,
+  "decisions": {}
+ },
+ "ct_control": {
+  "refused": true,
+  "reason": "certspotter_403"
+ },
+ "rows": [
+  {
+   "host": "dangle-1flro5n0xja0.netlify.app",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "netlify.app",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in netlify.app",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:16Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-1oikabfstq94.launchrock.com",
+   "verdict": "claimed",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:21Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-2n7as48dd3fd.squarespace.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "host_differs_from_unowned_page",
+   "zone": "squarespace.com",
+   "reason": "the host's page is not the provider's unregistered-name page",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:18Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-36rbyam9d91v.bigcartel.com",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "bigcartel.com",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in bigcartel.com",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:20Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-3mtmbj8xxim1.leadpages.co",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "host_differs_from_unowned_page",
+   "zone": "leadpages.net",
+   "reason": "the host's page is not the provider's unregistered-name page",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:21Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-46d5hbdvpy6y.helpjuice.com",
+   "verdict": "unverifiable",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:18Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-4gvz4su4tk06.smugmug.com",
+   "verdict": "unverifiable",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:21Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-4je7vs5c6ekk.mashery.com",
+   "verdict": "dangling",
+   "decided_by": "fingerprint",
+   "discovery": null,
+   "zone": null,
+   "reason": null,
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:17Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-4ukjfyn0fgvj.ghost.io",
+   "verdict": "claimed",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:15Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-4zx892xhciva.tumblr.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "host_differs_from_unowned_page",
+   "zone": "tumblr.com",
+   "reason": "the host's page is not the provider's unregistered-name page",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:22Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-5rd64j3j2ib2.elasticbeanstalk.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-5ul218oa7873.elb.amazonaws.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-74ue1q293hh6.trafficmanager.net",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:23Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-76bmj27psivb.tierranet.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-7bccd46s0bxn.cargocollective.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-7qeu45vuqrui.vercel.app",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "vercel.app",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in vercel.app",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": "crt.sh",
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:49Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-9jyeptaabmrg.instapage.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-azyzjtln0qwp.bettermode.io",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "bettermode.io",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in bettermode.io",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:23Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-blouysit61z9.ondigitalocean.app",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-bphypiwak0od.zohopublic.in",
+   "verdict": "unverifiable",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": "zohopublic.in",
+   "reason": "the provider did not answer for a name nobody registered",
+   "unregistered_status": [
+    null,
+    null
+   ],
+   "control": {
+    "refused": false,
+    "reason": "the provider did not answer for a name nobody registered"
+   },
+   "host_status": null,
+   "checked_at": "2026-12-27T17:38:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-bs7e8xmmsuhe.web.app",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "provider_serves_every_name_alike",
+   "zone": "web.app",
+   "reason": "the provider serves an unregistered name the same page it serves two allocated names, so no HTTP response can say whether a resource exists here",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": "crt.sh",
+    "found": 9,
+    "ct_available": true,
+    "ct_matched": 3,
+    "anchor_matched": [],
+    "refused": true
+   },
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:35Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-c56od7jcpgbg.strikingly.com",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "strikingly.com",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in strikingly.com",
+   "unregistered_status": [
+    403,
+    403
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 403,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-e6lbvcszlbdc.digitaloceanspaces.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-ep1i8gw0z2h5.short.io",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-fhaa46ngr8ld.tilda.ws",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "host_differs_from_unowned_page",
+   "zone": "tilda.ws",
+   "reason": "the host's page is not the provider's unregistered-name page",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:21Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-fwgfxy0n87sk.simplebooklet.com",
+   "verdict": "unverifiable",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-gktjhh9fzka0.fastly.net",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:23Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-goemvfhfgg5m.webflow.io",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "webflow.io",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in webflow.io",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:21Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-hnegiedefov8.jetbrains.space",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-hz57rbu7ka9a.github.io",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "github.io",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in github.io",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": "crt.sh",
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:48Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-i2ycjm5xybmg.pingdom.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:15Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-ilg65au4acjt.hatenablog.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "host_differs_from_unowned_page",
+   "zone": "hatenablog.com",
+   "reason": "the host's page is not the provider's unregistered-name page",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [
+     "www.hatenablog.com"
+    ],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:20Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-j84kjwhjnqsi.uberflip.com",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "uberflip.com",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in uberflip.com",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:18Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-l0aph6x2xm5x.zendesk.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "host_differs_from_unowned_page",
+   "zone": "zendesk.com",
+   "reason": "the host's page is not the provider's unregistered-name page",
+   "unregistered_status": [
+    403,
+    403
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 403,
+   "checked_at": "2026-12-27T17:37:23Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-l948ame4qezi.surge.sh",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "host_differs_from_unowned_page",
+   "zone": "surge.sh",
+   "reason": "the host's page is not the provider's unregistered-name page",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:17Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-mg5lc8l1rlgq.trydiscourse.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-mn93wxgsnviz.up.railway.app",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "up.railway.app",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in up.railway.app",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [
+     "up.railway.app",
+     "www.up.railway.app"
+    ],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:15Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-mplp4dhy83nw.freshdesk.com",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "freshdesk.com",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in freshdesk.com",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:19Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-n4jh6toz0d2w.onrender.com",
+   "verdict": "candidate",
+   "decided_by": "fingerprint",
+   "discovery": "host_differs_from_unowned_page",
+   "zone": "origin.onrender.com.cdn.cloudflare.net",
+   "reason": "the host's page is not the provider's unregistered-name page",
+   "unregistered_status": [
+    409,
+    409
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [
+     "origin.onrender.com.cdn.cloudflare.net",
+     "www.origin.onrender.com.cdn.cloudflare.net"
+    ],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:19Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-nfott6n9oi1u.herokuapp.com",
+   "verdict": "dangling",
+   "decided_by": "fingerprint",
+   "discovery": null,
+   "zone": null,
+   "reason": null,
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:15Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-nh3s47669137.myshopify.com",
+   "verdict": "dangling",
+   "decided_by": "fingerprint",
+   "discovery": null,
+   "zone": null,
+   "reason": null,
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:15Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-nrilg3utxw3d.brightcove.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-nrss9egsqv3e.thinkific.com",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "thinkific.com",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in thinkific.com",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-onnzr07hv3u9.readme.io",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "unowned_page_unstable",
+   "zone": "readmessl.com",
+   "reason": "two unregistered names got different pages (token_count_differs), so there is no unregistered-name page to compare against",
+   "unregistered_status": [
+    522,
+    522
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:19Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-ot0nh44dnzl0.pantheonsite.io",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "pantheonsite.io",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in pantheonsite.io",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:35Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-p5acjldyz0hm.fly.dev",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-pweqe626qnbz.agilecrm.com",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "agilecrm.com",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in agilecrm.com",
+   "unregistered_status": [
+    403,
+    403
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [
+     "agilecrm.com",
+     "www.agilecrm.com"
+    ],
+    "refused": false
+   },
+   "host_status": 403,
+   "checked_at": "2026-12-27T17:37:23Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-qfyheqrjkfvk.helpscoutdocs.com",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "helpscoutdocs.com",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in helpscoutdocs.com",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [
+     "helpscoutdocs.com",
+     "www.helpscoutdocs.com"
+    ],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:17Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-ri63y6juj2lw.canny.io",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "host_differs_from_unowned_page",
+   "zone": "canny.io",
+   "reason": "the host's page is not the provider's unregistered-name page",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:17Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-rz30wu9uzgfp.animaapp.io",
+   "verdict": "unverifiable",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:24Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-tulzykxooyp3.intercom.help",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "intercom.help",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in intercom.help",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [
+     "www.intercom.help"
+    ],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:19Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-txbs7hk75wf9.cloudapp.azure.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:23Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-ugid4borqot8.cloudfront.net",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:23Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-usp6ai1razoo.azurewebsites.net",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": null,
+   "reason": "no ancestor zone of the target answered a name nobody registered",
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:23Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-uwi7yb1nzmgc.ngrok.io",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "ngrok.io",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in ngrok.io",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:18Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-v9zbi6da2dvo.wixsite.com",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "wixsite.com",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in wixsite.com",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:20Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-w05g53gblv3y.frontify.com",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "frontify.com",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in frontify.com",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:23Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-wcq4w718qzuy.bitbucket.io",
+   "verdict": "dangling",
+   "decided_by": "fingerprint",
+   "discovery": null,
+   "zone": null,
+   "reason": null,
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:15Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-wfit0q7bab1t.worksites.net",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "no_unowned_page_measured",
+   "zone": "worksites.net",
+   "reason": "the provider did not answer for a name nobody registered",
+   "unregistered_status": [
+    null,
+    null
+   ],
+   "control": {
+    "refused": false,
+    "reason": "the provider did not answer for a name nobody registered"
+   },
+   "host_status": null,
+   "checked_at": "2026-12-27T17:38:04Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-wfmg5pb0sbew.wpengine.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "host_differs_from_unowned_page",
+   "zone": "wpengine.com",
+   "reason": "the host's page is not the provider's unregistered-name page",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:16Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-x3uvieqesv1a.wordpress.com",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "wordpress.com",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in wordpress.com",
+   "unregistered_status": [
+    403,
+    403
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [
+     "wordpress.com",
+     "www.wordpress.com"
+    ],
+    "refused": false
+   },
+   "host_status": 403,
+   "checked_at": "2026-12-27T17:37:23Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
+   "verdict": "dangling",
+   "decided_by": "fingerprint",
+   "discovery": null,
+   "zone": null,
+   "reason": null,
+   "unregistered_status": [],
+   "control": {},
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:35Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-ywugxvntbh9g.uservoice.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "unregistered_name_answered_with_success",
+   "zone": "uservoice.com",
+   "reason": "the provider answers a name nobody registered with status 200, which is what a provider that serves every name alike looks like, not what a missing resource looks like",
+   "unregistered_status": [
+    200,
+    200
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": null,
+   "checked_at": "2026-12-27T17:37:16Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-ywyxzkjidn8t.kayako.com",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "kayako.com",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in kayako.com",
+   "unregistered_status": [
+    490,
+    490
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [],
+    "refused": false
+   },
+   "host_status": 490,
+   "checked_at": "2026-12-27T17:37:18Z",
+   "corpus": "positive"
+  },
+  {
+   "host": "dangle-zcc3wbexxrcn.unbouncepages.com",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
+   "zone": "unbouncepages.com",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in unbouncepages.com",
+   "unregistered_status": [
+    404,
+    404
+   ],
+   "control": {
+    "source": null,
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [
+     "www.unbouncepages.com"
+    ],
+    "refused": false
+   },
+   "host_status": 404,
+   "checked_at": "2026-12-27T17:37:21Z",
+   "corpus": "positive"
+  }
+ ]
+}

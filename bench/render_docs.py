@@ -167,6 +167,16 @@ def readme(results):
                      "the whole run, so every decision above rests on the unregistered-name page, its noise "
                      "and the error-status rule alone.")
         lines.append("")
+        wt = results.get("discovery_with_table") or {}
+        if wt:
+            lines.append("Re-checked on the same %d hosts on %s, three days after they were generated: the "
+                         "fingerprint table confirms %d of them and the measured channel %d, %d together. "
+                         "The chains moved in those days (S3 now answers from "
+                         "s3-w.us-east-1.amazonaws.com, which no entry matches), which is the cost of a "
+                         "fixed list and the reason for a measurement."
+                         % (wt["positives"], wt["measured_at"][:10], wt["confirmed_by_the_table"],
+                            wt["confirmed_by_measurement"], wt["confirmed_total"]))
+            lines.append("")
         lines.append("The channel refuses more than it confirms, and says why: %s."
                      % ", ".join("%d %s" % (v, k.replace("_", " ")) for k, v in
                                  sorted(pos["decisions"].items()) if k != "host_matches_unowned_page"))
