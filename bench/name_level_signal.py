@@ -28,6 +28,17 @@ before the run ended, so the change was reverted rather than kept on a reading.
 The next run should re-apply it, run the whole positives corpus, and compare 22 of
 66 - which is the only comparison that settles it.
 
+The template was fixed, kept (02f3a42) and then withdrawn for good, because the
+decisive measurement was the one configuration nobody had run it in: the positives
+corpus with an EMPTY fingerprint table, which is the measured channel the page
+advertises. On the first six hosts it turned two real findings into not_a_candidate -
+dangle-ii37ciu8cpku.s3.amazonaws.com and
+dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com - because their names resolve
+at the provider's edge whether or not the bucket exists, so "resolves, therefore
+created" is false for exactly the providers this class is made of. With the table on,
+the table decided those hosts first and the rule never fired, which is why the
+earlier comparisons looked clean.
+
 The template was then fixed and kept (02f3a42). Two measurements came with it, and
 one distinction the next reader needs:
 

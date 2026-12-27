@@ -88,11 +88,8 @@ UNSTABLE = "unowned_page_unstable"
 NOT_AN_ERROR_PAGE = "unregistered_name_answered_with_success"
 NO_PAGE = "no_unowned_page_measured"
 NO_HOST = "host_did_not_answer"
-SILENT_RESOLVES = "silent_zone_host_resolves"
-SILENT_NXDOMAIN = "silent_zone_host_does_not_resolve"
 
-DECISIONS = [MATCH, DIFFERENT, WILDCARD, UNSTABLE, NOT_AN_ERROR_PAGE, NO_PAGE, NO_HOST,
-             SILENT_RESOLVES, SILENT_NXDOMAIN]
+DECISIONS = [MATCH, DIFFERENT, WILDCARD, UNSTABLE, NOT_AN_ERROR_PAGE, NO_PAGE, NO_HOST]
 
 
 def _label(rng=None, length: int = LABEL_LEN) -> str:
@@ -107,47 +104,6 @@ def _default_fetch(host: str, timeout: float) -> dict:
 
 def _default_resolve(name: str, timeout: float) -> dict:
     return dns.query(name, 1, timeout)
-
-
-_ZONE_DNS = {}
-_ZONE_DNS_LOCK = threading.Lock()
-
-
-def _zone_dns(zone: str, resolve, timeout: float) -> dict:
-    """What this zone does with a name nobody registered, asked once per process.
-
-    Cached because it is a property of the zone, not of the host: without the cache
-    the SOA walk costs every host in a zone its own queries, which is what made a
-    66-host run stop finishing inside two minutes when this was first written.
-    """
-    key = zone.lower()
-    with _ZONE_DNS_LOCK:
-        hit = _ZONE_DNS.get(key)
-        if hit and (time.time() - hit[0]) < _CACHE_TTL:
-            return hit[1]
-    name = "%s.%s" % (_label(), zone)
-    answer = resolve(name, timeout)
-    facts = {"probe": name, "status": answer.get("status"),
-             "answered": bool(answer.get("answered")),
-             "records": [r.get("data") for r in answer.get("records", [])][:4],
-             "answers_random": bool(answer.get("answered") and answer.get("status") == "NOERROR"
-                                    and answer.get("records")),
-             "soa": False, "silent": False, "silent_probes": []}
-    if not facts["answers_random"]:
-        soa = dns.query(zone, 6, timeout)
-        if soa.get("answered") and soa.get("status") == "NOERROR" and soa.get("records"):
-            facts["soa"] = True
-            probes = []
-            for _ in range(2):
-                probe_name = "%s.%s" % (_label(), zone)
-                probe = resolve(probe_name, timeout)
-                probes.append({"name": probe_name, "status": probe.get("status"),
-                               "answered": bool(probe.get("answered"))})
-            facts["silent_probes"] = probes
-            facts["silent"] = bool(probes) and all(p["status"] == "NXDOMAIN" for p in probes)
-    with _ZONE_DNS_LOCK:
-        _ZONE_DNS[key] = (time.time(), facts)
-    return facts
 
 
 def find_zone(target: str, resolve=None, timeout: float = 10.0) -> dict:
@@ -173,21 +129,6 @@ def find_zone(target: str, resolve=None, timeout: float = 10.0) -> dict:
                          "addresses": [r.get("data") for r in answer.get("records", [])][:4]})
         if answer.get("answered") and answer.get("status") == "NOERROR" and answer.get("records"):
             return {"zone": zone, "probe": name, "attempts": attempts}
-    silent_zone = None
-    for drop in range(0, min(MAX_PROBE_HOPS, max(0, len(labels) - 2))):
-        zone = ".".join(labels[drop + 1:])
-        facts = _zone_dns(zone, resolve, timeout)
-        if facts["soa"]:
-            attempts.append({"zone": zone, "soa": True, "silent": bool(facts["silent"]),
-                             "probes": facts["silent_probes"]})
-        # Keep walking past an ancestor that has an SOA but is not silent. Returning
-        # there made a host whose first SOA-bearing ancestor was not silent lose the
-        # zone it used to find, which turned an S3 candidate into unverifiable.
-        if facts["silent"] and silent_zone is None:
-            silent_zone = {"zone": zone, "probe": facts["probe"], "attempts": attempts,
-                           "silent": True, "silent_probes": facts["silent_probes"]}
-    if silent_zone:
-        return silent_zone
     return {"zone": None, "probe": None, "attempts": attempts}
 
 
@@ -414,27 +355,6 @@ def measure(host: str, target: str, timeout: float = 10.0, fetch=None, resolve=N
     zone = find_zone(out["target"], resolve=resolve, timeout=timeout) if out["target"] else \
         {"zone": None, "probe": None, "attempts": []}
     out["zone_walk"] = zone["attempts"]
-    if zone.get("silent"):
-        answer = resolve(out["host"], timeout)
-        out["zone"] = zone["zone"]
-        out["zone_dns"] = {"zone": zone["zone"], "silent": True,
-                           "probes": zone.get("silent_probes"),
-                           "host_status": answer.get("status"),
-                           "host_answered": bool(answer.get("answered")),
-                           "host_records": [r.get("data") for r in answer.get("records", [])][:4]}
-        if answer.get("answered") and answer.get("status") == "NOERROR" and answer.get("records"):
-            out["decision"] = SILENT_RESOLVES
-            out["reason"] = ("%s answers a name nobody registered with NXDOMAIN, and this host "
-                             "resolves, so the name was created at the provider" % zone["zone"])
-        elif answer.get("status") == "NXDOMAIN":
-            out["decision"] = SILENT_NXDOMAIN
-            out["reason"] = ("%s answers a name nobody registered with NXDOMAIN, and this host "
-                             "does not resolve either, so there is no resource to take over"
-                             % zone["zone"])
-        else:
-            out["reason"] = ("%s is a silent zone but the resolver did not settle the host's own "
-                             "status (%s)" % (zone["zone"], answer.get("status")))
-        return out
     if not zone["zone"]:
         out["reason"] = "no ancestor zone of the target answered a name nobody registered"
         return out

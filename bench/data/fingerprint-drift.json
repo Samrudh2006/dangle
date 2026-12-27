@@ -23,7 +23,7 @@
       "recognised": true,
       "status": "recognised",
       "targets": [
-        "va06.ingress.herokuapp.com"
+        "va01.ingress.herokuapp.com"
       ]
     },
     {
@@ -705,7 +705,7 @@
       ]
     }
   ],
-  "seconds": 1.3,
-  "taken_at": "2026-12-27T19:18:55Z",
+  "seconds": 1.2,
+  "taken_at": "2026-12-27T20:23:02Z",
   "timeout_seconds": 6.0
 }

@@ -237,11 +237,6 @@ def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.
                               "unregistered name was measured at scan time",
                 "matched_target": measured["target"], "matched_on": "zone:%s" % measured["zone"],
             }
-    elif measured["decision"] in (discover_mod.SILENT_RESOLVES, discover_mod.SILENT_NXDOMAIN) \
-            and record["verdict"] == UNRESOLVED:
-        record["verdict"] = CLAIMED if measured["decision"] == discover_mod.SILENT_RESOLVES else DEAD
-        record["decided_by"] = "differential"
-        record["reason"] = measured["reason"]
     return record
 
 
