@@ -120,12 +120,13 @@ jobs:
         run: |
           git config user.name "Venkata Satya Samrudh Dwivedula"
           git config user.email "samrudhdwivedula12@gmail.com"
-      - name: identity and citation guards
+      - name: the tool and its test runner
         run: |
-          python scripts/check_commit_identity.py
-          python scripts/check_cited_sources.py
-          python scripts/check_assets.py
-      - name: the numbers on the page match the committed results
-        run: python scripts/check_page.py
-      - name: the generated documents still match their generator
-        run: python3 bench/render_docs.py --check
+          python -m pip install .
+          python -m pip install pytest
+      # check_all enumerates scripts/check_*.py instead of listing them. The job
+      # used to name five guards by hand, which meant every guard added after it
+      # was written ran on a laptop and never in CI - the five checks below were
+      # the only ones a green build actually proved.
+      - name: every guard
+        run: python scripts/check_all.py
