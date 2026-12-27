@@ -36,6 +36,7 @@ PAGES = [("/", "docs/index.html"),
          # was the one served page no guard compared with the repository.
          ("/console.html", "docs/console.html")]
 RUNS = "https://api.github.com/repos/Samrudh2006/dangle/actions/runs?per_page=1&event=push"
+BUILDS = "https://api.github.com/repos/Samrudh2006/dangle/pages/builds/latest"
 
 
 def fetch(url, timeout=20.0):
@@ -51,7 +52,23 @@ def local_head():
 
 
 def deployed_commit():
-    """The commit the last push run built, from the public API. None when unknown."""
+    """The commit Pages actually built. None when unknown.
+
+    This used to read the newest push workflow run, which is the wrong question during
+    the run itself: on 2026-12-28 the guards job on 33fa1e6 failed fifteen seconds after
+    the push, because that run's own head_sha was the commit it was asking about while
+    Pages was still serving the previous build. The Pages builds API answers the
+    question directly, so a page-changing push is "unverified" until the build lands
+    instead of red while it is in flight. The workflow-run read stays as the fallback
+    for when the builds endpoint is unavailable.
+    """
+    try:
+        build = json.loads(fetch(BUILDS))
+        commit = build.get("commit")
+        if commit:
+            return commit
+    except Exception:
+        pass
     try:
         data = json.loads(fetch(RUNS))
     except Exception:
