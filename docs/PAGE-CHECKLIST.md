@@ -75,6 +75,36 @@ The other version of this: a renderer that writes its file during a "check" is n
 regenerating. `--check` should render to memory or a temp file and compare. Until it does, the
 entry point reports which files the guards rewrote, and that is debt to name, not a resting state.
 
+## 7. Every in-page anchor lands with its heading clear of anything sticky
+
+A sticky header sits at `top:0` and an in-page nav click scrolls the target to the top of the
+viewport, which is underneath it. Nothing overflows, the heading is in the DOM and visible to any
+element check, and the reader still lands with the title flush against the header or behind it.
+loghawk measured heading top 70-71px against a header bottom of 65px: not hidden, but no air at
+all. `html{scroll-padding-top:77px}` (header height 65 + 12) puts it at 147-150px.
+
+Measure it the way it fails - jump, then read both boxes:
+
+```js
+location.hash = "#measured";                       // then wait for the smooth scroll to settle
+document.querySelector("#measured h2").getBoundingClientRect().top   // must be >= header bottom + 4
+document.querySelector("header").getBoundingClientRect().bottom
+```
+
+Do it at 320, 390 and 1440, and do it for the section at the very bottom of the page too: a jump
+to the last section is clamped by the document end, so its heading sits far down the viewport and
+proves nothing about the others. Check the top-most targets, which are the ones that can land
+under the header.
+
+The same test catches a second sticky element: a bar that sticks at `top:var(--hud-top,0)` with
+the variable never set slides under the header, and its own row is half hidden. Read the computed
+`top`, not the CSS text, and confirm where the bar actually sticks:
+
+```js
+getComputedStyle(bar).top                                     // "65px", not "0px"
+bar.getBoundingClientRect().top === header.getBoundingClientRect().bottom
+```
+
 ## Also, each time
 
 - The page's own guard must be green, and the guard must fail when the number it checks is
