@@ -77,6 +77,12 @@ entry point reports which files the guards rewrote, and that is debt to name, no
 
 ## 7. Every in-page anchor lands with its heading clear of anything sticky
 
+A screenshot can show that something is wrong. It cannot say by how much, and a defect reported
+without a number is a guess wearing evidence's clothes. loghawk's nav jumps were called "hidden
+under the header" from a capture; measured, the heading was 5-6px clear - cramped, not hidden. The
+fix that followed was right, but the size of the problem had to come from the boxes, not the
+picture. Measure first, then look at the capture to see whether the measurement missed something.
+
 A sticky header sits at `top:0` and an in-page nav click scrolls the target to the top of the
 viewport, which is underneath it. Nothing overflows, the heading is in the DOM and visible to any
 element check, and the reader still lands with the title flush against the header or behind it.
