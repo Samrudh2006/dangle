@@ -101,12 +101,45 @@ def main() -> int:
                    "ci95": wilson(len(flagged["nuclei"]), n_hosts), "note": "http/takeovers templates"}],
     }
 
+    # A critic can fairly ask whether the nuclei row was run at the narrowest
+    # setting. It was not: on 2026-12-27 nuclei was re-run with the full
+    # takeover tag set, which pulls in the dns/ takeover templates as well as
+    # http/takeovers. Recorded here so the page can say what the wider setting
+    # found without pretending the published row was something it was not.
+    tags_hosts = []
+    tags_path = os.path.join(data, "nuclei-tags-positive.jsonl")
+    if os.path.exists(tags_path):
+        with open(tags_path, "r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                row = json.loads(line)
+                if row.get("host"):
+                    tags_hosts.append(row["host"])
+    http_only = set(baseline_positive.get("nuclei", []))
+    tags_set = set(tags_hosts)
+    nuclei_recheck = {
+        "ran_at": "2026-12-27",
+        "command": ("nuclei -l positive-set.txt -tags takeover -silent -jsonl "
+                    "-c 40 -rate-limit 120 -timeout 6 -retries 1"),
+        "version": "v3.11.1",
+        "templates_as_of": "2026-12-27",
+        "hosts_found": len(tags_set),
+        "hosts": sorted(tags_set),
+        "gained_since_the_published_row": sorted(tags_set - http_only),
+        "lost_since_the_published_row": sorted(http_only - tags_set),
+        "note": ("the wider set adds the dns/ takeover templates; nothing matched there, and the one extra host "
+                 "came from a http template that was added to nuclei-templates after 2026-12-24"),
+    }
+
     fingerprint_report = load(os.path.join(data, "fingerprints-verify.json"), {})
     doc = {
         "measured_at": "2026-12-24",
         "sensitivity": sensitivity,
         "quietness": quietness,
         "fingerprint_liveness": fingerprint_report.get("summary"),
+        "nuclei_full_tag_recheck": nuclei_recheck,
     }
     out = os.path.join(here, "results.json")
     with open(out, "w", encoding="utf-8") as fh:

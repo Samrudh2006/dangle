@@ -160,6 +160,18 @@ def readme(results):
                  "False positives are measured on %d real subdomains of real companies, none of which is a dangling "
                  "record, so every report there is a false positive." % (s["labelled_positives"], q["hosts"]))
     lines.append("")
+    recheck = results.get("nuclei_full_tag_recheck") or {}
+    if recheck:
+        lines.append("**The nuclei row was re-run at its widest setting on %s.** A reader can fairly ask whether the "
+                     "comparison used the narrowest template set. It did: `http/takeovers` only, on 2026-12-24. "
+                     "Re-run with the full `-tags takeover` set, which pulls in the `dns/` takeover templates as well, "
+                     "nuclei reported **%d of %d** instead of %d. Nothing matched in the DNS templates; the one host it "
+                     "gained came from a `http` template that was added to nuclei-templates after 24 December. The "
+                     "command and the raw output are in `bench/results.json` under `nuclei_full_tag_recheck` and in "
+                     "`bench/data/nuclei-tags-positive.jsonl`."
+                     % (recheck.get("ran_at"), recheck.get("hosts_found"), s["labelled_positives"],
+                        s["tools"][-1]["reported"]))
+        lines.append("")
     if fp:
         lines.append("Fingerprint liveness on the same day: **%d of %d** entries matched the provider's live "
                      "response, %d drifted." % (fp.get("matched", 0), fp.get("entries", 0), fp.get("drifted", 0)))
@@ -229,6 +241,7 @@ def readme(results):
 def facts_html(results):
     s, q = results["sensitivity"], results["quietness"]
     fp = results.get("fingerprint_liveness") or {}
+    recheck = results.get("nuclei_full_tag_recheck") or {}
     rows = "\n".join(
         "<tr><th>%s</th><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
         % (html.escape(kind), html.escape(tool), html.escape(result), html.escape(rate),
@@ -248,6 +261,8 @@ main { max-width: 880px; margin: 0 auto; padding: 40px 22px 72px; }
 h1 { font-size: 30px; line-height:1.2; margin:0 0 6px; }
 h2 { font-size: 18px; margin: 36px 0 10px; padding-bottom:6px; border-bottom:1px solid #e6e6e6; }
 p, li { max-width: 74ch; }
+.tscroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin: 14px 0; }
+.tscroll table { margin: 0; }
 table { border-collapse: collapse; width:100%; margin: 14px 0; font-size:14.5px; }
 th, td { text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid #ececec; }
 tbody th { font-weight:600; width:16%; }
@@ -263,11 +278,18 @@ footer { margin-top:44px; padding-top:14px; border-top:1px solid #e6e6e6; color:
 Every number below comes from a file in the repository; the file is named next to it.</p>
 
 <h2>Measured, 2026-12-24</h2>
-<table><thead><tr><th>What</th><th>Tool</th><th>Result</th><th>Rate</th><th>95% CI</th><th>Note</th></tr></thead>
+<div class="tscroll"><table><thead><tr><th>What</th><th>Tool</th><th>Result</th><th>Rate</th><th>95% CI</th><th>Note</th></tr></thead>
 <tbody>
 """ + rows + """
-</tbody></table>
+</tbody></table></div>
 <p>Source: <code>bench/results.json</code>. Intervals are Wilson 95%.</p>
+""" + (("<p>The nuclei row above was measured on 2026-12-24 with the <code>http/takeovers</code> templates. Re-run on "
+        + recheck.get("ran_at", "") + " with the full <code>-tags takeover</code> set, which also runs the "
+        "<code>dns/</code> takeover templates, nuclei reported <strong>" + str(recheck.get("hosts_found", "")) + " of "
+        + str(s["labelled_positives"]) + "</strong> instead of " + str(s["tools"][-1]["reported"]) + ". The DNS templates "
+        "matched nothing on this set; the single host gained came from an <code>http</code> template added to "
+        "nuclei-templates after 24 December. Command and raw output: <code>bench/results.json</code> "
+        "(<code>nuclei_full_tag_recheck</code>), <code>bench/data/nuclei-tags-positive.jsonl</code>.</p>") if recheck else "") + """
 
 <h2>What the two measurements are</h2>
 <p><strong>Detection</strong> runs every tool over """ + str(s["labelled_positives"]) + """ labelled positives: one random

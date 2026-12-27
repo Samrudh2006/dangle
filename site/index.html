@@ -12,6 +12,8 @@ main { max-width: 880px; margin: 0 auto; padding: 40px 22px 72px; }
 h1 { font-size: 30px; line-height:1.2; margin:0 0 6px; }
 h2 { font-size: 18px; margin: 36px 0 10px; padding-bottom:6px; border-bottom:1px solid #e6e6e6; }
 p, li { max-width: 74ch; }
+.tscroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin: 14px 0; }
+.tscroll table { margin: 0; }
 table { border-collapse: collapse; width:100%; margin: 14px 0; font-size:14.5px; }
 th, td { text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid #ececec; }
 tbody th { font-weight:600; width:16%; }
@@ -27,7 +29,7 @@ footer { margin-top:44px; padding-top:14px; border-top:1px solid #e6e6e6; color:
 Every number below comes from a file in the repository; the file is named next to it.</p>
 
 <h2>Measured, 2026-12-24</h2>
-<table><thead><tr><th>What</th><th>Tool</th><th>Result</th><th>Rate</th><th>95% CI</th><th>Note</th></tr></thead>
+<div class="tscroll"><table><thead><tr><th>What</th><th>Tool</th><th>Result</th><th>Rate</th><th>95% CI</th><th>Note</th></tr></thead>
 <tbody>
 <tr><th>detection</th><td>dangle</td><td>37 of 66</td><td>56.1%</td><td>44.1%-67.4%</td><td>confirmed dangling; a further 13 reported as candidates needing a human</td></tr>
 <tr><th>detection</th><td>subzy</td><td>17 of 66</td><td>25.8%</td><td>16.8%-37.4%</td><td>reports VULNERABLE</td></tr>
@@ -37,8 +39,9 @@ Every number below comes from a file in the repository; the file is named next t
 <tr><th>false positives</th><td>subzy</td><td>2 of 388</td><td>0.5%</td><td>0.1%-1.9%</td><td>hosts: connecteddeposits.huntington.com, devconnectedeposits.huntington.com</td></tr>
 <tr><th>false positives</th><td>subjack</td><td>0 of 388</td><td>0.0%</td><td>0.0%-1.0%</td><td>run with -a</td></tr>
 <tr><th>false positives</th><td>nuclei</td><td>0 of 388</td><td>0.0%</td><td>0.0%-1.0%</td><td>http/takeovers templates</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p>Source: <code>bench/results.json</code>. Intervals are Wilson 95%.</p>
+<p>The nuclei row above was measured on 2026-12-24 with the <code>http/takeovers</code> templates. Re-run on 2026-12-27 with the full <code>-tags takeover</code> set, which also runs the <code>dns/</code> takeover templates, nuclei reported <strong>9 of 66</strong> instead of 8. The DNS templates matched nothing on this set; the single host gained came from an <code>http</code> template added to nuclei-templates after 24 December. Command and raw output: <code>bench/results.json</code> (<code>nuclei_full_tag_recheck</code>), <code>bench/data/nuclei-tags-positive.jsonl</code>.</p>
 
 <h2>What the two measurements are</h2>
 <p><strong>Detection</strong> runs every tool over 66 labelled positives: one random

@@ -99,5 +99,28 @@
   "unreachable": 0,
   "unprobeable": 0,
   "mismatched": 0
+ },
+ "nuclei_full_tag_recheck": {
+  "ran_at": "2026-12-27",
+  "command": "nuclei -l positive-set.txt -tags takeover -silent -jsonl -c 40 -rate-limit 120 -timeout 6 -retries 1",
+  "version": "v3.11.1",
+  "templates_as_of": "2026-12-27",
+  "hosts_found": 9,
+  "hosts": [
+   "dangle-1oikabfstq94.launchrock.com",
+   "dangle-3mtmbj8xxim1.leadpages.co",
+   "dangle-46d5hbdvpy6y.helpjuice.com",
+   "dangle-4gvz4su4tk06.smugmug.com",
+   "dangle-4je7vs5c6ekk.mashery.com",
+   "dangle-ilg65au4acjt.hatenablog.com",
+   "dangle-l948ame4qezi.surge.sh",
+   "dangle-qfyheqrjkfvk.helpscoutdocs.com",
+   "dangle-wcq4w718qzuy.bitbucket.io"
+  ],
+  "gained_since_the_published_row": [
+   "dangle-4gvz4su4tk06.smugmug.com"
+  ],
+  "lost_since_the_published_row": [],
+  "note": "the wider set adds the dns/ takeover templates; nothing matched there, and the one extra host came from a http template that was added to nuclei-templates after 2026-12-24"
  }
 }

@@ -85,6 +85,8 @@ The field corpus is 388 real hosts from the 25 corpus domains that completed bef
 
 Detection is measured on 66 labelled positives: one random unregistered label per provider, each a real dangling target, so every one of them is a takeover opportunity that exists right now. False positives are measured on 388 real subdomains of real companies, none of which is a dangling record, so every report there is a false positive.
 
+**The nuclei row was re-run at its widest setting on 2026-12-27.** A reader can fairly ask whether the comparison used the narrowest template set. It did: `http/takeovers` only, on 2026-12-24. Re-run with the full `-tags takeover` set, which pulls in the `dns/` takeover templates as well, nuclei reported **9 of 66** instead of 8. Nothing matched in the DNS templates; the one host it gained came from a `http` template that was added to nuclei-templates after 24 December. The command and the raw output are in `bench/results.json` under `nuclei_full_tag_recheck` and in `bench/data/nuclei-tags-positive.jsonl`.
+
 Fingerprint liveness on the same day: **66 of 66** entries matched the provider's live response, 0 drifted.
 
 ## The false positives this is built to avoid
