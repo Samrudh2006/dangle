@@ -27,6 +27,24 @@ WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "sev
 PAGES = ["README.md", os.path.join("docs", "facts.html")]
 
 
+def record_claims():
+    """(date, refused) for the measured-channel paragraph, from the record it cites.
+
+    That paragraph used to date nothing and to assert a certificate-transparency
+    refusal that had ended, both typed against a state that later moved. The page
+    derives both from bench/results.json now, and this checks the derivation held.
+    """
+    import json
+    with open(os.path.join(ROOT, "bench", "results.json"), encoding="utf-8") as fh:
+        results = json.load(fh)
+    disc = results.get("discovery") or {}
+    control = disc.get("ct_control") or {}
+    refused = control.get("refused")
+    if isinstance(refused, bool):
+        refused = {"certificate transparency": control.get("reason") or "refused"} if refused else {}
+    return (disc.get("measured_at", "")[:10], bool(refused))
+
+
 def request_ceiling() -> int:
     """One GET to the host, two unregistered probes, apex, www and the controls."""
     return 1 + 2 + 2 + discover.CONTROL_NAMES
@@ -60,6 +78,28 @@ def main() -> int:
             if stated != str(hops) and stated != WORDS.get(hops):
                 problems.append("%s says 'at most %s redirect hops'; this code enforces %d"
                                 % (rel, hop.group(1), hops))
+    date, refused = record_claims()
+    for rel in PAGES:
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path) or not date:
+            continue
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        # Only the pages that talk about this record at all: facts.html renders the
+        # same numbers without that paragraph, and a guard that demands a sentence
+        # the page was never meant to carry fails on a correct page.
+        if "bench/data/discover.json" not in text:
+            continue
+        if "run on %s" % date not in text:
+            problems.append("%s does not date the measured-channel record (%s)" % (rel, date))
+        says_refused = "control was refused" in text
+        if refused and not says_refused:
+            problems.append("%s does not say the certificate-transparency control was refused, and the "
+                            "record it cites says it was" % rel)
+        if not refused and says_refused:
+            problems.append("%s says the certificate-transparency control was refused, and the record it "
+                            "cites says it was answered" % rel)
+
     for line in problems:
         print("FAIL: %s" % line, file=sys.stderr)
     if problems:
