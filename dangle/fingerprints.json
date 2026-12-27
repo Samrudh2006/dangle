@@ -551,7 +551,9 @@
       "suffixes": [
         "readme.io"
       ],
-      "suffix_contains": [],
+      "suffix_contains": [
+        "readmessl.com"
+      ],
       "class": "ambiguous",
       "match": {
         "status": [
@@ -699,7 +701,9 @@
         "leadpages.co",
         "lppages.co"
       ],
-      "suffix_contains": [],
+      "suffix_contains": [
+        "leadpages.net"
+      ],
       "class": "ambiguous",
       "match": {
         "status": [
