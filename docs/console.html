@@ -174,10 +174,33 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
     verdictEl.innerHTML = html;
     verdictEl.className = "verdict on";
   }
+  // A stranger's first input is often not a hostname, and the engine answers
+  // "resolver unreachable" for "hello world", which blames the wrong thing. The
+  // page says what is wrong with the input instead, and drops the previous
+  // verdict so an old answer cannot sit under a new question.
+  function hostnameProblem(host){
+    if (!host) return "type a hostname first";
+    if (/\s/.test(host)) return "a hostname cannot contain a space";
+    if (!/^[a-z0-9.-]+$/i.test(host)) return "a hostname is letters, digits, dots and hyphens";
+    if (host.indexOf("..") >= 0) return "a hostname cannot have two dots in a row";
+    if (host.indexOf(".") < 0) return "a hostname needs a dot, like blog.example.com";
+    if (host.length > 253) return "a hostname cannot be longer than 253 characters";
+    return null;
+  }
   runBtn.addEventListener("click", function(){
     if (!pyodide) return;
-    var host = (hostEl.value || "").trim();
-    if (!host) return;
+    var host = (hostEl.value || "").trim().toLowerCase();
+    var problem = hostnameProblem(host);
+    if (problem) {
+      verdictEl.className = "verdict";
+      verdictEl.innerHTML = "";
+      out.textContent = "";
+      timing.textContent = "";
+      cmdEl.textContent = "dangle check " + (host || "(nothing typed)");
+      statusEl.textContent = problem;
+      statusEl.className = "status failed";
+      return;
+    }
     cmdEl.textContent = "dangle check " + host;
     runBtn.disabled = true;
     statusEl.textContent = "asking the resolver...";
