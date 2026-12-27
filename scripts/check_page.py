@@ -28,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "docs", "index.html")
 BENCH = os.path.join(ROOT, "bench", "results.json")
 SWEEP = os.path.join(ROOT, "bench", "data", "sweep-state.json")
+FINGERPRINTS = os.path.join(ROOT, "dangle", "fingerprints.json")
 
 # Numbers on the page that no committed result produces because they are not
 # measurements of the run. Each one says what it is.
@@ -42,6 +43,8 @@ ALLOWED = {
     "03": "section number",
     "04": "section number",
     "05": "section number",
+    "06": "section number",
+    "6": "the number of mechanism rows, which the HUD states as stage x / 6",
     "3.9": "the Python version the page says it needs",
     "3.12": "the Python version CI runs",
     "22.04": "the Ubuntu version CI runs",
@@ -160,9 +163,20 @@ def main(argv: list[str] | None = None) -> int:
                 problems.append("the %s row states its %s as %r; the benchmark gives %r"
                                 % (name, what, cells[column], expected[what]))
 
+    # A provider whose every label comes back 403 cannot be decided by any HTTP
+    # reply, so the page may only state that count if the fingerprint file has it.
+    with open(FINGERPRINTS) as fh:
+        fps = json.load(fh)
+    undecidable = sum(1 for e in fps["entries"] if str(e.get("probe_status")) == "403")
+    checks += 1
+    if "%d providers undecided" % undecidable not in page:
+        problems.append("the fingerprint file has %d entries answering 403 to every label and "
+                        "the page does not state '%d providers undecided'"
+                        % (undecidable, undecidable))
+
     # Every number on the page must be one the committed files produce.
-    values: list = []
-    for path in (BENCH, SWEEP):
+    values: list = [undecidable]
+    for path in (BENCH, SWEEP, FINGERPRINTS):
         with open(path) as fh:
             numbers_in(json.load(fh), values)
     accounted = set()
