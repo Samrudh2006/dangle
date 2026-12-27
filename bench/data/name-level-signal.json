@@ -1,0 +1,284 @@
+{
+  "counts": {
+    "answers_any_name": 5,
+    "silent_zone": 16
+  },
+  "rows": [
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-a31d439ba7.azurewebsites.net",
+        "dangle-nl-2abcdbf90f.azurewebsites.net"
+      ],
+      "verdict": "silent_zone",
+      "zone": "azurewebsites.net"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-95b612bd35.brightcove.com",
+        "dangle-nl-c2e786a506.brightcove.com"
+      ],
+      "verdict": "silent_zone",
+      "zone": "brightcove.com"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-0d77e27877.cargocollective.com",
+        "dangle-nl-e7f7ac98dc.cargocollective.com"
+      ],
+      "verdict": "silent_zone",
+      "zone": "cargocollective.com"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-7e3b5f2c67.cloudapp.azure.com",
+        "dangle-nl-413feaaf59.cloudapp.azure.com"
+      ],
+      "verdict": "silent_zone",
+      "zone": "cloudapp.azure.com"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NOERROR",
+        "NOERROR"
+      ],
+      "random_targets": [
+        "dangle-nl-93d7bd29fe.cloudfront.net",
+        "dangle-nl-b3ee9430e7.cloudfront.net"
+      ],
+      "verdict": "answers_any_name",
+      "zone": "cloudfront.net"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-2b972b19f0.digitaloceanspaces.com",
+        "dangle-nl-31005069fb.digitaloceanspaces.com"
+      ],
+      "verdict": "silent_zone",
+      "zone": "digitaloceanspaces.com"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-3caa83b7f9.elasticbeanstalk.com",
+        "dangle-nl-27db1d240f.elasticbeanstalk.com"
+      ],
+      "verdict": "silent_zone",
+      "zone": "elasticbeanstalk.com"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-14ed7a6917.elb.amazonaws.com",
+        "dangle-nl-0dd236a96c.elb.amazonaws.com"
+      ],
+      "verdict": "silent_zone",
+      "zone": "elb.amazonaws.com"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-b6e7c2ea71.fastly.net",
+        "dangle-nl-72151e06c9.fastly.net"
+      ],
+      "verdict": "silent_zone",
+      "zone": "fastly.net"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-3970f92a0c.fly.dev",
+        "dangle-nl-86ab234314.fly.dev"
+      ],
+      "verdict": "silent_zone",
+      "zone": "fly.dev"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-56053ae3c1.instapage.com",
+        "dangle-nl-2c5838f4ef.instapage.com"
+      ],
+      "verdict": "silent_zone",
+      "zone": "instapage.com"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-1e1206b0e7.jetbrains.space",
+        "dangle-nl-269ccbee4c.jetbrains.space"
+      ],
+      "verdict": "silent_zone",
+      "zone": "jetbrains.space"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-869a1d1771.ondigitalocean.app",
+        "dangle-nl-894ceb0546.ondigitalocean.app"
+      ],
+      "verdict": "silent_zone",
+      "zone": "ondigitalocean.app"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-db6654084c.pingdom.com",
+        "dangle-nl-299a766fcf.pingdom.com"
+      ],
+      "verdict": "silent_zone",
+      "zone": "pingdom.com"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NOERROR",
+        "NOERROR"
+      ],
+      "random_targets": [
+        "dangle-nl-4a5b7513e0.short.io",
+        "dangle-nl-bb167c9a59.short.io"
+      ],
+      "verdict": "answers_any_name",
+      "zone": "short.io"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NOERROR",
+        "NOERROR"
+      ],
+      "random_targets": [
+        "simplebooklet.com",
+        "simplebooklet.com"
+      ],
+      "verdict": "answers_any_name",
+      "zone": "simplebooklet.com"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-a321c2568a.tierranet.com",
+        "dangle-nl-f532517cd4.tierranet.com"
+      ],
+      "verdict": "silent_zone",
+      "zone": "tierranet.com"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-5dc16c34bc.trafficmanager.net",
+        "dangle-nl-11b3d1ff0a.trafficmanager.net"
+      ],
+      "verdict": "silent_zone",
+      "zone": "trafficmanager.net"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
+      "random_targets": [
+        "dangle-nl-6fca7b8b40.trydiscourse.com",
+        "dangle-nl-94c5a5d572.trydiscourse.com"
+      ],
+      "verdict": "silent_zone",
+      "zone": "trydiscourse.com"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NOERROR",
+        "NOERROR"
+      ],
+      "random_targets": [
+        "dangle-nl-5f9bd5f0e8.worksites.net",
+        "dangle-nl-e972fdf8c0.worksites.net"
+      ],
+      "verdict": "answers_any_name",
+      "zone": "worksites.net"
+    },
+    {
+      "apex_status": "NOERROR",
+      "random_status": [
+        "NOERROR",
+        "NOERROR"
+      ],
+      "random_targets": [
+        "zs-in2-lcpre-h2.zohopublic.in",
+        "zs-in2-lcpre-h2.zohopublic.in"
+      ],
+      "verdict": "answers_any_name",
+      "zone": "zohopublic.in"
+    }
+  ],
+  "seconds": 1.0,
+  "taken_at": "2026-12-27T18:59:52Z",
+  "zones": 21
+}
