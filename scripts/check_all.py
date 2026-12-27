@@ -19,6 +19,7 @@ import argparse
 import glob
 import json
 import os
+import importlib.util
 import re
 import shutil
 import subprocess
@@ -102,14 +103,58 @@ def run_all(verbose: bool = True) -> int:
             print("ok   %s%s" % (name, ("  " + tail[-1]) if tail else ""))
     tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
                            cwd=ROOT, capture_output=True, text=True)
+    ran = re.search(r"Ran (\d+) test", tests.stderr or "")
+    collected = int(ran.group(1)) if ran else None
     if tests.returncode != 0:
         failures += 1
         print("FAIL the test suite", file=sys.stderr)
         for line in (tests.stderr or tests.stdout).strip().splitlines()[-8:]:
             print("     " + line, file=sys.stderr)
-    elif verbose:
-        ran = re.search(r"Ran (\d+) test", tests.stderr or "")
-        print("ok   the test suite  %s tests" % (ran.group(1) if ran else ""))
+    else:
+        # The runner and the count are printed every time: a suite that collects
+        # fewer tests than the one CI runs must never read as a pass, and "ok" with
+        # no number cannot be checked by anybody.
+        print("ok   the test suite  %s tests (unittest, the runner CI uses)"
+              % (collected if collected is not None else "an unknown number of"))
+
+    # CI's runner and this one have to be the same command. If the workflow is
+    # switched to pytest and this is not, the two suites can differ without either
+    # one failing.
+    ci = os.path.join(ROOT, ".github", "workflows", "ci.yml")
+    if os.path.exists(ci):
+        with open(ci, encoding="utf-8") as fh:
+            workflow = fh.read()
+        if "unittest discover" not in workflow:
+            failures += 1
+            print("FAIL CI no longer runs unittest discover; this check runs unittest, so the two "
+                  "suites can collect different tests", file=sys.stderr)
+
+    # If pytest is installed, collect with it too and fail on a different count.
+    # unittest and pytest do not always find the same tests, and the smaller suite
+    # is the one that looks green.
+    if importlib.util.find_spec("pytest") is not None:
+        py = subprocess.run([sys.executable, "-m", "pytest", "-q", "--collect-only", "tests"],
+                            cwd=ROOT, capture_output=True, text=True)
+        match = re.search(r"(\d+) tests? collected", py.stdout or "")
+        if py.returncode != 0 or not match:
+            failures += 1
+            print("FAIL pytest could not collect the suite: %s"
+                  % (py.stdout or py.stderr or "").strip().splitlines()[-1:], file=sys.stderr)
+        else:
+            pytest_count = int(match.group(1))
+            if collected is not None and pytest_count != collected:
+                failures += 1
+                print("FAIL unittest collects %d tests and pytest %d; the smaller suite is the one "
+                      "that looks green" % (collected, pytest_count), file=sys.stderr)
+            else:
+                print("ok   both runners collect the same %d tests (unittest, pytest)"
+                      % pytest_count)
+    else:
+        # Not a pass and not a failure: CI runs unittest, which is what this check
+        # just ran, so there is no second runner to compare against. Said out loud
+        # rather than left as a silence somebody could mistake for agreement.
+        print("note: pytest is not installed here, so only the CI runner (unittest) was "
+              "collected; install pytest to compare the two")
     after = _tree_state()
     if after != before:
         changed = sorted({line[3:] for line in after.splitlines()} -
