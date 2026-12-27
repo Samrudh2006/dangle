@@ -32,6 +32,7 @@ SOURCES = [
     ("discover_with_table", "bench/data/discover-with-table.json"),
     ("console", "bench/data/console-inputs.json"),
     ("control_experiment", "bench/data/control-experiment.json"),
+    ("discover_cost", "bench/data/discover-cost.json"),
 ]
 
 
@@ -96,6 +97,13 @@ def figures(data: dict) -> dict:
             "wrong_refusals": len(data["control_experiment"].get("refused_wrongly") or []),
             "confirmed_with_the_veto": (data["control_experiment"].get("result") or {}).get("confirmed"),
             "veto_withdrawn": "withdrawn" in (data["control_experiment"].get("conclusion") or ""),
+        },
+        "measured_channel_cost": {
+            "hosts": data["discover_cost"].get("hosts"),
+            "table_requests": data["discover_cost"].get("table_requests"),
+            "measured_requests": data["discover_cost"].get("measured_requests"),
+            "extra_requests": data["discover_cost"].get("extra_requests"),
+            "verdicts_changed": data["discover_cost"].get("verdicts_changed"),
         },
         "console": {
             "inputs": len(con.get("inputs") or []),

@@ -15,6 +15,18 @@ import urllib.error
 import urllib.request
 
 UA = "dangle/1.0 (+https://github.com/Samrudh2006/dangle)"
+
+# How many HTTP requests this process has made, so a default that spends requests
+# can be justified with a number instead of a feeling.
+_REQUESTS = {"count": 0}
+
+
+def request_count() -> int:
+    return _REQUESTS["count"]
+
+
+def reset_request_count() -> None:
+    _REQUESTS["count"] = 0
 BODY_CAP = 300_000
 KEEP_HEADERS = ("content-type", "server", "x-powered-by", "via", "x-served-by",
                 "x-cache", "location", "cf-ray", "x-vercel-id", "x-nf-request-id")
@@ -23,6 +35,7 @@ KEEP_HEADERS = ("content-type", "server", "x-powered-by", "via", "x-served-by",
 def fetch(url: str, timeout: float = 10.0, context=None) -> dict:
     ctx = context or ssl.create_default_context()
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+    _REQUESTS["count"] += 1
     started = time.time()
     try:
         with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-27T17:56:37Z",
+ "built_at": "2026-12-27T17:58:32Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -30,6 +30,10 @@
   "control_experiment": {
    "path": "bench/data/control-experiment.json",
    "sha256": "b00263a8139e1df4e89007412beaa87fd42a995b695c44aadfb18fe8bf9f6379"
+  },
+  "discover_cost": {
+   "path": "bench/data/discover-cost.json",
+   "sha256": "81fbf7678eec2f1a3c7c9cfe24f430b9ba003c7a5dc3f89c0d5dc41d3454df67"
   }
  },
  "figures": {
@@ -71,6 +75,13 @@
    "wrong_refusals": 3,
    "confirmed_with_the_veto": 20,
    "veto_withdrawn": true
+  },
+  "measured_channel_cost": {
+   "hosts": 12,
+   "table_requests": 3,
+   "measured_requests": 22,
+   "extra_requests": 19,
+   "verdicts_changed": 3
   },
   "console": {
    "inputs": 3,
@@ -9761,6 +9772,258 @@
     }
    ],
    "conclusion": "withdrawn as a veto. The names passive DNS lists in a provider zone are mostly abandoned ones, so an allocated name matching the unregistered page is evidence that that name is dead, not that the provider answers every name alike. The rule that catches a provider serving everything the same way is the status rule: such a provider answers an unregistered name with a 200 page, and the measurement refuses that outright (uservoice)."
+  },
+  "discover_cost": {
+   "measured_at": "2026-12-27T17:58:13Z",
+   "what": "the same hosts checked with the fingerprint table alone and with the measured channel, counting HTTP requests and wall clock for each",
+   "hosts": 12,
+   "table_requests": 3,
+   "measured_requests": 22,
+   "extra_requests": 19,
+   "verdicts_changed": 3,
+   "median_extra_ms": -55,
+   "rows": [
+    {
+     "host": "dangle-hz57rbu7ka9a.github.io",
+     "table_only": {
+      "host": "dangle-hz57rbu7ka9a.github.io",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 58
+     },
+     "measured": {
+      "host": "dangle-hz57rbu7ka9a.github.io",
+      "verdict": "dangling",
+      "decided_by": "differential",
+      "requests": 9,
+      "ms": 2751
+     },
+     "extra_requests": 9,
+     "extra_ms": 2693,
+     "verdict_changed": true
+    },
+    {
+     "host": "dangle-nfott6n9oi1u.herokuapp.com",
+     "table_only": {
+      "host": "dangle-nfott6n9oi1u.herokuapp.com",
+      "verdict": "dangling",
+      "decided_by": "fingerprint",
+      "requests": 1,
+      "ms": 342
+     },
+     "measured": {
+      "host": "dangle-nfott6n9oi1u.herokuapp.com",
+      "verdict": "dangling",
+      "decided_by": "fingerprint",
+      "requests": 1,
+      "ms": 189
+     },
+     "extra_requests": 0,
+     "extra_ms": -153,
+     "verdict_changed": false
+    },
+    {
+     "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
+     "table_only": {
+      "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 105
+     },
+     "measured": {
+      "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 52
+     },
+     "extra_requests": 0,
+     "extra_ms": -53,
+     "verdict_changed": false
+    },
+    {
+     "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
+     "table_only": {
+      "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
+      "verdict": "dangling",
+      "decided_by": "fingerprint",
+      "requests": 2,
+      "ms": 10257
+     },
+     "measured": {
+      "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
+      "verdict": "dangling",
+      "decided_by": "fingerprint",
+      "requests": 2,
+      "ms": 10179
+     },
+     "extra_requests": 0,
+     "extra_ms": -78,
+     "verdict_changed": false
+    },
+    {
+     "host": "dangle-1flro5n0xja0.netlify.app",
+     "table_only": {
+      "host": "dangle-1flro5n0xja0.netlify.app",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 95
+     },
+     "measured": {
+      "host": "dangle-1flro5n0xja0.netlify.app",
+      "verdict": "dangling",
+      "decided_by": "differential",
+      "requests": 5,
+      "ms": 1603
+     },
+     "extra_requests": 5,
+     "extra_ms": 1508,
+     "verdict_changed": true
+    },
+    {
+     "host": "dangle-7qeu45vuqrui.vercel.app",
+     "table_only": {
+      "host": "dangle-7qeu45vuqrui.vercel.app",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 28
+     },
+     "measured": {
+      "host": "dangle-7qeu45vuqrui.vercel.app",
+      "verdict": "dangling",
+      "decided_by": "differential",
+      "requests": 5,
+      "ms": 518
+     },
+     "extra_requests": 5,
+     "extra_ms": 490,
+     "verdict_changed": true
+    },
+    {
+     "host": "aacrjournals.org",
+     "table_only": {
+      "host": "aacrjournals.org",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 55
+     },
+     "measured": {
+      "host": "aacrjournals.org",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 0
+     },
+     "extra_requests": 0,
+     "extra_ms": -55,
+     "verdict_changed": false
+    },
+    {
+     "host": "about.insider.com",
+     "table_only": {
+      "host": "about.insider.com",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 182
+     },
+     "measured": {
+      "host": "about.insider.com",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 46
+     },
+     "extra_requests": 0,
+     "extra_ms": -136,
+     "verdict_changed": false
+    },
+    {
+     "host": "admin-ngcircadia.qa.huntington.com",
+     "table_only": {
+      "host": "admin-ngcircadia.qa.huntington.com",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 202
+     },
+     "measured": {
+      "host": "admin-ngcircadia.qa.huntington.com",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 40
+     },
+     "extra_requests": 0,
+     "extra_ms": -162,
+     "verdict_changed": false
+    },
+    {
+     "host": "agw-ext-mtls.huntington.com",
+     "table_only": {
+      "host": "agw-ext-mtls.huntington.com",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 200
+     },
+     "measured": {
+      "host": "agw-ext-mtls.huntington.com",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 145
+     },
+     "extra_requests": 0,
+     "extra_ms": -55,
+     "verdict_changed": false
+    },
+    {
+     "host": "agw-in-ext-mtls.huntington.com",
+     "table_only": {
+      "host": "agw-in-ext-mtls.huntington.com",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 146
+     },
+     "measured": {
+      "host": "agw-in-ext-mtls.huntington.com",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 127
+     },
+     "extra_requests": 0,
+     "extra_ms": -19,
+     "verdict_changed": false
+    },
+    {
+     "host": "agw-in-ext.huntington.com",
+     "table_only": {
+      "host": "agw-in-ext.huntington.com",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 230
+     },
+     "measured": {
+      "host": "agw-in-ext.huntington.com",
+      "verdict": "not_a_candidate",
+      "decided_by": "fingerprint",
+      "requests": 0,
+      "ms": 118
+     },
+     "extra_requests": 0,
+     "extra_ms": -112,
+     "verdict_changed": false
+    }
+   ]
   }
  }
 }

@@ -252,9 +252,12 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--timeout", type=float, default=10.0, help="per-request timeout in seconds (default 10)")
         p.add_argument("--concurrency", type=int, default=8, help="hosts checked in parallel (default 8)")
         p.add_argument("--no-http", action="store_true", help="DNS only; do not send any HTTP request")
-        p.add_argument("--discover", action="store_true",
-                       help="for a host the fingerprint table did not confirm, measure the provider's own "
-                            "unregistered-name page and decide from that instead of from the table")
+        p.add_argument("--discover", dest="discover", action="store_true", default=True,
+                       help="on by default: for a host the fingerprint table did not confirm, measure the "
+                            "provider's own unregistered-name page and decide from that instead of from the "
+                            "table")
+        p.add_argument("--no-discover", dest="discover", action="store_false",
+                       help="table only; do not fetch the provider's unregistered-name page")
         p.add_argument("--show-candidates", action="store_true", help="show candidates with their evidence")
         p.add_argument("--fail-on", choices=["dangling", "candidate", "never"], default="dangling",
                        help="exit 1 when this verdict is present (default dangling)")
@@ -282,8 +285,9 @@ def build_parser() -> argparse.ArgumentParser:
     explain_p.add_argument("--fingerprints")
     explain_p.add_argument("--timeout", type=float, default=10.0)
     explain_p.add_argument("--no-http", action="store_true")
-    explain_p.add_argument("--discover", action="store_true",
-                           help="also measure the provider's unregistered-name page")
+    explain_p.add_argument("--discover", dest="discover", action="store_true", default=True,
+                           help="on by default: also measure the provider's unregistered-name page")
+    explain_p.add_argument("--no-discover", dest="discover", action="store_false")
     explain_p.set_defaults(func=_explain)
 
     probe_p = sub.add_parser("probe", help="ask a provider what it says about a name, without a CNAME")
