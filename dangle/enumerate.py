@@ -118,13 +118,26 @@ def enumerate_domain(domain: str, sources: tuple = ("crt.sh", "certspotter"), ti
     """Union of the sources that answered, with each source's own result kept."""
     domain = domain.strip().lower().rstrip(".")
     names, reports = set(), []
+    per_source = {}
     for name in sources:
         fn = SOURCES.get(name)
         if fn is None:
             reports.append({"source": name, "ok": False, "error": "unknown_source", "names": []})
             continue
         report = fn(domain, timeout)
+        per_source[report["source"]] = set(report["names"])
         reports.append({"source": report["source"], "ok": report["ok"], "status": report.get("status"),
                         "error": report.get("error"), "count": len(report["names"])})
         names.update(report["names"])
+    # What each source actually contributed. A count says how much a source returned;
+    # unique says how much of it nothing else returned, which is the number that decides
+    # whether a source is worth its requests - and the number a fallback argument needs.
+    for report in reports:
+        mine = per_source.get(report["source"], set())
+        others = set()
+        for other, their in per_source.items():
+            if other != report["source"]:
+                others |= their
+        report["unique"] = len(mine - others)
+        report["shared"] = len(mine & others)
     return {"domain": domain, "sources": reports, "hosts": sorted(names)}

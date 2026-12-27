@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-27T22:44:28Z",
+ "built_at": "2026-12-27T23:06:01Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -37,7 +37,7 @@
   },
   "scan_run": {
    "path": "bench/data/scan-run.json",
-   "sha256": "94950ff80034d95773b2b7d7413ce78d84e4bdaaa66e0113ab1c467a790395d3"
+   "sha256": "16ca5ec39c969779250145ca3136445f53cf8cfe9833e98eda16c36b1d8b080c"
   },
   "source_availability": {
    "path": "bench/data/source-availability.json",
@@ -128,9 +128,9 @@
   },
   "end_to_end": {
    "domain": "huntington.com",
-   "hosts_enumerated": 848,
+   "hosts_enumerated": 648,
    "hosts_checked": 30,
-   "scan_seconds": 1.0,
+   "scan_seconds": 1.1,
    "requests": 0,
    "findings": 0
   },
@@ -10187,29 +10187,33 @@
    ]
   },
   "scan_run": {
-   "measured_at": "2026-12-27T21:52:59Z",
+   "measured_at": "2026-12-27T23:05:57Z",
    "command": "dangle scan huntington.com --limit 30",
    "domain": "huntington.com",
    "sources": [
     {
      "source": "certspotter",
      "ok": true,
-     "status": null,
-     "error": "http_429",
-     "count": 314
+     "status": 200,
+     "error": null,
+     "count": 648,
+     "unique": 648,
+     "shared": 0
     },
     {
      "source": "crt.sh",
-     "ok": true,
-     "status": 200,
-     "error": null,
-     "count": 731
+     "ok": false,
+     "status": null,
+     "error": "TimeoutError: The read operation timed out",
+     "count": 0,
+     "unique": 0,
+     "shared": 0
     }
    ],
-   "hosts_enumerated": 848,
+   "hosts_enumerated": 648,
    "hosts_checked": 30,
-   "enumerate_seconds": 50.2,
-   "scan_seconds": 1.0,
+   "enumerate_seconds": 52.1,
+   "scan_seconds": 1.1,
    "requests": 0,
    "requests_per_host": 0.0,
    "summary": {
@@ -10226,16 +10230,6 @@
    "findings": [],
    "results": [
     {
-     "host": "401k.huntington.com",
-     "verdict": "not_a_candidate",
-     "decided_by": "fingerprint"
-    },
-    {
-     "host": "401k.qa.huntington.com",
-     "verdict": "not_a_candidate",
-     "decided_by": "fingerprint"
-    },
-    {
      "host": "acct-agg.huntington.com",
      "verdict": "not_a_candidate",
      "decided_by": "fingerprint"
@@ -10246,32 +10240,27 @@
      "decided_by": "fingerprint"
     },
     {
+     "host": "adm-prod.huntington.com",
+     "verdict": "not_a_candidate",
+     "decided_by": "fingerprint"
+    },
+    {
+     "host": "adm-qa.huntington.com",
+     "verdict": "not_a_candidate",
+     "decided_by": "fingerprint"
+    },
+    {
+     "host": "admin-ngcircadia.dev.huntington.com",
+     "verdict": "not_a_candidate",
+     "decided_by": "fingerprint"
+    },
+    {
+     "host": "admin-ngcircadia.int.huntington.com",
+     "verdict": "not_a_candidate",
+     "decided_by": "fingerprint"
+    },
+    {
      "host": "admin-ngcircadia.qa.huntington.com",
-     "verdict": "not_a_candidate",
-     "decided_by": "fingerprint"
-    },
-    {
-     "host": "adobeio.huntington.com",
-     "verdict": "not_a_candidate",
-     "decided_by": "fingerprint"
-    },
-    {
-     "host": "adobeio1.huntington.com",
-     "verdict": "not_a_candidate",
-     "decided_by": "fingerprint"
-    },
-    {
-     "host": "adosas.huntington.com",
-     "verdict": "not_a_candidate",
-     "decided_by": "fingerprint"
-    },
-    {
-     "host": "agw-dv-ext.huntington.com",
-     "verdict": "not_a_candidate",
-     "decided_by": "fingerprint"
-    },
-    {
-     "host": "agw-dv.huntington.com",
      "verdict": "not_a_candidate",
      "decided_by": "fingerprint"
     },
@@ -10361,17 +10350,32 @@
      "decided_by": "fingerprint"
     },
     {
-     "host": "agw-sb-ext.huntington.com",
-     "verdict": "not_a_candidate",
-     "decided_by": "fingerprint"
-    },
-    {
      "host": "agw-st-ext-mtls.huntington.com",
      "verdict": "not_a_candidate",
      "decided_by": "fingerprint"
     },
     {
      "host": "agw-st-ext.huntington.com",
+     "verdict": "not_a_candidate",
+     "decided_by": "fingerprint"
+    },
+    {
+     "host": "agw-st.huntington.com",
+     "verdict": "not_a_candidate",
+     "decided_by": "fingerprint"
+    },
+    {
+     "host": "agw-tr-ext-mtls.huntington.com",
+     "verdict": "not_a_candidate",
+     "decided_by": "fingerprint"
+    },
+    {
+     "host": "agw-tr-ext.huntington.com",
+     "verdict": "not_a_candidate",
+     "decided_by": "fingerprint"
+    },
+    {
+     "host": "agw-tr.huntington.com",
      "verdict": "not_a_candidate",
      "decided_by": "fingerprint"
     }
