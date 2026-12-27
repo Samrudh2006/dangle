@@ -18,7 +18,9 @@ which drives the live page in a real browser. This guard fails when:
     a page that no longer exists;
   * a screenshot the record names is missing;
   * the page threw, or logged an error, while it was being driven - a verdict
-    rendered on top of an exception is working by accident.
+    rendered on top of an exception is working by accident;
+  * the engine the page served is not the engine in docs/engine/ - the page and the
+    code it runs have to be one deploy, not two.
 """
 from __future__ import annotations
 
@@ -60,6 +62,10 @@ def main() -> int:
     if record.get("console_sha256") != console_sha:
         problems.append("docs/console.html has changed since the record was taken; re-run "
                         "bench/console_inputs.py against the live page")
+    shipped = record.get("shipped_engine") or {}
+    if shipped.get("all_match") is not True:
+        problems.append("the page's engine was not proven identical to docs/engine/ "
+                        "(shipped_engine.all_match is %r)" % shipped.get("all_match"))
     for row in inputs:
         if row.get("page_errors"):
             problems.append("%s threw or logged %d error(s) while it was driven: %s"

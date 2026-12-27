@@ -114,6 +114,34 @@ class Browser:
                 self.proc.kill()
 
 
+def shipped_engine(page_url: str) -> dict:
+    """What the page actually serves as its engine, compared with the repository.
+
+    A page that loads its code from anywhere other than beside itself can serve one
+    version while the repository holds another. This asks the page's own origin for
+    every shipped module and compares the bytes with docs/engine/.
+    """
+    base = page_url.split("/console.html")[0]
+    shipped_dir = os.path.join(ROOT, "docs", "engine")
+    rows, all_match = [], True
+    for name in sorted(os.listdir(shipped_dir)):
+        if name == "__pycache__":
+            continue
+        try:
+            with urllib.request.urlopen("%s/engine/%s" % (base, name), timeout=20) as resp:
+                served = resp.read()
+        except Exception as exc:
+            rows.append({"file": name, "served": None, "error": "%s: %s" % (type(exc).__name__, exc)})
+            all_match = False
+            continue
+        with open(os.path.join(shipped_dir, name), "rb") as fh:
+            local = fh.read()
+        same = hashlib.sha256(served).hexdigest() == hashlib.sha256(local).hexdigest()
+        all_match = all_match and same
+        rows.append({"file": name, "served_bytes": len(served), "identical": same})
+    return {"base": base + "/engine/", "files": rows, "all_match": all_match}
+
+
 def wait_for(browser, expression, timeout, label):
     deadline = time.time() + timeout
     last = None
@@ -195,8 +223,10 @@ def main(argv=None):
         browser.close()
     verdicts = [r["verdict"] for r in rows]
     errors = sum(len(r.get("page_errors") or []) for r in rows)
+    engine_check = shipped_engine(args.url) if args.url.startswith("http") else {"all_match": None}
     doc = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "shipped_engine": engine_check,
         "page": args.url,
         "console_sha256": console_sha,
         "method": "headless Chrome over the DevTools protocol: open the page, type the hostname into "
@@ -213,7 +243,10 @@ def main(argv=None):
         json.dump(doc, fh, indent=1)
         fh.write("\n")
     print(json.dumps({k: v for k, v in doc.items() if k != "inputs"}, indent=1))
-    return 0 if doc["distinct_verdicts"] >= 2 and doc["page_errors"] == 0 else 1
+    if engine_check.get("all_match") is False:
+        print("the page does not serve the engine in docs/engine/", file=sys.stderr)
+    return 0 if doc["distinct_verdicts"] >= 2 and doc["page_errors"] == 0 \
+        and engine_check.get("all_match") is not False else 1
 
 
 if __name__ == "__main__":
