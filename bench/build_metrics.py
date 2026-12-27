@@ -36,6 +36,8 @@ SOURCES = [
     ("scan_run", "bench/data/scan-run.json"),
     ("source_availability", "bench/data/source-availability.json"),
     ("fingerprint_drift", "bench/data/fingerprint-drift.json"),
+    ("refusal_census", "bench/data/refusal-census.json"),
+    ("name_level_signal", "bench/data/name-level-signal.json"),
 ]
 
 
@@ -103,6 +105,12 @@ def figures(data: dict) -> dict:
             "no_alias": data["fingerprint_drift"].get("no_alias"),
             "unmatched": len([r for r in data["fingerprint_drift"].get("rows", [])
                               if r.get("status") == "drifted" and not r.get("matched")]),
+        },
+        "refusal_class": {
+            "providers": len([r for r in data["refusal_census"].get("rows", [])
+                              if r.get("kind") == "no_answer"]),
+            "silent_at_dns": (data["name_level_signal"].get("counts") or {}).get("silent_zone"),
+            "answers_any_name_at_dns": (data["name_level_signal"].get("counts") or {}).get("answers_any_name"),
         },
         "control_experiment": {
             "wrong_refusals": len(data["control_experiment"].get("refused_wrongly") or []),

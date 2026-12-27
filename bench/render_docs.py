@@ -41,6 +41,32 @@ def measured_rows(results):
     return rows
 
 
+def _refusal_providers():
+    """The providers the measured channel cannot decide, with the reason each resists.
+
+    Read from the two runs rather than typed, so the list cannot drift from the
+    measurement that produced it.
+    """
+    out = []
+    try:
+        with open(os.path.join(HERE, "data", "refusal-census.json"), encoding="utf-8") as fh:
+            census = json.load(fh)
+        with open(os.path.join(HERE, "data", "name-level-signal.json"), encoding="utf-8") as fh:
+            signal = {row["zone"]: row for row in json.load(fh).get("rows", [])}
+    except (OSError, ValueError):
+        return out
+    for row in census.get("rows", []):
+        if row.get("kind") != "no_answer":
+            continue
+        zone = row.get("zone")
+        verdict = (signal.get(zone) or {}).get("verdict")
+        reason = ("the zone answers a name nobody registered with nothing at all, at DNS as well"
+                  if verdict == "silent_zone" else
+                  "the zone answers any name at DNS, so a name that resolves says nothing")
+        out.append((zone, reason))
+    return sorted(out)
+
+
 def _drift():
     """The drift figures, read from the built metrics so check_page can guard them."""
     path = os.path.join(HERE, "metrics.json")
@@ -275,6 +301,14 @@ def readme(results):
                  "DNS lists) - nine requests at most, none of them a write; in the measured run the worst host cost nine, two cost five, and every host whose chain ends in its own zone cost none. No brute force, no claim attempts, no exploitation. `--no-http` keeps it to DNS only, "
                  "`--no-discover` keeps it to the single GET.")
     lines.append("")
+    providers = _refusal_providers()
+    if providers:
+        lines.append("**Where it cannot decide, it says so and names them.** %d of the 66 providers answer a "
+                     "name nobody registered with nothing at all, so the measured channel gets no page to "
+                     "compare and no verdict is given. They are listed here rather than left to be discovered "
+                     "one unverifiable host at a time: %s. For these, check by hand - the tool will not guess."
+                     % (len(providers), ", ".join("`%s` (%s)" % (zone, reason) for zone, reason in providers)))
+        lines.append("")
     lines.append("**A redirect cannot point it somewhere else.** The host under test supplies the URL, so a "
                  "302 from it is followed only when it stays on the same host and every address that host "
                  "resolves to is public unicast - not loopback, link-local, private, carrier-grade NAT or a "
@@ -329,6 +363,11 @@ def readme(results):
 
 def facts_html(results):
     s, q = results["sensitivity"], results["quietness"]
+    _providers = _refusal_providers()
+    refusal_li = (("<li>For %d of the 66 providers it cannot decide at all, because the zone answers a name "
+                   "nobody registered with nothing: %s. Check those by hand; the tool will not guess.</li>")
+                  % (len(_providers), ", ".join("<code>%s</code> (%s)" % (zone, reason)
+                                                for zone, reason in _providers))) if _providers else ""
     fp = results.get("fingerprint_liveness") or {}
     drift = _drift()
     recheck = results.get("nuclei_full_tag_recheck") or {}
@@ -407,6 +446,7 @@ one the table names, and """ + str(drift.get("unmatched", 0)) + """ match nothin
 <h2>What it does not do</h2>
 <ul>
 <li>It does not brute force subdomain labels; only names that appeared in a certificate are checked.</li>
+""" + refusal_li + """
 <li>It cannot be redirected into the machine it runs on: a 302 is followed only within the same host and only to a public unicast address, so a scanned host cannot point it at 127.0.0.1, a private range or a cloud metadata endpoint. Each hop is recorded and counted. The asymmetry is deliberate: redirects are constrained, the original input is the operator's to choose - pointing dangle at a host you own is the tool doing its job, and the risk this closes is an untrusted host redirecting you somewhere, not an operator choosing an internal target.</li>
 <li>It does not claim anything. It sends one GET to a candidate host, and with the measured channel on - the default - up to eight more in the provider's own zone: two names nobody registered and up to six controls, its apex, www, and up to four names passive DNS lists. Nine requests at most per host, never a write, never a claim attempt; in the measured run the worst host cost nine, two cost five, and a host whose chain ends in its own zone cost none.</li>
 <li>It cannot confirm a takeover when the provider answers with a bot challenge; those hosts are reported as

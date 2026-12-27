@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-27T20:43:51Z",
+ "built_at": "2026-12-27T20:44:08Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -46,6 +46,14 @@
   "fingerprint_drift": {
    "path": "bench/data/fingerprint-drift.json",
    "sha256": "8b18b60adb495dcd628d0dffb358cafbc7b057a0f586947ba3633b0f9d5cd814"
+  },
+  "refusal_census": {
+   "path": "bench/data/refusal-census.json",
+   "sha256": "707955b50adbf8cb9c590f11a6f6cc09fd84f1ad502da1e2bd30dc85e9fd43e3"
+  },
+  "name_level_signal": {
+   "path": "bench/data/name-level-signal.json",
+   "sha256": "6ca1a199f2ab11b2a4c0b9539993f294871d477066b0ebbe6e305a07ca9c03d1"
   }
  },
  "figures": {
@@ -89,6 +97,11 @@
    "drifted": 5,
    "no_alias": 48,
    "unmatched": 0
+  },
+  "refusal_class": {
+   "providers": 21,
+   "silent_at_dns": 16,
+   "answers_any_name_at_dns": 5
   },
   "control_experiment": {
    "wrong_refusals": 3,
@@ -11127,6 +11140,2092 @@
    "seconds": 1.1,
    "taken_at": "2026-12-27T20:42:41Z",
    "timeout_seconds": 6.0
+  },
+  "refusal_census": {
+   "counts": {
+    "answers_per_name": 15,
+    "fixed_404": 24,
+    "fixed_other": 6,
+    "no_answer": 21,
+    "one_page_for_any_name": 51
+   },
+   "entries": 66,
+   "requests": 132,
+   "rows": [
+    {
+     "answers": [
+      {
+       "bytes": 9115,
+       "error": null,
+       "hash": "70d613e3acfba24f",
+       "host": "dangle-census-aefcf8d840d.github.io",
+       "status": 404
+      },
+      {
+       "bytes": 9115,
+       "error": null,
+       "hash": "70d613e3acfba24f",
+       "host": "dangle-census-ba0aaafb0ce.github.io",
+       "status": 404
+      }
+     ],
+     "id": "github-pages",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "github.io"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 548,
+       "error": null,
+       "hash": "4636bad12ce8e4f1",
+       "host": "dangle-census-abae67e09f8.herokuapp.com",
+       "status": 404
+      },
+      {
+       "bytes": 548,
+       "error": null,
+       "hash": "4636bad12ce8e4f1",
+       "host": "dangle-census-ba0cfab6c9c.herokuapp.com",
+       "status": 404
+      }
+     ],
+     "id": "heroku",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "herokuapp.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 335,
+       "error": null,
+       "hash": "454a6805c1fa6bf3",
+       "host": "dangle-census-a5346659b10.s3.amazonaws.com",
+       "status": 404
+      },
+      {
+       "bytes": 335,
+       "error": null,
+       "hash": "36fe2dcff7562e73",
+       "host": "dangle-census-b70f4df4a26.s3.amazonaws.com",
+       "status": 404
+      }
+     ],
+     "id": "aws-s3",
+     "status": "answers_per_name",
+     "zone": "s3.amazonaws.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 392,
+       "error": null,
+       "hash": "2ac2c3b73bcca88b",
+       "host": "dangle-census-a2c1a2c592b.s3-website-us-east-1.amazonaws.com",
+       "status": 404
+      },
+      {
+       "bytes": 392,
+       "error": null,
+       "hash": "42cdf317faf05938",
+       "host": "dangle-census-b910760edd1.s3-website-us-east-1.amazonaws.com",
+       "status": 404
+      }
+     ],
+     "id": "aws-s3-website",
+     "status": "answers_per_name",
+     "zone": "s3-website-us-east-1.amazonaws.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 206,
+       "error": null,
+       "hash": "3a3ccf35d499fe78",
+       "host": "dangle-census-a96b3cb8a31.netlify.app",
+       "status": 404
+      },
+      {
+       "bytes": 206,
+       "error": null,
+       "hash": "5a7e3bf865e707ab",
+       "host": "dangle-census-bead6d760d3.netlify.app",
+       "status": 404
+      }
+     ],
+     "id": "netlify",
+     "status": "answers_per_name",
+     "zone": "netlify.app"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 14,
+       "error": null,
+       "hash": "cd23991b4e02a17e",
+       "host": "dangle-census-a9d052a1d56.vercel.app",
+       "status": 308
+      },
+      {
+       "bytes": 14,
+       "error": null,
+       "hash": "cd23991b4e02a17e",
+       "host": "dangle-census-b205ba22d34.vercel.app",
+       "status": 308
+      }
+     ],
+     "id": "vercel",
+     "kind": "fixed_other",
+     "status": "one_page_for_any_name",
+     "zone": "vercel.app"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 21265,
+       "error": null,
+       "hash": "dd7c22b3f25d3c33",
+       "host": "dangle-census-abb9666496c.web.app",
+       "status": 404
+      },
+      {
+       "bytes": 21265,
+       "error": null,
+       "hash": "dd7c22b3f25d3c33",
+       "host": "dangle-census-b7418c83363.web.app",
+       "status": 404
+      }
+     ],
+     "id": "firebase",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "web.app"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 8253,
+       "error": null,
+       "hash": "671fa55907060482",
+       "host": "dangle-census-a72add90cff.surge.sh",
+       "status": 404
+      },
+      {
+       "bytes": 8253,
+       "error": null,
+       "hash": "671fa55907060482",
+       "host": "dangle-census-b94798eff75.surge.sh",
+       "status": 404
+      }
+     ],
+     "id": "surge",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "surge.sh"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 20,
+       "error": null,
+       "hash": "ac7fa455a233c063",
+       "host": "dangle-census-aacaf2540e3.bitbucket.io",
+       "status": 404
+      },
+      {
+       "bytes": 20,
+       "error": null,
+       "hash": "ac7fa455a233c063",
+       "host": "dangle-census-b053a3a2e1c.bitbucket.io",
+       "status": 404
+      }
+     ],
+     "id": "bitbucket",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "bitbucket.io"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 9688,
+       "error": null,
+       "hash": "b4b2e8db322e6f0f",
+       "host": "dangle-census-ad8e69742dc.myshopify.com",
+       "status": 404
+      },
+      {
+       "bytes": 9688,
+       "error": null,
+       "hash": "cfd765c5f2dcf9cb",
+       "host": "dangle-census-b3ad7064277.myshopify.com",
+       "status": 404
+      }
+     ],
+     "id": "shopify",
+     "status": "answers_per_name",
+     "zone": "myshopify.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 1733,
+       "error": null,
+       "hash": "9d3bac9c0c7b449d",
+       "host": "dangle-census-aac39c7f488.ghost.io",
+       "status": 404
+      },
+      {
+       "bytes": 1733,
+       "error": null,
+       "hash": "9d3bac9c0c7b449d",
+       "host": "dangle-census-b1452edb106.ghost.io",
+       "status": 404
+      }
+     ],
+     "id": "ghost",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "ghost.io"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 566,
+       "error": null,
+       "hash": "a668b716b2edbe76",
+       "host": "dangle-census-ab2e0d7a72e.pantheonsite.io",
+       "status": 404
+      },
+      {
+       "bytes": 566,
+       "error": null,
+       "hash": "a668b716b2edbe76",
+       "host": "dangle-census-b4b662526d2.pantheonsite.io",
+       "status": 404
+      }
+     ],
+     "id": "pantheon",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "pantheonsite.io"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 1957,
+       "error": null,
+       "hash": "9fc29093f41aead0",
+       "host": "dangle-census-a571013ed8e.wpengine.com",
+       "status": 404
+      },
+      {
+       "bytes": 1957,
+       "error": null,
+       "hash": "9fc29093f41aead0",
+       "host": "dangle-census-b9a132844de.wpengine.com",
+       "status": 404
+      }
+     ],
+     "id": "wpengine",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "wpengine.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 101,
+       "error": null,
+       "hash": "c6486e8039913088",
+       "host": "dangle-census-a99e18e9b85.up.railway.app",
+       "status": 404
+      },
+      {
+       "bytes": 101,
+       "error": null,
+       "hash": "90b17a90e1f634da",
+       "host": "dangle-census-b81424d2726.up.railway.app",
+       "status": 404
+      }
+     ],
+     "id": "railway",
+     "status": "answers_per_name",
+     "zone": "up.railway.app"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 3198,
+       "error": null,
+       "hash": "3804b8e8a0dd7039",
+       "host": "dangle-census-ae431e620be.canny.io",
+       "status": 404
+      },
+      {
+       "bytes": 3198,
+       "error": null,
+       "hash": "3804b8e8a0dd7039",
+       "host": "dangle-census-bfad9ca30df.canny.io",
+       "status": 404
+      }
+     ],
+     "id": "canny",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "canny.io"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": null,
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a5d681b8aa4.helpscoutdocs.com",
+       "status": 308
+      },
+      {
+       "bytes": 0,
+       "error": null,
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-bba04b98800.helpscoutdocs.com",
+       "status": 308
+      }
+     ],
+     "id": "helpscout",
+     "kind": "fixed_other",
+     "status": "one_page_for_any_name",
+     "zone": "helpscoutdocs.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 11583,
+       "error": null,
+       "hash": "92dd095cacea9db4",
+       "host": "dangle-census-a871db421db.uservoice.com",
+       "status": 200
+      },
+      {
+       "bytes": 11583,
+       "error": null,
+       "hash": "92dd095cacea9db4",
+       "host": "dangle-census-be6b54dc6f1.uservoice.com",
+       "status": 200
+      }
+     ],
+     "id": "uservoice",
+     "kind": "fixed_other",
+     "status": "one_page_for_any_name",
+     "zone": "uservoice.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 8440,
+       "error": null,
+       "hash": "cf61562b045287e6",
+       "host": "dangle-census-a8643e5be2c.uberflip.com",
+       "status": 404
+      },
+      {
+       "bytes": 8440,
+       "error": null,
+       "hash": "cf61562b045287e6",
+       "host": "dangle-census-b4b4dfc103b.uberflip.com",
+       "status": 404
+      }
+     ],
+     "id": "uberflip",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "uberflip.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 74,
+       "error": null,
+       "hash": "3d1526de6265e094",
+       "host": "dangle-census-abcd03ff392.mashery.com",
+       "status": 404
+      },
+      {
+       "bytes": 74,
+       "error": null,
+       "hash": "5266e8976e42c468",
+       "host": "dangle-census-bb9ee7ad81b.mashery.com",
+       "status": 404
+      }
+     ],
+     "id": "mashery",
+     "status": "answers_per_name",
+     "zone": "mashery.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 3282,
+       "error": null,
+       "hash": "0cb505c32f5f51ad",
+       "host": "dangle-census-ae221c5a50f.squarespace.com",
+       "status": 404
+      },
+      {
+       "bytes": 3282,
+       "error": null,
+       "hash": "0cb505c32f5f51ad",
+       "host": "dangle-census-b5329056169.squarespace.com",
+       "status": 404
+      }
+     ],
+     "id": "squarespace",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "squarespace.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 2353,
+       "error": null,
+       "hash": "d1bedeacfd73f68e",
+       "host": "dangle-census-a47008f437c.ngrok.io",
+       "status": 404
+      },
+      {
+       "bytes": 2353,
+       "error": null,
+       "hash": "2c674f19124da578",
+       "host": "dangle-census-b0da594b698.ngrok.io",
+       "status": 404
+      }
+     ],
+     "id": "ngrok",
+     "status": "answers_per_name",
+     "zone": "ngrok.io"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 113,
+       "error": null,
+       "hash": "f71c6f0a6a7acf8c",
+       "host": "dangle-census-adeb6051412.kayako.com",
+       "status": 490
+      },
+      {
+       "bytes": 113,
+       "error": null,
+       "hash": "f71c6f0a6a7acf8c",
+       "host": "dangle-census-b80f0c09662.kayako.com",
+       "status": 490
+      }
+     ],
+     "id": "kayako",
+     "kind": "fixed_other",
+     "status": "one_page_for_any_name",
+     "zone": "kayako.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 11495,
+       "error": null,
+       "hash": "fefba2e5ce7e5043",
+       "host": "dangle-census-ae5ac4a6054.hatenablog.com",
+       "status": 404
+      },
+      {
+       "bytes": 11495,
+       "error": null,
+       "hash": "2a8f8f498ed7f3f0",
+       "host": "dangle-census-b583f587303.hatenablog.com",
+       "status": 404
+      }
+     ],
+     "id": "hatenablog",
+     "status": "answers_per_name",
+     "zone": "hatenablog.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 2420,
+       "error": null,
+       "hash": "bf06d07a74fd62e0",
+       "host": "dangle-census-a0e506d0dc0.helpjuice.com",
+       "status": 404
+      },
+      {
+       "bytes": 2420,
+       "error": null,
+       "hash": "bf06d07a74fd62e0",
+       "host": "dangle-census-b41192a1a7c.helpjuice.com",
+       "status": 404
+      }
+     ],
+     "id": "helpjuice",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "helpjuice.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 1127,
+       "error": null,
+       "hash": "ca90b49edd79fc1b",
+       "host": "dangle-census-ab6f5561fd1.freshdesk.com",
+       "status": 404
+      },
+      {
+       "bytes": 1127,
+       "error": null,
+       "hash": "ca90b49edd79fc1b",
+       "host": "dangle-census-baa5e12609c.freshdesk.com",
+       "status": 404
+      }
+     ],
+     "id": "freshdesk",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "freshdesk.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 9,
+       "error": null,
+       "hash": "0019dfc4b32d63c1",
+       "host": "dangle-census-a57506862be.readme.io",
+       "status": 404
+      },
+      {
+       "bytes": 9,
+       "error": null,
+       "hash": "0019dfc4b32d63c1",
+       "host": "dangle-census-b0c9ff25abe.readme.io",
+       "status": 404
+      }
+     ],
+     "id": "readme",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "readme.io"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 10,
+       "error": null,
+       "hash": "7515bf959b73b956",
+       "host": "dangle-census-a9987ef31c9.onrender.com",
+       "status": 404
+      },
+      {
+       "bytes": 10,
+       "error": null,
+       "hash": "7515bf959b73b956",
+       "host": "dangle-census-bf77df4e44c.onrender.com",
+       "status": 404
+      }
+     ],
+     "id": "render",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "onrender.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 9,
+       "error": null,
+       "hash": "e3ebaa16dd9d9b9f",
+       "host": "dangle-census-a451eef4fd0.intercom.help",
+       "status": 404
+      },
+      {
+       "bytes": 9,
+       "error": null,
+       "hash": "e3ebaa16dd9d9b9f",
+       "host": "dangle-census-ba5beeadb6d.intercom.help",
+       "status": 404
+      }
+     ],
+     "id": "intercom",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "intercom.help"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 574,
+       "error": null,
+       "hash": "afa4c5fb407a3253",
+       "host": "dangle-census-a2d2a925d0d.tilda.ws",
+       "status": 404
+      },
+      {
+       "bytes": 574,
+       "error": null,
+       "hash": "afa4c5fb407a3253",
+       "host": "dangle-census-bd4bd9540e9.tilda.ws",
+       "status": 404
+      }
+     ],
+     "id": "tilda",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "tilda.ws"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 906,
+       "error": null,
+       "hash": "90c032f35272ba1a",
+       "host": "dangle-census-af9b05b0bb3.webflow.io",
+       "status": 404
+      },
+      {
+       "bytes": 906,
+       "error": null,
+       "hash": "90c032f35272ba1a",
+       "host": "dangle-census-b3418d824c6.webflow.io",
+       "status": 404
+      }
+     ],
+     "id": "webflow",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "webflow.io"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 2344,
+       "error": null,
+       "hash": "0cb20a2ac6117fa4",
+       "host": "dangle-census-aae2da8f868.wixsite.com",
+       "status": 404
+      },
+      {
+       "bytes": 2345,
+       "error": null,
+       "hash": "4ba95c95412be4f1",
+       "host": "dangle-census-b001369d467.wixsite.com",
+       "status": 404
+      }
+     ],
+     "id": "wix",
+     "status": "answers_per_name",
+     "zone": "wixsite.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 38652,
+       "error": null,
+       "hash": "6a92f3ea0462b209",
+       "host": "dangle-census-a1b12f7dbd9.bigcartel.com",
+       "status": 404
+      },
+      {
+       "bytes": 38652,
+       "error": null,
+       "hash": "0804137c7c6d73fd",
+       "host": "dangle-census-ba931544b74.bigcartel.com",
+       "status": 404
+      }
+     ],
+     "id": "bigcartel",
+     "status": "answers_per_name",
+     "zone": "bigcartel.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 100135,
+       "error": null,
+       "hash": "5494ffe6a4e46834",
+       "host": "dangle-census-a46902fe160.leadpages.co",
+       "status": 404
+      },
+      {
+       "bytes": 100135,
+       "error": null,
+       "hash": "5494ffe6a4e46834",
+       "host": "dangle-census-b628bfa302a.leadpages.co",
+       "status": 404
+      }
+     ],
+     "id": "leadpages",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "leadpages.co"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 3761,
+       "error": null,
+       "hash": "570764a7fa131009",
+       "host": "dangle-census-acd45d11271.launchrock.com",
+       "status": 404
+      },
+      {
+       "bytes": 3761,
+       "error": null,
+       "hash": "570764a7fa131009",
+       "host": "dangle-census-b8fa5d32547.launchrock.com",
+       "status": 404
+      }
+     ],
+     "id": "launchrock",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "launchrock.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 47,
+       "error": null,
+       "hash": "cd8b79123a843eee",
+       "host": "dangle-census-ae813559aed.unbouncepages.com",
+       "status": 404
+      },
+      {
+       "bytes": 47,
+       "error": null,
+       "hash": "cd8b79123a843eee",
+       "host": "dangle-census-bb9c9abc7db.unbouncepages.com",
+       "status": 404
+      }
+     ],
+     "id": "unbounce",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "unbouncepages.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 38877,
+       "error": null,
+       "hash": "29611a27646e82de",
+       "host": "dangle-census-a7f11698262.smugmug.com",
+       "status": 404
+      },
+      {
+       "bytes": 38875,
+       "error": null,
+       "hash": "5516cc2f15d27bbe",
+       "host": "dangle-census-b576767c0b6.smugmug.com",
+       "status": 404
+      }
+     ],
+     "id": "smugmug",
+     "status": "answers_per_name",
+     "zone": "smugmug.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 10786,
+       "error": null,
+       "hash": "7fc7b271687ef967",
+       "host": "dangle-census-a1a1c55da6e.animaapp.io",
+       "status": 200
+      },
+      {
+       "bytes": 10786,
+       "error": null,
+       "hash": "7fc7b271687ef967",
+       "host": "dangle-census-bd05736b2e2.animaapp.io",
+       "status": 200
+      }
+     ],
+     "id": "anima",
+     "kind": "fixed_other",
+     "status": "one_page_for_any_name",
+     "zone": "animaapp.io"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 6229,
+       "error": null,
+       "hash": "d075df6f132ba926",
+       "host": "dangle-census-af0cd2a922b.bettermode.io",
+       "status": 404
+      },
+      {
+       "bytes": 6229,
+       "error": null,
+       "hash": "d075df6f132ba926",
+       "host": "dangle-census-b97ab9b2811.bettermode.io",
+       "status": 404
+      }
+     ],
+     "id": "bettermode",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "bettermode.io"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": null,
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a8f14c8c650.frontify.com",
+       "status": 404
+      },
+      {
+       "bytes": 0,
+       "error": null,
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b6675794b85.frontify.com",
+       "status": 404
+      }
+     ],
+     "id": "frontify",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "frontify.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 4306,
+       "error": null,
+       "hash": "19803356b525450b",
+       "host": "dangle-census-ad547a63b0a.tumblr.com",
+       "status": 404
+      },
+      {
+       "bytes": 4306,
+       "error": null,
+       "hash": "19803356b525450b",
+       "host": "dangle-census-bed8402cde9.tumblr.com",
+       "status": 404
+      }
+     ],
+     "id": "tumblr",
+     "kind": "fixed_404",
+     "status": "one_page_for_any_name",
+     "zone": "tumblr.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 5890,
+       "error": null,
+       "hash": "e509316d1441dbc8",
+       "host": "dangle-census-a0103381d3d.zendesk.com",
+       "status": 403
+      },
+      {
+       "bytes": 5889,
+       "error": null,
+       "hash": "22190701d7dd40de",
+       "host": "dangle-census-b611d8dca97.zendesk.com",
+       "status": 403
+      }
+     ],
+     "id": "zendesk",
+     "status": "answers_per_name",
+     "zone": "zendesk.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 5278,
+       "error": null,
+       "hash": "73caccb579c751bb",
+       "host": "dangle-census-acdc4260801.agilecrm.com",
+       "status": 403
+      },
+      {
+       "bytes": 5278,
+       "error": null,
+       "hash": "1d5eb31afa993e22",
+       "host": "dangle-census-bc74e748718.agilecrm.com",
+       "status": 403
+      }
+     ],
+     "id": "agilecrm",
+     "status": "answers_per_name",
+     "zone": "agilecrm.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 1863,
+       "error": null,
+       "hash": "8d346c58691d91fc",
+       "host": "dangle-census-ae0c320214a.wordpress.com",
+       "status": 403
+      },
+      {
+       "bytes": 1863,
+       "error": null,
+       "hash": "8d346c58691d91fc",
+       "host": "dangle-census-be8fef43463.wordpress.com",
+       "status": 403
+      }
+     ],
+     "id": "wordpress",
+     "kind": "fixed_other",
+     "status": "one_page_for_any_name",
+     "zone": "wordpress.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 919,
+       "error": null,
+       "hash": "9271f6d6352df7ec",
+       "host": "dangle-census-a3329ff8727.strikingly.com",
+       "status": 403
+      },
+      {
+       "bytes": 919,
+       "error": null,
+       "hash": "1ab14feb5c719ac8",
+       "host": "dangle-census-bc6ec9f4665.strikingly.com",
+       "status": 403
+      }
+     ],
+     "id": "strikingly",
+     "status": "answers_per_name",
+     "zone": "strikingly.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 21002,
+       "error": null,
+       "hash": "04e83ddb00ea3303",
+       "host": "dangle-census-aa802fc3188.thinkific.com",
+       "status": 404
+      },
+      {
+       "bytes": 21002,
+       "error": null,
+       "hash": "bcb96bd985dbeda9",
+       "host": "dangle-census-b182d3dbc86.thinkific.com",
+       "status": 404
+      }
+     ],
+     "id": "thinkific",
+     "status": "answers_per_name",
+     "zone": "thinkific.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a4ca59fe481.azurewebsites.net",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b7629302fcf.azurewebsites.net",
+       "status": null
+      }
+     ],
+     "id": "azure-app-service",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "azurewebsites.net"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-adb5f1466a6.cloudapp.azure.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b45395ee29c.cloudapp.azure.com",
+       "status": null
+      }
+     ],
+     "id": "azure-cloudapp",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "cloudapp.azure.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-aa220924d66.trafficmanager.net",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b3cd167809a.trafficmanager.net",
+       "status": null
+      }
+     ],
+     "id": "azure-traffic-manager",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "trafficmanager.net"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-aba0c7efab0.cloudfront.net",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b52a639806a.cloudfront.net",
+       "status": null
+      }
+     ],
+     "id": "cloudfront",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "cloudfront.net"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-aa32035ff7d.elb.amazonaws.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b080a2291dd.elb.amazonaws.com",
+       "status": null
+      }
+     ],
+     "id": "elb",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "elb.amazonaws.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-ac5ecc7cc50.fastly.net",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-bfd114ec987.fastly.net",
+       "status": null
+      }
+     ],
+     "id": "fastly",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "fastly.net"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a26540dec30.digitaloceanspaces.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b94e0a6ca41.digitaloceanspaces.com",
+       "status": null
+      }
+     ],
+     "id": "digitalocean-spaces",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "digitaloceanspaces.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a003a3da23a.ondigitalocean.app",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-bd8f5e4bdf4.ondigitalocean.app",
+       "status": null
+      }
+     ],
+     "id": "digitalocean-app",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "ondigitalocean.app"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-acbd51973b6.fly.dev",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b6e722c0a79.fly.dev",
+       "status": null
+      }
+     ],
+     "id": "fly",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "fly.dev"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-adc14bf4e01.trydiscourse.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-bf907b0d60e.trydiscourse.com",
+       "status": null
+      }
+     ],
+     "id": "discourse",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "trydiscourse.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a4fb47a3963.cargocollective.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b8cf93408fe.cargocollective.com",
+       "status": null
+      }
+     ],
+     "id": "cargocollective",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "cargocollective.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-abbddaedf14.jetbrains.space",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b010bd2f745.jetbrains.space",
+       "status": null
+      }
+     ],
+     "id": "jetbrains-space",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "jetbrains.space"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a2094c28001.elasticbeanstalk.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b7f18e3905b.elasticbeanstalk.com",
+       "status": null
+      }
+     ],
+     "id": "elasticbeanstalk",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "elasticbeanstalk.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-abb57c1c917.short.io",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b939e2b706a.short.io",
+       "status": null
+      }
+     ],
+     "id": "short-io",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "short.io"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-af062f48cd8.tierranet.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b1924496b8b.tierranet.com",
+       "status": null
+      }
+     ],
+     "id": "tierranet",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "tierranet.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a54aef0047e.brightcove.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b1058093579.brightcove.com",
+       "status": null
+      }
+     ],
+     "id": "brightcove",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "brightcove.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-abb3d358602.pingdom.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b732c6950cf.pingdom.com",
+       "status": null
+      }
+     ],
+     "id": "pingdom",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "pingdom.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'dangle-census-a5cc4ab6a93.simplebooklet.com'. (_ssl.c:1009)>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a5cc4ab6a93.simplebooklet.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'dangle-census-b55675da1a3.simplebooklet.com'. (_ssl.c:1009)>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b55675da1a3.simplebooklet.com",
+       "status": null
+      }
+     ],
+     "id": "simplebooklet",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "simplebooklet.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-ad42a30ad8e.instapage.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b52702b999f.instapage.com",
+       "status": null
+      }
+     ],
+     "id": "instapage",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "instapage.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "TimeoutError: timed out",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a299e75eaf2.worksites.net",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "TimeoutError: timed out",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-bfb5b4aa168.worksites.net",
+       "status": null
+      }
+     ],
+     "id": "worksites",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "worksites.net"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error timed out>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a8ae9e009eb.zohopublic.in",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error timed out>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b93b4faaaa3.zohopublic.in",
+       "status": null
+      }
+     ],
+     "id": "zoho-forms",
+     "kind": "no_answer",
+     "status": "one_page_for_any_name",
+     "zone": "zohopublic.in"
+    }
+   ],
+   "seconds": 18.6,
+   "taken_at": "2026-12-27T18:48:16Z"
+  },
+  "name_level_signal": {
+   "counts": {
+    "answers_any_name": 5,
+    "silent_zone": 16
+   },
+   "rows": [
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-a31d439ba7.azurewebsites.net",
+      "dangle-nl-2abcdbf90f.azurewebsites.net"
+     ],
+     "verdict": "silent_zone",
+     "zone": "azurewebsites.net"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-95b612bd35.brightcove.com",
+      "dangle-nl-c2e786a506.brightcove.com"
+     ],
+     "verdict": "silent_zone",
+     "zone": "brightcove.com"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-0d77e27877.cargocollective.com",
+      "dangle-nl-e7f7ac98dc.cargocollective.com"
+     ],
+     "verdict": "silent_zone",
+     "zone": "cargocollective.com"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-7e3b5f2c67.cloudapp.azure.com",
+      "dangle-nl-413feaaf59.cloudapp.azure.com"
+     ],
+     "verdict": "silent_zone",
+     "zone": "cloudapp.azure.com"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NOERROR"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NOERROR"
+      }
+     ],
+     "own_status": [
+      "NOERROR",
+      "NOERROR"
+     ],
+     "random_status": [
+      "NOERROR",
+      "NOERROR"
+     ],
+     "random_targets": [
+      "dangle-nl-93d7bd29fe.cloudfront.net",
+      "dangle-nl-b3ee9430e7.cloudfront.net"
+     ],
+     "verdict": "answers_any_name",
+     "zone": "cloudfront.net"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-2b972b19f0.digitaloceanspaces.com",
+      "dangle-nl-31005069fb.digitaloceanspaces.com"
+     ],
+     "verdict": "silent_zone",
+     "zone": "digitaloceanspaces.com"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-3caa83b7f9.elasticbeanstalk.com",
+      "dangle-nl-27db1d240f.elasticbeanstalk.com"
+     ],
+     "verdict": "silent_zone",
+     "zone": "elasticbeanstalk.com"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-14ed7a6917.elb.amazonaws.com",
+      "dangle-nl-0dd236a96c.elb.amazonaws.com"
+     ],
+     "verdict": "silent_zone",
+     "zone": "elb.amazonaws.com"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-b6e7c2ea71.fastly.net",
+      "dangle-nl-72151e06c9.fastly.net"
+     ],
+     "verdict": "silent_zone",
+     "zone": "fastly.net"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-3970f92a0c.fly.dev",
+      "dangle-nl-86ab234314.fly.dev"
+     ],
+     "verdict": "silent_zone",
+     "zone": "fly.dev"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-56053ae3c1.instapage.com",
+      "dangle-nl-2c5838f4ef.instapage.com"
+     ],
+     "verdict": "silent_zone",
+     "zone": "instapage.com"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-1e1206b0e7.jetbrains.space",
+      "dangle-nl-269ccbee4c.jetbrains.space"
+     ],
+     "verdict": "silent_zone",
+     "zone": "jetbrains.space"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-869a1d1771.ondigitalocean.app",
+      "dangle-nl-894ceb0546.ondigitalocean.app"
+     ],
+     "verdict": "silent_zone",
+     "zone": "ondigitalocean.app"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-db6654084c.pingdom.com",
+      "dangle-nl-299a766fcf.pingdom.com"
+     ],
+     "verdict": "silent_zone",
+     "zone": "pingdom.com"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NOERROR"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NOERROR"
+      }
+     ],
+     "own_status": [
+      "NOERROR",
+      "NOERROR"
+     ],
+     "random_status": [
+      "NOERROR",
+      "NOERROR"
+     ],
+     "random_targets": [
+      "dangle-nl-4a5b7513e0.short.io",
+      "dangle-nl-bb167c9a59.short.io"
+     ],
+     "verdict": "answers_any_name",
+     "zone": "short.io"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [
+        "72.52.250.19"
+       ],
+       "status": "NOERROR"
+      },
+      {
+       "answered": true,
+       "records": [
+        "72.52.250.19"
+       ],
+       "status": "NOERROR"
+      }
+     ],
+     "own_status": [
+      "NOERROR",
+      "NOERROR"
+     ],
+     "random_status": [
+      "NOERROR",
+      "NOERROR"
+     ],
+     "random_targets": [
+      "simplebooklet.com",
+      "simplebooklet.com"
+     ],
+     "verdict": "answers_any_name",
+     "zone": "simplebooklet.com"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-a321c2568a.tierranet.com",
+      "dangle-nl-f532517cd4.tierranet.com"
+     ],
+     "verdict": "silent_zone",
+     "zone": "tierranet.com"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-5dc16c34bc.trafficmanager.net",
+      "dangle-nl-11b3d1ff0a.trafficmanager.net"
+     ],
+     "verdict": "silent_zone",
+     "zone": "trafficmanager.net"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      },
+      {
+       "answered": true,
+       "records": [],
+       "status": "NXDOMAIN"
+      }
+     ],
+     "own_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_status": [
+      "NXDOMAIN",
+      "NXDOMAIN"
+     ],
+     "random_targets": [
+      "dangle-nl-6fca7b8b40.trydiscourse.com",
+      "dangle-nl-94c5a5d572.trydiscourse.com"
+     ],
+     "verdict": "silent_zone",
+     "zone": "trydiscourse.com"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [
+        "104.21.64.231",
+        "172.67.137.148"
+       ],
+       "status": "NOERROR"
+      },
+      {
+       "answered": true,
+       "records": [
+        "172.67.137.148",
+        "104.21.64.231"
+       ],
+       "status": "NOERROR"
+      }
+     ],
+     "own_status": [
+      "NOERROR",
+      "NOERROR"
+     ],
+     "random_status": [
+      "NOERROR",
+      "NOERROR"
+     ],
+     "random_targets": [
+      "dangle-nl-5f9bd5f0e8.worksites.net",
+      "dangle-nl-e972fdf8c0.worksites.net"
+     ],
+     "verdict": "answers_any_name",
+     "zone": "worksites.net"
+    },
+    {
+     "apex_status": "NOERROR",
+     "own_answers": [
+      {
+       "answered": true,
+       "records": [
+        "169.148.146.107"
+       ],
+       "status": "NOERROR"
+      },
+      {
+       "answered": true,
+       "records": [
+        "169.148.146.107"
+       ],
+       "status": "NOERROR"
+      }
+     ],
+     "own_status": [
+      "NOERROR",
+      "NOERROR"
+     ],
+     "random_status": [
+      "NOERROR",
+      "NOERROR"
+     ],
+     "random_targets": [
+      "zs-in2-lcpre-h2.zohopublic.in",
+      "zs-in2-lcpre-h2.zohopublic.in"
+     ],
+     "verdict": "answers_any_name",
+     "zone": "zohopublic.in"
+    }
+   ],
+   "seconds": 1.3,
+   "taken_at": "2026-12-27T19:01:24Z",
+   "zones": 21
   }
  }
 }
