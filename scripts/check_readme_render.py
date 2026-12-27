@@ -53,6 +53,7 @@ class Net:
         self.offline = offline
         self.cache: dict[str, object] = {}
         self.skipped = 0
+        self.rate_limited = False
 
     def status(self, url: str):
         if url in self.cache:
@@ -77,6 +78,15 @@ class Net:
                     pass
         except Exception:
             code = None
+        if code in (429, 403):
+            # raw.githubusercontent rate-limits repeated HEADs, and a rate-limited
+            # image is not a missing image. Counted as unverified, the same way a
+            # failed fetch is in check_live: a guard that goes red because it asked
+            # too often teaches people to ignore it. 404 still fails - that is a
+            # broken reference, which is what this check exists for.
+            self.rate_limited = True
+            self.skipped += 1
+            return None
         if code is None:
             self.offline = True
             self.skipped += 1
