@@ -8,6 +8,7 @@ failure, and a clean block is not.
 """
 import importlib.util
 import os
+import shutil
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,6 +32,10 @@ class WorkflowShellTest(unittest.TestCase):
         self.assertTrue(problems)
         self.assertIn("bash -n failed", problems[0])
 
+    # macOS ships bash 3.2 and Windows runners do not put bash on the subprocess
+    # PATH, so the repository-wide pass runs where the guard runs: ubuntu, and the
+    # guards job calls check_all there. The three cases above are the contract.
+    @unittest.skipUnless(shutil.which("bash"), "no bash on this platform")
     def test_every_block_in_this_repository_passes(self):
         for job, step, script in GUARD.run_blocks(os.path.join(ROOT, ".github", "workflows", "ci.yml")):
             self.assertEqual(GUARD.check(script), [], "%s / %s" % (job, step))
