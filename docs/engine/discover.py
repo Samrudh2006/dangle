@@ -109,6 +109,47 @@ def _default_resolve(name: str, timeout: float) -> dict:
     return dns.query(name, 1, timeout)
 
 
+_ZONE_DNS = {}
+_ZONE_DNS_LOCK = threading.Lock()
+
+
+def _zone_dns(zone: str, resolve, timeout: float) -> dict:
+    """What this zone does with a name nobody registered, asked once per process.
+
+    Cached because it is a property of the zone, not of the host: without the cache
+    the SOA walk costs every host in a zone its own queries, which is what made a
+    66-host run stop finishing inside two minutes when this was first written.
+    """
+    key = zone.lower()
+    with _ZONE_DNS_LOCK:
+        hit = _ZONE_DNS.get(key)
+        if hit and (time.time() - hit[0]) < _CACHE_TTL:
+            return hit[1]
+    name = "%s.%s" % (_label(), zone)
+    answer = resolve(name, timeout)
+    facts = {"probe": name, "status": answer.get("status"),
+             "answered": bool(answer.get("answered")),
+             "records": [r.get("data") for r in answer.get("records", [])][:4],
+             "answers_random": bool(answer.get("answered") and answer.get("status") == "NOERROR"
+                                    and answer.get("records")),
+             "soa": False, "silent": False, "silent_probes": []}
+    if not facts["answers_random"]:
+        soa = dns.query(zone, 6, timeout)
+        if soa.get("answered") and soa.get("status") == "NOERROR" and soa.get("records"):
+            facts["soa"] = True
+            probes = []
+            for _ in range(2):
+                probe_name = "%s.%s" % (_label(), zone)
+                probe = resolve(probe_name, timeout)
+                probes.append({"name": probe_name, "status": probe.get("status"),
+                               "answered": bool(probe.get("answered"))})
+            facts["silent_probes"] = probes
+            facts["silent"] = bool(probes) and all(p["status"] == "NXDOMAIN" for p in probes)
+    with _ZONE_DNS_LOCK:
+        _ZONE_DNS[key] = (time.time(), facts)
+    return facts
+
+
 def find_zone(target: str, resolve=None, timeout: float = 10.0) -> dict:
     """Walk up the CNAME target until a random label in that zone resolves.
 
@@ -132,22 +173,21 @@ def find_zone(target: str, resolve=None, timeout: float = 10.0) -> dict:
                          "addresses": [r.get("data") for r in answer.get("records", [])][:4]})
         if answer.get("answered") and answer.get("status") == "NOERROR" and answer.get("records"):
             return {"zone": zone, "probe": name, "attempts": attempts}
+    silent_zone = None
     for drop in range(0, min(MAX_PROBE_HOPS, max(0, len(labels) - 2))):
         zone = ".".join(labels[drop + 1:])
-        soa = dns.query(zone, 6, timeout)
-        if not (soa.get("answered") and soa.get("status") == "NOERROR" and soa.get("records")):
-            continue
-        silent = []
-        for _ in range(2):
-            name = "%s.%s" % (_label(), zone)
-            answer = resolve(name, timeout)
-            silent.append({"name": name, "status": answer.get("status"),
-                           "answered": bool(answer.get("answered"))})
-            attempts.append(dict(silent[-1], zone=zone, soa=True))
-        if all(a["status"] == "NXDOMAIN" for a in silent):
-            return {"zone": zone, "probe": silent[0]["name"], "attempts": attempts,
-                    "silent": True, "silent_probes": silent}
-        return {"zone": None, "probe": None, "attempts": attempts, "silent": False}
+        facts = _zone_dns(zone, resolve, timeout)
+        if facts["soa"]:
+            attempts.append({"zone": zone, "soa": True, "silent": bool(facts["silent"]),
+                             "probes": facts["silent_probes"]})
+        # Keep walking past an ancestor that has an SOA but is not silent. Returning
+        # there made a host whose first SOA-bearing ancestor was not silent lose the
+        # zone it used to find, which turned an S3 candidate into unverifiable.
+        if facts["silent"] and silent_zone is None:
+            silent_zone = {"zone": zone, "probe": facts["probe"], "attempts": attempts,
+                           "silent": True, "silent_probes": facts["silent_probes"]}
+    if silent_zone:
+        return silent_zone
     return {"zone": None, "probe": None, "attempts": attempts}
 
 
