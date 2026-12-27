@@ -155,6 +155,16 @@ def wait_for(browser, expression, timeout, label):
     raise TimeoutError("timed out waiting for %s (last value %r)" % (label, last))
 
 
+def _git_head():
+    """The commit the record was taken on, so a record can be dated to a build."""
+    try:
+        out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+                             capture_output=True, text=True)
+        return out.stdout.strip() or None
+    except Exception:
+        return None
+
+
 def run_host(browser, host, shot_path, ready_timeout=180, run_timeout=120):
     browser.events = []
     started = time.time()
@@ -228,14 +238,19 @@ def main(argv=None):
     engine_check = shipped_engine(args.url) if args.url.startswith("http") else {"all_match": None}
     doc = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "engine_commit": _git_head(),
         "shipped_engine": engine_check,
         "page": args.url,
         "console_sha256": console_sha,
         "verdict_note": ("the verdicts are what the provider zones answered at the time, not a "
-                        "constant: on 2026-12-28 the S3 input read candidate at 00:12 and unverifiable "
-                        "at 00:38 on the same engine commit, because us-east-1.amazonaws.com began "
-                        "answering a name nobody registered. Each input's reason is recorded beside "
-                        "it, so a verdict that moves can be traced to the zone rather than the code."),
+                        "constant, and the console decides on DNS alone because it has no "
+                        "cross-origin fetch. Two things moved this input on 2026-12-28: at 00:38 "
+                        "it read unverifiable because find_zone returned at the first SOA-bearing "
+                        "ancestor instead of continuing the walk - that was this repository's bug, "
+                        "fixed in 02f3a42 - and at 00:57 it reads unverifiable again on the fixed "
+                        "engine because us-east-1.amazonaws.com answers a name nobody registered, "
+                        "so the chain alone cannot decide. The note dates both so neither is "
+                        "mistaken for the other."),
         "method": "headless Chrome over the DevTools protocol: open the page, type the hostname into "
                   "the input, press the button, wait for the verdict element, read the console output "
                   "and the screenshot",

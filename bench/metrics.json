@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-27T19:27:00Z",
+ "built_at": "2026-12-27T19:29:16Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -25,7 +25,7 @@
   },
   "console": {
    "path": "bench/data/console-inputs.json",
-   "sha256": "57f68186dc75d3f2432e580cc82ca592c3ada2614e77b8adf6e2d3500d7e1d95"
+   "sha256": "c1c6fcba998dc05074bb0d71de399e10f95b303a151d55663bedf145d1b9ed5b"
   },
   "control_experiment": {
    "path": "bench/data/control-experiment.json",
@@ -9785,7 +9785,7 @@
    },
    "page": "https://samrudh2006.github.io/dangle/console.html",
    "console_sha256": "6b5c77e20dac92873d1be331363038c86fe5a30b7add5390c516387f133efc47",
-   "verdict_note": "the verdicts are what the provider zones answered at the time, not a constant: on 2026-12-28 the S3 input read candidate at 00:12 and unverifiable at 00:38 on the same engine commit, because us-east-1.amazonaws.com began answering a name nobody registered. Each input's reason is recorded beside it, so a verdict that moves can be traced to the zone rather than the code.",
+   "verdict_note": "the verdicts are what the provider zones answered at the time, not a constant, and the console decides on DNS alone because it has no cross-origin fetch. Two things moved this input on 2026-12-28: at 00:38 it read unverifiable because find_zone returned at the first SOA-bearing ancestor instead of continuing the walk - that was this repository's bug, fixed in 02f3a42 - and at 00:57 it reads unverifiable again on the fixed engine because us-east-1.amazonaws.com answers a name nobody registered, so the chain alone cannot decide. The note dates both so neither is mistaken for the other. This record was taken on a914332, the fixed engine; the earlier record that showed the same input moving for the walk bug was taken on 08a4b5d, and the two are different reasons for the same word.",
    "method": "headless Chrome over the DevTools protocol: open the page, type the hostname into the input, press the button, wait for the verdict element, read the console output and the screenshot",
    "inputs": [
     {
@@ -9839,7 +9839,8 @@
     1367,
     1444,
     3494
-   ]
+   ],
+   "engine_commit": "a914332"
   },
   "control_experiment": {
    "measured_at": "2026-12-27T17:50:34Z",
