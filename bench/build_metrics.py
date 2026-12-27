@@ -35,6 +35,7 @@ SOURCES = [
     ("discover_cost", "bench/data/discover-cost.json"),
     ("scan_run", "bench/data/scan-run.json"),
     ("source_availability", "bench/data/source-availability.json"),
+    ("fingerprint_drift", "bench/data/fingerprint-drift.json"),
 ]
 
 
@@ -94,6 +95,14 @@ def figures(data: dict) -> dict:
             "confirmed_by_measurement": wt.get("confirmed_by_measurement"),
             "confirmed_total": wt.get("confirmed_total"),
             "could_not_be_measured": wt.get("could_not_be_measured"),
+        },
+        "fingerprint_drift": {
+            "entries": data["fingerprint_drift"].get("entries"),
+            "aliasing": data["fingerprint_drift"].get("probed"),
+            "drifted": data["fingerprint_drift"].get("drifted"),
+            "no_alias": data["fingerprint_drift"].get("no_alias"),
+            "unmatched": len([r for r in data["fingerprint_drift"].get("rows", [])
+                              if r.get("status") == "drifted" and not r.get("matched")]),
         },
         "control_experiment": {
             "wrong_refusals": len(data["control_experiment"].get("refused_wrongly") or []),

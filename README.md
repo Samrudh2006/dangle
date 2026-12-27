@@ -64,7 +64,7 @@ flowchart LR
 
 **Every verdict carries its evidence.** The report holds the CNAME chain hop by hop with the resolver that answered, the HTTP status and body hash, the fingerprint that matched and the exact string in the response, and the reason the provider's name is claimable.
 
-**The fingerprint list is verified, not trusted.** 66 provider entries, every one written from a response dangle captured itself. `dangle fingerprints --verify` re-probes each provider with a random unregistered label and reports drift; CI runs it nightly, so a provider that changes its error page turns the build red instead of quietly breaking scans.
+**The fingerprint list is verified, not trusted.** 66 provider entries, every one written from a response dangle captured itself. `dangle fingerprints --verify` re-probes each provider with a random unregistered label and reports drift; CI runs it nightly, so a provider that changes its error page turns the build red instead of quietly breaking scans. That re-probe compares the provider's response, which is not the same claim as recognising the hostname its CNAME lands on: on 2026-12-28 an S3 alias began landing on `s3-w.us-east-1.amazonaws.com`, the response still matched, and a dangling bucket was read as not a candidate (commit 6262abe). `bench/fingerprint_drift.py` measures that second claim against DNS: 18 of 66 entries return a chain a table could match, 5 of those land on a provider other than the one the table names, and 0 of those match nothing at all.
 
 ## Measured, not looked up
 

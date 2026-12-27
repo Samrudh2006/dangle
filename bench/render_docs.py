@@ -41,9 +41,20 @@ def measured_rows(results):
     return rows
 
 
+def _drift():
+    """The drift figures, read from the built metrics so check_page can guard them."""
+    path = os.path.join(HERE, "metrics.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        built = json.load(fh) or {}
+    return (built.get("figures") or built).get("fingerprint_drift") or {}
+
+
 def readme(results):
     s, q = results["sensitivity"], results["quietness"]
     fp = results.get("fingerprint_liveness") or {}
+    drift = _drift()
     lines = []
     lines.append('<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dangle-header.svg" alt="dangle: %d of %d provider fingerprints matched on the 27 Dec re-probe, %d quiet hosts checked, %d providers that cannot be decided" width="940"></p>'
                  % (fp.get("matched", 0), fp.get("entries", 0), q["hosts"], 6))
@@ -135,7 +146,15 @@ def readme(results):
     lines.append("**The fingerprint list is verified, not trusted.** %d provider entries, every one written from a "
                  "response dangle captured itself. `dangle fingerprints --verify` re-probes each provider with a "
                  "random unregistered label and reports drift; CI runs it nightly, so a provider that changes its "
-                 "error page turns the build red instead of quietly breaking scans." % (fp.get("entries") or 0))
+                 "error page turns the build red instead of quietly breaking scans. That re-probe compares the "
+                 "provider's response, which is not the same claim as recognising the hostname its CNAME lands on: "
+                 "on 2026-12-28 an S3 alias began landing on `s3-w.us-east-1.amazonaws.com`, the response still "
+                 "matched, and a dangling bucket was read as not a candidate (commit 6262abe). "
+                 "`bench/fingerprint_drift.py` measures that second claim against DNS: %d of %d entries return a "
+                 "chain a table could match, %d of those land on a provider other than the one the table names, and "
+                 "%d of those match nothing at all."
+                 % (fp.get("entries") or 0, drift.get("aliasing", 0), drift.get("entries", 0),
+                    drift.get("drifted", 0), drift.get("unmatched", 0)))
     lines.append("")
     disc = results.get("discovery") or {}
     if disc:
@@ -303,6 +322,7 @@ def readme(results):
 def facts_html(results):
     s, q = results["sensitivity"], results["quietness"]
     fp = results.get("fingerprint_liveness") or {}
+    drift = _drift()
     recheck = results.get("nuclei_full_tag_recheck") or {}
     rows = "\n".join(
         "<tr><th>%s</th><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>"
@@ -368,7 +388,13 @@ complaint about takeover scanners is exactly that trade.</p>
 <h2>Fingerprint liveness</h2>
 <p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the
 response to the stored fingerprint. On 2026-12-24: <strong>""" + str(fp.get("matched", 0)) + """ of """ + str(fp.get("entries", 0)) + """</strong>
-matched, """ + str(fp.get("drifted", 0)) + """ drifted, """ + str(fp.get("unreachable", 0)) + """ unreachable. The same command runs nightly in CI.</p>
+matched, """ + str(fp.get("drifted", 0)) + """ drifted, """ + str(fp.get("unreachable", 0)) + """ unreachable. The same command runs nightly in CI.
+<p>That re-probe compares the provider's response, which is a weaker claim than recognising the hostname its CNAME
+lands on. On 2026-12-28 an S3 alias began landing on <code>s3-w.us-east-1.amazonaws.com</code>, the response still
+matched the fingerprint, and a dangling bucket was read as not a candidate. <code>bench/fingerprint_drift.py</code>
+measures the second claim against DNS: of """ + str(drift.get("entries", 0)) + """ entries, """ + str(drift.get("aliasing", 0)) + """
+return a chain a table could match, """ + str(drift.get("drifted", 0)) + """ of those land on a provider other than the
+one the table names, and """ + str(drift.get("unmatched", 0)) + """ match nothing at all.</p>
 
 <h2>What it does not do</h2>
 <ul>

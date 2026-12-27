@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-27T18:44:17Z",
+ "built_at": "2026-12-27T18:45:17Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -42,6 +42,10 @@
   "source_availability": {
    "path": "bench/data/source-availability.json",
    "sha256": "e6f3bb940825bb225b2fbb90271ab7c747aff64d4c6aee0beaebb6bf890ea58f"
+  },
+  "fingerprint_drift": {
+   "path": "bench/data/fingerprint-drift.json",
+   "sha256": "ba2fe3bb31cff8544abb4ea6d0bb7484f4dfc05519d8f0885fef8b21e55c6e36"
   }
  },
  "figures": {
@@ -78,6 +82,13 @@
    "confirmed_by_measurement": 21,
    "confirmed_total": 26,
    "could_not_be_measured": 27
+  },
+  "fingerprint_drift": {
+   "entries": 66,
+   "aliasing": 18,
+   "drifted": 5,
+   "no_alias": 48,
+   "unmatched": 0
   },
   "control_experiment": {
    "wrong_refusals": 3,
@@ -10403,6 +10414,717 @@
     "observed": "every allocated-name control in that run came from passive DNS; crt.sh returned no names for any zone under that load, having answered three of the same zones one at a time minutes earlier",
     "conclusion": "the source that answers when asked alone is not the source that answers under a scan. The control is therefore recorded with the source that actually answered, and the passive-DNS fallback is what carries it in a real run"
    }
+  },
+  "fingerprint_drift": {
+   "drifted": 5,
+   "entries": 66,
+   "no_alias": 48,
+   "probed": 18,
+   "rows": [
+    {
+     "answered": true,
+     "host": "dangle-drift-check.github.io",
+     "id": "github-pages",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.herokuapp.com",
+     "id": "heroku",
+     "matched": "heroku",
+     "matched_on": "suffix:herokuapp.com",
+     "recognised": true,
+     "status": "recognised",
+     "targets": [
+      "va03.ingress.herokuapp.com"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.s3.amazonaws.com",
+     "id": "aws-s3",
+     "matched": "aws-s3",
+     "matched_on": "contains:s3-1-w.",
+     "recognised": true,
+     "status": "recognised",
+     "targets": [
+      "s3-1-w.amazonaws.com",
+      "s3-w.us-east-1.amazonaws.com"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.s3-website-us-east-1.amazonaws.com",
+     "id": "aws-s3-website",
+     "matched": "aws-s3-website",
+     "matched_on": "contains:s3-website",
+     "recognised": true,
+     "status": "recognised",
+     "targets": [
+      "s3-website.us-east-1.amazonaws.com"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.netlify.app",
+     "id": "netlify",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.vercel.app",
+     "id": "vercel",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.web.app",
+     "id": "firebase",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.surge.sh",
+     "id": "surge",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.bitbucket.io",
+     "id": "bitbucket",
+     "matched": "bitbucket",
+     "matched_on": "suffix:bitbucket.io",
+     "recognised": true,
+     "status": "recognised",
+     "targets": [
+      "bitbucket.io"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.myshopify.com",
+     "id": "shopify",
+     "matched": "shopify",
+     "matched_on": "suffix:myshopify.com",
+     "recognised": true,
+     "status": "recognised",
+     "targets": [
+      "shops.myshopify.com"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.ghost.io",
+     "id": "ghost",
+     "matched": "fastly",
+     "matched_on": "suffix:fastly.net",
+     "recognised": false,
+     "status": "drifted",
+     "targets": [
+      "ghost.map.fastly.net"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.pantheonsite.io",
+     "id": "pantheon",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.wpengine.com",
+     "id": "wpengine",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.up.railway.app",
+     "id": "railway",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.canny.io",
+     "id": "canny",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.helpscoutdocs.com",
+     "id": "helpscout",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.uservoice.com",
+     "id": "uservoice",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.uberflip.com",
+     "id": "uberflip",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.mashery.com",
+     "id": "mashery",
+     "matched": "mashery",
+     "matched_on": "suffix:mashery.com",
+     "recognised": true,
+     "status": "recognised",
+     "targets": [
+      "ptl-star-mashery-com.ptl.use1.mashery.com",
+      "ptl-star-mashery-com-v2-624658862.us-east-1.elb.amazonaws.com"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.squarespace.com",
+     "id": "squarespace",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.ngrok.io",
+     "id": "ngrok",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.kayako.com",
+     "id": "kayako",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.hatenablog.com",
+     "id": "hatenablog",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.helpjuice.com",
+     "id": "helpjuice",
+     "matched": "cloudfront",
+     "matched_on": "suffix:cloudfront.net",
+     "recognised": false,
+     "status": "drifted",
+     "targets": [
+      "d279wn0r5doaz5.cloudfront.net"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.freshdesk.com",
+     "id": "freshdesk",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.readme.io",
+     "id": "readme",
+     "matched": "readme",
+     "matched_on": "contains:readmessl.com",
+     "recognised": true,
+     "status": "recognised",
+     "targets": [
+      "cname.readmessl.com"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.onrender.com",
+     "id": "render",
+     "matched": "render",
+     "matched_on": "suffix:onrender.com",
+     "recognised": true,
+     "status": "recognised",
+     "targets": [
+      "gcp-us-west1-1.origin.onrender.com",
+      "gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.intercom.help",
+     "id": "intercom",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.tilda.ws",
+     "id": "tilda",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.webflow.io",
+     "id": "webflow",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.wixsite.com",
+     "id": "wix",
+     "matched": "wix",
+     "matched_on": "suffix:wixsite.com",
+     "recognised": true,
+     "status": "recognised",
+     "targets": [
+      "username-ccm.wixsite.com",
+      "cfd.wixsite.com"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.bigcartel.com",
+     "id": "bigcartel",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.leadpages.co",
+     "id": "leadpages",
+     "matched": "leadpages",
+     "matched_on": "contains:leadpages.net",
+     "recognised": true,
+     "status": "recognised",
+     "targets": [
+      "custom-proxy.leadpages.net"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.launchrock.com",
+     "id": "launchrock",
+     "matched": "elb",
+     "matched_on": "suffix:elb.amazonaws.com",
+     "recognised": false,
+     "status": "drifted",
+     "targets": [
+      "legacy-apps-production-2089176803.us-east-1.elb.amazonaws.com"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.unbouncepages.com",
+     "id": "unbounce",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.smugmug.com",
+     "id": "smugmug",
+     "matched": "cloudfront",
+     "matched_on": "suffix:cloudfront.net",
+     "recognised": false,
+     "status": "drifted",
+     "targets": [
+      "dq33tynpwunh.cloudfront.net"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.animaapp.io",
+     "id": "anima",
+     "matched": "cloudfront",
+     "matched_on": "suffix:cloudfront.net",
+     "recognised": false,
+     "status": "drifted",
+     "targets": [
+      "d2bpbxj073a3ev.cloudfront.net"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.bettermode.io",
+     "id": "bettermode",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.frontify.com",
+     "id": "frontify",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.tumblr.com",
+     "id": "tumblr",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.zendesk.com",
+     "id": "zendesk",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.agilecrm.com",
+     "id": "agilecrm",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.wordpress.com",
+     "id": "wordpress",
+     "matched": "wordpress",
+     "matched_on": "suffix:wordpress.com",
+     "recognised": true,
+     "status": "recognised",
+     "targets": [
+      "lb.wordpress.com"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.strikingly.com",
+     "id": "strikingly",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.thinkific.com",
+     "id": "thinkific",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.azurewebsites.net",
+     "id": "azure-app-service",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.cloudapp.azure.com",
+     "id": "azure-cloudapp",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.trafficmanager.net",
+     "id": "azure-traffic-manager",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.cloudfront.net",
+     "id": "cloudfront",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.elb.amazonaws.com",
+     "id": "elb",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.fastly.net",
+     "id": "fastly",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.digitaloceanspaces.com",
+     "id": "digitalocean-spaces",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.ondigitalocean.app",
+     "id": "digitalocean-app",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.fly.dev",
+     "id": "fly",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.trydiscourse.com",
+     "id": "discourse",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.cargocollective.com",
+     "id": "cargocollective",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.jetbrains.space",
+     "id": "jetbrains-space",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.elasticbeanstalk.com",
+     "id": "elasticbeanstalk",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.short.io",
+     "id": "short-io",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.tierranet.com",
+     "id": "tierranet",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.brightcove.com",
+     "id": "brightcove",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.pingdom.com",
+     "id": "pingdom",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.simplebooklet.com",
+     "id": "simplebooklet",
+     "matched": "simplebooklet",
+     "matched_on": "suffix:simplebooklet.com",
+     "recognised": true,
+     "status": "recognised",
+     "targets": [
+      "simplebooklet.com"
+     ]
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.instapage.com",
+     "id": "instapage",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.worksites.net",
+     "id": "worksites",
+     "matched": null,
+     "matched_on": null,
+     "recognised": false,
+     "status": "no_alias",
+     "targets": []
+    },
+    {
+     "answered": true,
+     "host": "dangle-drift-check.zohopublic.in",
+     "id": "zoho-forms",
+     "matched": "zoho-forms",
+     "matched_on": "suffix:zohopublic.in",
+     "recognised": true,
+     "status": "recognised",
+     "targets": [
+      "zs-in2-lcpre-h2.zohopublic.in"
+     ]
+    }
+   ],
+   "seconds": 1.1,
+   "taken_at": "2026-12-27T18:43:12Z",
+   "timeout_seconds": 6.0
   }
  }
 }

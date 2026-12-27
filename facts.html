@@ -58,7 +58,13 @@ complaint about takeover scanners is exactly that trade.</p>
 <h2>Fingerprint liveness</h2>
 <p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the
 response to the stored fingerprint. On 2026-12-24: <strong>66 of 66</strong>
-matched, 0 drifted, 0 unreachable. The same command runs nightly in CI.</p>
+matched, 0 drifted, 0 unreachable. The same command runs nightly in CI.
+<p>That re-probe compares the provider's response, which is a weaker claim than recognising the hostname its CNAME
+lands on. On 2026-12-28 an S3 alias began landing on <code>s3-w.us-east-1.amazonaws.com</code>, the response still
+matched the fingerprint, and a dangling bucket was read as not a candidate. <code>bench/fingerprint_drift.py</code>
+measures the second claim against DNS: of 66 entries, 18
+return a chain a table could match, 5 of those land on a provider other than the
+one the table names, and 0 match nothing at all.</p>
 
 <h2>What it does not do</h2>
 <ul>
