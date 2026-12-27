@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-27T18:16:39Z",
+ "built_at": "2026-12-27T18:27:37Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -25,7 +25,7 @@
   },
   "console": {
    "path": "bench/data/console-inputs.json",
-   "sha256": "f8b064d2f843ced4ae0daecadabfa757dc4af7dd09e1b8051aa0b56bc9746c24"
+   "sha256": "a074e41811715b12867ab5315286423d64362e0d0a9f309ab61dd5b23b159704"
   },
   "control_experiment": {
    "path": "bench/data/control-experiment.json",
@@ -9789,7 +9789,23 @@
     1453,
     1488,
     3530
-   ]
+   ],
+   "performance": {
+    "engine_origin": {
+     "what": "the engine moved from raw.githubusercontent.com at run time to ./engine/ shipped with the page (scripts/sync_engine.py)",
+     "boot_ms_cdn": [
+      1444,
+      1494,
+      3491
+     ],
+     "boot_ms_same_origin": [
+      1453,
+      1488,
+      3530
+     ],
+     "conclusion": "not a controlled comparison and not claimed as one: the two sets were taken on different nights, with a different network and a different cache state, and the same-origin change was made for correctness - the page and the code it runs are one deploy - not for speed. Both sets are here so a reader can see the size of the difference rather than a claim about it."
+    }
+   }
   },
   "control_experiment": {
    "measured_at": "2026-12-27T17:50:34Z",

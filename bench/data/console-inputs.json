@@ -111,5 +111,21 @@
   1453,
   1488,
   3530
- ]
+ ],
+ "performance": {
+  "engine_origin": {
+   "what": "the engine moved from raw.githubusercontent.com at run time to ./engine/ shipped with the page (scripts/sync_engine.py)",
+   "boot_ms_cdn": [
+    1444,
+    1494,
+    3491
+   ],
+   "boot_ms_same_origin": [
+    1453,
+    1488,
+    3530
+   ],
+   "conclusion": "not a controlled comparison and not claimed as one: the two sets were taken on different nights, with a different network and a different cache state, and the same-origin change was made for correctness - the page and the code it runs are one deploy - not for speed. Both sets are here so a reader can see the size of the difference rather than a claim about it."
+  }
+ }
 }
