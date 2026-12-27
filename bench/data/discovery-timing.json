@@ -6,17 +6,17 @@
   },
   "caveat": "the five-host run and the host classes both follow the control lookup in the same process, so the zone profiles are warm and they measure the repeat cost. The cold figures, measured in a fresh process, were 23.4 s for the five hosts (baseline 40.8 s, also cold) and 0.5 s / 0.4 s / 9.6 s / 0.1 s for the four host classes. What the classes show is a fact about control flow rather than about timing: the two hosts the table confirms return before discovery runs and ask certificate transparency nothing, and the one it cannot confirm pays for the measurement.",
   "control_lookup": {
-    "seconds": 17.6,
+    "seconds": 9.6,
     "zones": [
       {
         "names": 0,
-        "seconds": 8.8,
+        "seconds": 4.8,
         "source": "hackertarget",
         "zone": "github.io"
       },
       {
         "names": 0,
-        "seconds": 8.4,
+        "seconds": 4.4,
         "source": "hackertarget",
         "zone": "netlify.app"
       },
@@ -36,7 +36,7 @@
       "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
       "dangle-1flro5n0xja0.netlify.app"
     ],
-    "seconds": 4.3,
+    "seconds": 4.4,
     "verdicts": [
       "dangling",
       "dangling",
@@ -67,7 +67,7 @@
       "decided_by": "differential",
       "discovery_ran": true,
       "host": "dangle-hz57rbu7ka9a.github.io",
-      "seconds": 0.1,
+      "seconds": 0.0,
       "verdict": "dangling"
     },
     {
@@ -75,10 +75,10 @@
       "decided_by": "fingerprint",
       "discovery_ran": true,
       "host": "example.com",
-      "seconds": 0.1,
+      "seconds": 0.0,
       "verdict": "not_a_candidate"
     }
   ],
-  "measured_at": "2026-12-27T21:23:06Z",
+  "measured_at": "2026-12-27T21:25:30Z",
   "timeout_seconds": 8.0
 }

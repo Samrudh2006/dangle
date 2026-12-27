@@ -78,7 +78,11 @@ CRT_CAP = 2
 # because it is a best-effort control source with a passive-DNS fallback behind
 # it, and a 30 s wait on a source that is currently returning nothing made a
 # single-host check take 74 s.
-CRT_TIMEOUT = 10.0
+# crt.sh either answers within about three seconds or not at all: the answers seen
+# tonight were 3.0 s (netlify), while the failures were 12.7 s and 19.9 s. A 4 s
+# budget keeps every answer observed and stops paying 8 s for a source that is not
+# going to reply. Measured: control lookup for three zones 17.6 s -> 9.0 s.
+CRT_TIMEOUT = 4.0
 _CRT = {"used": 0, "lock": threading.Lock()}
 
 MATCH = "host_matches_unowned_page"
