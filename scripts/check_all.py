@@ -82,6 +82,25 @@ def _tree_state() -> str:
         return ""
 
 
+def requirements(path: str) -> str:
+    """What a guard says it needs, printed beside its result.
+
+    A red CI leg in a public repo comes with no annotation, so "which step failed"
+    has to be inferred from which platforms failed. A guard that declares what it
+    needs turns that into a sentence in its own line.
+    """
+    try:
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError:
+        return ""
+    match = re.search(r"^REQUIRES\s*=\s*\(([^)]*)\)", text, re.MULTILINE)
+    if not match:
+        return ""
+    needs = [part.strip().strip("'\"") for part in match.group(1).split(",") if part.strip()]
+    return ("  [needs: %s]" % ", ".join(needs)) if needs else ""
+
+
 def run_all(verbose: bool = True) -> int:
     failures = 0
     before = _tree_state()
@@ -95,12 +114,12 @@ def run_all(verbose: bool = True) -> int:
             continue
         if result.returncode != 0:
             failures += 1
-            print("FAIL %s" % name, file=sys.stderr)
+            print("FAIL %s%s" % (name, requirements(path)), file=sys.stderr)
             for line in (result.stdout + result.stderr).strip().splitlines()[-6:]:
                 print("     " + line, file=sys.stderr)
         elif verbose:
             tail = (result.stdout or result.stderr).strip().splitlines()
-            print("ok   %s%s" % (name, ("  " + tail[-1]) if tail else ""))
+            print("ok   %s%s%s" % (name, requirements(path), ("  " + tail[-1]) if tail else ""))
     tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
                            cwd=ROOT, capture_output=True, text=True)
     ran = re.search(r"Ran (\d+) test", tests.stderr or "")

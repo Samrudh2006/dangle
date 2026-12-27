@@ -20,6 +20,10 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# Printed beside this guard's result by check_all, so a red CI leg says what the
+# guard needed instead of leaving it to be inferred from which platforms failed.
+REQUIRES = ("bash",)
+
 def run_blocks(path):
     """Every `run:` block, read from the text.
 
@@ -71,6 +75,8 @@ def check(script):
         path = fh.name
     try:
         result = subprocess.run(["bash", "-n", path], capture_output=True, text=True)
+    except FileNotFoundError:
+        return ["bash is not installed, and this guard needs it (REQUIRES: bash)"]
     finally:
         os.unlink(path)
     problems = []

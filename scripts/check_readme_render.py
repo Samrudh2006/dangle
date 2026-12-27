@@ -30,6 +30,10 @@ import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Printed beside this guard's result by check_all: it fetches the remote images the
+# README embeds, so a red leg in CI may be the network rather than the document.
+REQUIRES = ("network",)
 README = os.path.join(ROOT, "README.md")
 TIMEOUT = 10
 # A rate limit is not a missing file. 403 and 429 are what raw.githubusercontent and
