@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="240" viewBox="0 0 940 240">
+  <rect width="940" height="240" fill="#f7f4ec"/>
+  <rect x="0" y="0" width="940" height="3" fill="#E2542B"/>
+  <text x="40" y="58" fill="#141826" font-size="34" font-weight="700" letter-spacing="-1" font-family="'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif">dangle</text>
+  <text x="40" y="82" fill="#57575C" font-size="13.5" font-family="'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif">A subdomain takeover checker that shows why it decided: two observations, or it is not a finding.</text>
+  <g font-family="'JetBrains Mono',ui-monospace,Menlo,monospace">
+        <rect x="40" y="100" width="276" height="104" fill="#ffffff" stroke="#dcd6c8"/>
+    <text x="60" y="152" fill="#141826" font-size="38" font-weight="700">66 of 66</text>
+    <text x="60" y="176" fill="#57575C" font-size="11.5" letter-spacing="0.8">PROVIDER FINGERPRINTS MATCHED</text>
+    <text x="60" y="192" fill="#57575C" font-size="11.5" letter-spacing="0.8">RE-PROBED 27 DEC</text>
+    <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.15s" fill="freeze"/>
+    <rect x="332" y="100" width="276" height="104" fill="#ffffff" stroke="#dcd6c8"/>
+    <text x="352" y="152" fill="#141826" font-size="38" font-weight="700">388</text>
+    <text x="352" y="176" fill="#57575C" font-size="11.5" letter-spacing="0.8">QUIET HOSTS CHECKED</text>
+    <text x="352" y="192" fill="#57575C" font-size="11.5" letter-spacing="0.8">THE FALSE-POSITIVE SIDE</text>
+    <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.5s" fill="freeze"/>
+    <rect x="624" y="100" width="276" height="104" fill="#ffffff" stroke="#dcd6c8"/>
+    <text x="644" y="152" fill="#E2542B" font-size="38" font-weight="700">6</text>
+    <text x="644" y="176" fill="#57575C" font-size="11.5" letter-spacing="0.8">PROVIDERS CANNOT BE DECIDED</text>
+    <text x="644" y="192" fill="#57575C" font-size="11.5" letter-spacing="0.8">A BOUND: NAMED, NOT GUESSED</text>
+    <animate attributeName="opacity" from="0" to="1" dur="0.45s" begin="0.85s" fill="freeze"/>
+  </g>
+  <text x="40" y="228" fill="#57575C" font-size="11.5" font-family="'JetBrains Mono',ui-monospace,Menlo,monospace">every figure comes from a committed result file in this repository · samrudh2006.github.io/dangle/</text>
+</svg>
