@@ -256,6 +256,7 @@ def readme(results):
     lines.append("python3 bench/corpus.py        # writes bench/data/corpus.json")
     lines.append("python3 bench/sweep.py         # checks every host with dangle, writes bench/data/sweep.jsonl")
     lines.append("python3 bench/score.py         # scores sensitivity and quietness against bench/data/ground_truth.json")
+    lines.append("python3 bench/build_metrics.py # one file with every figure the page states, from the runs above")
     lines.append("python3 bench/render_docs.py   # regenerates this README, facts.html and the site tables from bench/results.json")
     lines.append("```")
     lines.append("")

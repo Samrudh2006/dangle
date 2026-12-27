@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""One file with every figure the page states, built from the runs that produced them.
+
+Before this, a figure on the page could come from any of four committed files and
+a reader had to know which. Now every number the page shows is in
+`bench/metrics.json`, under a name, with the file it came from recorded beside it.
+The page is checked against this file and nothing else, and `--check` fails when
+this file and its sources have drifted apart - so a stale figure cannot survive a
+change to the run behind it.
+
+    python3 bench/build_metrics.py           # rewrite bench/metrics.json
+    python3 bench/build_metrics.py --check    # fail if it is not what the sources produce
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import statistics
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "bench", "metrics.json")
+
+SOURCES = [
+    ("results", "bench/results.json"),
+    ("sweep", "bench/data/sweep-state.json"),
+    ("fingerprints", "dangle/fingerprints.json"),
+    ("discover", "bench/data/discover.json"),
+    ("discover_with_table", "bench/data/discover-with-table.json"),
+    ("console", "bench/data/console-inputs.json"),
+]
+
+
+def load(rel: str):
+    with open(os.path.join(ROOT, rel), "r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def sha(rel: str) -> str:
+    with open(os.path.join(ROOT, rel), "rb") as fh:
+        return hashlib.sha256(fh.read()).hexdigest()
+
+
+def figures(data: dict) -> dict:
+    results = data["results"]
+    sens, quiet = results["sensitivity"], results["quietness"]
+    live = results["fingerprint_liveness"]
+    tools = {t["tool"]: t for t in sens["tools"]}
+    noise = {t["tool"]: t for t in quiet["tools"]}
+    entries = data["fingerprints"]["entries"]
+    wildcard = sum(1 for e in entries if e.get("class") == "wildcard")
+    disc = data["discover"]
+    wt = results.get("discovery_with_table") or {}
+    con = data["console"]
+    boots = con.get("boot_ms") or []
+    return {
+        "detection": {
+            "labelled_positives": sens["labelled_positives"],
+            "dangle_reported": tools["dangle"]["reported"],
+            "subzy_reported": tools["subzy"]["reported"],
+            "subjack_reported": tools["subjack"]["reported"],
+            "nuclei_reported": tools["nuclei"]["reported"],
+        },
+        "noise": {
+            "hosts": quiet["hosts"],
+            "dangle_flagged": noise["dangle"]["flagged"],
+            "subzy_flagged": noise["subzy"]["flagged"],
+            "subjack_flagged": noise["subjack"]["flagged"],
+            "nuclei_flagged": noise["nuclei"]["flagged"],
+        },
+        "fingerprints": {
+            "entries": live["entries"],
+            "matched": live["matched"],
+            "drifted": live["drifted"],
+            "undecided": wildcard,
+        },
+        "measured_channel": {
+            "positives": disc["positives"]["hosts"],
+            "positives_confirmed_without_a_table": disc["positives"]["confirmed"],
+            "field_hosts": disc["field"]["hosts"],
+            "field_hosts_confirmed": disc["field"]["confirmed"],
+            "ct_control_refused": bool(disc.get("ct_control", {}).get("refused")),
+        },
+        "measured_channel_with_the_table": {
+            "positives": wt.get("positives"),
+            "confirmed_by_the_table": wt.get("confirmed_by_the_table"),
+            "confirmed_by_measurement": wt.get("confirmed_by_measurement"),
+            "confirmed_total": wt.get("confirmed_total"),
+            "could_not_be_measured": wt.get("could_not_be_measured"),
+        },
+        "console": {
+            "inputs": len(con.get("inputs") or []),
+            "distinct_verdicts": con.get("distinct_verdicts"),
+            "page_errors": con.get("page_errors"),
+            "boot_ms_median": int(statistics.median(boots)) if boots else None,
+            "boot_ms_after": (con.get("performance") or {}).get("after_ms"),
+            "boot_ms_before": (con.get("performance") or {}).get("before_ms"),
+        },
+    }
+
+
+def build() -> dict:
+    data = {name: load(rel) for name, rel in SOURCES}
+    return {
+        "schema": 1,
+        "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "note": "every figure the page states, with the committed file it came from in "
+                "`sources`; the documents themselves are embedded under `data` so one file "
+                "answers a question about any number on the page",
+        "sources": {name: {"path": rel, "sha256": sha(rel)} for name, rel in SOURCES},
+        "figures": figures(data),
+        "data": data,
+    }
+
+
+def count_figures(node) -> int:
+    if isinstance(node, dict):
+        return sum(count_figures(v) for v in node.values())
+    if isinstance(node, list):
+        return sum(count_figures(v) for v in node)
+    return 1
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="fail when the committed file is stale")
+    args = ap.parse_args(argv)
+    fresh = build()
+    if not args.check:
+        with open(OUT, "w", encoding="utf-8") as fh:
+            json.dump(fresh, fh, indent=1, sort_keys=False)
+            fh.write("\n")
+        print("wrote bench/metrics.json: %d figures from %d sources"
+              % (count_figures(fresh["figures"]), len(SOURCES)))
+        return 0
+    if not os.path.exists(OUT):
+        print("FAIL bench/metrics.json does not exist; run python3 bench/build_metrics.py")
+        return 1
+    with open(OUT, "r", encoding="utf-8") as fh:
+        committed = json.load(fh)
+    problems = []
+    if committed.get("sources") != fresh["sources"]:
+        for name, meta in fresh["sources"].items():
+            old = (committed.get("sources") or {}).get(name) or {}
+            if old.get("sha256") != meta["sha256"]:
+                problems.append("%s changed since metrics.json was built" % meta["path"])
+    if committed.get("figures") != fresh["figures"]:
+        for group, values in fresh["figures"].items():
+            old = (committed.get("figures") or {}).get(group) or {}
+            for key, value in values.items():
+                if old.get(key) != value:
+                    problems.append("%s.%s is %r in the sources and %r in metrics.json"
+                                    % (group, key, value, old.get(key)))
+    if problems:
+        for problem in problems:
+            print("FAIL " + problem)
+        return 1
+    print("%d figures, %d sources, all matching" % (count_figures(fresh["figures"]), len(SOURCES)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

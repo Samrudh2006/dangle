@@ -14,6 +14,10 @@ with its reason.
 
 Usage:
     python scripts/check_page.py [--page PATH]
+
+The figures come from bench/metrics.json and nowhere else. That file is built from
+the committed runs and carries their hashes, so a page number can only be one a
+run produced, and check_metrics fails when the file itself is stale.
 """
 
 from __future__ import annotations
@@ -26,9 +30,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "docs", "index.html")
-BENCH = os.path.join(ROOT, "bench", "results.json")
-SWEEP = os.path.join(ROOT, "bench", "data", "sweep-state.json")
-FINGERPRINTS = os.path.join(ROOT, "dangle", "fingerprints.json")
+# One file, not four: every figure the page may state is in bench/metrics.json,
+# built by bench/build_metrics.py from the runs that produced it, with each source
+# file and its hash recorded beside the numbers. `check_metrics` fails when that
+# file has drifted from those sources, so this check cannot be satisfied by a
+# figure that no run produced any more.
+METRICS = os.path.join(ROOT, "bench", "metrics.json")
 
 # Numbers on the page that no committed result produces because they are not
 # measurements of the run. Each one says what it is.
@@ -111,8 +118,9 @@ def main(argv: list[str] | None = None) -> int:
         page_path = argv[1]
     with open(page_path, encoding="utf-8") as fh:
         page = fh.read()
-    with open(BENCH) as fh:
-        bench = json.load(fh)
+    with open(METRICS) as fh:
+        metrics = json.load(fh)
+    bench = metrics["data"]["results"]
 
     sens = bench["sensitivity"]
     quiet = bench["quietness"]
@@ -165,8 +173,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # A provider whose every label comes back 403 cannot be decided by any HTTP
     # reply, so the page may only state that count if the fingerprint file has it.
-    with open(FINGERPRINTS) as fh:
-        fps = json.load(fh)
+    fps = metrics["data"]["fingerprints"]
     undecidable = sum(1 for e in fps["entries"] if e.get("class") == "wildcard")
     checks += 1
     if "%d providers undecided" % undecidable not in page:
@@ -176,9 +183,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # Every number on the page must be one the committed files produce.
     values: list = [undecidable]
-    for path in (BENCH, SWEEP, FINGERPRINTS):
-        with open(path) as fh:
-            numbers_in(json.load(fh), values)
+    numbers_in(metrics, values)
     accounted = set()
     for value in values:
         accounted |= rendered(value)
