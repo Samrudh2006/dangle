@@ -111,6 +111,16 @@ getComputedStyle(bar).top                                     // "65px", not "0p
 bar.getBoundingClientRect().top === header.getBoundingClientRect().bottom
 ```
 
+
+### Settled: an animated SVG in a README does play on github.com
+
+The question comes up every time a header animation is proposed, so it is answered here once. GitHub
+serves README images through camo, and a camo-served SVG with SMIL or CSS animation inside it does
+animate: verified on 27 Dec 2026 by opening the rendered README on github.com in a browser and
+capturing it twice a second apart - the cursor in the header was at a different x in the second frame.
+No GIF is needed. What is required is that the animation live inside the SVG (GitHub strips scripts)
+and that a still frame still looks finished, because a reader may see exactly one frame of it.
+
 ## Also, each time
 
 - The page's own guard must be green, and the guard must fail when the number it checks is
