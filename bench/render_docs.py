@@ -45,7 +45,8 @@ def readme(results):
     s, q = results["sensitivity"], results["quietness"]
     fp = results.get("fingerprint_liveness") or {}
     lines = []
-    lines.append('<p align="center"><img src="docs/banner.png" alt="dangle - two observations, or it is not a finding" width="100%"></p>')
+    lines.append('<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dangle-header.svg" alt="dangle: %d of %d provider fingerprints matched on the 27 Dec re-probe, %d quiet hosts checked, %d providers that cannot be decided" width="940"></p>'
+                 % (fp.get("matched", 0), fp.get("entries", 0), q["hosts"], 6))
     lines.append("")
     lines.append("# dangle")
     lines.append("")
@@ -77,6 +78,46 @@ def readme(results):
     lines.append("dangle fingerprints --verify                    # re-probe every provider, report drift")
     lines.append("dangle scan example.com --format json --out report.json")
     lines.append("```")
+    lines.append("")
+    lines.append("### Try it now")
+    lines.append("")
+    lines.append("**<https://samrudh2006.github.io/dangle/>** - the checker runs in the tab on a sample: pick a host, "
+                 "read the two observations it took, and see the verdict it drew from them. No install, no account, "
+                 "no key.")
+    lines.append("")
+    lines.append("### Screenshots")
+    lines.append("")
+    lines.append("| The page, with the two-observation rule | How much it finds, and how much noise it makes |")
+    lines.append("| --- | --- |")
+    lines.append('| <img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dg-hero-1440.png" '
+                 'alt="dangle landing page at 1440" width="640"> | '
+                 '<img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dg-measured-1440.png" '
+                 'alt="The measured table: findings, quiet hosts and the providers it cannot decide" width="640"> |')
+    lines.append("| What a visitor sees: one observation is a guess, two is a finding, and the page shows both "
+                 "observations rather than only the conclusion. | The measured side: what it found, how many quiet "
+                 "hosts it left alone, and the providers it cannot decide - named rather than guessed. Captured from "
+                 "<https://samrudh2006.github.io/dangle/>, not from a local build. |")
+    lines.append("")
+    lines.append("### Architecture")
+    lines.append("")
+    lines.append("```mermaid")
+    lines.append("flowchart LR")
+    lines.append("  A[host or a list] --> B[dns.py<br/>CNAME, NS, A records]")
+    lines.append("  B --> C[fingerprints.json<br/>provider fingerprints]")
+    lines.append("  C --> D[http.py<br/>the body the provider serves]")
+    lines.append("  D --> E[engine.py<br/>two observations, or no finding]")
+    lines.append("  E --> F[report.py<br/>the verdict and its evidence]")
+    lines.append("  B --> G[enumerate.py<br/>subdomains to check]")
+    lines.append("```")
+    lines.append("")
+    lines.append("| Module | What it does | Where |")
+    lines.append("| --- | --- | --- |")
+    lines.append("| `enumerate.py` | the subdomains worth checking | `dangle/enumerate.py` |")
+    lines.append("| `dns.py` | the DNS observations: CNAME, NS, A | `dangle/dns.py` |")
+    lines.append("| `fingerprints.json` | the provider fingerprints, each written from a response dangle captured | `dangle/fingerprints.json` |")
+    lines.append("| `http.py` | the body the provider serves, and the status it came with | `dangle/http.py` |")
+    lines.append("| `engine.py` | the rule that matters: two observations, or it is not a finding | `dangle/engine.py` |")
+    lines.append("| `verify.py` | re-checks a finding without re-enumerating | `dangle/verify.py` |")
     lines.append("")
     lines.append("## What makes it different")
     lines.append("")

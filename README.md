@@ -2,9 +2,6 @@
 
 # dangle
 
-**[Live page: samrudh2006.github.io/dangle](https://samrudh2006.github.io/dangle/)** &nbsp;·&nbsp; runs in the browser, no install, no account, no key
-
-
 **A subdomain takeover checker that shows why it decided.**
 
 Site and browser demo: **https://samrudh2006.github.io/dangle/** · measured tables: [facts.html](facts.html)
@@ -35,15 +32,15 @@ dangle scan example.com --format json --out report.json
 
 | The page, with the two-observation rule | How much it finds, and how much noise it makes |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dg-hero-1440.png" alt="dangle landing page at 1440" width="640"> | <img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dg-measured-1440.png" alt="The measured table: findings, quiet hosts, and the six undecidable providers" width="640"> |
-| What a visitor sees: one observation is a guess, two is a finding, and the page shows both observations rather than only the conclusion. | The measured side: what it found, how many quiet hosts it left alone, and the six providers it cannot decide - named rather than guessed. Captured from <https://samrudh2006.github.io/dangle/>, not from a local build. |
+| <img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dg-hero-1440.png" alt="dangle landing page at 1440" width="640"> | <img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dg-measured-1440.png" alt="The measured table: findings, quiet hosts and the providers it cannot decide" width="640"> |
+| What a visitor sees: one observation is a guess, two is a finding, and the page shows both observations rather than only the conclusion. | The measured side: what it found, how many quiet hosts it left alone, and the providers it cannot decide - named rather than guessed. Captured from <https://samrudh2006.github.io/dangle/>, not from a local build. |
 
 ### Architecture
 
 ```mermaid
 flowchart LR
   A[host or a list] --> B[dns.py<br/>CNAME, NS, A records]
-  B --> C[fingerprints.json<br/>66 provider fingerprints]
+  B --> C[fingerprints.json<br/>provider fingerprints]
   C --> D[http.py<br/>the body the provider serves]
   D --> E[engine.py<br/>two observations, or no finding]
   E --> F[report.py<br/>the verdict and its evidence]
@@ -54,7 +51,7 @@ flowchart LR
 | --- | --- | --- |
 | `enumerate.py` | the subdomains worth checking | `dangle/enumerate.py` |
 | `dns.py` | the DNS observations: CNAME, NS, A | `dangle/dns.py` |
-| `fingerprints.json` | 66 provider fingerprints, re-probed on 27 December | `dangle/fingerprints.json` |
+| `fingerprints.json` | the provider fingerprints, each written from a response dangle captured | `dangle/fingerprints.json` |
 | `http.py` | the body the provider serves, and the status it came with | `dangle/http.py` |
 | `engine.py` | the rule that matters: two observations, or it is not a finding | `dangle/engine.py` |
 | `verify.py` | re-checks a finding without re-enumerating | `dangle/verify.py` |
