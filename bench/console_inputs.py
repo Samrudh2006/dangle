@@ -136,9 +136,11 @@ def shipped_engine(page_url: str) -> dict:
             continue
         with open(os.path.join(shipped_dir, name), "rb") as fh:
             local = fh.read()
-        same = hashlib.sha256(served).hexdigest() == hashlib.sha256(local).hexdigest()
+        served_hash = hashlib.sha256(served).hexdigest()
+        same = served_hash == hashlib.sha256(local).hexdigest()
         all_match = all_match and same
-        rows.append({"file": name, "served_bytes": len(served), "identical": same})
+        rows.append({"file": name, "served_bytes": len(served), "identical": same,
+                     "sha256": served_hash})
     return {"base": base + "/engine/", "files": rows, "all_match": all_match}
 
 

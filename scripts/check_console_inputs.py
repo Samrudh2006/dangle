@@ -66,6 +66,19 @@ def main() -> int:
     if shipped.get("all_match") is not True:
         problems.append("the page's engine was not proven identical to docs/engine/ "
                         "(shipped_engine.all_match is %r)" % shipped.get("all_match"))
+    # The record proves the engine that was deployed when it was taken. If the
+    # shipped engine has changed since, the proof describes a build that is no
+    # longer the one a visitor runs, which is worse than having no proof.
+    for row in shipped.get("files") or []:
+        path = os.path.join(ROOT, "docs", "engine", row.get("file", ""))
+        if not os.path.exists(path):
+            problems.append("shipped_engine names %s, which is no longer shipped" % row.get("file"))
+            continue
+        with open(path, "rb") as fh:
+            current = hashlib.sha256(fh.read()).hexdigest()
+        if row.get("sha256") and row["sha256"] != current:
+            problems.append("docs/engine/%s changed after the record was taken; re-run "
+                            "bench/console_inputs.py" % row.get("file"))
     for row in inputs:
         if row.get("page_errors"):
             problems.append("%s threw or logged %d error(s) while it was driven: %s"
