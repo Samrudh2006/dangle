@@ -41,6 +41,20 @@ def load_fingerprints(path: str | None = None) -> dict:
         return json.load(fh)
 
 
+def _first_match(value: str, fpdb: dict, skip_shared: bool = False) -> dict | None:
+    """The first entry whose suffix or fragment this name belongs to."""
+    for entry in fpdb["entries"]:
+        if skip_shared and entry.get("shared_cdn"):
+            continue
+        for suffix in entry.get("suffixes", []):
+            if value == suffix or value.endswith("." + suffix):
+                return dict(entry, matched_target=value, matched_on="suffix:%s" % suffix)
+        for frag in entry.get("suffix_contains", []):
+            if frag in value:
+                return dict(entry, matched_target=value, matched_on="contains:%s" % frag)
+    return None
+
+
 def match_provider(chain: dict, fpdb: dict) -> dict | None:
     """Find the provider entry whose suffix a CNAME target belongs to.
 
@@ -49,15 +63,28 @@ def match_provider(chain: dict, fpdb: dict) -> dict | None:
     ends up flagging a working site.
     """
     targets = [hop["target"] for hop in chain.get("hops", []) if hop.get("target")]
+    best = None
     for target in targets:
-        for entry in fpdb["entries"]:
-            for suffix in entry.get("suffixes", []):
-                if target == suffix or target.endswith("." + suffix):
-                    return dict(entry, matched_target=target, matched_on="suffix:%s" % suffix)
-            for frag in entry.get("suffix_contains", []):
-                if frag in target:
-                    return dict(entry, matched_target=target, matched_on="contains:%s" % frag)
-    return None
+        best = _first_match(target, fpdb)
+        if best:
+            break
+    if best is None or not best.get("shared_cdn"):
+        return best
+    # The CNAME now names a shared CDN, so the target cannot say which provider the
+    # chain runs through: five providers moved behind cloudfront, fastly or an ELB and
+    # were being attributed to the CDN instead of to themselves (bench/fingerprint_drift.py
+    # measured it). The provider's own zone still appears in the chain, either as the
+    # host under their zone or as a hop on the way, so prefer that name over the CDN.
+    for hop in chain.get("hops", []):
+        name = hop.get("name")
+        if not name:
+            continue
+        found = _first_match(name, fpdb, skip_shared=True)
+        if found:
+            found["matched_on"] = "source-zone:" + found["matched_on"].split(":", 1)[1]
+            found["shared_cdn_target"] = best.get("matched_target")
+            return found
+    return best
 
 
 def _match_host_as_target(host: str, fpdb: dict) -> dict | None:

@@ -1,5 +1,5 @@
 {
-  "drifted": 5,
+  "drifted": 0,
   "entries": 66,
   "no_alias": 48,
   "probed": 18,
@@ -23,7 +23,7 @@
       "recognised": true,
       "status": "recognised",
       "targets": [
-        "va03.ingress.herokuapp.com"
+        "va01.ingress.herokuapp.com"
       ]
     },
     {
@@ -119,10 +119,10 @@
       "answered": true,
       "host": "dangle-drift-check.ghost.io",
       "id": "ghost",
-      "matched": "fastly",
-      "matched_on": "suffix:fastly.net",
-      "recognised": false,
-      "status": "drifted",
+      "matched": "ghost",
+      "matched_on": "source-zone:ghost.io",
+      "recognised": true,
+      "status": "recognised",
       "targets": [
         "ghost.map.fastly.net"
       ]
@@ -254,10 +254,10 @@
       "answered": true,
       "host": "dangle-drift-check.helpjuice.com",
       "id": "helpjuice",
-      "matched": "cloudfront",
-      "matched_on": "suffix:cloudfront.net",
-      "recognised": false,
-      "status": "drifted",
+      "matched": "helpjuice",
+      "matched_on": "source-zone:helpjuice.com",
+      "recognised": true,
+      "status": "recognised",
       "targets": [
         "d279wn0r5doaz5.cloudfront.net"
       ]
@@ -366,10 +366,10 @@
       "answered": true,
       "host": "dangle-drift-check.launchrock.com",
       "id": "launchrock",
-      "matched": "elb",
-      "matched_on": "suffix:elb.amazonaws.com",
-      "recognised": false,
-      "status": "drifted",
+      "matched": "launchrock",
+      "matched_on": "source-zone:launchrock.com",
+      "recognised": true,
+      "status": "recognised",
       "targets": [
         "legacy-apps-production-2089176803.us-east-1.elb.amazonaws.com"
       ]
@@ -388,10 +388,10 @@
       "answered": true,
       "host": "dangle-drift-check.smugmug.com",
       "id": "smugmug",
-      "matched": "cloudfront",
-      "matched_on": "suffix:cloudfront.net",
-      "recognised": false,
-      "status": "drifted",
+      "matched": "smugmug",
+      "matched_on": "source-zone:smugmug.com",
+      "recognised": true,
+      "status": "recognised",
       "targets": [
         "dq33tynpwunh.cloudfront.net"
       ]
@@ -400,10 +400,10 @@
       "answered": true,
       "host": "dangle-drift-check.animaapp.io",
       "id": "anima",
-      "matched": "cloudfront",
-      "matched_on": "suffix:cloudfront.net",
-      "recognised": false,
-      "status": "drifted",
+      "matched": "anima",
+      "matched_on": "source-zone:animaapp.io",
+      "recognised": true,
+      "status": "recognised",
       "targets": [
         "d2bpbxj073a3ev.cloudfront.net"
       ]
@@ -705,7 +705,7 @@
       ]
     }
   ],
-  "seconds": 1.1,
-  "taken_at": "2026-12-27T21:42:28Z",
+  "seconds": 1.2,
+  "taken_at": "2026-12-27T22:04:06Z",
   "timeout_seconds": 6.0
 }

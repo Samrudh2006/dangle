@@ -1015,6 +1015,7 @@
     },
     {
       "id": "cloudfront",
+      "shared_cdn": true,
       "service": "Amazon CloudFront",
       "suffixes": [
         "cloudfront.net"
@@ -1032,6 +1033,7 @@
     },
     {
       "id": "elb",
+      "shared_cdn": true,
       "service": "AWS Elastic Load Balancer",
       "suffixes": [
         "elb.amazonaws.com"
@@ -1049,6 +1051,7 @@
     },
     {
       "id": "fastly",
+      "shared_cdn": true,
       "service": "Fastly",
       "suffixes": [
         "fastly.net",

@@ -63,7 +63,7 @@ matched, 0 drifted, 0 unreachable. The same command runs nightly in CI.
 lands on. On 2026-12-28 an S3 alias began landing on <code>s3-w.us-east-1.amazonaws.com</code>, the response still
 matched the fingerprint, and a dangling bucket was read as not a candidate. <code>bench/fingerprint_drift.py</code>
 measures the second claim against DNS: of 66 entries, 18
-return a chain a table could match, 5 of those land on a provider other than the
+return a chain a table could match, 0 of those land on a provider other than the
 one the table names, and 0 match nothing at all.</p>
 
 <h2>What it does not do</h2>

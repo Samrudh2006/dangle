@@ -64,7 +64,7 @@ flowchart LR
 
 **Every verdict carries its evidence.** The report holds the CNAME chain hop by hop with the resolver that answered, the HTTP status and body hash, the fingerprint that matched and the exact string in the response, and the reason the provider's name is claimable.
 
-**The fingerprint list is verified, not trusted.** 66 provider entries, every one written from a response dangle captured itself. `dangle fingerprints --verify` re-probes each provider with a random unregistered label and reports drift; CI runs it nightly, so a provider that changes its error page turns the build red instead of quietly breaking scans. That re-probe compares the provider's response, which is not the same claim as recognising the hostname its CNAME lands on: on 2026-12-28 an S3 alias began landing on `s3-w.us-east-1.amazonaws.com`, the response still matched, and a dangling bucket was read as not a candidate (commit 6262abe). `bench/fingerprint_drift.py` measures that second claim against DNS: 18 of 66 entries return a chain a table could match, 5 of those land on a provider other than the one the table names, and 0 of those match nothing at all.
+**The fingerprint list is verified, not trusted.** 66 provider entries, every one written from a response dangle captured itself. `dangle fingerprints --verify` re-probes each provider with a random unregistered label and reports drift; CI runs it nightly, so a provider that changes its error page turns the build red instead of quietly breaking scans. That re-probe compares the provider's response, which is not the same claim as recognising the hostname its CNAME lands on: on 2026-12-28 an S3 alias began landing on `s3-w.us-east-1.amazonaws.com`, the response still matched, and a dangling bucket was read as not a candidate (commit 6262abe). `bench/fingerprint_drift.py` measures that second claim against DNS: 18 of 66 entries return a chain a table could match, 0 of those land on a provider other than the one the table names, and 0 of those match nothing at all.
 
 ## Measured, not looked up
 
@@ -74,7 +74,7 @@ That claim is measured with the table switched off - an empty fingerprint databa
 
 | Corpus | Hosts | Confirmed by the measured channel alone | Rate |
 | --- | --- | --- | --- |
-| the 66 labelled positives | 66 | 21 | 31.8% |
+| the 66 labelled positives | 66 | 23 | 34.8% |
 | the 388 real hosts of the field corpus | 388 | 0 | 0.0% |
 
 The positives figure moves by one host between runs, and on the volatile half rather than the DNS half: `dangle-pweqe626qnbz.agilecrm.com` read dangling at 17:12Z and not_a_candidate at 21:29Z on 2026-12-27 because the page the provider serves for it stopped matching the page it serves for a name nobody registered. A run of this measurement is a reading of a moving provider, not a constant.
@@ -83,7 +83,7 @@ The second row is the one that matters for noise: every host in the field corpus
 
 Re-checked on the same 66 hosts on 2026-12-27, three days after they were generated: the fingerprint table confirms 5 of them and the measured channel 21, 26 together. The chains moved in those days (S3 now answers from s3-w.us-east-1.amazonaws.com, which no entry matches), which is the cost of a fixed list and the reason for a measurement.
 
-The channel refuses more than it confirms, and says why: 12 host differs from unowned page, 30 no unowned page measured, 1 unowned page unstable, 2 unregistered name answered with success.
+The channel refuses more than it confirms, and says why: 10 host differs from unowned page, 30 no unowned page measured, 1 unowned page unstable, 2 unregistered name answered with success.
 
 ## One run of the command the page tells you to run
 
