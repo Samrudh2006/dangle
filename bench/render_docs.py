@@ -41,6 +41,25 @@ def measured_rows(results):
     return rows
 
 
+def _ct_control_sentence(disc):
+    """What the certificate-transparency control did in this run, from the record.
+
+    The page used to say it was refused (403) for the whole run, which was true of
+    the run before this one and false of the run the page then cited.
+    """
+    control = disc.get("ct_control") or {}
+    refused = control.get("refused")
+    if isinstance(refused, bool):
+        refused = {"certificate transparency": control.get("reason") or "refused"} if refused else {}
+    refused = refused or {}
+    if not refused:
+        return ("the certificate-transparency control was answered for every zone in this run, so it "
+                "contributed names as well as the page.")
+    return ("the certificate-transparency control was refused (%s), so every decision above rests on the "
+            "unregistered-name page, its noise and the error-status rule alone."
+            % ", ".join("%s: %s" % (k, v) for k, v in sorted(refused.items())))
+
+
 def _timing():
     """The timing figures, read from the built metrics so check_page guards them."""
     path = os.path.join(HERE, "metrics.json")
@@ -219,10 +238,9 @@ def readme(results):
         lines.append("The second row is the one that matters for noise: every host in the field corpus is a "
                      "real subdomain of a real company and none of them is a dangling record, so every "
                      "confirmation there would be a false positive. The record is `bench/data/discover.json`, "
-                     "one row per host with the zone it measured, the status of the unregistered-name page "
-                     "and the decision it reached; the certificate-transparency control was refused (403) for "
-                     "the whole run, so every decision above rests on the unregistered-name page, its noise "
-                     "and the error-status rule alone.")
+                     "run on %s, one row per host with the zone it measured, the status of the "
+                     "unregistered-name page and the decision it reached; %s"
+                     % (disc.get("measured_at", "")[:10], _ct_control_sentence(disc)))
         lines.append("")
         wt = results.get("discovery_with_table") or {}
         if wt:
