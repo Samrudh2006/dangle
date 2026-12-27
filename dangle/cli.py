@@ -37,6 +37,43 @@ def _read_hosts(path: str) -> list:
     return hosts
 
 
+def hostname_problem(host: str):
+    """What is wrong with this string as a hostname, or None.
+
+    The resolver answers "no such name" for anything, so an input that was never
+    a hostname comes back as resolver_unreachable - which blames DNS for a typo.
+    Saying what is wrong with the input is the honest answer, and it is the same
+    check the browser console makes before it asks anything.
+    """
+    if not host:
+        return "empty"
+    if any(ch.isspace() for ch in host):
+        return "a hostname cannot contain a space"
+    if not all(ch.isalnum() or ch in ".-" for ch in host):
+        return "a hostname is letters, digits, dots and hyphens"
+    if ".." in host:
+        return "a hostname cannot have two dots in a row"
+    if "." not in host.strip("."):
+        return "a hostname needs a dot, like blog.example.com"
+    if len(host) > 253:
+        return "a hostname cannot be longer than 253 characters"
+    return None
+
+
+def _valid_hosts(hosts, quiet=False) -> list:
+    good, bad = [], []
+    for host in hosts:
+        problem = hostname_problem(host)
+        if problem:
+            bad.append((host, problem))
+        else:
+            good.append(host)
+    if bad and not quiet:
+        for host, problem in bad:
+            print("skipping %r: %s" % (host, problem), file=sys.stderr)
+    return good
+
+
 def _dedupe(seq) -> list:
     seen, out = set(), []
     for item in seq:
@@ -64,8 +101,8 @@ def _scan(args) -> int:
     for path in args.from_file or []:
         inputs.append({"type": "file", "value": os.path.abspath(path)})
         hosts.extend(_read_hosts(path))
-    hosts.extend([h.lower() for h in (args.hosts or [])])
-    hosts = _dedupe(hosts)
+    hosts.extend([h.lower().strip() for h in (args.hosts or [])])
+    hosts = _valid_hosts(_dedupe(hosts), args.quiet)
     if args.limit:
         hosts = hosts[:args.limit]
     if not hosts:
@@ -93,7 +130,10 @@ def _check(args) -> int:
     started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     t0 = time.time()
     fpdb = engine.load_fingerprints(args.fingerprints)
-    hosts = _dedupe([h.lower() for h in args.hosts])
+    hosts = _valid_hosts(_dedupe([h.lower().strip() for h in args.hosts]), args.quiet)
+    if not hosts:
+        print("no valid hostnames given; try blog.example.com", file=sys.stderr)
+        return 2
     results = engine.scan(hosts, fpdb, concurrency=args.concurrency, timeout=args.timeout,
                           do_http=not args.no_http, discover=args.discover,
                           progress=(lambda r: print("  %-50s %s" % (r["host"], r["verdict"]), file=sys.stderr))
@@ -111,7 +151,11 @@ def _check(args) -> int:
 
 def _explain(args) -> int:
     fpdb = engine.load_fingerprints(args.fingerprints)
-    record = engine.check_host(args.host.lower(), fpdb, do_http=not args.no_http, timeout=args.timeout,
+    problem = hostname_problem(args.host.strip().lower())
+    if problem:
+        print("cannot check %r: %s" % (args.host, problem), file=sys.stderr)
+        return 2
+    record = engine.check_host(args.host.strip().lower(), fpdb, do_http=not args.no_http, timeout=args.timeout,
                                discover=args.discover)
     print(report.render_json({"schema": 1, "tool": "dangle", "version": __version__,
                               "summary": engine.summarise([record]), "results": [record]}))
