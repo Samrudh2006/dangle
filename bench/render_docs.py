@@ -275,6 +275,13 @@ def readme(results):
                  "DNS lists) - nine requests at most, none of them a write; in the measured run the worst host cost nine, two cost five, and every host whose chain ends in its own zone cost none. No brute force, no claim attempts, no exploitation. `--no-http` keeps it to DNS only, "
                  "`--no-discover` keeps it to the single GET.")
     lines.append("")
+    lines.append("**A redirect cannot point it somewhere else.** The host under test supplies the URL, so a "
+                 "302 from it is followed only when it stays on the same host and every address that host "
+                 "resolves to is public unicast - not loopback, link-local, private, carrier-grade NAT or a "
+                 "cloud metadata address. The address check is what makes it hold: a public name that "
+                 "resolves to 169.254.169.254 is refused. Every hop is recorded with its status and Location, "
+                 "and every hop counts as a request.")
+    lines.append("")
     lines.append("## Docs")
     lines.append("")
     lines.append("- Measured facts, method and limits: `facts.html` on the site, `bench/results.json` in the repo")
@@ -399,6 +406,7 @@ one the table names, and """ + str(drift.get("unmatched", 0)) + """ match nothin
 <h2>What it does not do</h2>
 <ul>
 <li>It does not brute force subdomain labels; only names that appeared in a certificate are checked.</li>
+<li>It cannot be redirected into the machine it runs on: a 302 is followed only within the same host and only to a public unicast address, so a scanned host cannot point it at 127.0.0.1, a private range or a cloud metadata endpoint. Each hop is recorded and counted.</li>
 <li>It does not claim anything. It sends one GET to a candidate host, and with the measured channel on - the default - up to eight more in the provider's own zone: two names nobody registered and up to six controls, its apex, www, and up to four names passive DNS lists. Nine requests at most per host, never a write, never a claim attempt; in the measured run the worst host cost nine, two cost five, and a host whose chain ends in its own zone cost none.</li>
 <li>It cannot confirm a takeover when the provider answers with a bot challenge; those hosts are reported as
 unverifiable, not as findings.</li>

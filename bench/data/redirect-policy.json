@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "case": "loopback host, same-host hop",
+      "error": "redirect_refused: 127.0.0.1 resolves to 127.0.0.1 (loopback address)",
+      "final_url": "http://127.0.0.1:38057/next",
+      "redirects": [
+        {
+          "allowed": false,
+          "location": "http://127.0.0.1:38057/next",
+          "reason": "127.0.0.1 resolves to 127.0.0.1 (loopback address)",
+          "status": 302
+        }
+      ],
+      "status": 302,
+      "url": "http://127.0.0.1:38057/a"
+    },
+    {
+      "case": "same host, one hop",
+      "error": null,
+      "final_url": "https://httpbin.org/get",
+      "redirects": [
+        {
+          "allowed": true,
+          "location": "https://httpbin.org/get",
+          "reason": null,
+          "status": 302
+        }
+      ],
+      "status": 200,
+      "url": "https://httpbin.org/redirect/1"
+    },
+    {
+      "case": "another public host",
+      "error": "redirect_refused: host changed to example.com (the original is httpbin.org)",
+      "final_url": "https://example.com/",
+      "redirects": [
+        {
+          "allowed": false,
+          "location": "https://example.com/",
+          "reason": "host changed to example.com (the original is httpbin.org)",
+          "status": 302
+        }
+      ],
+      "status": 302,
+      "url": "https://httpbin.org/redirect-to?url=https%3A%2F%2Fexample.com%2F"
+    },
+    {
+      "case": "the metadata address",
+      "error": null,
+      "final_url": "https://httpbin.org/redirect-to?url=http%3A%2F%2F169.254.169.254%2Flatest%2Fmeta-data%2F",
+      "redirects": [],
+      "status": 403,
+      "url": "https://httpbin.org/redirect-to?url=http%3A%2F%2F169.254.169.254%2Flatest%2Fmeta-data%2F"
+    },
+    {
+      "allowed": false,
+      "case": "public name resolving to the metadata address",
+      "error": "public.example resolves to 169.254.169.254 (metadata address)",
+      "final_url": null,
+      "redirects": [],
+      "status": null,
+      "url": "http://public.example/next"
+    }
+  ],
+  "max_redirects": 5,
+  "measured_at": "2026-12-27T20:37:15Z",
+  "requests_counted": 5
+}
