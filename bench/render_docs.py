@@ -308,7 +308,7 @@ def readme(results):
     lines.append("Read-only and passive: certificate transparency for names, DNS for records, one GET to a "
                  "candidate host and, with the measured channel on (the default), two unregistered-name probes "
                  "and up to six controls in the provider's own zone (its apex, www, and up to four names passive "
-                 "DNS lists) - nine requests at most, none of them a write; in the measured run the worst host cost nine, two cost five, and every host whose chain ends in its own zone cost none. No brute force, no claim attempts, no exploitation. `--no-http` keeps it to DNS only, "
+                 "DNS lists) - nine requests at most before redirects, none of them a write, plus at most five redirect hops on any one of them now that a redirect is followed only within the host and only to a public address; in the measured run the worst host cost nine, two cost five, and every host whose chain ends in its own zone cost none. No brute force, no claim attempts, no exploitation. `--no-http` keeps it to DNS only, "
                  "`--no-discover` keeps it to the single GET.")
     lines.append("")
     providers = _refusal_providers()
@@ -471,7 +471,7 @@ one the table names, and """ + str(drift.get("unmatched", 0)) + """ match nothin
 <li>It does not brute force subdomain labels; only names that appeared in a certificate are checked.</li>
 """ + refusal_li + """
 <li>It cannot be redirected into the machine it runs on: a 302 is followed only within the same host and only to a public unicast address, so a scanned host cannot point it at 127.0.0.1, a private range or a cloud metadata endpoint. Each hop is recorded and counted. The asymmetry is deliberate: redirects are constrained, the original input is the operator's to choose - pointing dangle at a host you own is the tool doing its job, and the risk this closes is an untrusted host redirecting you somewhere, not an operator choosing an internal target.</li>
-<li>It does not claim anything. It sends one GET to a candidate host, and with the measured channel on - the default - up to eight more in the provider's own zone: two names nobody registered and up to six controls, its apex, www, and up to four names passive DNS lists. Nine requests at most per host, never a write, never a claim attempt; in the measured run the worst host cost nine, two cost five, and a host whose chain ends in its own zone cost none.</li>
+<li>It does not claim anything. It sends one GET to a candidate host, and with the measured channel on - the default - up to eight more in the provider's own zone: two names nobody registered and up to six controls, its apex, www, and up to four names passive DNS lists. Nine requests at most per host before redirects, plus at most five redirect hops on any one of them, never a write, never a claim attempt; in the measured run the worst host cost nine, two cost five, and a host whose chain ends in its own zone cost none.</li>
 <li>It cannot confirm a takeover when the provider answers with a bot challenge; those hosts are reported as
 unverifiable, not as findings.</li>
 <li>It does not read A records into a provider's address space as a takeover condition.</li>
