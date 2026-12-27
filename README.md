@@ -74,7 +74,7 @@ That claim is measured with the table switched off - an empty fingerprint databa
 
 | Corpus | Hosts | Confirmed by the measured channel alone | Rate |
 | --- | --- | --- | --- |
-| the 66 labelled positives | 66 | 23 | 34.8% |
+| the 66 labelled positives | 66 | 22 | 33.3% |
 | the 388 real hosts of the field corpus | 388 | 0 | 0.0% |
 
 The positives figure moves by one host between runs, and on the volatile half rather than the DNS half: `dangle-pweqe626qnbz.agilecrm.com` read dangling at 17:12Z and not_a_candidate at 21:29Z on 2026-12-27 because the page the provider serves for it stopped matching the page it serves for a name nobody registered. A run of this measurement is a reading of a moving provider, not a constant.
@@ -83,7 +83,7 @@ The second row is the one that matters for noise: every host in the field corpus
 
 Re-checked on the same 66 hosts on 2026-12-27, three days after they were generated: the fingerprint table confirms 5 of them and the measured channel 21, 26 together. The chains moved in those days (S3 now answers from s3-w.us-east-1.amazonaws.com, which no entry matches), which is the cost of a fixed list and the reason for a measurement.
 
-The channel refuses more than it confirms, and says why: 10 host differs from unowned page, 30 no unowned page measured, 1 unowned page unstable, 2 unregistered name answered with success.
+The channel refuses more than it confirms, and says why: 12 host differs from unowned page, 30 no unowned page measured, 2 unregistered name answered with success.
 
 ## One run of the command the page tells you to run
 
