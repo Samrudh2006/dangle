@@ -67,21 +67,48 @@ def from_crtsh(domain: str, timeout: float = 60.0) -> dict:
     return {"source": "crt.sh", "ok": True, "status": status, "error": None, "names": sorted(names)}
 
 
+CERTSPOTTER_PAGES = 6   # 100 issuances a page; the cap keeps one domain bounded
 def from_certspotter(domain: str, timeout: float = 30.0) -> dict:
-    url = "https://api.certspotter.com/v1/issuances?%s" % urllib.parse.urlencode(
-        {"domain": domain, "include_subdomains": "true", "expand": "dns_names"})
-    payload, status, error = _get(url, timeout)
-    if payload is None:
-        return {"source": "certspotter", "ok": False, "status": status, "error": error, "names": []}
+    """Every page certspotter will give us, not just the first.
+
+    One page is 100 issuances, and a single page under-reports badly: for
+    huntington.com it returned 314 names while six pages returned 648. The source
+    also answers when crt.sh is down, which is when the coverage matters most.
+    """
     names = set()
-    for issuance in payload:
-        for name in issuance.get("dns_names", []) or []:
-            name = name.strip().lower().rstrip(".")
-            if name.startswith("*."):
-                name = name[2:]
-            if name and (name == domain or name.endswith("." + domain)) and "*" not in name:
-                names.add(name)
-    return {"source": "certspotter", "ok": True, "status": status, "error": None, "names": sorted(names)}
+    after = None
+    status = None
+    error = None
+    deadline = time.time() + max(timeout, 0.0)
+    pages = 0
+    while pages < CERTSPOTTER_PAGES:
+        remaining = deadline - time.time()
+        if remaining <= 0.5:
+            break
+        query = {"domain": domain, "include_subdomains": "true", "expand": "dns_names"}
+        if after:
+            query["after"] = after
+        url = "https://api.certspotter.com/v1/issuances?%s" % urllib.parse.urlencode(query)
+        payload, status, error = _get(url, remaining)
+        pages += 1
+        if payload is None:
+            if pages == 1:
+                return {"source": "certspotter", "ok": False, "status": status, "error": error, "names": []}
+            break
+        for issuance in payload:
+            for name in issuance.get("dns_names", []) or []:
+                name = name.strip().lower().rstrip(".")
+                if name.startswith("*."):
+                    name = name[2:]
+                if name and (name == domain or name.endswith("." + domain)) and "*" not in name:
+                    names.add(name)
+        if len(payload) < 100:
+            break
+        after = payload[-1].get("id")
+        if not after:
+            break
+    return {"source": "certspotter", "ok": True, "status": status, "error": error,
+            "names": sorted(names), "pages": pages}
 
 
 SOURCES = {"crt.sh": from_crtsh, "certspotter": from_certspotter}
