@@ -94,6 +94,54 @@ def _timing():
     return (built.get("figures") or built).get("discovery_timing") or {}
 
 
+def _fallback_candidates():
+    """Why there is no third enumerator, measured rather than asserted.
+
+    The two sources both throttle, so a fallback is tempting. This reads the candidates
+    that were actually measured, so the sentence on the page cannot drift from the run
+    that produced it, and states the gain per domain instead of the best number alone.
+    """
+    try:
+        with open(os.path.join(HERE, "data", "source-candidates.json"), encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return ""
+    blocks = doc.get("domains") or []
+    if not blocks:
+        return ""
+    best = None
+    for block in blocks:
+        for row in block.get("candidates", []):
+            if row.get("ok") and (best is None or row.get("not_in_crtsh", 0) > best):
+                best = row.get("not_in_crtsh", 0)
+    best_name = None
+    for block in blocks:
+        for row in block.get("candidates", []):
+            if row.get("ok") and row.get("not_in_crtsh", 0) == best:
+                best_name = row["source"]
+    if not best_name:
+        return ""
+    per_domain = " and ".join(
+        "%d names crt.sh did not have on %s (%d names against crt.sh's %d)" % (
+            max([r.get("not_in_crtsh", 0) for r in b.get("candidates", [])
+                 if r.get("source") == best_name] or [0]),
+            b["domain"],
+            max([r.get("names", 0) for r in b.get("candidates", [])
+                 if r.get("source") == best_name] or [0]),
+            b["crtsh"]["names"])
+        for b in blocks)
+    dead = sorted({r["source"] for b in blocks for r in b.get("candidates", [])
+                   if not r.get("ok")})
+    return ("<li>It does not have a third enumerator, and that is a decision. Keyless sources "
+            "were measured against crt.sh on %s. The best of them, <code>%s</code>, added %s. "
+            "%s answered with a refusal or nothing at all. A source that adds a few percent of "
+            "the names is not worth a second fragile scraper in the path; the record is "
+            "<code>bench/data/source-candidates.json</code> and "
+            "<code>bench/source_candidates.py</code> re-takes it.</li>"
+            % (doc.get("measured_at", "")[:10], best_name, per_domain,
+               ", ".join(dead) if dead else "the rest"))
+
+
 def _refusal_providers():
     """The providers the measured channel cannot decide, with the reason each resists.
 
@@ -457,6 +505,7 @@ def facts_html(results):
                    "nobody registered with nothing: %s. Check those by hand; the tool will not guess.</li>")
                   % (len(_providers), ", ".join("<code>%s</code> (%s)" % (zone, reason)
                                                 for zone, reason in _providers))) if _providers else ""
+    fallback_li = _fallback_candidates()
     fp = results.get("fingerprint_liveness") or {}
     drift = _drift()
     recheck = results.get("nuclei_full_tag_recheck") or {}
@@ -535,7 +584,7 @@ one the table names, and """ + str(drift.get("unmatched", 0)) + """ match nothin
 <h2>What it does not do</h2>
 <ul>
 <li>It does not brute force subdomain labels; only names that appeared in a certificate are checked.</li>
-""" + refusal_li + """
+""" + refusal_li + fallback_li + """
 <li>It cannot be redirected into the machine it runs on: a 302 is followed only within the same host and only to a public unicast address, so a scanned host cannot point it at 127.0.0.1, a private range or a cloud metadata endpoint. Each hop is recorded and counted. The asymmetry is deliberate: redirects are constrained, the original input is the operator's to choose - pointing dangle at a host you own is the tool doing its job, and the risk this closes is an untrusted host redirecting you somewhere, not an operator choosing an internal target.</li>
 <li>It does not claim anything. It sends one GET to a candidate host, and with the measured channel on - the default - up to eight more in the provider's own zone: two names nobody registered and up to six controls, its apex, www, and up to four names passive DNS lists. Nine requests at most per host before redirects, plus at most five redirect hops on any one of them, never a write, never a claim attempt; in the measured run the worst host cost nine, two cost five, and a host whose chain ends in its own zone cost none.</li>
 <li>It cannot confirm a takeover when the provider answers with a bot challenge; those hosts are reported as

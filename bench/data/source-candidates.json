@@ -1,0 +1,221 @@
+{
+ "measured_at": "2026-12-27T22:25:45Z",
+ "keyless": true,
+ "note": "keyless candidates only: no signup, no login, no key. new-vs-crt is the column that decides a fallback.",
+ "domains": [
+  {
+   "domain": "huntington.com",
+   "crtsh": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "names": 731
+   },
+   "candidates": [
+    {
+     "source": "otx",
+     "url": "https://otx.alienvault.com/api/v1/indicators/domain/huntington.com/passive_dns",
+     "keyless": true,
+     "ok": false,
+     "status": 403,
+     "seconds": 0.1,
+     "names": 0,
+     "error": "http_403",
+     "sample": [],
+     "not_in_crtsh": 0,
+     "overlap_with_crtsh": 0,
+     "crtsh_names": 731
+    },
+    {
+     "source": "rapiddns",
+     "url": "https://rapiddns.io/subdomain/huntington.com?full=1",
+     "keyless": true,
+     "ok": true,
+     "status": 200,
+     "seconds": 0.8,
+     "names": 12,
+     "error": null,
+     "sample": [
+      "businesslending.huntington.com",
+      "businessonline.elb.huntington.com",
+      "cards.huntington.com",
+      "careers.huntington.com",
+      "corporateactions.huntington.com"
+     ],
+     "not_in_crtsh": 3,
+     "overlap_with_crtsh": 9,
+     "crtsh_names": 731
+    },
+    {
+     "source": "anubis",
+     "url": "https://jldc.me/anubis/subdomains/huntington.com",
+     "keyless": true,
+     "ok": false,
+     "status": 403,
+     "seconds": 0.1,
+     "names": 0,
+     "error": "http_403",
+     "sample": [],
+     "not_in_crtsh": 0,
+     "overlap_with_crtsh": 0,
+     "crtsh_names": 731
+    },
+    {
+     "source": "urlscan",
+     "url": "https://urlscan.io/api/v1/search/?q=domain%3Ahuntington.com&size=10000",
+     "keyless": true,
+     "ok": true,
+     "status": 200,
+     "seconds": 1.0,
+     "names": 26,
+     "error": null,
+     "sample": [
+      "apply.huntington.com",
+      "businessonlineinteractivedemo.huntington.com",
+      "businessonlineinteractivedemo.qa.huntington.com",
+      "businessonlineinteractivedemo.stage.huntington.com",
+      "businessonlineinteractivedemo2.qa.huntington.com"
+     ],
+     "not_in_crtsh": 5,
+     "overlap_with_crtsh": 21,
+     "crtsh_names": 731
+    },
+    {
+     "source": "hackertarget",
+     "url": "https://api.hackertarget.com/hostsearch/?q=huntington.com",
+     "keyless": true,
+     "ok": false,
+     "status": 200,
+     "seconds": 0.2,
+     "names": 0,
+     "error": "no names in the response",
+     "sample": [],
+     "not_in_crtsh": 0,
+     "overlap_with_crtsh": 0,
+     "crtsh_names": 731
+    },
+    {
+     "source": "bufferover",
+     "url": "https://dns.bufferover.run/dns?q=.huntington.com",
+     "keyless": true,
+     "ok": false,
+     "status": null,
+     "seconds": 0.0,
+     "names": 0,
+     "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+     "sample": [],
+     "not_in_crtsh": 0,
+     "overlap_with_crtsh": 0,
+     "crtsh_names": 731
+    }
+   ]
+  },
+  {
+   "domain": "nytimes.com",
+   "crtsh": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "names": 432
+   },
+   "candidates": [
+    {
+     "source": "otx",
+     "url": "https://otx.alienvault.com/api/v1/indicators/domain/nytimes.com/passive_dns",
+     "keyless": true,
+     "ok": false,
+     "status": 403,
+     "seconds": 0.1,
+     "names": 0,
+     "error": "http_403",
+     "sample": [],
+     "not_in_crtsh": 0,
+     "overlap_with_crtsh": 0,
+     "crtsh_names": 432
+    },
+    {
+     "source": "rapiddns",
+     "url": "https://rapiddns.io/subdomain/nytimes.com?full=1",
+     "keyless": true,
+     "ok": true,
+     "status": 200,
+     "seconds": 0.9,
+     "names": 33,
+     "error": null,
+     "sample": [
+      "account.nytimes.com",
+      "account.stg.nytimes.com",
+      "aelb.cn.nytimes.com",
+      "appdata.i.cn.nytimes.com",
+      "babel.i.cn.nytimes.com"
+     ],
+     "not_in_crtsh": 24,
+     "overlap_with_crtsh": 9,
+     "crtsh_names": 432
+    },
+    {
+     "source": "anubis",
+     "url": "https://jldc.me/anubis/subdomains/nytimes.com",
+     "keyless": true,
+     "ok": false,
+     "status": 403,
+     "seconds": 0.1,
+     "names": 0,
+     "error": "http_403",
+     "sample": [],
+     "not_in_crtsh": 0,
+     "overlap_with_crtsh": 0,
+     "crtsh_names": 432
+    },
+    {
+     "source": "urlscan",
+     "url": "https://urlscan.io/api/v1/search/?q=domain%3Anytimes.com&size=10000",
+     "keyless": true,
+     "ok": true,
+     "status": 200,
+     "seconds": 1.0,
+     "names": 4,
+     "error": null,
+     "sample": [
+      "2fwww.nytimes.com",
+      "myaccount.nytimes.com",
+      "store.nytimes.com",
+      "www.nytimes.com"
+     ],
+     "not_in_crtsh": 1,
+     "overlap_with_crtsh": 3,
+     "crtsh_names": 432
+    },
+    {
+     "source": "hackertarget",
+     "url": "https://api.hackertarget.com/hostsearch/?q=nytimes.com",
+     "keyless": true,
+     "ok": false,
+     "status": 200,
+     "seconds": 0.2,
+     "names": 0,
+     "error": "no names in the response",
+     "sample": [],
+     "not_in_crtsh": 0,
+     "overlap_with_crtsh": 0,
+     "crtsh_names": 432
+    },
+    {
+     "source": "bufferover",
+     "url": "https://dns.bufferover.run/dns?q=.nytimes.com",
+     "keyless": true,
+     "ok": false,
+     "status": null,
+     "seconds": 0.0,
+     "names": 0,
+     "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+     "sample": [],
+     "not_in_crtsh": 0,
+     "overlap_with_crtsh": 0,
+     "crtsh_names": 432
+    }
+   ]
+  }
+ ],
+ "seconds": 45.2
+}
