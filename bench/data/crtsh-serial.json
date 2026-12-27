@@ -1,0 +1,106 @@
+{
+  "concurrent_8": [
+    {
+      "error": "http_429",
+      "names": 0,
+      "ok": false,
+      "seconds": 23.11,
+      "status": null,
+      "zone": "github.io"
+    },
+    {
+      "error": "http_429",
+      "names": 0,
+      "ok": false,
+      "seconds": 29.79,
+      "status": null,
+      "zone": "netlify.app"
+    },
+    {
+      "error": "http_429",
+      "names": 0,
+      "ok": false,
+      "seconds": 23.1,
+      "status": null,
+      "zone": "vercel.app"
+    },
+    {
+      "error": "http_429",
+      "names": 0,
+      "ok": false,
+      "seconds": 28.93,
+      "status": null,
+      "zone": "herokuapp.com"
+    },
+    {
+      "error": "http_429",
+      "names": 0,
+      "ok": false,
+      "seconds": 23.11,
+      "status": null,
+      "zone": "huntington.com"
+    }
+  ],
+  "concurrent_answered": 0,
+  "concurrent_private_answered": 0,
+  "private_zones": [
+    "github.io",
+    "netlify.app",
+    "vercel.app",
+    "herokuapp.com"
+  ],
+  "serial": [
+    {
+      "error": "http_404",
+      "names": 0,
+      "ok": false,
+      "seconds": 12.72,
+      "status": 404,
+      "zone": "github.io"
+    },
+    {
+      "error": "http_404",
+      "names": 0,
+      "ok": false,
+      "seconds": 0.65,
+      "status": 404,
+      "zone": "netlify.app"
+    },
+    {
+      "error": "http_404",
+      "names": 0,
+      "ok": false,
+      "seconds": 0.5,
+      "status": 404,
+      "zone": "vercel.app"
+    },
+    {
+      "error": "http_502",
+      "names": 0,
+      "ok": false,
+      "seconds": 25.86,
+      "status": null,
+      "zone": "herokuapp.com"
+    },
+    {
+      "error": "http_502",
+      "names": 0,
+      "ok": false,
+      "seconds": 35.96,
+      "status": null,
+      "zone": "huntington.com"
+    }
+  ],
+  "serial_answered": 0,
+  "serial_private_answered": 0,
+  "source": "crt.sh",
+  "taken_at": "2026-12-27T18:37:17Z",
+  "timeout_seconds": 10.0,
+  "zones": [
+    "github.io",
+    "netlify.app",
+    "vercel.app",
+    "herokuapp.com",
+    "huntington.com"
+  ]
+}

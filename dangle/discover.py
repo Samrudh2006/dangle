@@ -65,6 +65,21 @@ _CT_REFUSED = {"certspotter": None, "crt.sh": None}
 # was reached rather than pretending the source had nothing.
 PASSIVE_DNS_CAP = 10
 _PASSIVE_DNS = {"used": 0}
+# crt.sh rate-limits explicitly under load: eight zones asking at once got 429 on
+# every one of them, the same zones asked one at a time got no 429 at all
+# (bench/data/crtsh-serial.json). So it is asked one at a time, and only a few
+# times per process: a single-host check can afford it, a scan should not.
+# Serialising did not make it answer - neither mode returned a single name, and
+# a registrable domain that answered 731 names earlier in the day was 502 - so
+# the control still does not rely on this source; the cap is about load, not
+# about getting names.
+CRT_CAP = 2
+# The caller's timeout is sized for the zone walk; crt.sh gets a shorter one
+# because it is a best-effort control source with a passive-DNS fallback behind
+# it, and a 30 s wait on a source that is currently returning nothing made a
+# single-host check take 74 s.
+CRT_TIMEOUT = 10.0
+_CRT = {"used": 0, "lock": threading.Lock()}
 
 MATCH = "host_matches_unowned_page"
 DIFFERENT = "host_differs_from_unowned_page"
@@ -184,10 +199,24 @@ def allocated_names(zone: str, timeout: float = 30.0, limit: int = CONTROL_NAMES
             _CT_REFUSED["certspotter"] = "certspotter_%s" % report["status"]
     source = "certspotter"
     if not report["ok"] or not report["names"]:
-        report = enum_mod.from_crtsh(zone, timeout)
+        if _CT_REFUSED["crt.sh"]:
+            report = {"source": "crt.sh", "ok": False, "status": None,
+                      "error": _CT_REFUSED["crt.sh"], "names": []}
+        elif _CRT["used"] >= CRT_CAP:
+            # A scan asks about many zones; crt.sh is slow and gets worse under
+            # load, so past the cap this process stops asking it and lets the
+            # passive-DNS route carry the control.
+            report = {"source": "crt.sh", "ok": False, "status": None,
+                      "error": "crt.sh_cap_reached", "names": []}
+        else:
+            # One at a time: with eight zones asking at once crt.sh returned no
+            # names for any of them (bench/data/crtsh-serial.json).
+            with _CRT["lock"]:
+                _CRT["used"] += 1
+                report = enum_mod.from_crtsh(zone, min(timeout, CRT_TIMEOUT))
+            if report.get("status") in (403, 429):
+                _CT_REFUSED["crt.sh"] = "crt.sh_%s" % report["status"]
         source = "crt.sh"
-        if report.get("status") in (403, 429):
-            _CT_REFUSED.update(hit=True, reason="crt.sh_%s" % report["status"])
     # A refused certificate source does not close the passive-DNS route: they are
     # different services with different limits, and the refusal flag only stops
     # this process asking the certificate logs again.
