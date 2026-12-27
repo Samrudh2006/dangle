@@ -87,7 +87,7 @@ The channel refuses more than it confirms, and says why: 12 host differs from un
 
 ## One run of the command the page tells you to run
 
-`dangle scan huntington.com --limit 30`, recorded in bench/data/scan-run.json on 2026-12-27 21:44: certspotter (314 names) answered, 314 hosts in total, and the first 30 were checked in 1.0 seconds. The run spent 0 HTTP requests - every host in that sample resolves in its own zone, so there was nothing for the measured channel to probe. The source that did not answer: crt.sh (http_502).
+`dangle scan huntington.com --limit 30`, recorded in bench/data/scan-run.json on 2026-12-27 21:52: certspotter (314 names) and crt.sh (731 names) answered, 848 hosts in total, and the first 30 were checked in 1.0 seconds. The run spent 0 HTTP requests - every host in that sample resolves in its own zone, so there was nothing for the measured channel to probe.
 
 ## Measured
 

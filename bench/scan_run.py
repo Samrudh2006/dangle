@@ -32,6 +32,18 @@ def main(argv=None):
     started = time.time()
     found = enum_mod.enumerate_domain(args.domain, ("certspotter", "crt.sh"), timeout=45.0)
     enumerated = time.time() - started
+    if not found["hosts"]:
+        # A refused enumeration is not a measurement of coverage. Writing it would
+        # replace the last run that did enumerate with a 0-host record, and the page
+        # would then claim no hosts answered. Keep the record, say why, exit non-zero.
+        print(json.dumps({
+            "refused": True,
+            "domain": args.domain,
+            "sources": found["sources"],
+            "note": "no hosts enumerated; %s left unchanged"
+                    % os.path.relpath(args.out, ROOT),
+        }, indent=1))
+        return 1
     hosts = found["hosts"][:args.limit]
     fpdb = engine.load_fingerprints()
     http.reset_request_count()
