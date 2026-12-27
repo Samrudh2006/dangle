@@ -18,6 +18,13 @@ Usage:
 The figures come from bench/metrics.json and nowhere else. That file is built from
 the committed runs and carries their hashes, so a page number can only be one a
 run produced, and check_metrics fails when the file itself is stale.
+
+What this check cannot do: it only knows the figures it is told about. On
+2026-12-28 a page paragraph rendered "0 of 0 entries" because the renderer looked
+for the new figures at the wrong key, and every guard passed - the page was
+consistent with itself, and the number was one nobody had declared. A consistency
+check is not a completeness check. Read the rendered page after changing what it
+states; the guard will not notice a figure that never reached metrics.json.
 """
 
 from __future__ import annotations
