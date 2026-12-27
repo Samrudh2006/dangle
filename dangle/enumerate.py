@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -119,12 +120,24 @@ def enumerate_domain(domain: str, sources: tuple = ("crt.sh", "certspotter"), ti
     domain = domain.strip().lower().rstrip(".")
     names, reports = set(), []
     per_source = {}
+    todo = []
     for name in sources:
         fn = SOURCES.get(name)
         if fn is None:
             reports.append({"source": name, "ok": False, "error": "unknown_source", "names": []})
             continue
-        report = fn(domain, timeout)
+        todo.append((name, fn))
+    # The sources were asked one after another, so a scan paid the sum: a crt.sh that
+    # times out after 45 s was followed by certspotter's pages, and the enumeration took
+    # 52.1 s on huntington.com when one source alone answered. Asked together, the wall
+    # time is the slowest source rather than the sum, and neither source sees more
+    # requests than before - the same two calls, at the same time.
+    if todo:
+        with ThreadPoolExecutor(max_workers=len(todo)) as pool:
+            answers = list(pool.map(lambda item: item[1](domain, timeout), todo))
+    else:
+        answers = []
+    for report in answers:
         per_source[report["source"]] = set(report["names"])
         reports.append({"source": report["source"], "ok": report["ok"], "status": report.get("status"),
                         "error": report.get("error"), "count": len(report["names"])})
