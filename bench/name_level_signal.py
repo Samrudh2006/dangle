@@ -27,6 +27,20 @@ reason and not their verdict. The full positives comparison was not completed
 before the run ended, so the change was reverted rather than kept on a reading.
 The next run should re-apply it, run the whole positives corpus, and compare 22 of
 66 - which is the only comparison that settles it.
+
+The template was then fixed and kept (02f3a42). Two measurements came with it, and
+one distinction the next reader needs:
+
+  - the volatile half is the HTTP comparison, not the DNS walk. When two positives
+    changed verdict between runs - agilecrm dangling -> not_a_candidate, freshdesk
+    the other way - both moved on host_differs versus host_matches, which compares
+    the host's page with the provider's unregistered-name page. Distrust that half
+    before distrusting the walk.
+  - the field corpus, in the direction that matters: 150 hosts known not to be
+    dangling, run through the fixed engine, 0 came out claimed. The rule fired on
+    116 of them (101 silent_zone_host_resolves, 15 does_not_resolve) and changed
+    no verdict, because it only replaces an unresolved verdict and the table had
+    already answered those. That is the false-confidence check, and it is a zero.
 """
 from __future__ import annotations
 
