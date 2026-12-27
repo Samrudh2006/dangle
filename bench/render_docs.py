@@ -41,6 +41,16 @@ def measured_rows(results):
     return rows
 
 
+def _timing():
+    """The timing figures, read from the built metrics so check_page guards them."""
+    path = os.path.join(HERE, "metrics.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        built = json.load(fh) or {}
+    return (built.get("figures") or built).get("discovery_timing") or {}
+
+
 def _refusal_providers():
     """The providers the measured channel cannot decide, with the reason each resists.
 
@@ -302,6 +312,19 @@ def readme(results):
                  "`--no-discover` keeps it to the single GET.")
     lines.append("")
     providers = _refusal_providers()
+    timing = _timing()
+    if timing:
+        lines.append("**A timeout is a deadline.** The control lookup and the certificate "
+                     "sources were the slow part: three zones cost %s s at a caller timeout of %s s, "
+                     "because the retry helper counted the timeout per attempt and the control lookup "
+                     "had a 20 s floor of its own. Both obey the caller now, and the same three zones "
+                     "cost %s s. Five hosts, cold, went from %s s to %s s with the verdicts unchanged."
+                     % (timing.get("control_lookup_baseline_seconds"),
+                        timing.get("timeout_seconds"),
+                        timing.get("control_lookup_seconds"),
+                        timing.get("five_hosts_baseline_seconds"),
+                        timing.get("five_hosts_seconds")))
+        lines.append("")
     if providers:
         lines.append("**Where it cannot decide, it says so and names them.** %d of the 66 providers answer a "
                      "name nobody registered with nothing at all, so the measured channel gets no page to "

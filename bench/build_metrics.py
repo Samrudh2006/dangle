@@ -38,6 +38,7 @@ SOURCES = [
     ("fingerprint_drift", "bench/data/fingerprint-drift.json"),
     ("refusal_census", "bench/data/refusal-census.json"),
     ("name_level_signal", "bench/data/name-level-signal.json"),
+    ("discovery_timing", "bench/data/discovery-timing.json"),
 ]
 
 
@@ -105,6 +106,13 @@ def figures(data: dict) -> dict:
             "no_alias": data["fingerprint_drift"].get("no_alias"),
             "unmatched": len([r for r in data["fingerprint_drift"].get("rows", [])
                               if r.get("status") == "drifted" and not r.get("matched")]),
+        },
+        "discovery_timing": {
+            "control_lookup_seconds": data["discovery_timing"]["control_lookup"]["seconds"],
+            "control_lookup_baseline_seconds": data["discovery_timing"]["baseline"]["control_lookup_seconds"],
+            "five_hosts_seconds": data["discovery_timing"]["five_hosts"]["seconds"],
+            "five_hosts_baseline_seconds": data["discovery_timing"]["baseline"]["five_hosts_seconds"],
+            "timeout_seconds": data["discovery_timing"]["timeout_seconds"],
         },
         "refusal_class": {
             "providers": len([r for r in data["refusal_census"].get("rows", [])
