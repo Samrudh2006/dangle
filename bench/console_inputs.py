@@ -214,10 +214,30 @@ def summarise_errors(events) -> list:
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="https://samrudh2006.github.io/dangle/console.html")
+    ap.add_argument("--serve-local", action="store_true",
+                    help="serve docs/ from this working tree on a free port and drive that "
+                         "instead of the deployed page, so the record can be taken before the "
+                         "engine change is pushed. The deploy identity is check_live's job: it "
+                         "compares the served engine files with docs/engine/.")
     ap.add_argument("--host", action="append", default=[])
     ap.add_argument("--out", default=os.path.join(ROOT, "bench", "data", "console-inputs.json"))
     ap.add_argument("--shot-dir", default=os.path.join(ROOT, "docs", "img"))
     args = ap.parse_args(argv)
+    server = None
+    if args.serve_local:
+        port = free_port()
+        server = subprocess.Popen([sys.executable, "-m", "http.server", str(port),
+                                   "--bind", "127.0.0.1", "--directory",
+                                   os.path.join(ROOT, "docs")],
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        deadline = time.time() + 10
+        while time.time() < deadline:
+            try:
+                with socket.create_connection(("127.0.0.1", port), timeout=0.5):
+                    break
+            except OSError:
+                time.sleep(0.1)
+        args.url = "http://127.0.0.1:%d/console.html" % port
     hosts = args.host or ["dangle-nfott6n9oi1u.herokuapp.com",
                           "dangle-ii37ciu8cpku.s3.amazonaws.com", "example.com"]
     with open(os.path.join(ROOT, "docs", "console.html"), "rb") as fh:
@@ -225,22 +245,31 @@ def main(argv=None):
     browser = Browser()
     browser.url = args.url
     rows = []
+    engine_check = {"all_match": None}
     try:
         for index, host in enumerate(hosts, start=1):
             shot = os.path.join(args.shot_dir, "console-input-%d.png" % index)
             row = run_host(browser, host, shot)
             rows.append(row)
             print("  %-44s %-14s %s" % (host, row["verdict"], row["zone"]), flush=True)
+        # Inside the try: with --serve-local the origin is this process's own server, and
+        # asking it for the engine after terminating it is a connection refused, which
+        # reads as "the page serves a different engine" - the wrong conclusion from the
+        # right bytes.
+        engine_check = shipped_engine(args.url) if args.url.startswith("http") else {"all_match": None}
     finally:
         browser.close()
+        if server is not None:
+            server.terminate()
+            server.wait(timeout=10)
     verdicts = [r["verdict"] for r in rows]
     errors = sum(len(r.get("page_errors") or []) for r in rows)
-    engine_check = shipped_engine(args.url) if args.url.startswith("http") else {"all_match": None}
     doc = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "engine_commit": _git_head(),
         "shipped_engine": engine_check,
         "page": args.url,
+        "served_from": "the working tree" if args.serve_local else "the deployed page",
         "console_sha256": console_sha,
         "verdict_note": ("the verdicts are what the provider zones answered at the time, not a "
                         "constant, and the console decides on DNS alone because it has no "

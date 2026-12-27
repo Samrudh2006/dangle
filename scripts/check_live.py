@@ -104,6 +104,28 @@ def main() -> int:
                             % (url, rel, head[:7]))
         else:
             unverified.append("%s differs and the deployed commit could not be read" % url)
+    # The console record is taken against the working tree now, so this is the check
+    # that the deployed page runs the same engine the repository holds.
+    engine_dir = os.path.join(ROOT, "docs", "engine")
+    if os.path.isdir(engine_dir):
+        for name in sorted(os.listdir(engine_dir)):
+            if not name.endswith(".py"):
+                continue
+            with open(os.path.join(engine_dir, name), "rb") as fh:
+                committed = fh.read().decode("utf-8", "replace")
+            try:
+                served = fetch("%s/engine/%s" % (BASE, name))
+            except (urllib.error.URLError, OSError, ValueError) as exc:
+                unverified.append("/engine/%s could not be fetched (%s)" % (name, type(exc).__name__))
+                continue
+            if served == committed:
+                continue
+            if served_from and head and served_from != head:
+                unverified.append("/engine/%s differs, but GitHub Pages last deployed %s and this "
+                                  "checkout is %s" % (name, served_from[:7], head[:7]))
+            elif served_from == head:
+                problems.append("/engine/%s differs from docs/engine/%s and the deployment says it "
+                                "built %s" % (name, name, head[:7]))
     for line in unverified:
         print("unverified: %s" % line)
     if problems:
