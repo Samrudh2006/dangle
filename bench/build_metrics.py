@@ -33,6 +33,7 @@ SOURCES = [
     ("console", "bench/data/console-inputs.json"),
     ("control_experiment", "bench/data/control-experiment.json"),
     ("discover_cost", "bench/data/discover-cost.json"),
+    ("scan_run", "bench/data/scan-run.json"),
 ]
 
 
@@ -104,6 +105,14 @@ def figures(data: dict) -> dict:
             "measured_requests": data["discover_cost"].get("measured_requests"),
             "extra_requests": data["discover_cost"].get("extra_requests"),
             "verdicts_changed": data["discover_cost"].get("verdicts_changed"),
+        },
+        "end_to_end": {
+            "domain": data["scan_run"].get("domain"),
+            "hosts_enumerated": data["scan_run"].get("hosts_enumerated"),
+            "hosts_checked": data["scan_run"].get("hosts_checked"),
+            "scan_seconds": data["scan_run"].get("scan_seconds"),
+            "requests": data["scan_run"].get("requests"),
+            "findings": (data["scan_run"].get("summary") or {}).get("findings"),
         },
         "console": {
             "inputs": len(con.get("inputs") or []),

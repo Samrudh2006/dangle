@@ -183,6 +183,17 @@ def readme(results):
                      % ", ".join("%d %s" % (v, k.replace("_", " ")) for k, v in
                                  sorted(pos["decisions"].items()) if k != "host_matches_unowned_page"))
         lines.append("")
+    e2e = results.get("end_to_end") or {}
+    if e2e.get("domain"):
+        lines.append("## One run of the command the page tells you to run")
+        lines.append("")
+        lines.append("`dangle scan %s --limit %d`, recorded in bench/data/scan-run.json: certificate "
+                     "transparency returned %d hosts, the first %d were checked in %s seconds, and the run "
+                     "spent %d HTTP requests - every host in that sample resolves in its own zone, so there "
+                     "was nothing for the measured channel to probe."
+                     % (e2e["domain"], e2e["hosts_checked"], e2e["hosts_enumerated"],
+                        e2e["hosts_checked"], e2e["scan_seconds"], e2e["requests"]))
+        lines.append("")
     lines.append("## Measured")
     lines.append("")
     lines.append("Two numbers, kept separate: how much it finds, and how much noise it makes. "
