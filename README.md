@@ -120,7 +120,7 @@ From the measured run, all checkable in `bench/data/`:
 
 Read-only and passive: certificate transparency for names, DNS for records, one GET to a candidate host and, with the measured channel on (the default), two unregistered-name probes and up to six controls in the provider's own zone (its apex, www, and up to four names passive DNS lists) - nine requests at most, none of them a write; in the measured run the worst host cost nine, two cost five, and every host whose chain ends in its own zone cost none. No brute force, no claim attempts, no exploitation. `--no-http` keeps it to DNS only, `--no-discover` keeps it to the single GET.
 
-**A redirect cannot point it somewhere else.** The host under test supplies the URL, so a 302 from it is followed only when it stays on the same host and every address that host resolves to is public unicast - not loopback, link-local, private, carrier-grade NAT or a cloud metadata address. The address check is what makes it hold: a public name that resolves to 169.254.169.254 is refused. Every hop is recorded with its status and Location, and every hop counts as a request.
+**A redirect cannot point it somewhere else.** The host under test supplies the URL, so a 302 from it is followed only when it stays on the same host and every address that host resolves to is public unicast - not loopback, link-local, private, carrier-grade NAT or a cloud metadata address. The address check is what makes it hold: a public name that resolves to 169.254.169.254 is refused. Every hop is recorded with its status and Location, and every hop counts as a request. The original host is not constrained: redirects are the untrusted host's decision, the target is the operator's.
 
 ## Docs
 
