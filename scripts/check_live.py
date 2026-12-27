@@ -30,7 +30,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REQUIRES = ("network",)
 
 BASE = "https://samrudh2006.github.io/dangle"
-PAGES = [("/", "docs/index.html"), ("/facts.html", "docs/facts.html")]
+PAGES = [("/", "docs/index.html"),
+         ("/facts.html", "docs/facts.html"),
+         # The console is the artifact a visitor actually operates, and until now it
+         # was the one served page no guard compared with the repository.
+         ("/console.html", "docs/console.html")]
 RUNS = "https://api.github.com/repos/Samrudh2006/dangle/actions/runs?per_page=1&event=push"
 
 
