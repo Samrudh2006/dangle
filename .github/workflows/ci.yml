@@ -36,9 +36,9 @@ jobs:
           dangle --version
           dangle check example.com --no-http --format json > check.json
           python -c "import json;d=json.load(open('check.json'));print(d['summary'])"
-      - name: Three real fingerprints still match their providers
+      - name: the re-probe works on this platform (1 of 66 providers)
         shell: bash
-        run: dangle fingerprints --verify --only github-pages heroku aws-s3
+        run: dangle fingerprints --verify --only github-pages
 
   termux:
     name: termux (aarch64 userland via docker)
@@ -72,7 +72,10 @@ jobs:
           '
 
   fingerprints:
-    name: the fingerprint list still matches the providers
+    # The name says the coverage, because a skipped job reads like a passing one.
+    # On a push this job does not run, and the subset job below says out loud how
+    # many of the 66 it did check, so green means something on every run.
+    name: all 66 fingerprints re-probed (nightly and manual runs; push runs check 8)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
@@ -81,8 +84,25 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install .
-      - name: Every fingerprint is re-probed against the live provider
-        run: dangle fingerprints --verify
+      - name: Every one of the 66 fingerprints is re-probed against its live provider
+        run: |
+          echo "re-probing all 66 providers: this is the full nightly coverage"
+          dangle fingerprints --verify
+          echo "all 66 re-probed"
+
+  fingerprints-subset:
+    name: 8 of 66 fingerprints re-probed (every run, so green means something)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install .
+      - name: Eight providers, one from each class, re-probed against the live provider
+        run: |
+          dangle fingerprints --verify --only github-pages heroku aws-s3 aws-s3-website netlify vercel azure-app-service cloudfront
+          echo "8 of 66 re-probed on this run. The other 58 run nightly in the job above."
 
   guards:
     runs-on: ubuntu-latest
