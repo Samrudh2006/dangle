@@ -78,10 +78,17 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
       pyodide = await loadPyodide();
       await pyodide.loadPackage("ssl");
       pyodide.FS.mkdirTree("/dangle"); pyodide.FS.mkdirTree("/work");
+      // One round trip for the ten files instead of ten in a row. Each fetch is
+      // the same request either way; serialising them only added latency, and on
+      // a cold cache that latency was most of the wait before the engine ran.
+      var bodies = await Promise.all(FILES.map(function (name) {
+        return fetch(BASE + name).then(function (res) {
+          if (!res.ok) throw new Error("cannot fetch " + BASE + name);
+          return res.text();
+        });
+      }));
       for (var i = 0; i < FILES.length; i++) {
-        var res = await fetch(BASE + FILES[i]);
-        if (!res.ok) throw new Error("cannot fetch " + BASE + FILES[i]);
-        pyodide.FS.writeFile("/dangle/" + FILES[i], await res.text());
+        pyodide.FS.writeFile("/dangle/" + FILES[i], bodies[i]);
       }
       pyodide.runPython('import sys, os\nsys.path.insert(0, "/")\nos.chdir("/work")');
       var v = pyodide.runPython('import dangle\ndangle.__version__');
