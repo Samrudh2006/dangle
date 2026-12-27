@@ -129,4 +129,10 @@ jobs:
       # was written ran on a laptop and never in CI - the five checks below were
       # the only ones a green build actually proved.
       - name: every guard
+        # A push deploys Pages while this job runs, so a page-changing commit would
+        # otherwise fail on bytes the deploy had not replaced yet. The guard re-checks
+        # for up to this many seconds before calling a difference a failure - measured
+        # on 2026-12-28, the deploy lands about 20 s after the push.
+        env:
+          DANGLE_CHECK_LIVE_WAIT: "90"
         run: python scripts/check_all.py

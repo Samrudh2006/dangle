@@ -83,7 +83,7 @@ The second row is the one that matters for noise: every host in the field corpus
 
 Re-checked on the same 66 hosts on 2026-12-27, three days after they were generated: the fingerprint table confirms 5 of them and the measured channel 21, 26 together. The chains moved in those days (S3 now answers from s3-w.us-east-1.amazonaws.com, which no entry matches), which is the cost of a fixed list and the reason for a measurement.
 
-The channel refuses more than it confirms, and says why: 12 host differs from unowned page, 30 no unowned page measured, 2 unregistered name answered with success.
+The channel refuses more than it confirms, and says why: 13 host differs from unowned page, 30 no unowned page measured, 1 unregistered name answered with success.
 
 ## One run of the command the page tells you to run
 
