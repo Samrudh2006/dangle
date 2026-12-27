@@ -77,11 +77,13 @@ def main(argv=None):
                          "measured channel does alone")
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--fresh", action="store_true",
+                    help="ignore rows already in the jsonl and re-check every host")
     args = ap.parse_args(argv)
 
     out_jsonl = args.out.replace(".json", ".jsonl")
     table = engine.load_fingerprints() if args.with_table else None
-    done = load_done(out_jsonl)
+    done = {} if args.fresh else load_done(out_jsonl)
     targets = []
     if args.corpus in ("positives", "both"):
         targets += [("positive", h) for h in load_hosts(args.positive_set)]
@@ -92,6 +94,8 @@ def main(argv=None):
         todo = todo[:args.limit]
     print("%d hosts, %d already recorded, %d to check" % (len(targets), len(done), len(todo)), flush=True)
 
+    if args.fresh:
+        open(out_jsonl, "w", encoding="utf-8").close()
     with open(out_jsonl, "a", encoding="utf-8") as fh, ThreadPoolExecutor(max_workers=args.concurrency) as pool:
         def work(item):
             kind, host = item
@@ -108,8 +112,15 @@ def main(argv=None):
         list(pool.map(work, todo))
 
     rows = list(load_done(out_jsonl).values())
+    # The summary used to stamp the moment it was written, which is not when the rows
+    # were measured: a resumed run rewrote the date over data collected an hour
+    # earlier. It reports the newest row's own timestamp now, and says how many
+    # rows were freshly checked.
+    stamps = sorted(r.get("checked_at") for r in rows if r.get("checked_at"))
     summary = {
-        "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "measured_at": stamps[-1] if stamps else time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "oldest_row_at": stamps[0] if stamps else None,
+        "rows_fresh_this_run": len(todo),
         "method": ("every host checked with the shipped fingerprint table and --discover, so the "
                    "number is what a user gets from the command" if args.with_table else
                    "every host checked with an empty fingerprint database and --discover, so nothing "

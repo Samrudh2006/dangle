@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-27T21:28:37Z",
+ "built_at": "2026-12-27T21:31:24Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -17,7 +17,7 @@
   },
   "discover": {
    "path": "bench/data/discover.json",
-   "sha256": "fe1a10651f67d080bd15ca6645ade86b94b43d2f51bf3f7e96da7fa7ba78f2c1"
+   "sha256": "cb146380cf817e3768d9799c1f72896c7b61a9619451054d3a8e296a550b6d8c"
   },
   "discover_with_table": {
    "path": "bench/data/discover-with-table.json",
@@ -83,10 +83,10 @@
   },
   "measured_channel": {
    "positives": 66,
-   "positives_confirmed_without_a_table": 22,
+   "positives_confirmed_without_a_table": 21,
    "field_hosts": 388,
    "field_hosts_confirmed": 0,
-   "ct_control_refused": false
+   "ct_control_refused": true
   },
   "measured_channel_with_the_table": {
    "positives": 66,
@@ -2079,17 +2079,20 @@
    ]
   },
   "discover": {
-   "measured_at": "2026-12-27T21:04:15Z",
+   "measured_at": "2026-12-27T21:31:07Z",
+   "oldest_row_at": "2026-12-27T21:29:33Z",
+   "rows_fresh_this_run": 454,
    "method": "every host checked with an empty fingerprint database and --discover, so nothing is confirmed from a table: the decision comes from the provider's own unregistered-name page and its controls",
    "table": "empty",
    "positives": {
     "hosts": 66,
-    "confirmed": 22,
+    "confirmed": 21,
     "decisions": {
      "no_unowned_page_measured": 30,
-     "host_matches_unowned_page": 22,
-     "host_differs_from_unowned_page": 13,
-     "unregistered_name_answered_with_success": 1
+     "host_differs_from_unowned_page": 12,
+     "unregistered_name_answered_with_success": 2,
+     "host_matches_unowned_page": 21,
+     "unowned_page_unstable": 1
     }
    },
    "field": {
@@ -2097,14 +2100,16 @@
     "confirmed": 0,
     "decisions": {
      "no_unowned_page_measured": 380,
-     "unregistered_name_answered_with_success": 1,
      "host_differs_from_unowned_page": 5,
+     "unregistered_name_answered_with_success": 1,
      "host_did_not_answer": 2
     }
    },
    "ct_control": {
-    "refused": {},
-    "any_refused": false
+    "refused": {
+     "certspotter": "certspotter_403"
+    },
+    "any_refused": true
    },
    "rows": [
     {
@@ -2117,7 +2122,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:44Z",
      "corpus": "field"
     },
     {
@@ -2130,7 +2135,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:44Z",
      "corpus": "field"
     },
     {
@@ -2143,7 +2148,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:44Z",
      "corpus": "field"
     },
     {
@@ -2156,7 +2161,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:44Z",
      "corpus": "field"
     },
     {
@@ -2169,7 +2174,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:44Z",
      "corpus": "field"
     },
     {
@@ -2182,7 +2187,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:44Z",
      "corpus": "field"
     },
     {
@@ -2195,7 +2200,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:44Z",
      "corpus": "field"
     },
     {
@@ -2208,7 +2213,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:45Z",
      "corpus": "field"
     },
     {
@@ -2221,7 +2226,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:45Z",
      "corpus": "field"
     },
     {
@@ -2234,7 +2239,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:45Z",
      "corpus": "field"
     },
     {
@@ -2247,7 +2252,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:45Z",
      "corpus": "field"
     },
     {
@@ -2260,7 +2265,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:45Z",
      "corpus": "field"
     },
     {
@@ -2273,7 +2278,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:45Z",
      "corpus": "field"
     },
     {
@@ -2286,7 +2291,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:45Z",
      "corpus": "field"
     },
     {
@@ -2299,7 +2304,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:45Z",
      "corpus": "field"
     },
     {
@@ -2312,7 +2317,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:46Z",
      "corpus": "field"
     },
     {
@@ -2325,7 +2330,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:46Z",
      "corpus": "field"
     },
     {
@@ -2338,7 +2343,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:46Z",
      "corpus": "field"
     },
     {
@@ -2351,7 +2356,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:46Z",
      "corpus": "field"
     },
     {
@@ -2364,7 +2369,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:46Z",
      "corpus": "field"
     },
     {
@@ -2377,7 +2382,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:46Z",
      "corpus": "field"
     },
     {
@@ -2390,7 +2395,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:46Z",
      "corpus": "field"
     },
     {
@@ -2403,7 +2408,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:46Z",
      "corpus": "field"
     },
     {
@@ -2416,7 +2421,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:47Z",
      "corpus": "field"
     },
     {
@@ -2429,7 +2434,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:47Z",
      "corpus": "field"
     },
     {
@@ -2442,7 +2447,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:47Z",
      "corpus": "field"
     },
     {
@@ -2455,7 +2460,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:47Z",
      "corpus": "field"
     },
     {
@@ -2468,7 +2473,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:47Z",
      "corpus": "field"
     },
     {
@@ -2481,7 +2486,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:47Z",
      "corpus": "field"
     },
     {
@@ -2494,7 +2499,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:47Z",
      "corpus": "field"
     },
     {
@@ -2507,7 +2512,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:47Z",
      "corpus": "field"
     },
     {
@@ -2520,7 +2525,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:47Z",
      "corpus": "field"
     },
     {
@@ -2533,7 +2538,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:47Z",
      "corpus": "field"
     },
     {
@@ -2546,7 +2551,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:47Z",
      "corpus": "field"
     },
     {
@@ -2559,7 +2564,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:48Z",
      "corpus": "field"
     },
     {
@@ -2572,7 +2577,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:56Z",
+     "checked_at": "2026-12-27T21:29:48Z",
      "corpus": "field"
     },
     {
@@ -2585,7 +2590,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:48Z",
      "corpus": "field"
     },
     {
@@ -2598,7 +2603,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:48Z",
      "corpus": "field"
     },
     {
@@ -2611,7 +2616,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:48Z",
      "corpus": "field"
     },
     {
@@ -2624,7 +2629,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:48Z",
      "corpus": "field"
     },
     {
@@ -2637,7 +2642,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:48Z",
      "corpus": "field"
     },
     {
@@ -2650,7 +2655,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:48Z",
      "corpus": "field"
     },
     {
@@ -2663,7 +2668,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:48Z",
      "corpus": "field"
     },
     {
@@ -2676,7 +2681,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:48Z",
      "corpus": "field"
     },
     {
@@ -2689,7 +2694,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:48Z",
      "corpus": "field"
     },
     {
@@ -2702,7 +2707,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:48Z",
      "corpus": "field"
     },
     {
@@ -2715,7 +2720,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:49Z",
      "corpus": "field"
     },
     {
@@ -2728,7 +2733,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:49Z",
      "corpus": "field"
     },
     {
@@ -2741,7 +2746,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:49Z",
      "corpus": "field"
     },
     {
@@ -2754,7 +2759,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:49Z",
      "corpus": "field"
     },
     {
@@ -2767,7 +2772,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:49Z",
      "corpus": "field"
     },
     {
@@ -2780,7 +2785,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:49Z",
      "corpus": "field"
     },
     {
@@ -2793,7 +2798,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:49Z",
      "corpus": "field"
     },
     {
@@ -2806,7 +2811,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:49Z",
      "corpus": "field"
     },
     {
@@ -2819,7 +2824,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:49Z",
      "corpus": "field"
     },
     {
@@ -2832,7 +2837,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:49Z",
      "corpus": "field"
     },
     {
@@ -2845,7 +2850,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:50Z",
      "corpus": "field"
     },
     {
@@ -2858,7 +2863,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:50Z",
      "corpus": "field"
     },
     {
@@ -2871,7 +2876,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:50Z",
      "corpus": "field"
     },
     {
@@ -2884,7 +2889,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:50Z",
      "corpus": "field"
     },
     {
@@ -2897,7 +2902,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:50Z",
      "corpus": "field"
     },
     {
@@ -2910,7 +2915,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:50Z",
      "corpus": "field"
     },
     {
@@ -2923,7 +2928,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:50Z",
      "corpus": "field"
     },
     {
@@ -2936,7 +2941,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:50Z",
      "corpus": "field"
     },
     {
@@ -2949,7 +2954,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:50Z",
      "corpus": "field"
     },
     {
@@ -2962,7 +2967,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:50Z",
      "corpus": "field"
     },
     {
@@ -2975,7 +2980,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:50Z",
      "corpus": "field"
     },
     {
@@ -2988,7 +2993,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:51Z",
      "corpus": "field"
     },
     {
@@ -3001,7 +3006,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:51Z",
      "corpus": "field"
     },
     {
@@ -3014,7 +3019,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:51Z",
      "corpus": "field"
     },
     {
@@ -3027,7 +3032,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:51Z",
      "corpus": "field"
     },
     {
@@ -3040,7 +3045,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:51Z",
      "corpus": "field"
     },
     {
@@ -3053,7 +3058,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:51Z",
      "corpus": "field"
     },
     {
@@ -3066,7 +3071,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:51Z",
      "corpus": "field"
     },
     {
@@ -3079,7 +3084,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:51Z",
      "corpus": "field"
     },
     {
@@ -3092,7 +3097,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:51Z",
      "corpus": "field"
     },
     {
@@ -3105,7 +3110,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:51Z",
      "corpus": "field"
     },
     {
@@ -3118,7 +3123,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3131,7 +3136,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3144,7 +3149,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3157,7 +3162,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3170,7 +3175,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3183,7 +3188,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3196,7 +3201,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3209,7 +3214,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3222,7 +3227,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3235,7 +3240,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3248,7 +3253,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3261,7 +3266,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3274,7 +3279,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3287,7 +3292,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3300,7 +3305,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3313,7 +3318,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3326,7 +3331,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "field"
     },
     {
@@ -3339,7 +3344,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3352,7 +3357,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3365,7 +3370,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3378,7 +3383,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3391,7 +3396,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3404,7 +3409,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3417,7 +3422,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3430,7 +3435,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3443,7 +3448,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3456,7 +3461,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3469,7 +3474,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3482,7 +3487,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3495,7 +3500,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3508,7 +3513,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:57Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3521,7 +3526,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3534,7 +3539,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:53Z",
      "corpus": "field"
     },
     {
@@ -3547,7 +3552,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3560,7 +3565,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3573,7 +3578,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3586,7 +3591,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3599,7 +3604,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3612,7 +3617,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3625,7 +3630,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3638,7 +3643,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3651,7 +3656,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3664,7 +3669,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3677,7 +3682,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3690,7 +3695,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3703,7 +3708,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3716,7 +3721,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3729,7 +3734,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3742,7 +3747,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3755,7 +3760,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:54Z",
      "corpus": "field"
     },
     {
@@ -3768,7 +3773,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3781,7 +3786,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3794,7 +3799,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3807,7 +3812,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3820,7 +3825,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3833,7 +3838,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3846,7 +3851,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3859,7 +3864,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3872,7 +3877,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3885,7 +3890,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3900,7 +3905,7 @@
       403
      ],
      "control": {
-      "source": "crt.sh",
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -3909,8 +3914,8 @@
       ],
       "refused": false
      },
-     "host_status": 404,
-     "checked_at": "2026-12-27T17:13:40Z",
+     "host_status": 301,
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -3923,7 +3928,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3936,7 +3941,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3949,7 +3954,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3962,7 +3967,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3975,7 +3980,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -3988,7 +3993,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -4001,7 +4006,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -4014,7 +4019,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "field"
     },
     {
@@ -4027,7 +4032,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4040,7 +4045,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4053,7 +4058,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4066,7 +4071,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4079,7 +4084,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4092,7 +4097,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4105,7 +4110,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4118,7 +4123,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4131,7 +4136,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4144,7 +4149,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4157,7 +4162,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4170,7 +4175,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4183,7 +4188,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4196,7 +4201,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4209,7 +4214,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4222,7 +4227,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4235,7 +4240,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4248,7 +4253,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4261,7 +4266,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4274,7 +4279,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4287,7 +4292,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:56Z",
      "corpus": "field"
     },
     {
@@ -4302,7 +4307,7 @@
       403
      ],
      "control": {
-      "source": "crt.sh",
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -4311,8 +4316,8 @@
       ],
       "refused": false
      },
-     "host_status": 308,
-     "checked_at": "2026-12-27T17:14:12Z",
+     "host_status": 301,
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4325,7 +4330,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4338,7 +4343,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4351,7 +4356,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4364,7 +4369,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4377,7 +4382,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4390,7 +4395,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4403,7 +4408,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4416,7 +4421,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4429,7 +4434,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4442,7 +4447,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4455,7 +4460,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:58Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4468,7 +4473,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4481,7 +4486,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4494,7 +4499,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4507,7 +4512,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4520,7 +4525,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4533,7 +4538,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:57Z",
      "corpus": "field"
     },
     {
@@ -4546,7 +4551,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4559,7 +4564,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4572,7 +4577,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4585,7 +4590,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4598,7 +4603,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4611,7 +4616,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4624,7 +4629,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4637,7 +4642,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4650,7 +4655,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4663,7 +4668,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4676,7 +4681,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4689,7 +4694,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4702,7 +4707,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4715,7 +4720,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4728,7 +4733,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4741,7 +4746,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4754,7 +4759,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4767,7 +4772,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4780,7 +4785,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:58Z",
      "corpus": "field"
     },
     {
@@ -4793,7 +4798,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4806,7 +4811,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4819,7 +4824,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4832,7 +4837,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4845,7 +4850,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4858,7 +4863,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4871,7 +4876,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4884,7 +4889,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4897,7 +4902,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4910,7 +4915,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4923,7 +4928,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4936,7 +4941,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4949,7 +4954,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4962,7 +4967,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4975,7 +4980,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -4988,7 +4993,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -5001,7 +5006,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -5014,7 +5019,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:29:59Z",
      "corpus": "field"
     },
     {
@@ -5027,7 +5032,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5040,7 +5045,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5053,7 +5058,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5066,7 +5071,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5079,7 +5084,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5092,7 +5097,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5105,7 +5110,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5118,7 +5123,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5131,7 +5136,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5144,7 +5149,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5157,7 +5162,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5170,7 +5175,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5183,7 +5188,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:59Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5196,7 +5201,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5209,7 +5214,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5222,7 +5227,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "field"
     },
     {
@@ -5235,7 +5240,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:01Z",
      "corpus": "field"
     },
     {
@@ -5248,7 +5253,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:01Z",
      "corpus": "field"
     },
     {
@@ -5261,7 +5266,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:01Z",
      "corpus": "field"
     },
     {
@@ -5274,7 +5279,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:01Z",
      "corpus": "field"
     },
     {
@@ -5287,7 +5292,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:01Z",
      "corpus": "field"
     },
     {
@@ -5300,7 +5305,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:01Z",
      "corpus": "field"
     },
     {
@@ -5313,7 +5318,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:01Z",
      "corpus": "field"
     },
     {
@@ -5326,7 +5331,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:01Z",
      "corpus": "field"
     },
     {
@@ -5339,7 +5344,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:01Z",
      "corpus": "field"
     },
     {
@@ -5352,7 +5357,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:02Z",
      "corpus": "field"
     },
     {
@@ -5365,7 +5370,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:02Z",
      "corpus": "field"
     },
     {
@@ -5378,7 +5383,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:02Z",
      "corpus": "field"
     },
     {
@@ -5391,7 +5396,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:02Z",
      "corpus": "field"
     },
     {
@@ -5404,7 +5409,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:02Z",
      "corpus": "field"
     },
     {
@@ -5417,7 +5422,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:02Z",
      "corpus": "field"
     },
     {
@@ -5430,7 +5435,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:02Z",
      "corpus": "field"
     },
     {
@@ -5445,7 +5450,7 @@
       502
      ],
      "control": {
-      "source": "crt.sh",
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -5455,7 +5460,7 @@
       "refused": false
      },
      "host_status": null,
-     "checked_at": "2026-12-27T17:14:47Z",
+     "checked_at": "2026-12-27T21:31:02Z",
      "corpus": "field"
     },
     {
@@ -5468,7 +5473,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:02Z",
      "corpus": "field"
     },
     {
@@ -5493,7 +5498,7 @@
       "refused": false
      },
      "host_status": null,
-     "checked_at": "2026-12-27T21:04:15Z",
+     "checked_at": "2026-12-27T21:31:02Z",
      "corpus": "field"
     },
     {
@@ -5506,7 +5511,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:02Z",
      "corpus": "field"
     },
     {
@@ -5521,7 +5526,7 @@
       500
      ],
      "control": {
-      "source": "crt.sh",
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -5529,7 +5534,7 @@
       "refused": false
      },
      "host_status": 401,
-     "checked_at": "2026-12-27T17:13:34Z",
+     "checked_at": "2026-12-27T21:30:02Z",
      "corpus": "field"
     },
     {
@@ -5544,17 +5549,15 @@
       500
      ],
      "control": {
-      "source": "crt.sh",
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
-      "anchor_matched": [
-       "global.fastly.net"
-      ],
+      "anchor_matched": [],
       "refused": false
      },
      "host_status": 200,
-     "checked_at": "2026-12-27T17:13:54Z",
+     "checked_at": "2026-12-27T21:30:03Z",
      "corpus": "field"
     },
     {
@@ -5567,7 +5570,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:02Z",
      "corpus": "field"
     },
     {
@@ -5580,7 +5583,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:02Z",
      "corpus": "field"
     },
     {
@@ -5593,7 +5596,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:03Z",
      "corpus": "field"
     },
     {
@@ -5606,7 +5609,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:03Z",
      "corpus": "field"
     },
     {
@@ -5619,7 +5622,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:03Z",
      "corpus": "field"
     },
     {
@@ -5632,7 +5635,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:03Z",
      "corpus": "field"
     },
     {
@@ -5645,7 +5648,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:03Z",
      "corpus": "field"
     },
     {
@@ -5658,7 +5661,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:03Z",
      "corpus": "field"
     },
     {
@@ -5671,7 +5674,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:03Z",
      "corpus": "field"
     },
     {
@@ -5684,7 +5687,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:03Z",
      "corpus": "field"
     },
     {
@@ -5697,7 +5700,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:03Z",
      "corpus": "field"
     },
     {
@@ -5710,7 +5713,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:03Z",
      "corpus": "field"
     },
     {
@@ -5723,7 +5726,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5736,7 +5739,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:00Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5749,7 +5752,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5762,7 +5765,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5775,7 +5778,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5788,7 +5791,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5801,7 +5804,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5814,7 +5817,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5827,7 +5830,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5840,7 +5843,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5853,7 +5856,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5866,7 +5869,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5879,7 +5882,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5892,7 +5895,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5905,7 +5908,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5918,7 +5921,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5931,7 +5934,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5944,7 +5947,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5957,7 +5960,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5970,7 +5973,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "field"
     },
     {
@@ -5983,7 +5986,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -5996,7 +5999,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6009,7 +6012,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6022,7 +6025,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6035,7 +6038,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6048,7 +6051,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6061,7 +6064,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6074,7 +6077,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6087,7 +6090,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6100,7 +6103,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6113,7 +6116,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6126,7 +6129,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6139,7 +6142,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6152,7 +6155,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6165,7 +6168,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6178,7 +6181,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6191,7 +6194,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6204,7 +6207,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6217,7 +6220,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6230,7 +6233,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6243,7 +6246,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6256,7 +6259,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:05Z",
      "corpus": "field"
     },
     {
@@ -6269,7 +6272,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6282,7 +6285,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6295,7 +6298,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6308,7 +6311,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6323,15 +6326,15 @@
       404
      ],
      "control": {
-      "source": "certspotter",
-      "found": 16,
-      "ct_available": true,
+      "source": "hackertarget",
+      "found": 0,
+      "ct_available": false,
       "ct_matched": 0,
       "anchor_matched": [],
       "refused": false
      },
      "host_status": 200,
-     "checked_at": "2026-12-27T17:13:04Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6344,7 +6347,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6357,7 +6360,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6370,7 +6373,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6383,7 +6386,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6396,7 +6399,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:01Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6409,7 +6412,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6422,7 +6425,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6435,7 +6438,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6448,7 +6451,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6461,7 +6464,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6474,7 +6477,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6487,7 +6490,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6500,7 +6503,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6513,7 +6516,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6526,7 +6529,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6539,7 +6542,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:06Z",
      "corpus": "field"
     },
     {
@@ -6552,7 +6555,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6565,7 +6568,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6578,7 +6581,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6591,7 +6594,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6604,7 +6607,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6617,7 +6620,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6630,7 +6633,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6643,7 +6646,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6656,7 +6659,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6669,7 +6672,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6682,7 +6685,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6695,7 +6698,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6708,7 +6711,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6721,7 +6724,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6734,7 +6737,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6747,7 +6750,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6762,9 +6765,9 @@
       200
      ],
      "control": {
-      "source": "certspotter",
-      "found": 2,
-      "ct_available": true,
+      "source": "hackertarget",
+      "found": 0,
+      "ct_available": false,
       "ct_matched": 0,
       "anchor_matched": [
        "www.tt.omtrdc.net"
@@ -6772,7 +6775,7 @@
       "refused": false
      },
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6785,7 +6788,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6798,7 +6801,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "field"
     },
     {
@@ -6811,7 +6814,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6824,7 +6827,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6837,7 +6840,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6850,7 +6853,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6863,7 +6866,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6876,7 +6879,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6889,7 +6892,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6902,7 +6905,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6915,7 +6918,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6928,7 +6931,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6941,7 +6944,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6954,7 +6957,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:02Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6967,7 +6970,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "field"
     },
     {
@@ -6980,7 +6983,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -6993,7 +6996,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -7006,7 +7009,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -7019,7 +7022,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -7032,7 +7035,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -7045,7 +7048,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -7058,7 +7061,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -7071,7 +7074,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -7084,7 +7087,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:08Z",
      "corpus": "field"
     },
     {
@@ -7097,7 +7100,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "field"
     },
     {
@@ -7110,7 +7113,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "field"
     },
     {
@@ -7123,7 +7126,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "field"
     },
     {
@@ -7136,7 +7139,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "field"
     },
     {
@@ -7149,7 +7152,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "field"
     },
     {
@@ -7162,7 +7165,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "field"
     },
     {
@@ -7175,7 +7178,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "field"
     },
     {
@@ -7188,7 +7191,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "field"
     },
     {
@@ -7201,7 +7204,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "field"
     },
     {
@@ -7214,7 +7217,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "field"
     },
     {
@@ -7227,7 +7230,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "field"
     },
     {
@@ -7240,7 +7243,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:13:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "field"
     },
     {
@@ -7255,7 +7258,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7263,7 +7266,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:00Z",
+     "checked_at": "2026-12-27T21:30:00Z",
      "corpus": "positive"
     },
     {
@@ -7276,7 +7279,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:04Z",
+     "checked_at": "2026-12-27T21:29:39Z",
      "corpus": "positive"
     },
     {
@@ -7291,7 +7294,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7299,7 +7302,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:02Z",
+     "checked_at": "2026-12-27T21:30:51Z",
      "corpus": "positive"
     },
     {
@@ -7314,7 +7317,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7322,7 +7325,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:04Z",
+     "checked_at": "2026-12-27T21:29:39Z",
      "corpus": "positive"
     },
     {
@@ -7337,7 +7340,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7345,7 +7348,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:05Z",
+     "checked_at": "2026-12-27T21:29:40Z",
      "corpus": "positive"
     },
     {
@@ -7358,7 +7361,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:01Z",
+     "checked_at": "2026-12-27T21:29:34Z",
      "corpus": "positive"
     },
     {
@@ -7371,7 +7374,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:04Z",
+     "checked_at": "2026-12-27T21:29:40Z",
      "corpus": "positive"
     },
     {
@@ -7384,7 +7387,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:00Z",
+     "checked_at": "2026-12-27T21:29:34Z",
      "corpus": "positive"
     },
     {
@@ -7397,7 +7400,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:11:59Z",
+     "checked_at": "2026-12-27T21:29:34Z",
      "corpus": "positive"
     },
     {
@@ -7412,7 +7415,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7420,7 +7423,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:05Z",
+     "checked_at": "2026-12-27T21:29:42Z",
      "corpus": "positive"
     },
     {
@@ -7433,7 +7436,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -7446,7 +7449,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -7459,7 +7462,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -7472,7 +7475,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:07Z",
+     "checked_at": "2026-12-27T21:29:44Z",
      "corpus": "positive"
     },
     {
@@ -7485,7 +7488,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -7500,7 +7503,7 @@
       404
      ],
      "control": {
-      "source": "crt.sh",
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7508,7 +7511,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:32Z",
+     "checked_at": "2026-12-27T21:30:04Z",
      "corpus": "positive"
     },
     {
@@ -7521,7 +7524,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:44Z",
      "corpus": "positive"
     },
     {
@@ -7536,7 +7539,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7544,7 +7547,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:41Z",
      "corpus": "positive"
     },
     {
@@ -7557,7 +7560,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -7576,7 +7579,7 @@
       "reason": "the provider did not answer for a name nobody registered"
      },
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:47Z",
+     "checked_at": "2026-12-27T21:30:24Z",
      "corpus": "positive"
     },
     {
@@ -7591,7 +7594,7 @@
       404
      ],
      "control": {
-      "source": "crt.sh",
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7599,7 +7602,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:53Z",
+     "checked_at": "2026-12-27T21:29:39Z",
      "corpus": "positive"
     },
     {
@@ -7614,7 +7617,7 @@
       403
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7622,7 +7625,7 @@
       "refused": false
      },
      "host_status": 403,
-     "checked_at": "2026-12-27T17:12:07Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -7635,7 +7638,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -7648,7 +7651,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -7663,7 +7666,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7671,7 +7674,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:31:04Z",
      "corpus": "positive"
     },
     {
@@ -7684,7 +7687,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:44Z",
      "corpus": "positive"
     },
     {
@@ -7697,7 +7700,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -7712,7 +7715,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7720,7 +7723,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:05Z",
+     "checked_at": "2026-12-27T21:31:07Z",
      "corpus": "positive"
     },
     {
@@ -7733,7 +7736,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -7748,7 +7751,7 @@
       404
      ],
      "control": {
-      "source": "crt.sh",
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7756,7 +7759,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:37Z",
+     "checked_at": "2026-12-27T21:29:55Z",
      "corpus": "positive"
     },
     {
@@ -7769,7 +7772,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:44Z",
      "corpus": "positive"
     },
     {
@@ -7782,7 +7785,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:11:59Z",
+     "checked_at": "2026-12-27T21:29:34Z",
      "corpus": "positive"
     },
     {
@@ -7797,7 +7800,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7807,7 +7810,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:04Z",
+     "checked_at": "2026-12-27T21:30:56Z",
      "corpus": "positive"
     },
     {
@@ -7822,7 +7825,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7830,30 +7833,32 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:02Z",
+     "checked_at": "2026-12-27T21:30:35Z",
      "corpus": "positive"
     },
     {
      "host": "dangle-l0aph6x2xm5x.zendesk.com",
      "verdict": "not_a_candidate",
      "decided_by": "fingerprint",
-     "discovery": "host_differs_from_unowned_page",
+     "discovery": "unregistered_name_answered_with_success",
      "zone": "zendesk.com",
-     "reason": "the host's page is not the provider's unregistered-name page",
+     "reason": "the provider answers a name nobody registered with status 301, which is what a provider that serves every name alike looks like, not what a missing resource looks like",
      "unregistered_status": [
-      403,
-      403
+      301,
+      301
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
-      "anchor_matched": [],
+      "anchor_matched": [
+       "zendesk.com"
+      ],
       "refused": false
      },
-     "host_status": 403,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "host_status": null,
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -7868,7 +7873,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7876,7 +7881,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:02Z",
+     "checked_at": "2026-12-27T21:30:59Z",
      "corpus": "positive"
     },
     {
@@ -7889,7 +7894,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -7904,7 +7909,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7915,7 +7920,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:11:59Z",
+     "checked_at": "2026-12-27T21:30:25Z",
      "corpus": "positive"
     },
     {
@@ -7930,7 +7935,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7938,7 +7943,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:03Z",
+     "checked_at": "2026-12-27T21:30:09Z",
      "corpus": "positive"
     },
     {
@@ -7953,7 +7958,7 @@
       409
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7964,7 +7969,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:03Z",
+     "checked_at": "2026-12-27T21:30:17Z",
      "corpus": "positive"
     },
     {
@@ -7979,7 +7984,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -7989,7 +7994,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:00Z",
+     "checked_at": "2026-12-27T21:30:13Z",
      "corpus": "positive"
     },
     {
@@ -8004,7 +8009,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -8015,7 +8020,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:00Z",
+     "checked_at": "2026-12-27T21:30:39Z",
      "corpus": "positive"
     },
     {
@@ -8028,7 +8033,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -8043,7 +8048,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -8051,30 +8056,30 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:07Z",
+     "checked_at": "2026-12-27T21:29:44Z",
      "corpus": "positive"
     },
     {
      "host": "dangle-onnzr07hv3u9.readme.io",
      "verdict": "not_a_candidate",
      "decided_by": "fingerprint",
-     "discovery": "host_differs_from_unowned_page",
+     "discovery": "unowned_page_unstable",
      "zone": "readmessl.com",
-     "reason": "the host's page is not the provider's unregistered-name page",
+     "reason": "two unregistered names got different pages (token_count_differs), so there is no unregistered-name page to compare against",
      "unregistered_status": [
       522,
       522
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
       "anchor_matched": [],
       "refused": false
      },
-     "host_status": 404,
-     "checked_at": "2026-12-27T17:12:03Z",
+     "host_status": null,
+     "checked_at": "2026-12-27T21:30:42Z",
      "corpus": "positive"
     },
     {
@@ -8089,7 +8094,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -8097,7 +8102,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:19Z",
+     "checked_at": "2026-12-27T21:30:07Z",
      "corpus": "positive"
     },
     {
@@ -8110,22 +8115,22 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
      "host": "dangle-pweqe626qnbz.agilecrm.com",
-     "verdict": "dangling",
-     "decided_by": "differential",
-     "discovery": "host_matches_unowned_page",
+     "verdict": "not_a_candidate",
+     "decided_by": "fingerprint",
+     "discovery": "host_differs_from_unowned_page",
      "zone": "agilecrm.com",
-     "reason": "the host gets the same page and status the provider serves for a name nobody has registered in agilecrm.com",
+     "reason": "the host's page is not the provider's unregistered-name page",
      "unregistered_status": [
       403,
       403
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -8136,7 +8141,7 @@
       "refused": false
      },
      "host_status": 403,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:42Z",
      "corpus": "positive"
     },
     {
@@ -8151,7 +8156,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -8162,7 +8167,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:01Z",
+     "checked_at": "2026-12-27T21:29:52Z",
      "corpus": "positive"
     },
     {
@@ -8177,7 +8182,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -8185,7 +8190,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:01Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -8198,7 +8203,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:04Z",
+     "checked_at": "2026-12-27T21:29:40Z",
      "corpus": "positive"
     },
     {
@@ -8213,7 +8218,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -8223,7 +8228,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:03Z",
+     "checked_at": "2026-12-27T21:30:47Z",
      "corpus": "positive"
     },
     {
@@ -8236,7 +8241,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -8249,7 +8254,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -8262,7 +8267,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -8277,7 +8282,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -8285,7 +8290,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:01Z",
+     "checked_at": "2026-12-27T21:30:22Z",
      "corpus": "positive"
     },
     {
@@ -8300,7 +8305,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -8308,7 +8313,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:04Z",
+     "checked_at": "2026-12-27T21:29:39Z",
      "corpus": "positive"
     },
     {
@@ -8323,15 +8328,17 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
-      "anchor_matched": [],
+      "anchor_matched": [
+       "frontify.com"
+      ],
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:42Z",
      "corpus": "positive"
     },
     {
@@ -8344,7 +8351,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:11:59Z",
+     "checked_at": "2026-12-27T21:29:33Z",
      "corpus": "positive"
     },
     {
@@ -8363,7 +8370,7 @@
       "reason": "the provider did not answer for a name nobody registered"
      },
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:47Z",
+     "checked_at": "2026-12-27T21:30:24Z",
      "corpus": "positive"
     },
     {
@@ -8378,15 +8385,15 @@
       404
      ],
      "control": {
-      "source": null,
-      "found": 0,
-      "ct_available": false,
+      "source": "certspotter",
+      "found": 36,
+      "ct_available": true,
       "ct_matched": 0,
       "anchor_matched": [],
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:00Z",
+     "checked_at": "2026-12-27T21:29:38Z",
      "corpus": "positive"
     },
     {
@@ -8401,7 +8408,7 @@
       403
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -8412,7 +8419,7 @@
       "refused": false
      },
      "host_status": 403,
-     "checked_at": "2026-12-27T17:12:06Z",
+     "checked_at": "2026-12-27T21:29:43Z",
      "corpus": "positive"
     },
     {
@@ -8425,7 +8432,7 @@
      "unregistered_status": [],
      "control": {},
      "host_status": null,
-     "checked_at": "2026-12-27T17:11:59Z",
+     "checked_at": "2026-12-27T21:29:33Z",
      "corpus": "positive"
     },
     {
@@ -8440,15 +8447,15 @@
       200
      ],
      "control": {
-      "source": null,
-      "found": 0,
-      "ct_available": false,
-      "ct_matched": 0,
+      "source": "certspotter",
+      "found": 26,
+      "ct_available": true,
+      "ct_matched": 1,
       "anchor_matched": [],
       "refused": false
      },
      "host_status": null,
-     "checked_at": "2026-12-27T17:12:00Z",
+     "checked_at": "2026-12-27T21:29:38Z",
      "corpus": "positive"
     },
     {
@@ -8463,7 +8470,7 @@
       490
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -8471,7 +8478,7 @@
       "refused": false
      },
      "host_status": 490,
-     "checked_at": "2026-12-27T17:12:02Z",
+     "checked_at": "2026-12-27T21:30:30Z",
      "corpus": "positive"
     },
     {
@@ -8486,7 +8493,7 @@
       404
      ],
      "control": {
-      "source": null,
+      "source": "hackertarget",
       "found": 0,
       "ct_available": false,
       "ct_matched": 0,
@@ -8496,7 +8503,7 @@
       "refused": false
      },
      "host_status": 404,
-     "checked_at": "2026-12-27T17:12:04Z",
+     "checked_at": "2026-12-27T21:29:41Z",
      "corpus": "positive"
     }
    ]

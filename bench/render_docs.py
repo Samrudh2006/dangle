@@ -41,6 +41,18 @@ def measured_rows(results):
     return rows
 
 
+def _discover_record():
+    """bench/data/discover.json, the per-host measured-channel record."""
+    path = os.path.join(HERE, "data", "discover.json")
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except ValueError:
+        return {}
+
+
 def _ct_control_sentence(disc):
     """What the certificate-transparency control did in this run, from the record.
 
@@ -211,7 +223,11 @@ def readme(results):
                  % (fp.get("entries") or 0, drift.get("aliasing", 0), drift.get("entries", 0),
                     drift.get("drifted", 0), drift.get("unmatched", 0)))
     lines.append("")
-    disc = results.get("discovery") or {}
+    # The per-host record, not the copy inside results.json: the copy is a snapshot
+    # from 17:16Z and the record has been re-run since. Citing the snapshot while the
+    # metrics file cites the record is how a page and its guard disagree without
+    # either being wrong about the run it names.
+    disc = _discover_record() or results.get("discovery") or {}
     if disc:
         pos, fld = disc["positives"], disc["field"]
         lines.append("## Measured, not looked up")
@@ -234,6 +250,12 @@ def readme(results):
         lines.append("| the %d real hosts of the field corpus | %d | %d | %s |"
                      % (fld["hosts"], fld["hosts"], fld["confirmed"],
                         pct(fld["confirmed"] / float(fld["hosts"])) if fld["hosts"] else "-"))
+        lines.append("")
+        lines.append("The positives figure moves by one host between runs, and on the volatile half rather "
+                     "than the DNS half: `dangle-pweqe626qnbz.agilecrm.com` read dangling at 17:12Z and "
+                     "not_a_candidate at 21:29Z on 2026-12-27 because the page the provider serves for it "
+                     "stopped matching the page it serves for a name nobody registered. A run of this "
+                     "measurement is a reading of a moving provider, not a constant.")
         lines.append("")
         lines.append("The second row is the one that matters for noise: every host in the field corpus is a "
                      "real subdomain of a real company and none of them is a dangling record, so every "
