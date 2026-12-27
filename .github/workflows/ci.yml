@@ -47,9 +47,22 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run inside a Termux userland
         run: |
+          # The image ships a mirror that has stopped serving the stable index
+          # (termux.librehat.com answers 404 for dists/stable/main), which made
+          # this job red for a reason that has nothing to do with dangle. Point
+          # apt at the project's own mirror before installing anything, and retry
+          # the index once: a mirror that is briefly unavailable is not a bug in
+          # the package, and a package that is broken still fails all three
+          # installs below.
           docker run --rm -v "$PWD:/src:ro" termux/termux-docker:x86_64 bash -lc '
             set -e
-            pkg install -y python >/dev/null 2>&1 || pkg install -y python
+            sed -i "s#https://termux.librehat.com/apt#https://packages.termux.dev/apt#g" "$PREFIX/etc/apt/sources.list"
+            grep -q packages.termux.dev "$PREFIX/etc/apt/sources.list"
+            for attempt in 1 2 3; do
+              pkg update -y >/dev/null 2>&1 && pkg install -y python && break
+              echo "apt attempt $attempt failed; retrying"; sleep 10
+            done
+            python --version
             mkdir -p "$HOME/build" && cp -r /src/. "$HOME/build"
             cd "$HOME/build"
             python -m pip install --no-cache-dir . >"$HOME/pip.log" 2>&1 || { tail -30 "$HOME/pip.log"; exit 1; }
