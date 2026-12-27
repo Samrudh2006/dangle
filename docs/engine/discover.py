@@ -53,7 +53,11 @@ _LOCK = threading.Lock()
 # while this was being written. Once a source refuses with 403 or 429 the rest of
 # the process stops asking, so one refusal costs one request rather than one per
 # zone, and the record says the control was unavailable rather than absent.
-_CT_REFUSED = {"hit": False, "reason": None}
+# One flag per source. A single flag was wrong: certspotter refuses private suffixes
+# outright (its free plan excludes them) and that refusal then stopped the process
+# asking crt.sh, which answers those same zones. The measurement that found this is
+# bench/data/source-availability.json.
+_CT_REFUSED = {"certspotter": None, "crt.sh": None}
 # Passive DNS is a third source, and a different kind of one: it lists names that
 # actually resolved, which is closer to "the provider allocated this" than a
 # certificate is. The free endpoint allows about fifty lookups a day from one
@@ -171,11 +175,13 @@ def allocated_names(zone: str, timeout: float = 30.0, limit: int = CONTROL_NAMES
     way twice.
     """
     from . import enumerate as enum_mod
-    if _CT_REFUSED["hit"]:
-        return {"source": None, "ok": False, "error": _CT_REFUSED["reason"], "names": [], "found": 0}
-    report = enum_mod.from_certspotter(zone, timeout)
-    if report.get("status") in (403, 429):
-        _CT_REFUSED.update(hit=True, reason="certspotter_%s" % report["status"])
+    if _CT_REFUSED["certspotter"]:
+        report = {"source": "certspotter", "ok": False, "status": None,
+                  "error": _CT_REFUSED["certspotter"], "names": []}
+    else:
+        report = enum_mod.from_certspotter(zone, timeout)
+        if report.get("status") in (403, 429):
+            _CT_REFUSED["certspotter"] = "certspotter_%s" % report["status"]
     source = "certspotter"
     if not report["ok"] or not report["names"]:
         report = enum_mod.from_crtsh(zone, timeout)

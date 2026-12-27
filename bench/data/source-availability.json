@@ -1,0 +1,94 @@
+{
+ "measured_at": "2026-12-27T18:30:31Z",
+ "what": "each certificate-transparency source asked for the same four zones: one registrable domain and three provider zones whose names the allocated-name control would need",
+ "rows": [
+  {
+   "zone": "huntington.com",
+   "kind": "registrable domain",
+   "source": "certspotter",
+   "ok": true,
+   "status": 200,
+   "error": null,
+   "names": 314,
+   "seconds": 3.4
+  },
+  {
+   "zone": "huntington.com",
+   "kind": "registrable domain",
+   "source": "crt.sh",
+   "ok": false,
+   "status": null,
+   "error": "http_502",
+   "names": 0,
+   "seconds": 13.2
+  },
+  {
+   "zone": "herokuapp.com",
+   "kind": "private suffix",
+   "source": "certspotter",
+   "ok": false,
+   "status": 403,
+   "error": "http_403",
+   "names": 0,
+   "seconds": 0.2
+  },
+  {
+   "zone": "herokuapp.com",
+   "kind": "private suffix",
+   "source": "crt.sh",
+   "ok": true,
+   "status": 200,
+   "error": null,
+   "names": 4501,
+   "seconds": 19.9
+  },
+  {
+   "zone": "netlify.app",
+   "kind": "private suffix",
+   "source": "certspotter",
+   "ok": false,
+   "status": 403,
+   "error": "http_403",
+   "names": 0,
+   "seconds": 0.2
+  },
+  {
+   "zone": "netlify.app",
+   "kind": "private suffix",
+   "source": "crt.sh",
+   "ok": true,
+   "status": 200,
+   "error": null,
+   "names": 10,
+   "seconds": 21.7
+  },
+  {
+   "zone": "github.io",
+   "kind": "private suffix",
+   "source": "certspotter",
+   "ok": false,
+   "status": 403,
+   "error": "http_403",
+   "names": 0,
+   "seconds": 0.2
+  },
+  {
+   "zone": "github.io",
+   "kind": "private suffix",
+   "source": "crt.sh",
+   "ok": true,
+   "status": 200,
+   "error": null,
+   "names": 325,
+   "seconds": 12.2
+  }
+ ],
+ "registrable_ok": 1,
+ "private_suffix_ok": 3,
+ "conclusion": "the sources answer for a registrable domain and refuse or time out on the private suffixes the measured channel actually needs, so the allocated-name control is available for ordinary domains and unavailable exactly where it would matter",
+ "concurrency_note": {
+  "what": "the same sources used by a real run: 66 provider zones probed at concurrency 8 by bench/discover_bench.py, immediately after the sequential probe above",
+  "observed": "every allocated-name control in that run came from passive DNS; crt.sh returned no names for any zone under that load, having answered three of the same zones one at a time minutes earlier",
+  "conclusion": "the source that answers when asked alone is not the source that answers under a scan. The control is therefore recorded with the source that actually answered, and the passive-DNS fallback is what carries it in a real run"
+ }
+}

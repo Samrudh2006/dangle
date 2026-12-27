@@ -74,7 +74,7 @@ class Clean(unittest.TestCase):
 
     def setUp(self):
         discover._CACHE.clear()
-        discover._CT_REFUSED.update(hit=False, reason=None)
+        discover._CT_REFUSED.update({"certspotter": None, "crt.sh": None})
 
 
 class NoiseTests(Clean):
