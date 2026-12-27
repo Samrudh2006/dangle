@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Drive the console in a real browser with different hostnames and record what it says.
+
+The console is the only part of dangle a visitor runs with their own input, so
+the claim "the result is a function of the input" has to be measured the same way
+every other claim here is: by running it and writing down what came back. This
+script opens the page in headless Chrome over the DevTools protocol, types a
+hostname, presses the button, waits for the verdict, and keeps the verdict, the
+full console output and a screenshot for each input.
+
+    python3 bench/console_inputs.py --url http://127.0.0.1:8765/console.html \
+        --host dangle-nfott6n9oi1u.herokuapp.com --host dangle-ii37ciu8cpku.s3.amazonaws.com \
+        --host example.com --out bench/data/console-inputs.json
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+import urllib.request
+
+import websocket  # websocket-client
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Running this as a script puts bench/ first on sys.path, and a module in this
+# directory then shadows whatever it is named. The repository root is what this
+# file needs, so it goes first.
+sys.path.insert(0, ROOT)
+CHROME = os.environ.get("CHROME", "google-chrome")
+
+
+def free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+class Browser:
+    def __init__(self, width: int = 1440, height: int = 1100):
+        self.port = free_port()
+        self.proc = subprocess.Popen(
+            [CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+             "--remote-debugging-port=%d" % self.port, "--user-data-dir=/tmp/cdp-console-%d" % self.port,
+             "--window-size=%d,%d" % (width, height), "about:blank"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(120):
+            try:
+                urllib.request.urlopen("http://127.0.0.1:%d/json/version" % self.port, timeout=1)
+                break
+            except Exception:
+                time.sleep(0.25)
+        req = urllib.request.Request("http://127.0.0.1:%d/json/new?about:blank" % self.port, method="PUT")
+        target = json.loads(urllib.request.urlopen(req, timeout=5).read())
+        self.ws = websocket.create_connection(target["webSocketDebuggerUrl"], timeout=60)
+        self.id = 0
+        self.send("Page.enable")
+        self.send("Runtime.enable")
+        self.send("Emulation.setDeviceMetricsOverride", width=width, height=height,
+                  deviceScaleFactor=1, mobile=False)
+
+    def send(self, method: str, **params):
+        self.id += 1
+        self.ws.send(json.dumps({"id": self.id, "method": method, "params": params}))
+        while True:
+            msg = json.loads(self.ws.recv())
+            if msg.get("id") == self.id:
+                if "error" in msg:
+                    raise RuntimeError("%s: %s" % (method, msg["error"]))
+                return msg.get("result", {})
+
+    def evaluate(self, expression: str):
+        result = self.send("Runtime.evaluate", expression=expression, returnByValue=True, awaitPromise=True)
+        return result.get("result", {}).get("value")
+
+    def goto(self, url: str, timeout: float = 60.0):
+        self.send("Page.navigate", url=url)
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            if self.evaluate("document.readyState") == "complete":
+                return
+            time.sleep(0.2)
+        raise TimeoutError("page did not finish loading: " + url)
+
+    def screenshot(self, path: str):
+        data = self.send("Page.captureScreenshot", format="png", captureBeyondViewport=True)
+        with open(path, "wb") as fh:
+            fh.write(base64.b64decode(data["data"]))
+
+    def close(self):
+        try:
+            self.ws.close()
+        finally:
+            self.proc.terminate()
+            try:
+                self.proc.wait(timeout=10)
+            except Exception:
+                self.proc.kill()
+
+
+def wait_for(browser, expression, timeout, label):
+    deadline = time.time() + timeout
+    last = None
+    while time.time() < deadline:
+        last = browser.evaluate(expression)
+        if last:
+            return last
+        time.sleep(0.4)
+    raise TimeoutError("timed out waiting for %s (last value %r)" % (label, last))
+
+
+def run_host(browser, host, shot_path, ready_timeout=180, run_timeout=120):
+    browser.goto(browser.url)
+    wait_for(browser, "document.getElementById('status').textContent.indexOf('engine ready') >= 0",
+             ready_timeout, "the engine to load")
+    browser.evaluate("(function(){var el=document.getElementById('host');"
+                     "el.value=%s; el.dispatchEvent(new Event('input',{bubbles:true}));})()"
+                     % json.dumps(host))
+    browser.evaluate("document.getElementById('run').click()")
+    wait_for(browser, "document.getElementById('verdict').classList.contains('on')", run_timeout,
+             "a verdict for " + host)
+    output = browser.evaluate("document.getElementById('out').textContent")
+    timing = browser.evaluate("document.getElementById('timing').textContent")
+    browser.screenshot(shot_path)
+
+    def field(name):
+        for line in (output or "").splitlines():
+            if line.startswith(name):
+                return line[len(name):].strip()
+        return None
+
+    return {"host": host, "verdict": field("verdict"), "chain_only": field("chainonly"),
+            "zone": field("zone"), "provider": field("provider"), "reason": field("reason"),
+            "timing": timing, "screenshot": os.path.relpath(shot_path, ROOT),
+            "console_output": output}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--url", default="https://samrudh2006.github.io/dangle/console.html")
+    ap.add_argument("--host", action="append", default=[])
+    ap.add_argument("--out", default=os.path.join(ROOT, "bench", "data", "console-inputs.json"))
+    ap.add_argument("--shot-dir", default=os.path.join(ROOT, "docs", "img"))
+    args = ap.parse_args(argv)
+    hosts = args.host or ["dangle-nfott6n9oi1u.herokuapp.com",
+                          "dangle-ii37ciu8cpku.s3.amazonaws.com", "example.com"]
+    with open(os.path.join(ROOT, "docs", "console.html"), "rb") as fh:
+        console_sha = hashlib.sha256(fh.read()).hexdigest()
+    browser = Browser()
+    browser.url = args.url
+    rows = []
+    try:
+        for index, host in enumerate(hosts, start=1):
+            shot = os.path.join(args.shot_dir, "console-input-%d.png" % index)
+            row = run_host(browser, host, shot)
+            rows.append(row)
+            print("  %-44s %-14s %s" % (host, row["verdict"], row["zone"]), flush=True)
+    finally:
+        browser.close()
+    verdicts = [r["verdict"] for r in rows]
+    doc = {
+        "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "page": args.url,
+        "console_sha256": console_sha,
+        "method": "headless Chrome over the DevTools protocol: open the page, type the hostname into "
+                  "the input, press the button, wait for the verdict element, read the console output "
+                  "and the screenshot",
+        "inputs": rows,
+        "distinct_verdicts": len(set(verdicts)),
+        "verdicts": verdicts,
+    }
+    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    with open(args.out, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, indent=1)
+        fh.write("\n")
+    print(json.dumps({k: v for k, v in doc.items() if k != "inputs"}, indent=1))
+    return 0 if doc["distinct_verdicts"] >= 2 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

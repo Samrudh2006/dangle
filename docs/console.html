@@ -57,8 +57,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
 <div class="term"><div class="bar"><span id="cmd">dangle check dangle-nfott6n9oi1u.herokuapp.com</span><span style="margin-left:auto" id="timing"></span></div><pre id="out">waiting for the engine...</pre></div>
 <div class="limits"><h3>What this page cannot do</h3>
 <ul>
-<li>It resolves the chain through DNS-over-HTTPS and stops there. The second observation - asking the provider whether the name is unclaimed - is a cross-origin request most providers refuse from a browser, so this page reports the chain, the provider it implicates and the verdict the chain alone supports (candidate), not a confirmed takeover.</li>
-<li>The command line does both observations; the measured numbers on the page come from that run.</li>
+<li>It makes two observations, both over DNS: the CNAME chain, and whether the provider's own zone answers a name nobody has registered. A zone that answers any name (herokuapp.com, github.io, every CDN apex) cannot tell you anything about the name under test, so that verdict is unverifiable; a zone that answers only the names it has allocated (s3.amazonaws.com) leaves a candidate. What it cannot do here is the third step: fetching the provider's page for the name, which is a cross-origin request most providers refuse from a browser. The command line does that with <code>--discover</code>, and the measured numbers on the page come from that run.</li>
 <li>The runtime is fetched on first load from a CDN. Offline, the page does not start.</li>
 </ul></div>
 </main>
@@ -67,7 +66,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
 <script>
 (function () {
   "use strict";
-  var FILES = ["__init__.py","cli.py","dns.py","engine.py","enumerate.py","http.py","report.py","verify.py","fingerprints.json"];
+  var FILES = ["__init__.py","cli.py","discover.py","dns.py","engine.py","enumerate.py","http.py","report.py","verify.py","fingerprints.json"];
   var BASE = "https://raw.githubusercontent.com/Samrudh2006/dangle/main/dangle/";
   var statusEl = document.getElementById("status"), out = document.getElementById("out");
   var runBtn = document.getElementById("run"), hostEl = document.getElementById("host");
@@ -113,22 +112,41 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
     "    raise OSError('a browser cannot fetch ' + url)",
     "urllib.request.urlopen = _urlopen",
     "from dangle import engine",
+    "from dangle import discover as _disc",
     "from dangle import dns as _dns",
     "# Keep only the resolvers that can answer from a page: a DoH endpoint with no",
     "# CORS header fails here and only costs a round trip before the next one answers.",
     "_dns.RESOLVERS = [r for r in _dns.RESOLVERS if r[2]]",
     "fpdb = json.load(open('/dangle/fingerprints.json'))",
     "rec = engine.check_host(host, fpdb, do_http=False)",
+    "# The second observation this page can make: does the provider's own zone answer",
+    "# a name nobody registered? A zone that answers any name tells you nothing about",
+    "# the name under test; a zone that answers only the names it has allocated does.",
+    "chain = rec.get('dns') or {}",
+    "target = chain.get('target')",
+    "zone = _disc.find_zone(target) if target else {'zone': None, 'probe': None, 'attempts': []}",
+    "answers_any = bool(zone.get('zone'))",
+    "verdict = rec['verdict']",
+    "reason = str(rec.get('reason'))",
+    "if answers_any and rec['verdict'] == 'candidate':",
+    "    verdict = 'unverifiable'",
+    "    reason = ('the zone ' + str(zone['zone']) + ' answers a name nobody registered, so the chain alone cannot say whether this name is dangling')",
     "L.append('host      ' + rec['host'])",
-    "L.append('verdict   ' + str(rec['verdict']))",
-    "L.append('reason    ' + str(rec.get('reason')))",
+    "L.append('verdict   ' + str(verdict))",
+    "L.append('chainonly ' + str(rec['verdict']))",
+    "L.append('reason    ' + reason)",
     "prov = rec.get('provider')",
     "L.append('provider  ' + (prov.get('id') + ' (' + prov.get('service', '') + ', claimable=' + str(prov.get('claimable')) + ')' if isinstance(prov, dict) else str(prov)))",
-    "chain = rec.get('dns') or {}",
+    "L.append('zone      ' + str(zone.get('zone')))",
     "L.append('resolver  ' + str(chain.get('resolver')))",
     "L.append('chain')",
     "for hop in (chain.get('hops') or []):",
     "    L.append('  ' + str(hop.get('name')) + '  ' + str(hop.get('status')) + ('  -> ' + str(hop.get('target')) if hop.get('target') else ''))",
+    "L.append('second observation')",
+    "for a in (zone.get('attempts') or []):",
+    "    L.append('  probe ' + str(a.get('name')) + '  ' + str(a.get('status')) + '  ' + ','.join(a.get('addresses') or []))",
+    "if not zone.get('attempts'):",
+    "    L.append('  no cname target to probe')",
     "L.append('')",
     "L.append(json.dumps(rec, indent=1)[:3000])",
     "RESULT = chr(10).join(L)"
@@ -139,6 +157,8 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
     var bad = /dangling/i.test(v);
     var html = '<div class="' + (bad ? "bad" : "good") + '"><span class="lab">verdict</span><b>' + esc(v) + "</b></div>";
     html += '<div><span class="lab">provider</span><b>' + esc(p) + "</b></div>";
+    var z = (text.match(/zone\s+(\S+)/) || [])[1];
+    if (z && z !== "None") html += '<div><span class="lab">zone probed</span><b>' + esc(z) + "</b></div>";
     var r = (text.match(/resolver\s+(\S+)/) || [])[1];
     if (r) html += '<div><span class="lab">resolver</span><b>' + esc(r) + "</b></div>";
     verdictEl.innerHTML = html;
