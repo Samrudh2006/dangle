@@ -239,9 +239,11 @@ def readme(results):
     lines.append("")
     lines.append("## Safety")
     lines.append("")
-    lines.append("Read-only and passive: certificate transparency for names, DNS for records, a single GET to a "
-                 "candidate host. No brute force, no writes, no claim attempts, no exploitation. `--no-http` keeps it "
-                 "to DNS only.")
+    lines.append("Read-only and passive: certificate transparency for names, DNS for records, one GET to a "
+                 "candidate host and, with the measured channel on (the default), two unregistered-name probes "
+                 "and up to six controls in the provider's own zone (its apex, www, and up to four names passive "
+                 "DNS lists) - nine requests at most, none of them a write; in the measured run the worst host cost nine, two cost five, and every host whose chain ends in its own zone cost none. No brute force, no claim attempts, no exploitation. `--no-http` keeps it to DNS only, "
+                 "`--no-discover` keeps it to the single GET.")
     lines.append("")
     lines.append("## Docs")
     lines.append("")
@@ -360,7 +362,7 @@ matched, """ + str(fp.get("drifted", 0)) + """ drifted, """ + str(fp.get("unreac
 <h2>What it does not do</h2>
 <ul>
 <li>It does not brute force subdomain labels; only names that appeared in a certificate are checked.</li>
-<li>It does not claim anything, and it sends exactly one GET to a candidate host.</li>
+<li>It does not claim anything. It sends one GET to a candidate host, and with the measured channel on - the default - up to eight more in the provider's own zone: two names nobody registered and up to six controls, its apex, www, and up to four names passive DNS lists. Nine requests at most per host, never a write, never a claim attempt; in the measured run the worst host cost nine, two cost five, and a host whose chain ends in its own zone cost none.</li>
 <li>It cannot confirm a takeover when the provider answers with a bot challenge; those hosts are reported as
 unverifiable, not as findings.</li>
 <li>It does not read A records into a provider's address space as a takeover condition.</li>
@@ -374,7 +376,7 @@ python3 bench/corpus.py          # the 200-domain Tranco slice
 python3 bench/sweep.py --budget 90
 python3 bench/score.py           # writes bench/results.json</pre>
 
-<footer>MIT. dangle is read-only: certificate transparency, DNS, and one GET per candidate host.</footer>
+<footer>MIT. dangle is read-only: certificate transparency, DNS, one GET per candidate host, and at most eight more in the provider's zone when the measured channel runs.</footer>
 </main></body></html>
 """
 

@@ -118,7 +118,7 @@ From the measured run, all checkable in `bench/data/`:
 
 ## Safety
 
-Read-only and passive: certificate transparency for names, DNS for records, a single GET to a candidate host. No brute force, no writes, no claim attempts, no exploitation. `--no-http` keeps it to DNS only.
+Read-only and passive: certificate transparency for names, DNS for records, one GET to a candidate host and, with the measured channel on (the default), two unregistered-name probes and up to six controls in the provider's own zone (its apex, www, and up to four names passive DNS lists) - nine requests at most, none of them a write; in the measured run the worst host cost nine, two cost five, and every host whose chain ends in its own zone cost none. No brute force, no claim attempts, no exploitation. `--no-http` keeps it to DNS only, `--no-discover` keeps it to the single GET.
 
 ## Docs
 
