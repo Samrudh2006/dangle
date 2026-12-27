@@ -49,6 +49,14 @@ class SourceContributionTest(unittest.TestCase):
         self.assertEqual(by["b"]["unique"], 0)
         self.assertEqual(by["a"]["shared"], 1)
 
+    def test_each_source_reports_how_long_it_took(self):
+        # With the sources asked together, the enumeration's wall time is the slowest of
+        # these, so a record without them cannot say which source cost the run.
+        out = self.run_with(["x.example.com"], ["x.example.com"])
+        for report in out["sources"]:
+            self.assertIn("seconds", report)
+            self.assertIsInstance(report["seconds"], float)
+
     def test_a_silent_source_contributes_nothing_and_says_so(self):
         out = self.run_with([], ["x.example.com"])
         by = {r["source"]: r for r in out["sources"]}

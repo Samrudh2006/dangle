@@ -55,8 +55,10 @@ def _contribution_sentence(sources):
     for row in rows:
         if not row.get("ok") and not row.get("count"):
             continue
-        parts.append("%s returned %d names, %d of them unique"
-                     % (row["source"], row.get("count", 0), row.get("unique", 0)))
+        took = row.get("seconds")
+        parts.append("%s returned %d names, %d of them unique%s"
+                     % (row["source"], row.get("count", 0), row.get("unique", 0),
+                        (" in %s s" % took) if took is not None else ""))
     if not parts:
         return ""
     return " What each contributed: " + ", and ".join(parts) + "."

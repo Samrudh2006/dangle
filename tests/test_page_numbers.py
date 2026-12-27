@@ -61,7 +61,11 @@ class PageNumberTests(unittest.TestCase):
         self.assert_fails(self.page.replace(row, row.replace("16.8&ndash;", "16.9&ndash;", 1), 1), "subzy row")
 
     def test_the_guard_fails_on_a_number_no_committed_file_produces(self):
-        self.assert_fails(self.page.replace("Two numbers, kept apart", "Two numbers, kept apart 412", 1), "412")
+        # A number no record can hold, so the canary cannot collide with a real figure:
+# 412 was accepted because bench/metrics.json happens to contain it, which made
+        # this test pass for the wrong reason on 2026-12-28.
+        self.assert_fails(self.page.replace("Two numbers, kept apart",
+                                            "Two numbers, kept apart 918273", 1), "918273")
 
 
 if __name__ == "__main__":

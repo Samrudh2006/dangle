@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-27T23:17:19Z",
+ "measured_at": "2026-12-27T23:26:04Z",
  "command": "dangle scan huntington.com --limit 30",
  "domain": "huntington.com",
  "sources": [
@@ -9,6 +9,7 @@
    "status": null,
    "error": "http_429",
    "count": 314,
+   "seconds": 14.0,
    "unique": 117,
    "shared": 197
   },
@@ -18,14 +19,15 @@
    "status": 200,
    "error": null,
    "count": 731,
+   "seconds": 35.6,
    "unique": 534,
    "shared": 197
   }
  ],
  "hosts_enumerated": 848,
  "hosts_checked": 30,
- "enumerate_seconds": 16.3,
- "scan_seconds": 0.9,
+ "enumerate_seconds": 35.6,
+ "scan_seconds": 0.8,
  "requests": 0,
  "requests_per_host": 0.0,
  "summary": {

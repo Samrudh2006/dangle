@@ -132,15 +132,26 @@ def enumerate_domain(domain: str, sources: tuple = ("crt.sh", "certspotter"), ti
     # 52.1 s on huntington.com when one source alone answered. Asked together, the wall
     # time is the slowest source rather than the sum, and neither source sees more
     # requests than before - the same two calls, at the same time.
+    def timed(item):
+        started = time.time()
+        report = item[1](domain, timeout)
+        report["seconds"] = round(time.time() - started, 1)
+        return report
+
     if todo:
         with ThreadPoolExecutor(max_workers=len(todo)) as pool:
-            answers = list(pool.map(lambda item: item[1](domain, timeout), todo))
+            answers = list(pool.map(timed, todo))
     else:
         answers = []
     for report in answers:
         per_source[report["source"]] = set(report["names"])
         reports.append({"source": report["source"], "ok": report["ok"], "status": report.get("status"),
-                        "error": report.get("error"), "count": len(report["names"])})
+                        "error": report.get("error"), "count": len(report["names"]),
+                        # How long that source took, beside the seconds the whole
+                        # enumeration took: with the sources concurrent the wall time is
+                        # the slowest of these, and a source that refuses fast is visible
+                        # as the cheap one it is.
+                        "seconds": report.get("seconds")})
         names.update(report["names"])
     # What each source actually contributed. A count says how much a source returned;
     # unique says how much of it nothing else returned, which is the number that decides
