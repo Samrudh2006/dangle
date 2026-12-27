@@ -59,6 +59,19 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(record["verdict"], engine.FINDING)
         self.assertEqual(record["provider"]["id"], "aws-s3")
 
+    def test_the_s3_canonical_endpoint_is_still_s3(self):
+        # The record of the console run caught this: S3 moved its canonical hostname
+        # to s3-w.us-east-1.amazonaws.com / s3-1-w.amazonaws.com, the table still
+        # matched only "s3.amazonaws.com", and a real dangling bucket came back
+        # not_a_candidate. The target names below are the ones DNS returned on
+        # 2026-12-28, not the ones the table was written against.
+        for target in ("acme-assets.s3-w.us-east-1.amazonaws.com",
+                       "acme-assets.s3-r-w.us-east-1.amazonaws.com",
+                       "s3-1-w.amazonaws.com"):
+            record = self.run_host([cname("files.example.com", target), terminal(target)],
+                                   http={"status": 404, "body": "<Error><Code>NoSuchBucket</Code></Error>"})
+            self.assertEqual(record["provider"]["id"], "aws-s3", target)
+
     def test_a_live_site_behind_the_provider_is_claimed_not_a_finding(self):
         record = self.run_host([cname("docs.example.com", "acme.github.io"), terminal("acme.github.io")],
                                http={"status": 200, "body": "<html>our real documentation</html>"})
