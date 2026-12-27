@@ -19,9 +19,15 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+# (name, url, works_in_a_browser). Cloudflare's DoH endpoint answers a command-line
+# client and sends no Access-Control-Allow-Origin header, so from a page it can only
+# produce a CORS failure and a wasted round trip before the next resolver answers.
+# The console in docs/ skips it for that reason; the CLI keeps it, because there it
+# works. A resolver that cannot answer where it is listed is a claim the page cannot
+# keep.
 RESOLVERS = [
-    ("cloudflare", "https://cloudflare-dns.com/dns-query"),
-    ("google", "https://dns.google/resolve"),
+    ("cloudflare", "https://cloudflare-dns.com/dns-query", False),
+    ("google", "https://dns.google/resolve", True),
 ]
 
 TYPE_NAMES = {1: "A", 2: "NS", 5: "CNAME", 6: "SOA", 15: "MX", 16: "TXT", 28: "AAAA", 257: "CAA"}
@@ -61,7 +67,7 @@ def query(name: str, rrtype: int = 1, timeout: float = 8.0) -> dict:
         return dict(hit[1], cached=True)
 
     attempts = []
-    for resolver_name, resolver_url in RESOLVERS:
+    for resolver_name, resolver_url, _browser_ok in RESOLVERS:
         try:
             payload = _query(name, rrtype, resolver_url, timeout)
         except Exception as exc:  # transport, TLS, JSON
