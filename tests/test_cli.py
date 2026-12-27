@@ -28,5 +28,17 @@ class HostnameTests(unittest.TestCase):
         self.assertEqual(kept, ["blog.example.com"])
 
 
+class FileInputTests(unittest.TestCase):
+    def test_a_host_file_ignores_blanks_and_comments(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as fh:
+            fh.write("# hosts to check\n\nblog.example.com\n  api.example.com  \n")
+            path = fh.name
+        self.assertEqual(cli._read_hosts(path), ["blog.example.com", "api.example.com"])
+
+    def test_check_with_no_input_at_all_exits_two(self):
+        self.assertEqual(cli.main(["check"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

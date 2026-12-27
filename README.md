@@ -21,6 +21,7 @@ That is the whole setup: Python 3.9 or newer, no dependencies, no API key, no co
 dangle check blog.example.com api.example.com   # check explicit hostnames
 dangle explain blog.example.com                 # one host, full evidence, JSON
 dangle check --no-discover blog.example.com     # table only; the measured channel is on by default
+dangle check --from-file hosts.txt              # a list you already have
 dangle fingerprints --verify                    # re-probe every provider, report drift
 dangle scan example.com --format json --out report.json
 ```

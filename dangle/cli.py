@@ -130,9 +130,13 @@ def _check(args) -> int:
     started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     t0 = time.time()
     fpdb = engine.load_fingerprints(args.fingerprints)
-    hosts = _valid_hosts(_dedupe([h.lower().strip() for h in args.hosts]), args.quiet)
+    gathered = [h.lower().strip() for h in (args.hosts or [])]
+    for path in getattr(args, "from_file", None) or []:
+        gathered.extend(_read_hosts(path))
+    hosts = _valid_hosts(_dedupe(gathered), args.quiet)
     if not hosts:
-        print("no valid hostnames given; try blog.example.com", file=sys.stderr)
+        print("no valid hostnames given; pass a host, or --from-file with one per line",
+              file=sys.stderr)
         return 2
     results = engine.scan(hosts, fpdb, concurrency=args.concurrency, timeout=args.timeout,
                           do_http=not args.no_http, discover=args.discover,
@@ -276,7 +280,9 @@ def build_parser() -> argparse.ArgumentParser:
     scan_p.set_defaults(func=_scan)
 
     check_p = sub.add_parser("check", help="check explicit hostnames")
-    check_p.add_argument("hosts", nargs="+")
+    check_p.add_argument("hosts", nargs="*", help="hostnames to check")
+    check_p.add_argument("--from-file", action="append",
+                         help="file of hostnames to check, one per line (repeatable)")
     common(check_p)
     check_p.set_defaults(func=_check)
 

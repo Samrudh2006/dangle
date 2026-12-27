@@ -254,6 +254,7 @@ python3 -m dangle check blog.example.com api.example.com   # explicit hostnames
 python3 -m dangle explain blog.example.com                 # one host, full evidence, JSON
 python3 -m dangle check blog.example.com                   # measured channel on by default
 python3 -m dangle check --no-discover blog.example.com     # table only, no provider fetch
+python3 -m dangle check --from-file hosts.txt              # a list you already have
 python3 -m dangle scan example.com --format json --out report.json
 python3 -m dangle fingerprints --verify                    # re-probe every provider</pre>
   </div></section>

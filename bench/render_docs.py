@@ -76,6 +76,7 @@ def readme(results):
     lines.append("dangle check blog.example.com api.example.com   # check explicit hostnames")
     lines.append("dangle explain blog.example.com                 # one host, full evidence, JSON")
     lines.append("dangle check --no-discover blog.example.com     # table only; the measured channel is on by default")
+    lines.append("dangle check --from-file hosts.txt              # a list you already have")
     lines.append("dangle fingerprints --verify                    # re-probe every provider, report drift")
     lines.append("dangle scan example.com --format json --out report.json")
     lines.append("```")
