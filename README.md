@@ -85,6 +85,10 @@ Re-checked on the same 66 hosts on 2026-12-27, three days after they were genera
 
 The channel refuses more than it confirms, and says why: 12 host differs from unowned page, 30 no unowned page measured, 1 unowned page unstable, 2 unregistered name answered with success.
 
+## One run of the command the page tells you to run
+
+`dangle scan huntington.com --limit 30`, recorded in bench/data/scan-run.json on 2026-12-27 21:44: certspotter (314 names) answered, 314 hosts in total, and the first 30 were checked in 1.0 seconds. The run spent 0 HTTP requests - every host in that sample resolves in its own zone, so there was nothing for the measured channel to probe. The source that did not answer: crt.sh (http_502).
+
 ## Measured
 
 Two numbers, kept separate: how much it finds, and how much noise it makes. Both come from `bench/results.json`; the method is in `bench/` and the ground truth is committed.

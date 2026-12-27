@@ -41,6 +41,18 @@ def measured_rows(results):
     return rows
 
 
+def _scan_record():
+    """bench/data/scan-run.json, the recorded run of `dangle scan`."""
+    path = os.path.join(HERE, "data", "scan-run.json")
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except ValueError:
+        return {}
+
+
 def _discover_record():
     """bench/data/discover.json, the per-host measured-channel record."""
     path = os.path.join(HERE, "data", "discover.json")
@@ -278,16 +290,30 @@ def readme(results):
                      % ", ".join("%d %s" % (v, k.replace("_", " ")) for k, v in
                                  sorted(pos["decisions"].items()) if k != "host_matches_unowned_page"))
         lines.append("")
-    e2e = results.get("end_to_end") or {}
+    # The scan record the page's command produces, not a copy inside results.json:
+    # the copy is absent, so this section silently did not render at all and the
+    # page told people to run a command it never showed the output of.
+    e2e = _scan_record() or results.get("end_to_end") or {}
     if e2e.get("domain"):
         lines.append("## One run of the command the page tells you to run")
         lines.append("")
-        lines.append("`dangle scan %s --limit %d`, recorded in bench/data/scan-run.json: certificate "
-                     "transparency returned %d hosts, the first %d were checked in %s seconds, and the run "
-                     "spent %d HTTP requests - every host in that sample resolves in its own zone, so there "
-                     "was nothing for the measured channel to probe."
-                     % (e2e["domain"], e2e["hosts_checked"], e2e["hosts_enumerated"],
-                        e2e["hosts_checked"], e2e["scan_seconds"], e2e["requests"]))
+        sources = e2e.get("sources") or []
+        answered = ["%s (%d names)" % (s.get("source"), s.get("count") or 0)
+                    for s in sources if s.get("ok")]
+        failed = ["%s (%s)" % (s.get("source"), s.get("error") or "no answer")
+                  for s in sources if not s.get("ok")]
+        # Which sources answered, not just the total: on 2026-12-27T21:44Z crt.sh
+        # returned 502 and the same command enumerated 314 hosts instead of 848, so a
+        # sentence that says "certificate transparency returned N" is only true on a
+        # day when every source answers.
+        lines.append("`dangle scan %s --limit %d`, recorded in bench/data/scan-run.json on %s: %s answered, "
+                     "%d hosts in total, and the first %d were checked in %s seconds. The run spent %d HTTP "
+                     "requests - every host in that sample resolves in its own zone, so there was nothing "
+                     "for the measured channel to probe.%s"
+                     % (e2e["domain"], e2e["hosts_checked"], (e2e.get("measured_at") or "")[:16].replace("T", " "),
+                        " and ".join(answered) or "no source", e2e["hosts_enumerated"],
+                        e2e["hosts_checked"], e2e["scan_seconds"], e2e["requests"],
+                        (" The source that did not answer: %s." % ", ".join(failed)) if failed else ""))
         lines.append("")
     lines.append("## Measured")
     lines.append("")
