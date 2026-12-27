@@ -41,6 +41,27 @@ def measured_rows(results):
     return rows
 
 
+def _contribution_sentence(sources):
+    """What each source added that the others did not, from the recorded run.
+
+    A count reads like a contribution. On 2026-12-28 the scan record gained unique and
+    shared counts per source for exactly this reason, and this sentence states them, so
+    the page cannot claim a source carried a run it only repeated.
+    """
+    rows = [s for s in sources if s.get("unique") is not None]
+    if not rows:
+        return ""
+    parts = []
+    for row in rows:
+        if not row.get("ok") and not row.get("count"):
+            continue
+        parts.append("%s returned %d names, %d of them unique"
+                     % (row["source"], row.get("count", 0), row.get("unique", 0)))
+    if not parts:
+        return ""
+    return " What each contributed: " + ", and ".join(parts) + "."
+
+
 def _scan_record():
     """bench/data/scan-run.json, the recorded run of `dangle scan`."""
     path = os.path.join(HERE, "data", "scan-run.json")
@@ -357,11 +378,12 @@ def readme(results):
         lines.append("`dangle scan %s --limit %d`, recorded in bench/data/scan-run.json on %s: %s answered, "
                      "%d hosts in total, and the first %d were checked in %s seconds. The run spent %d HTTP "
                      "requests - every host in that sample resolves in its own zone, so there was nothing "
-                     "for the measured channel to probe.%s"
+                     "for the measured channel to probe.%s%s"
                      % (e2e["domain"], e2e["hosts_checked"], (e2e.get("measured_at") or "")[:16].replace("T", " "),
                         " and ".join(answered) or "no source", e2e["hosts_enumerated"],
                         e2e["hosts_checked"], e2e["scan_seconds"], e2e["requests"],
-                        (" The source that did not answer: %s." % ", ".join(failed)) if failed else ""))
+                        (" The source that did not answer: %s." % ", ".join(failed)) if failed else "",
+                        _contribution_sentence(sources)))
         lines.append("")
     lines.append("## Measured")
     lines.append("")
