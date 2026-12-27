@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-27T20:56:31Z",
+ "built_at": "2026-12-27T21:04:28Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -17,7 +17,7 @@
   },
   "discover": {
    "path": "bench/data/discover.json",
-   "sha256": "e2944ff6c5be956c0783d7486a36826d591ebad3df116faffdaa4ee2d9349465"
+   "sha256": "fe1a10651f67d080bd15ca6645ade86b94b43d2f51bf3f7e96da7fa7ba78f2c1"
   },
   "discover_with_table": {
    "path": "bench/data/discover-with-table.json",
@@ -45,7 +45,7 @@
   },
   "fingerprint_drift": {
    "path": "bench/data/fingerprint-drift.json",
-   "sha256": "30e9f610252b54bfe90200181f6cbeca59c7049bd14fdd4c987d5b4df8534bef"
+   "sha256": "7377f884880aca41dc86bf38d122c6ac5381b1e91305c56f6a94fa0368892231"
   },
   "refusal_census": {
    "path": "bench/data/refusal-census.json",
@@ -84,9 +84,9 @@
   "measured_channel": {
    "positives": 66,
    "positives_confirmed_without_a_table": 22,
-   "field_hosts": 387,
+   "field_hosts": 388,
    "field_hosts_confirmed": 0,
-   "ct_control_refused": true
+   "ct_control_refused": false
   },
   "measured_channel_with_the_table": {
    "positives": 66,
@@ -2079,8 +2079,9 @@
    ]
   },
   "discover": {
-   "measured_at": "2026-12-27T17:16:33Z",
-   "method": "every host checked with an empty fingerprint database and --discover, so nothing is confirmed from a table: the decision comes from the page the provider serves a name nobody registered, its own apex, and the names certificate transparency reports as allocated",
+   "measured_at": "2026-12-27T21:04:15Z",
+   "method": "every host checked with an empty fingerprint database and --discover, so nothing is confirmed from a table: the decision comes from the provider's own unregistered-name page and its controls",
+   "table": "empty",
    "positives": {
     "hosts": 66,
     "confirmed": 22,
@@ -2092,23 +2093,19 @@
     }
    },
    "field": {
-    "hosts": 387,
+    "hosts": 388,
     "confirmed": 0,
     "decisions": {
      "no_unowned_page_measured": 380,
      "unregistered_name_answered_with_success": 1,
      "host_differs_from_unowned_page": 5,
-     "host_did_not_answer": 1
+     "host_did_not_answer": 2
     }
    },
-   "field_incomplete": [
-    "muleservices.qa.huntington.com"
-   ],
    "ct_control": {
-    "refused": true,
-    "reason": "certspotter_403"
+    "refused": {},
+    "any_refused": false
    },
-   "note": "the certificate-transparency control was refused (403) for the whole run, so every decision here was made on the unregistered-name page, its noise, and the error-status rule; the apex answers are recorded per host in the rows",
    "rows": [
     {
      "host": "aacrjournals.org",
@@ -5472,6 +5469,31 @@
      "control": {},
      "host_status": null,
      "checked_at": "2026-12-27T17:13:00Z",
+     "corpus": "field"
+    },
+    {
+     "host": "muleservices.qa.huntington.com",
+     "verdict": "not_a_candidate",
+     "decided_by": "fingerprint",
+     "discovery": "host_did_not_answer",
+     "zone": "cloudhub.io",
+     "reason": "the host did not answer over HTTP, so there is nothing to compare",
+     "unregistered_status": [
+      502,
+      502
+     ],
+     "control": {
+      "source": "hackertarget",
+      "found": 0,
+      "ct_available": false,
+      "ct_matched": 0,
+      "anchor_matched": [
+       "www.cloudhub.io"
+      ],
+      "refused": false
+     },
+     "host_status": null,
+     "checked_at": "2026-12-27T21:04:15Z",
      "corpus": "field"
     },
     {
@@ -10466,7 +10488,7 @@
      "recognised": true,
      "status": "recognised",
      "targets": [
-      "va04.ingress.herokuapp.com"
+      "ie02.ingress.herokuapp.com"
      ]
     },
     {
@@ -11149,7 +11171,7 @@
     }
    ],
    "seconds": 1.1,
-   "taken_at": "2026-12-27T20:46:21Z",
+   "taken_at": "2026-12-27T21:02:56Z",
    "timeout_seconds": 6.0
   },
   "refusal_census": {

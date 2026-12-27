@@ -1,6 +1,7 @@
 {
- "measured_at": "2026-12-27T17:16:33Z",
- "method": "every host checked with an empty fingerprint database and --discover, so nothing is confirmed from a table: the decision comes from the page the provider serves a name nobody registered, its own apex, and the names certificate transparency reports as allocated",
+ "measured_at": "2026-12-27T21:04:15Z",
+ "method": "every host checked with an empty fingerprint database and --discover, so nothing is confirmed from a table: the decision comes from the provider's own unregistered-name page and its controls",
+ "table": "empty",
  "positives": {
   "hosts": 66,
   "confirmed": 22,
@@ -12,23 +13,19 @@
   }
  },
  "field": {
-  "hosts": 387,
+  "hosts": 388,
   "confirmed": 0,
   "decisions": {
    "no_unowned_page_measured": 380,
    "unregistered_name_answered_with_success": 1,
    "host_differs_from_unowned_page": 5,
-   "host_did_not_answer": 1
+   "host_did_not_answer": 2
   }
  },
- "field_incomplete": [
-  "muleservices.qa.huntington.com"
- ],
  "ct_control": {
-  "refused": true,
-  "reason": "certspotter_403"
+  "refused": {},
+  "any_refused": false
  },
- "note": "the certificate-transparency control was refused (403) for the whole run, so every decision here was made on the unregistered-name page, its noise, and the error-status rule; the apex answers are recorded per host in the rows",
  "rows": [
   {
    "host": "aacrjournals.org",
@@ -3392,6 +3389,31 @@
    "control": {},
    "host_status": null,
    "checked_at": "2026-12-27T17:13:00Z",
+   "corpus": "field"
+  },
+  {
+   "host": "muleservices.qa.huntington.com",
+   "verdict": "not_a_candidate",
+   "decided_by": "fingerprint",
+   "discovery": "host_did_not_answer",
+   "zone": "cloudhub.io",
+   "reason": "the host did not answer over HTTP, so there is nothing to compare",
+   "unregistered_status": [
+    502,
+    502
+   ],
+   "control": {
+    "source": "hackertarget",
+    "found": 0,
+    "ct_available": false,
+    "ct_matched": 0,
+    "anchor_matched": [
+     "www.cloudhub.io"
+    ],
+    "refused": false
+   },
+   "host_status": null,
+   "checked_at": "2026-12-27T21:04:15Z",
    "corpus": "field"
   },
   {
