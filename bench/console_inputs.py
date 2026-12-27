@@ -127,9 +127,11 @@ def wait_for(browser, expression, timeout, label):
 
 def run_host(browser, host, shot_path, ready_timeout=180, run_timeout=120):
     browser.events = []
+    started = time.time()
     browser.goto(browser.url)
     wait_for(browser, "document.getElementById('status').textContent.indexOf('engine ready') >= 0",
              ready_timeout, "the engine to load")
+    boot_ms = int((time.time() - started) * 1000)
     browser.evaluate("(function(){var el=document.getElementById('host');"
                      "el.value=%s; el.dispatchEvent(new Event('input',{bubbles:true}));})()"
                      % json.dumps(host))
@@ -148,7 +150,7 @@ def run_host(browser, host, shot_path, ready_timeout=180, run_timeout=120):
 
     return {"host": host, "verdict": field("verdict"), "chain_only": field("chainonly"),
             "zone": field("zone"), "provider": field("provider"), "reason": field("reason"),
-            "timing": timing, "screenshot": os.path.relpath(shot_path, ROOT),
+            "timing": timing, "boot_ms": boot_ms, "screenshot": os.path.relpath(shot_path, ROOT),
             "page_errors": summarise_errors(browser.events),
             "console_output": output}
 
@@ -204,6 +206,7 @@ def main(argv=None):
         "distinct_verdicts": len(set(verdicts)),
         "verdicts": verdicts,
         "page_errors": errors,
+        "boot_ms": sorted(r["boot_ms"] for r in rows),
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
