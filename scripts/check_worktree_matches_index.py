@@ -14,9 +14,17 @@ says less), and this guard is what makes that visible before the commit instead 
 the push.
 
 It needs a git worktree and reads nothing else; it makes no network calls.
+
+Line endings are normalised before hashing, on both sides. A Windows checkout with
+core.autocrlf writes CRLF for blobs that hold LF, git is right to call those files clean,
+and a raw byte comparison called two CSVs an edit on a windows-latest job that had done
+nothing wrong (found by chainfish on 2026-12-28). The cost of the normalisation is exact
+and worth stating: a change to line endings alone is not caught by this guard, a change to
+content is.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import os
 import subprocess
@@ -51,40 +59,88 @@ def git_calls_changed() -> set:
     return changed
 
 
-def worktree_blob(path: str) -> str:
-    full = os.path.join(ROOT, path)
-    with open(full, "rb") as fh:
-        data = fh.read()
+def normalise(data: bytes) -> bytes:
+    """CRLF to LF, so a Windows checkout is not read as an edit."""
+    return data.replace(b"\r\n", b"\n")
+
+
+def blob_sha(data: bytes) -> str:
     header = b"blob %d\0" % len(data)
     return hashlib.sha1(header + data).hexdigest()
 
 
-def main() -> int:
+def worktree_blob(path: str) -> str:
+    with open(os.path.join(ROOT, path), "rb") as fh:
+        return blob_sha(normalise(fh.read()))
+
+
+def index_blobs_normalised(shas) -> dict:
+    """sha -> normalised blob sha, fetched in one batch (bytes: blobs can be binary)."""
+    shas = [s for s in shas if s]
+    if not shas:
+        return {}
+    result = subprocess.run(["git", "-C", ROOT, "cat-file", "--batch"],
+                            input=("\n".join(shas) + "\n").encode(),
+                            capture_output=True)
+    out = result.stdout
+    mapping = {}
+    pos = 0
+    for sha in shas:
+        end = out.index(b"\n", pos)
+        header = out[pos:end].split()
+        if len(header) < 3 or header[1] == b"missing":
+            pos = end + 1
+            continue
+        size = int(header[2])
+        body = out[end + 1:end + 1 + size]
+        mapping[sha] = blob_sha(normalise(body))
+        pos = end + 1 + size + 1
+    return mapping
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--strict", action="store_true",
+                    help="compare every tracked file, including the ones git reports as "
+                         "modified. This is how the guard is proved to fail: the practical "
+                         "mode skips those files, so a test that edits a file and runs the "
+                         "default mode proves nothing.")
+    args = ap.parse_args(argv)
     blobs = index_blobs()
     # A file git reports as modified is expected to differ: that is the normal state
     # between an edit and the commit. The lie this guard looks for is the opposite - a
     # file git calls clean whose bytes are not the blob it holds.
-    changed = git_calls_changed()
+    changed = set() if args.strict else git_calls_changed()
     missing = []
     differ = []
+    suspects = {}
     for path, blob in blobs.items():
         if path in changed:
             continue
         try:
-            if worktree_blob(path) != blob:
-                differ.append(path)
+            here = worktree_blob(path)
+            if here != blob:
+                suspects[path] = blob
         except OSError:
             # A tracked file missing from the worktree is a deletion, which git reports
             # itself; it is not this guard's finding.
             missing.append(path)
+    if suspects:
+        # A raw mismatch can be a line-ending checkout rather than an edit, so compare
+        # the normalised blob before calling it a lie.
+        normalised = index_blobs_normalised(set(suspects.values()))
+        for path, blob in suspects.items():
+            if normalised.get(blob) != worktree_blob(path):
+                differ.append(path)
     if differ:
         print("FAIL git calls these files clean but their content is not the blob in the index:")
         for path in differ[:20]:
             print("     %s" % path)
         print("     the stat cache skipped them; run git update-index --refresh and commit again")
         return 1
-    print("%d tracked files hashed; every one git calls clean is the blob in the index"
-          % (len(blobs) - len(missing) - len(changed & set(blobs))))
+    print("%d tracked files hashed%s; every one git calls clean is the blob in the index"
+          % (len(blobs) - len(missing) - len(changed & set(blobs)),
+             " (strict: every tracked file)" if args.strict else ""))
     return 0
 
 
