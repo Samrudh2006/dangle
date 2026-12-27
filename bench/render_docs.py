@@ -117,6 +117,15 @@ def _timing():
     return (built.get("figures") or built).get("discovery_timing") or {}
 
 
+def _scan_unique(source):
+    """How many names that source alone had on the recorded end-to-end run."""
+    record = _scan_record()
+    for row in record.get("sources") or []:
+        if row.get("source") == source and row.get("unique") is not None:
+            return str(row["unique"])
+    return "no recorded run"
+
+
 def _fallback_candidates():
     """Why there is no third enumerator, measured rather than asserted.
 
@@ -158,11 +167,15 @@ def _fallback_candidates():
     return ("<li>It does not have a third enumerator, and that is a decision. Keyless sources "
             "were measured against crt.sh on %s. The best of them, <code>%s</code>, added %s. "
             "%s answered with a refusal or nothing at all. A source that adds a few percent of "
-            "the names is not worth a second fragile scraper in the path; the record is "
+            "the names is not worth a second fragile scraper in the path. The bar is what "
+            "the two sources already do for each other: on the recorded end-to-end run, "
+            "crt.sh contributed %s names the other source did not have and certspotter %s. "
+            "The record is "
             "<code>bench/data/source-candidates.json</code> and "
             "<code>bench/source_candidates.py</code> re-takes it.</li>"
             % (doc.get("measured_at", "")[:10], best_name, per_domain,
-               ", ".join(dead) if dead else "the rest"))
+               ", ".join(dead) if dead else "the rest",
+               _scan_unique("crt.sh"), _scan_unique("certspotter")))
 
 
 def _refusal_providers():
