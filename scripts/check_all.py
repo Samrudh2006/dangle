@@ -80,6 +80,22 @@ def _floor() -> int:
         return 1
 
 
+def _guard_floor() -> int:
+    """How many guards must run for a green result to mean anything.
+
+    Enumerating scripts/check_*.py stops a guard being dropped from a list. It does
+    not stop a guard being deleted from the repository, which is the same hole one
+    level down: four lanes found that gap on the same night. The floor is written
+    down, so removing a guard turns the build red instead of quietly shrinking what
+    a green run proves.
+    """
+    try:
+        with open(CONFIG, encoding="utf-8") as fh:
+            return int(json.load(fh).get("guard_floor", 0))
+    except (OSError, ValueError):
+        return 0
+
+
 def _tree_state() -> str:
     try:
         return subprocess.run(["git", "status", "--porcelain"], cwd=ROOT,
@@ -110,7 +126,9 @@ def requirements(path: str) -> str:
 def run_all(verbose: bool = True) -> int:
     failures = 0
     before = _tree_state()
+    ran = 0
     for path, extra in guards():
+        ran += 1
         result = _run(path, *extra)
         name = os.path.relpath(path, ROOT)
         if result.returncode != 0 and "the following arguments are required" in result.stderr:
@@ -126,6 +144,14 @@ def run_all(verbose: bool = True) -> int:
         elif verbose:
             tail = (result.stdout or result.stderr).strip().splitlines()
             print("ok   %s%s%s" % (name, requirements(path), ("  " + tail[-1]) if tail else ""))
+    floor = _guard_floor()
+    print("%d guards ran (floor %d)" % (ran, floor))
+    if floor and ran < floor:
+        failures += 1
+        print("FAIL %d guards ran but the floor is %d: a guard was removed or stopped being "
+              "enumerated, and a green run would prove less than it did" % (ran, floor),
+              file=sys.stderr)
+
     tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
                            cwd=ROOT, capture_output=True, text=True)
     ran = re.search(r"Ran (\d+) test", tests.stderr or "")

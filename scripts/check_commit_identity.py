@@ -75,13 +75,17 @@ def identity_problems(name: str, email: str, role: str, ref: str = "") -> List[s
     return problems
 
 
-def history(limit: int = 50) -> List[Tuple[str, str, str, str, str]]:
-    """(ref, author name, author email, committer name, committer email) per commit."""
-    out = subprocess.run(
-        ["git", "-C", ROOT, "log", "-n", str(limit), "--format=%h%x00%an%x00%ae%x00%cn%x00%ce"],
-        capture_output=True,
-        text=True,
-    )
+def history(limit: int = 0) -> List[Tuple[str, str, str, str, str]]:
+    """(ref, author name, author email, committer name, committer email) per commit.
+
+    limit=0 reads the whole history. The window this used to have - fifty commits -
+    was exactly wrong for a long session: the commits that matter most are the ones
+    a window stops reading. Three other lanes found older commits outside their
+    windows on the same night.
+    """
+    args = ["git", "-C", ROOT, "log"] + (["-n", str(limit)] if limit else []) + \
+        ["--format=%h%x00%an%x00%ae%x00%cn%x00%ce"]
+    out = subprocess.run(args, capture_output=True, text=True)
     if out.returncode != 0:
         return []
     commits = []
@@ -92,8 +96,13 @@ def history(limit: int = 50) -> List[Tuple[str, str, str, str, str]]:
     return commits
 
 
-def check_history(limit: int = 50) -> List[str]:
+def check_history(limit: int = 0) -> List[str]:
     problems: List[str] = []
+    shallow = subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-shallow-repository"],
+                             capture_output=True, text=True)
+    if shallow.stdout.strip() == "true" and not limit:
+        return ["this is a shallow clone, so the whole history cannot be read; fetch with "
+                "--unshallow (CI sets fetch-depth: 0) rather than passing a limit"]
     commits = history(limit)
     if not commits:
         return problems
@@ -132,7 +141,8 @@ def staged_identity() -> List[str]:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="fail when a commit is not his")
-    parser.add_argument("--limit", type=int, default=50)
+    parser.add_argument("--limit", type=int, default=0,
+                        help="commits to read; 0 (the default) is the whole history")
     parser.add_argument("--staged-identity", action="store_true")
     args = parser.parse_args(argv)
 
@@ -147,8 +157,10 @@ def main(argv=None) -> int:
     if args.staged_identity:
         print("identity ok: %s <%s>" % (NAME, EMAIL))
     else:
-        print("every one of the last %d commits is %s <%s> as author and committer"
-              % (min(args.limit, len(history(args.limit))), NAME, EMAIL))
+        commits = history(args.limit)
+        scope = "the whole history" if not args.limit else "the last %d commits" % args.limit
+        print("%d commits read, %s: every one is %s <%s> as author and committer"
+              % (len(commits), scope, NAME, EMAIL))
     return 0
 
 
