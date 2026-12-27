@@ -78,9 +78,12 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
       pyodide = await loadPyodide();
       await pyodide.loadPackage("ssl");
       pyodide.FS.mkdirTree("/dangle"); pyodide.FS.mkdirTree("/work");
-      // One round trip for the ten files instead of ten in a row. Each fetch is
-      // the same request either way; serialising them only added latency, and on
-      // a cold cache that latency was most of the wait before the engine ran.
+      // One round trip for the ten files instead of ten in a row. Measured on the
+      // live page: boot was 1444/1494/3491 ms fetching them one after another and
+      // 1501/1515/3112 ms doing it in parallel, which is no change - the files are
+      // small and served from a CDN cache, and Pyodide's own load is the wait. It
+      // is kept because it cannot be slower on a cold link, not because it is a
+      // speed-up, and the numbers are in bench/data/console-inputs.json.
       var bodies = await Promise.all(FILES.map(function (name) {
         return fetch(BASE + name).then(function (res) {
           if (!res.ok) throw new Error("cannot fetch " + BASE + name);
