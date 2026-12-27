@@ -58,16 +58,20 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
 <div class="limits"><h3>What this page cannot do</h3>
 <ul>
 <li>It makes two observations, both over DNS: the CNAME chain, and whether the provider's own zone answers a name nobody has registered. A zone that answers any name (herokuapp.com, github.io, every CDN apex) cannot tell you anything about the name under test, so that verdict is unverifiable; a zone that answers only the names it has allocated (s3.amazonaws.com) leaves a candidate. What it cannot do here is the third step: fetching the provider's page for the name, which is a cross-origin request most providers refuse from a browser. The command line does that too, by default: <code>dangle check</code> fetches the provider's page for a name nobody registered and compares, and <code>--no-discover</code> turns it off. The measured numbers on the page come from that run.</li>
-<li>The runtime is fetched on first load from a CDN. Offline, the page does not start.</li>
+<li>The engine is shipped with this page, so it is the code in the repository at the commit that built it. The Python runtime itself (Pyodide) is still fetched from a CDN on first load: offline, the page does not start.</li>
 </ul></div>
 </main>
-<footer><div class="wrap">dangle &middot; the checker above is the repository's own package, fetched from main at run time</div></footer>
+<footer><div class="wrap">dangle &middot; the checker above is the repository's own package, shipped with this page and identical to it byte for byte</div></footer>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script>
 (function () {
   "use strict";
   var FILES = ["__init__.py","cli.py","discover.py","dns.py","engine.py","enumerate.py","http.py","report.py","verify.py","fingerprints.json"];
-  var BASE = "https://raw.githubusercontent.com/Samrudh2006/dangle/main/dangle/";
+  // The engine ships beside this page (scripts/sync_engine.py copies the package
+  // into docs/engine/ and a guard fails if the two ever differ). Loading it from a
+  // CDN at run time meant the page and the code it ran were two deploys with a
+  // cache between them: a visitor could run an older engine under a newer headline.
+  var BASE = "./engine/";
   var statusEl = document.getElementById("status"), out = document.getElementById("out");
   var runBtn = document.getElementById("run"), hostEl = document.getElementById("host");
   var verdictEl = document.getElementById("verdict"), cmdEl = document.getElementById("cmd"), timing = document.getElementById("timing");

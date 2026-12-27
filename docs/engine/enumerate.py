@@ -1,0 +1,93 @@
+"""Find the subdomains to check, from certificate transparency.
+
+Two free sources, no API key, no paid tier:
+
+  crt.sh        the public CT log search; slow, occasionally returns 5xx, so it
+                is retried with backoff and a 502 is reported, never swallowed
+  certspotter   the free CT API, used as the second source and as the fallback
+
+Both are asked for the apex and its subdomains. Neither is asked to brute force
+anything: dangle does not guess labels against a target's nameservers, so a scan
+only ever looks at names that were published in a certificate.
+"""
+from __future__ import annotations
+
+import json
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+UA = "dangle/1.0 (+https://github.com/Samrudh2006/dangle)"
+
+
+def _get(url: str, timeout: float, tries: int = 3) -> tuple:
+    """GET with backoff. Returns (payload, status, error)."""
+    last = None
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8", "replace")), resp.status, None
+        except urllib.error.HTTPError as exc:
+            last = "http_%s" % exc.code
+            if exc.code in (429, 500, 502, 503, 504):
+                time.sleep(2 * (attempt + 1))
+                continue
+            return None, exc.code, last
+        except Exception as exc:
+            last = "%s: %s" % (type(exc).__name__, exc)
+            time.sleep(2 * (attempt + 1))
+    return None, None, last
+
+
+def from_crtsh(domain: str, timeout: float = 60.0) -> dict:
+    url = "https://crt.sh/?%s" % urllib.parse.urlencode({"q": "%." + domain, "output": "json"})
+    payload, status, error = _get(url, timeout)
+    if payload is None:
+        return {"source": "crt.sh", "ok": False, "status": status, "error": error, "names": []}
+    names = set()
+    for cert in payload:
+        for name in (cert.get("name_value") or "").split("\n"):
+            name = name.strip().lower().rstrip(".")
+            if name.startswith("*."):
+                name = name[2:]
+            if name and (name == domain or name.endswith("." + domain)) and "*" not in name:
+                names.add(name)
+    return {"source": "crt.sh", "ok": True, "status": status, "error": None, "names": sorted(names)}
+
+
+def from_certspotter(domain: str, timeout: float = 30.0) -> dict:
+    url = "https://api.certspotter.com/v1/issuances?%s" % urllib.parse.urlencode(
+        {"domain": domain, "include_subdomains": "true", "expand": "dns_names"})
+    payload, status, error = _get(url, timeout)
+    if payload is None:
+        return {"source": "certspotter", "ok": False, "status": status, "error": error, "names": []}
+    names = set()
+    for issuance in payload:
+        for name in issuance.get("dns_names", []) or []:
+            name = name.strip().lower().rstrip(".")
+            if name.startswith("*."):
+                name = name[2:]
+            if name and (name == domain or name.endswith("." + domain)) and "*" not in name:
+                names.add(name)
+    return {"source": "certspotter", "ok": True, "status": status, "error": None, "names": sorted(names)}
+
+
+SOURCES = {"crt.sh": from_crtsh, "certspotter": from_certspotter}
+
+
+def enumerate_domain(domain: str, sources: tuple = ("crt.sh", "certspotter"), timeout: float = 60.0) -> dict:
+    """Union of the sources that answered, with each source's own result kept."""
+    domain = domain.strip().lower().rstrip(".")
+    names, reports = set(), []
+    for name in sources:
+        fn = SOURCES.get(name)
+        if fn is None:
+            reports.append({"source": name, "ok": False, "error": "unknown_source", "names": []})
+            continue
+        report = fn(domain, timeout)
+        reports.append({"source": report["source"], "ok": report["ok"], "status": report.get("status"),
+                        "error": report.get("error"), "count": len(report["names"])})
+        names.update(report["names"])
+    return {"domain": domain, "sources": reports, "hosts": sorted(names)}
