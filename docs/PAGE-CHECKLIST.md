@@ -12,8 +12,13 @@ python3 scripts/check_all.py --self-test  # prove a guard still fails when a num
 up without editing it. If it prints "all guards pass" and the self-test passes, the rest of this
 file is about what the guards cannot see.
 
-Run it in a clean checkout: a local `node_modules` will trip the assets guard in repositories
-that scan the working tree.
+The assets guard reads `git ls-files`, not the working tree, so a local `node_modules` or a
+build directory is out of scope by construction - the tracked set is what ships. Every guard that
+reads the filesystem should read the tracked set for the same reason.
+
+`scripts/check_all.json` holds the self-test floor: the number of broken figures the self-test
+proves today. Raising it is welcome; lowering it turns the build red. A floor of 2 means that page
+asserts almost nothing about its own numbers, and that is worth knowing rather than hiding.
 
 Five defects found on these pages were invisible to a DOM check and obvious in pixels or in a
 flattened text. Run this before saying a page is done. Every step is a command, not an opinion.
@@ -57,6 +62,18 @@ the narrowest width, before the layout is called done.
 
 dastavej's demo manifest lost its hash columns on a phone because the panel hid the overflow
 instead of scrolling it. `overflow-x: auto` on the panel keeps the columns reachable.
+
+## 6. A guard that matches the wrong thing passes for the wrong reason
+
+The first self-test run broke a section number and three guards accepted it, because they only
+assert the figures they name. Narrow is not the same as absent, but a guard that matches markup,
+or a number in a stylesheet, or a section label, is checking something other than the claim it
+looks like it checks. Break a figure a reader can see, and if the guard does not notice, it is
+guarding something else.
+
+The other version of this: a renderer that writes its file during a "check" is not checking, it is
+regenerating. `--check` should render to memory or a temp file and compare. Until it does, the
+entry point reports which files the guards rewrote, and that is debt to name, not a resting state.
 
 ## Also, each time
 
