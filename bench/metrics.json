@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-27T20:39:33Z",
+ "built_at": "2026-12-27T20:43:51Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -45,7 +45,7 @@
   },
   "fingerprint_drift": {
    "path": "bench/data/fingerprint-drift.json",
-   "sha256": "6bed777d38195f4c5d6eb273ffe925be4ac81e84144b0cb8604723fc019b950e"
+   "sha256": "8b18b60adb495dcd628d0dffb358cafbc7b057a0f586947ba3633b0f9d5cd814"
   }
  },
  "figures": {
@@ -10442,7 +10442,7 @@
      "recognised": true,
      "status": "recognised",
      "targets": [
-      "va01.ingress.herokuapp.com"
+      "va06.ingress.herokuapp.com"
      ]
     },
     {
@@ -11124,8 +11124,8 @@
      ]
     }
    ],
-   "seconds": 1.2,
-   "taken_at": "2026-12-27T20:23:02Z",
+   "seconds": 1.1,
+   "taken_at": "2026-12-27T20:42:41Z",
    "timeout_seconds": 6.0
   }
  }

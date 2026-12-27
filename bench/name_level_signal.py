@@ -39,6 +39,12 @@ created" is false for exactly the providers this class is made of. With the tabl
 the table decided those hosts first and the rule never fired, which is why the
 earlier comparisons looked clean.
 
+After the redirect policy landed (1f0a0c0), the field corpus was re-run with the empty
+table - the measured channel - on 150 hosts: 0 confirmed, 149
+no_unowned_page_measured, 1 host_differs. Same zero as the record, and the point of
+the run was to check that constraining redirects did not change what the measured
+channel decides. It did not.
+
 The template was then fixed and kept (02f3a42). Two measurements came with it, and
 one distinction the next reader needs:
 
