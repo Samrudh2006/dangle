@@ -252,6 +252,7 @@ section.stats{display:flex;flex-wrap:wrap}
 
 python3 -m dangle check blog.example.com api.example.com   # explicit hostnames
 python3 -m dangle explain blog.example.com                 # one host, full evidence, JSON
+python3 -m dangle check --discover blog.example.com        # decide a provider the table has no entry for
 python3 -m dangle scan example.com --format json --out report.json
 python3 -m dangle fingerprints --verify                    # re-probe every provider</pre>
   </div></section>

@@ -20,6 +20,7 @@ That is the whole setup: Python 3.9 or newer, no dependencies, no API key, no co
 ```
 dangle check blog.example.com api.example.com   # check explicit hostnames
 dangle explain blog.example.com                 # one host, full evidence, JSON
+dangle check --discover blog.example.com        # decide a provider the table has no entry for
 dangle fingerprints --verify                    # re-probe every provider, report drift
 dangle scan example.com --format json --out report.json
 ```

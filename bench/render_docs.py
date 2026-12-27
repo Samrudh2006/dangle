@@ -75,6 +75,7 @@ def readme(results):
     lines.append("```")
     lines.append("dangle check blog.example.com api.example.com   # check explicit hostnames")
     lines.append("dangle explain blog.example.com                 # one host, full evidence, JSON")
+    lines.append("dangle check --discover blog.example.com        # decide a provider the table has no entry for")
     lines.append("dangle fingerprints --verify                    # re-probe every provider, report drift")
     lines.append("dangle scan example.com --format json --out report.json")
     lines.append("```")
