@@ -9,6 +9,14 @@ because the control lookup ignored the caller's timeout entirely with a 20 s flo
 This measures the two pieces the fix targets, on fixed inputs, so the next change to
 either can be compared with the same numbers.
 
+One attempt at a further fix was reverted: asking crt.sh and passive DNS concurrently
+cost 56.2 s for the same five hosts. The reason is visible in the code that did it -
+the passive-DNS future was submitted unconditionally and the executor waits for every
+future it was given, so each zone paid max(crt.sh, passive DNS) instead of crt.sh
+alone when crt.sh answered, and made an extra request to a source that was not
+needed. A concurrency change has to keep the "only ask the second source if the first
+had nothing" condition, which the sequential code already had.
+
     python3 bench/discovery_timing.py
 """
 from __future__ import annotations
