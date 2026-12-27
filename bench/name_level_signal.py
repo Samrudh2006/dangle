@@ -14,7 +14,19 @@ opposite directions:
 Two random labels per provider, plus the apex as a control that the resolver
 answers this zone at all. Three queries per provider, no retries, no HTTP.
 
-    python3 bench/name_level_signal.py
+The rule this measurement pointed at was written, tried, and not kept, and the
+reason is worth recording because the first version of this note got it wrong.
+The template was: a silent zone answers a name nobody registered with NXDOMAIN, so
+a host under it that resolves was created (claimed) and one that does not resolve
+has no resource to take over (dead). A partial run against the positives corpus
+showed dangle-76bmj27psivb.tierranet.com and dangle-9jyeptaabmrg.instapage.com
+coming back not_a_candidate, which read as two findings lost. They are not: both
+were already not_a_candidate in bench/data/discover.json, for the same reason
+(no ancestor zone answered a name nobody registered), so the rule changed their
+reason and not their verdict. The full positives comparison was not completed
+before the run ended, so the change was reverted rather than kept on a reading.
+The next run should re-apply it, run the whole positives corpus, and compare 22 of
+66 - which is the only comparison that settles it.
 """
 from __future__ import annotations
 
@@ -35,20 +47,34 @@ CENSUS = os.path.join(ROOT, "bench", "data", "refusal-census.json")
 
 
 def probe_zone(zone):
+    """Two random labels in the zone, asked twice: the name's own answer, and the chain.
+
+    The name's own answer is the one that matters. cname_chain reports the status
+    of the chain's final target, and a provider that wildcard-CNAMEs every name
+    into a target that does not exist reports NXDOMAIN there while the name itself
+    answered NOERROR with a CNAME. The first version of this bench read only the
+    chain, so it called those zones silent when they answer every name.
+    """
     names = ["dangle-nl-%s.%s" % (hashlib.sha256(("%s%d" % (zone, i)).encode()).hexdigest()[:10], zone)
              for i in (1, 2)]
-    rows = [dns.cname_chain(name, timeout=6.0) for name in names]
+    own, chains = [], []
+    for name in names:
+        answer = dns.query(name, 1, 6.0)
+        own.append({"status": answer.get("status"), "answered": bool(answer.get("answered")),
+                    "records": [r.get("data") for r in answer.get("records", [])][:3]})
+        chains.append(dns.cname_chain(name, timeout=6.0))
     apex = dns.cname_chain(zone, timeout=6.0)
-    statuses = [row.get("target_status") for row in rows]
-    if all(s == "NXDOMAIN" for s in statuses):
+    statuses = [c.get("target_status") for c in chains]
+    own_status = [o["status"] for o in own]
+    if all(s == "NXDOMAIN" for s in own_status):
         verdict = "silent_zone"
-    elif all(s == "NOERROR" for s in statuses):
+    elif all(s == "NOERROR" for s in own_status):
         verdict = "answers_any_name"
     else:
         verdict = "mixed"
-    return {"zone": zone, "random_status": statuses, "verdict": verdict,
-            "apex_status": apex.get("target_status"),
-            "random_targets": [row.get("target") for row in rows]}
+    return {"zone": zone, "random_status": statuses, "own_status": own_status,
+            "verdict": verdict, "apex_status": apex.get("target_status"),
+            "own_answers": own, "random_targets": [row.get("target") for row in chains]}
 
 
 def main(argv=None):
@@ -72,7 +98,8 @@ def main(argv=None):
         json.dump(record, fh, indent=2, sort_keys=True)
         fh.write("\n")
     for row in rows:
-        print("%-26s %-18s %s" % (row["zone"], row["verdict"], row["random_status"]))
+        print("%-26s %-18s own=%s chain=%s" % (row["zone"], row["verdict"],
+                                               row["own_status"], row["random_status"]))
     print("%d zones from the refusal census: %s (%.1fs)"
           % (len(zones), counts, record["seconds"]))
     return 0

@@ -6,6 +6,22 @@
   "rows": [
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -19,6 +35,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -32,6 +64,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -45,6 +93,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -58,6 +122,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NOERROR"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NOERROR"
+        }
+      ],
+      "own_status": [
+        "NOERROR",
+        "NOERROR"
+      ],
       "random_status": [
         "NOERROR",
         "NOERROR"
@@ -71,6 +151,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -84,6 +180,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -97,6 +209,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -110,6 +238,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -123,6 +267,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -136,6 +296,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -149,6 +325,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -162,6 +354,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -175,6 +383,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -188,6 +412,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NOERROR"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NOERROR"
+        }
+      ],
+      "own_status": [
+        "NOERROR",
+        "NOERROR"
+      ],
       "random_status": [
         "NOERROR",
         "NOERROR"
@@ -201,6 +441,26 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [
+            "72.52.250.19"
+          ],
+          "status": "NOERROR"
+        },
+        {
+          "answered": true,
+          "records": [
+            "72.52.250.19"
+          ],
+          "status": "NOERROR"
+        }
+      ],
+      "own_status": [
+        "NOERROR",
+        "NOERROR"
+      ],
       "random_status": [
         "NOERROR",
         "NOERROR"
@@ -214,6 +474,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -227,6 +503,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -240,6 +532,22 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        },
+        {
+          "answered": true,
+          "records": [],
+          "status": "NXDOMAIN"
+        }
+      ],
+      "own_status": [
+        "NXDOMAIN",
+        "NXDOMAIN"
+      ],
       "random_status": [
         "NXDOMAIN",
         "NXDOMAIN"
@@ -253,6 +561,28 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [
+            "104.21.64.231",
+            "172.67.137.148"
+          ],
+          "status": "NOERROR"
+        },
+        {
+          "answered": true,
+          "records": [
+            "172.67.137.148",
+            "104.21.64.231"
+          ],
+          "status": "NOERROR"
+        }
+      ],
+      "own_status": [
+        "NOERROR",
+        "NOERROR"
+      ],
       "random_status": [
         "NOERROR",
         "NOERROR"
@@ -266,6 +596,26 @@
     },
     {
       "apex_status": "NOERROR",
+      "own_answers": [
+        {
+          "answered": true,
+          "records": [
+            "169.148.146.107"
+          ],
+          "status": "NOERROR"
+        },
+        {
+          "answered": true,
+          "records": [
+            "169.148.146.107"
+          ],
+          "status": "NOERROR"
+        }
+      ],
+      "own_status": [
+        "NOERROR",
+        "NOERROR"
+      ],
       "random_status": [
         "NOERROR",
         "NOERROR"
@@ -278,7 +628,7 @@
       "zone": "zohopublic.in"
     }
   ],
-  "seconds": 1.0,
-  "taken_at": "2026-12-27T18:59:52Z",
+  "seconds": 1.3,
+  "taken_at": "2026-12-27T19:01:24Z",
   "zones": 21
 }
