@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T06:32:03Z",
+ "measured_at": "2026-12-28T06:38:49Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -260,6 +260,38 @@
      "seconds": 23.4,
      "unique": 1,
      "shared": 3
+    }
+   ]
+  },
+  {
+   "domain": "insider.com",
+   "hosts": 15,
+   "hosts_with_a_cname": 10,
+   "hosts_into_a_provider": 3,
+   "providers": [
+    "azure-cloudapp",
+    "fastly"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 9,
+     "seconds": 0.6,
+     "unique": 0,
+     "shared": 9
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 15,
+     "seconds": 29.5,
+     "unique": 6,
+     "shared": 9
     }
    ]
   },
@@ -593,10 +625,10 @@
    ]
   }
  ],
- "hosts": 10754,
- "hosts_with_a_cname": 2558,
- "hosts_into_a_provider": 618,
- "per_thousand": 57.5,
+ "hosts": 10769,
+ "hosts_with_a_cname": 2568,
+ "hosts_into_a_provider": 621,
+ "per_thousand": 57.7,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -619,19 +651,36 @@
  ],
  "examples": [
   {
-   "host": "quotes.igvita.com",
+   "host": "content.insider.com",
    "targets": [
-    "domains.tumblr.com"
+    "insider.tenant-services.seismic.com",
+    "smc-prod-eastus-ngx-cdp0.eastus.cloudapp.azure.com"
    ],
-   "provider": "tumblr",
+   "provider": "azure-cloudapp",
+   "answered": true
+  },
+  {
+   "host": "muse-dev.insider.com",
+   "targets": [
+    "e.sni.global.fastly.net"
+   ],
+   "provider": "fastly",
+   "answered": true
+  },
+  {
+   "host": "muse.insider.com",
+   "targets": [
+    "e.sni.global.fastly.net"
+   ],
+   "provider": "fastly",
    "answered": true
   }
  ],
- "seconds": 23.6,
+ "seconds": 29.8,
  "scan": {
-  "hosts": 640,
+  "hosts": 643,
   "verdicts": {
-   "claimed": 373,
+   "claimed": 376,
    "dead_cname": 63,
    "not_a_candidate": 172,
    "unverifiable": 31,
@@ -1269,6 +1318,10 @@
    {
     "host": "connect.docs.salesforce.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "content.insider.com",
+    "verdict": "claimed"
    },
    {
     "host": "contents.dl.rakuten.co.jp",
@@ -2112,6 +2165,14 @@
    },
    {
     "host": "mtwidget03.affiliate.ashiato.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "muse-dev.insider.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "muse.insider.com",
     "verdict": "claimed"
    },
    {
@@ -3217,7 +3278,7 @@
    "confirmed": 1,
    "downgraded": 1
   },
-  "candidates": 640,
+  "candidates": 643,
   "unscanned": 0,
   "redacted": [
    {

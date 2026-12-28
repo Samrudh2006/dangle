@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T06:29:18Z",
+ "measured_at": "2026-12-28T06:39:15Z",
  "not_measured": {
   "providers": [
    "None",
@@ -18,9 +18,9 @@
  "hosts": 31,
  "by_provider": {
   "zendesk": 23,
-  "fastly": 5,
+  "fastly": 3,
   "azure-cloudapp": 1,
-  "None": 1,
+  "None": 3,
   "firebase": 1
  },
  "disagrees_with_the_scan": [
@@ -32,7 +32,7 @@
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "claimed"
+   "rewalk_verdict": "not_a_candidate"
   },
   {
    "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
@@ -42,6 +42,11 @@
   {
    "host": "www.messaging-custom-newsletters.dev.nytimes.com",
    "scan_verdict": "unverifiable",
+   "rewalk_verdict": "not_a_candidate"
+  },
+  {
+   "host": "www.messaging-sub.api.dev.nytimes.com",
+   "scan_verdict": "unverifiable",
    "rewalk_verdict": "claimed"
   }
  ],
@@ -49,7 +54,7 @@
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 29,
+ "with_an_address": 27,
  "rows": [
   {
    "host": "agencywise.booking.com",
@@ -221,14 +226,14 @@
   },
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
-   "provider": "fastly",
-   "class": "nxdomain",
-   "target": "nytimes.map.fastly.net",
-   "target_status": "NOERROR",
-   "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "provider": null,
+   "class": null,
+   "target": "kraken-event-processor.auth.dev.nytimes.com",
+   "target_status": "NXDOMAIN",
+   "target_addresses": 0,
+   "page_status": null,
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
    "address_would_decide": false
   },
   {
@@ -401,14 +406,14 @@
   },
   {
    "host": "www.messaging-custom-newsletters.dev.nytimes.com",
-   "provider": "fastly",
-   "class": "nxdomain",
-   "target": "nytimes.map.fastly.net",
-   "target_status": "NOERROR",
-   "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "provider": null,
+   "class": null,
+   "target": "www.messaging-custom-newsletters.dev.nytimes.com",
+   "target_status": "NXDOMAIN",
+   "target_addresses": 0,
+   "page_status": null,
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
    "address_would_decide": false
   },
   {
@@ -418,9 +423,9 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": null,
-   "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   }
  ]
