@@ -112,6 +112,12 @@ def main() -> int:
     out = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "record_measured_at": doc.get("measured_at"),
+        # When the verdicts that were re-checked were actually drawn. A row written before the
+        # stamp existed has no "at", and that is stated as unknown rather than filled in from
+        # the record's enumeration time, which is a different event.
+        "verdicts_drawn": {"oldest": min([r["at"] for r in picked if r.get("at")], default=None),
+                           "newest": max([r["at"] for r in picked if r.get("at")], default=None),
+                           "unstamped": sum(1 for r in picked if not r.get("at"))},
         "sampled": len(rows),
         "agreed": agree,
         "disagreed": len(rows) - agree,

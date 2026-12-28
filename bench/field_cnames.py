@@ -479,7 +479,12 @@ def main(argv=None):
             "hosts": len(scanned),
             "verdicts": {v: sum(1 for r in scanned if r["verdict"] == v)
                          for v in sorted({r["verdict"] for r in scanned})},
-            "rows": [{"host": r["host"], "verdict": r["verdict"]} for r in scanned],
+            # Every row carries when its verdict was drawn. Without it a re-take can only be
+            # compared against the record's enumeration time, which is a different event: the
+            # page said "1 minute apart" about a verdict drawn hours earlier.
+            "rows": [{"host": r["host"], "verdict": r["verdict"],
+                      "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+                     for r in scanned],
             "findings": [{"host": r["host"], "reason": r.get("reason"),
                           "decided_by": r.get("decided_by")}
                          for r in scanned if r["verdict"] == engine.FINDING],

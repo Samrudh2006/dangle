@@ -1,21 +1,26 @@
 {
- "measured_at": "2026-12-28T11:30:43Z",
- "record_measured_at": "2026-12-28T11:29:16Z",
- "sampled": 20,
- "agreed": 13,
- "disagreed": 7,
- "per_verdict": 5,
+ "measured_at": "2026-12-28T11:49:13Z",
+ "record_measured_at": "2026-12-28T11:45:00Z",
+ "verdicts_drawn": {
+  "oldest": null,
+  "newest": null,
+  "unstamped": 32
+ },
+ "sampled": 32,
+ "agreed": 22,
+ "disagreed": 10,
+ "per_verdict": 8,
  "verdicts_sampled": [
   "claimed",
   "dead_cname",
   "not_a_candidate",
   "unverifiable"
  ],
- "seconds": 60.4,
+ "seconds": 60.8,
  "disagreement_classes": {
-  "a_resource_answers_now": 1,
-  "provider_answers_every_name": 4,
-  "the_network_did_not_answer": 2
+  "provider_answers_every_name": 6,
+  "the_network_did_not_answer": 2,
+  "the_record_no_longer_has_a_cname": 2
  },
  "rule": "the first N hosts of each decided verdict in the record's own order; dangling is never sampled because the record holds a withheld host there",
  "rows": [
@@ -38,10 +43,10 @@
   {
    "host": "abra.api.dev.nytimes.com",
    "recorded": "claimed",
-   "now": "unverifiable",
+   "now": "not_a_candidate",
    "agrees": false,
-   "why": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
-   "class": "the_network_did_not_answer"
+   "why": "no_cname_into_a_takeover_prone_provider",
+   "class": "the_record_no_longer_has_a_cname"
   },
   {
    "host": "acc-learn-cdn.adobe.com",
@@ -53,6 +58,30 @@
   },
   {
    "host": "accounts.id.rakuten.co.jp",
+   "recorded": "claimed",
+   "now": "claimed",
+   "agrees": true,
+   "why": "the provider resolved the name, so the resource exists",
+   "class": null
+  },
+  {
+   "host": "activate.adobe.com",
+   "recorded": "claimed",
+   "now": "claimed",
+   "agrees": true,
+   "why": "the provider resolved the name, so the resource exists",
+   "class": null
+  },
+  {
+   "host": "ad.rms.rakuten.co.jp",
+   "recorded": "claimed",
+   "now": "claimed",
+   "agrees": true,
+   "why": "the provider resolved the name, so the resource exists",
+   "class": null
+  },
+  {
+   "host": "adhoc.dev.nytimes.com",
    "recorded": "claimed",
    "now": "claimed",
    "agrees": true,
@@ -100,6 +129,30 @@
    "class": null
   },
   {
+   "host": "ams-dev.adobe.com",
+   "recorded": "dead_cname",
+   "now": "dead_cname",
+   "agrees": true,
+   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name",
+   "class": null
+  },
+  {
+   "host": "ams-qe.adobe.com",
+   "recorded": "dead_cname",
+   "now": "dead_cname",
+   "agrees": true,
+   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name",
+   "class": null
+  },
+  {
+   "host": "ams-qe2.adobe.com",
+   "recorded": "dead_cname",
+   "now": "dead_cname",
+   "agrees": true,
+   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name",
+   "class": null
+  },
+  {
    "host": "acrobatplus.adobe.com",
    "recorded": "not_a_candidate",
    "now": "unverifiable",
@@ -140,6 +193,30 @@
    "class": "provider_answers_every_name"
   },
   {
+   "host": "api-cbt.mercadolibre.com",
+   "recorded": "not_a_candidate",
+   "now": "unverifiable",
+   "agrees": false,
+   "why": "provider answers every name with a wildcard; the resource state cannot be read",
+   "class": "provider_answers_every_name"
+  },
+  {
+   "host": "api-ext-shadow.fspdecaf.expedia.com",
+   "recorded": "not_a_candidate",
+   "now": "unverifiable",
+   "agrees": false,
+   "why": "no_http_answer: URLError: <urlopen error timed out>",
+   "class": "the_network_did_not_answer"
+  },
+  {
+   "host": "api.booking.com",
+   "recorded": "not_a_candidate",
+   "now": "unverifiable",
+   "agrees": false,
+   "why": "provider answers every name with a wildcard; the resource state cannot be read",
+   "class": "provider_answers_every_name"
+  },
+  {
    "host": "agencywise.booking.com",
    "recorded": "unverifiable",
    "now": "unverifiable",
@@ -150,10 +227,10 @@
   {
    "host": "api.dev.nytimes.com",
    "recorded": "unverifiable",
-   "now": "claimed",
+   "now": "not_a_candidate",
    "agrees": false,
-   "why": "the provider resolved the name, so the resource exists",
-   "class": "a_resource_answers_now"
+   "why": "no_cname_into_a_takeover_prone_provider",
+   "class": "the_record_no_longer_has_a_cname"
   },
   {
    "host": "bookingmecm.itspublic.booking.com",
@@ -173,6 +250,30 @@
   },
   {
    "host": "cs-internal.booking.com",
+   "recorded": "unverifiable",
+   "now": "unverifiable",
+   "agrees": true,
+   "why": "provider answered with a bot challenge; nothing can be concluded",
+   "class": null
+  },
+  {
+   "host": "cschangeteam.booking.com",
+   "recorded": "unverifiable",
+   "now": "unverifiable",
+   "agrees": true,
+   "why": "provider answered with a bot challenge; nothing can be concluded",
+   "class": null
+  },
+  {
+   "host": "cseps-support.booking.com",
+   "recorded": "unverifiable",
+   "now": "unverifiable",
+   "agrees": true,
+   "why": "provider answered with a bot challenge; nothing can be concluded",
+   "class": null
+  },
+  {
+   "host": "cslearning-support.booking.com",
    "recorded": "unverifiable",
    "now": "unverifiable",
    "agrees": true,

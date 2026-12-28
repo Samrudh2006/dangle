@@ -102,6 +102,16 @@ class HostDistributionTest(unittest.TestCase):
         self.assertEqual(yield_rec["last_window"]["hosts"],
                          sum((by_domain.get(d) or {}).get("hosts") or 0 for d in walked[-n:]))
 
+    def test_the_reproduction_figure_on_the_page_is_the_record_s(self):
+        # A snapshot number is only worth quoting beside its time, and it must not drift from
+        # the record it is drawn from.
+        rec = load("verdict-reproduction.json")
+        with open(os.path.join(ROOT, "docs", "facts.html"), encoding="utf-8") as fh:
+            page = fh.read()
+        self.assertIn(str(rec["sampled"]) + " hosts", page)
+        self.assertIn(rec["measured_at"], page)
+        self.assertIn("%d still" % rec["agreed"], page)
+
     def test_single_source_companies_are_counted_from_the_record(self):
         # A company enumerated by one certificate source is a floor, and the page says how
         # much of the corpus that is. Counted from the record's own per-source reports.

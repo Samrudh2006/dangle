@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T11:29:16Z",
+ "measured_at": "2026-12-28T11:45:00Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -532,6 +532,36 @@
    ]
   },
   {
+   "domain": "host-vision.com",
+   "hosts": 12,
+   "hosts_with_a_cname": 2,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 12,
+     "seconds": 0.3,
+     "unique": 11,
+     "shared": 1
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 10.7,
+     "unique": 0,
+     "shared": 1
+    }
+   ],
+   "enumerated": 12
+  },
+  {
    "domain": "hubspot.com",
    "hosts": 180,
    "hosts_with_a_cname": 18,
@@ -958,6 +988,38 @@
     }
    ],
    "enumerated": 3
+  },
+  {
+   "domain": "nikkan-gendai.com",
+   "hosts": 13,
+   "hosts_with_a_cname": 8,
+   "hosts_into_a_provider": 4,
+   "providers": [
+    "elb"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 13,
+     "seconds": 0.5,
+     "unique": 12,
+     "shared": 1
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 4.6,
+     "unique": 0,
+     "shared": 1
+    }
+   ],
+   "enumerated": 13
   },
   {
    "domain": "novinhabucetuda.com",
@@ -1530,10 +1592,10 @@
    ]
   }
  ],
- "hosts": 11723,
- "hosts_with_a_cname": 2739,
- "hosts_into_a_provider": 636,
- "per_thousand": 54.3,
+ "hosts": 11748,
+ "hosts_with_a_cname": 2749,
+ "hosts_into_a_provider": 640,
+ "per_thousand": 54.5,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -1558,39 +1620,35 @@
  ],
  "examples": [
   {
-   "host": "cdn-career.ship.edu",
+   "host": "boat-admin.nikkan-gendai.com",
    "targets": [
-    "ship.cdn.hosting.gouconnect.com",
-    "uctcdn.gouconnect.com",
-    "d245is9e8oimbu.cloudfront.net"
-   ],
-   "provider": "cloudfront",
-   "answered": true
-  },
-  {
-   "host": "jss.ship.edu",
-   "targets": [
-    "shippensburg.jamfcloud.com",
-    "atlas-6da8bf4f97314c03b527462949-520143338.us-east-2.elb.amazonaws.com"
+    "boatrace-prod-public-alb-958219121.ap-northeast-1.elb.amazonaws.com"
    ],
    "provider": "elb",
    "answered": true
   },
   {
-   "host": "photos.ship.edu",
+   "host": "boat-dev-admin.nikkan-gendai.com",
    "targets": [
-    "domains.smugmug.com"
+    "boatrace-dev-public-alb-1104651095.ap-northeast-1.elb.amazonaws.com"
    ],
-   "provider": "smugmug",
+   "provider": "elb",
    "answered": true
   },
   {
-   "host": "prepare.ship.edu",
+   "host": "boat-dev.nikkan-gendai.com",
    "targets": [
-    "passheshippv.destinyone.moderncampus.net",
-    "d36orotzhci019.cloudfront.net"
+    "boatrace-dev-public-alb-1104651095.ap-northeast-1.elb.amazonaws.com"
    ],
-   "provider": "cloudfront",
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "boat.nikkan-gendai.com",
+   "targets": [
+    "boatrace-prod-public-alb-958219121.ap-northeast-1.elb.amazonaws.com"
+   ],
+   "provider": "elb",
    "answered": true
   }
  ],
@@ -1619,11 +1677,11 @@
   }
  ],
  "enumerated_empty": [],
- "seconds": 74.5,
+ "seconds": 16.8,
  "scan": {
-  "hosts": 658,
+  "hosts": 662,
   "verdicts": {
-   "claimed": 382,
+   "claimed": 386,
    "dead_cname": 63,
    "not_a_candidate": 181,
    "unverifiable": 31,
@@ -2024,6 +2082,22 @@
    },
    {
     "host": "bloom.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "boat-admin.nikkan-gendai.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "boat-dev-admin.nikkan-gendai.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "boat-dev.nikkan-gendai.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "boat.nikkan-gendai.com",
     "verdict": "claimed"
    },
    {
@@ -4281,7 +4355,7 @@
    "confirmed": 1,
    "downgraded": 1
   },
-  "candidates": 658,
+  "candidates": 662,
   "unscanned": 0,
   "redacted": [
    {

@@ -229,7 +229,7 @@ def _distribution_paragraph():
                rec["hosts_into_a_provider"], rec["companies_with_no_cname"],
                rec["companies_under_10_hosts"])
             + _ten_plus_sentence(rec) + _truncation_note(rec) + _single_source_note(rec)
-            + _refused_note(rec)
+            + _refused_note(rec) + _reproduction_paragraph()
             + _walk_yield_sentence())
 
 
@@ -276,6 +276,62 @@ def _record(name: str) -> dict:
         return {}
     with open(path, encoding="utf-8") as fh:
         return json.load(fh) or {}
+
+
+def _reproduction_paragraph() -> str:
+    """How much of the record still reproduces when it is re-taken, with the time it was taken.
+
+    A verdict is a snapshot of the network at the minute it was drawn. This number says how
+    fast the snapshot moves, and it decays: the record is only worth quoting beside the time
+    it was re-taken, so the time is in the sentence rather than in a caption.
+    """
+    rec = _record("verdict-reproduction.json")
+    if not rec.get("sampled"):
+        return ""
+    classes = rec.get("disagreement_classes") or {}
+    why = ", ".join("%s (%d)" % (k.replace("_", " "), v) for k, v in
+                    sorted(classes.items(), key=lambda kv: -kv[1]))
+    return ("<p><strong>A verdict is a snapshot, and this is how fast it moves.</strong> %d hosts "
+            "were re-checked at %s, %d of each decided verdict in the record's own order: %d still "
+            "carry the verdict the record holds and %d do not%s. %s. "
+            "<code>bench/agree_with_record.py</code> re-takes this "
+            "and stamps every re-take, and a test requires the figures on this page to match the "
+            "record rather than the last time the sentence was edited.</p>"
+            % (rec["sampled"], rec.get("measured_at"), rec.get("per_verdict") or 0,
+               rec["agreed"], rec["disagreed"],
+               (" - " + why) if why else "",
+               _drawn_clause(rec)))
+
+
+def _drawn_clause(rec: dict) -> str:
+    """When the re-checked verdicts were drawn, in the reader's terms."""
+    drawn = rec.get("verdicts_drawn") or {}
+    if not drawn.get("oldest"):
+        return "The record does not stamp when those verdicts were drawn"
+    if drawn.get("oldest") == drawn.get("newest"):
+        when = "at %s" % drawn["oldest"]
+    else:
+        when = "between %s and %s" % (drawn["oldest"], drawn["newest"])
+    note = (" (%d of them before the record stamped its rows)" % drawn["unstamped"]
+            if drawn.get("unstamped") else "")
+    return ("The verdicts re-checked were drawn %s%s, and the re-take is stamped with its own "
+            "time, so a reader can see how far apart the two readings are" % (when, note))
+
+
+def _minutes_between(start, end) -> str:
+    """Roughly how far apart two ISO stamps are, in the words a reader needs."""
+    if not start or not end:
+        return "an unmeasured distance"
+    import datetime
+    try:
+        a = datetime.datetime.strptime(start, "%Y-%m-%dT%H:%M:%SZ")
+        b = datetime.datetime.strptime(end, "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return "an unmeasured distance"
+    minutes = int(abs((b - a).total_seconds()) // 60)
+    if minutes < 1:
+        return "less than a minute"
+    return "%d minute%s" % (minutes, "" if minutes == 1 else "s")
 
 
 def _single_source_note(rec: dict) -> str:
