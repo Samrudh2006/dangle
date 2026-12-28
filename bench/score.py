@@ -141,6 +141,30 @@ def main() -> int:
         "fingerprint_liveness": fingerprint_report.get("summary"),
         "nuclei_full_tag_recheck": nuclei_recheck,
     }
+    # One file a reader can cite for the sentence the page publishes, naming the run it came
+    # from. The page says "37 of 66 dangling targets found"; until now the only witness was this
+    # repository's own results.json, which does not carry the rows the count is over.
+    detection = {
+        "measured_at": load(os.path.join(data, "dangle-positive.json"), {}).get("run_at"),
+        "question": ("of the labelled positive set - one random unregistered label per fingerprint "
+                     "entry, each a real dangling target at its provider - how many did dangle "
+                     "report as confirmed dangling?"),
+        "numerator": dangle_confirmed,
+        "denominator": n_positive,
+        "rate": round(dangle_confirmed / n_positive, 4) if n_positive else None,
+        "candidates_needing_a_human": dangle_candidate,
+        "rows": [{"host": r["host"], "provider": r.get("provider"), "verdict": r["verdict"]}
+                 for r in dangle_positive],
+        "rows_from": "bench/data/dangle-positive.json",
+        "positives_from": "bench/data/positive-set.json",
+        "not_the_corpus_walk": ("this count is over the 66 provider positives, not over the corpus "
+                                "walk (852 candidates, 481 claimed). Same tool, different "
+                                "denominator, and the two are never added together."),
+    }
+    with open(os.path.join(data, "positive-detection.json"), "w", encoding="utf-8") as fh:
+        json.dump(detection, fh, indent=1)
+        fh.write("\n")
+
     out = os.path.join(here, "results.json")
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1)

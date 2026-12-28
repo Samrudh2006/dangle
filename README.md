@@ -99,8 +99,6 @@ And none of the 388 carries a CNAME into a takeover-prone provider, so the diffe
 
 The second row is the one that matters for noise: every host in the field corpus is a real subdomain of a real company and none of them is a dangling record, so every confirmation there would be a false positive. The record is `bench/data/discover.json`, run on 2026-12-28, one row per host with the zone it measured, the status of the unregistered-name page and the decision it reached; the certificate-transparency control was refused (certspotter: certspotter_403), so every decision above rests on the unregistered-name page, its noise and the error-status rule alone.
 
-Re-checked on the same 66 hosts on 2026-12-27, three days after they were generated: the fingerprint table confirms 5 of them and the measured channel 21, 26 together. The chains moved in those days (S3 now answers from s3-w.us-east-1.amazonaws.com, which no entry matches), which is the cost of a fixed list and the reason for a measurement.
-
 The channel refuses more than it confirms, and says why: 10 host differs from unowned page, 29 no unowned page measured, 1 unowned page unstable, 1 unowned page was a server error, 1 unregistered name answered with success.
 
 ## One run of the command the page tells you to run

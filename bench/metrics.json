@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T19:14:32Z",
+ "built_at": "2026-12-28T19:15:57Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
    "path": "bench/results.json",
-   "sha256": "3b20374b08bd7452e69b666761d66139e4edf8f8c50cb4c992f600127466eee2"
+   "sha256": "7b29dbce9ee1cb24ecbfcadf354fc35ca16d941c0d4f6a3ed11c13a87a40c1e9"
   },
   "sweep": {
    "path": "bench/data/sweep-state.json",
@@ -198,11 +198,11 @@
    "ct_control_refused": true
   },
   "measured_channel_with_the_table": {
-   "positives": 66,
-   "confirmed_by_the_table": 5,
-   "confirmed_by_measurement": 21,
-   "confirmed_total": 26,
-   "could_not_be_measured": 27
+   "positives": null,
+   "confirmed_by_the_table": null,
+   "confirmed_by_measurement": null,
+   "confirmed_total": null,
+   "could_not_be_measured": null
   },
   "fingerprint_drift": {
    "entries": 66,
@@ -385,49 +385,6 @@
     ],
     "lost_since_the_published_row": [],
     "note": "the wider set adds the dns/ takeover templates; nothing matched there, and the one extra host came from a http template that was added to nuclei-templates after 2026-12-24"
-   },
-   "discovery": {
-    "measured_at": "2026-12-27T17:16:33Z",
-    "what_it_is": "the table switched off: every host checked with an empty fingerprint database, so a confirmation can only come from the page the provider serves a name nobody registered",
-    "positives": {
-     "hosts": 66,
-     "confirmed": 22,
-     "decisions": {
-      "no_unowned_page_measured": 30,
-      "host_matches_unowned_page": 22,
-      "host_differs_from_unowned_page": 13,
-      "unregistered_name_answered_with_success": 1
-     }
-    },
-    "field": {
-     "hosts": 387,
-     "confirmed": 0,
-     "decisions": {
-      "no_unowned_page_measured": 380,
-      "unregistered_name_answered_with_success": 1,
-      "host_differs_from_unowned_page": 5,
-      "host_did_not_answer": 1
-     }
-    },
-    "field_incomplete": [
-     "muleservices.qa.huntington.com"
-    ],
-    "ct_control": {
-     "refused": true,
-     "reason": "certspotter_403"
-    },
-    "record": "bench/data/discover.json"
-   },
-   "discovery_with_table": {
-    "measured_at": "2026-12-27T17:38:24Z",
-    "what_it_is": "the same 66 labelled positives re-checked with the shipped fingerprint table and --discover, so the two channels can be compared on the same hosts on the same day",
-    "positives": 66,
-    "confirmed_by_the_table": 5,
-    "confirmed_by_measurement": 21,
-    "confirmed_total": 26,
-    "could_not_be_measured": 27,
-    "note": "the positives were generated on 2026-12-24 and are three days old here; the table confirms fewer of them than on the day they were made because the chains have moved (S3 now answers from s3-w.us-east-1.amazonaws.com, which no entry matches), and the measured channel does not care where the chain ends as long as the provider answers a name nobody registered",
-    "record": "bench/data/discover-with-table.json"
    }
   },
   "sweep": {

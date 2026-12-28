@@ -1,0 +1,343 @@
+{
+ "measured_at": "2026-12-24T07:22:26Z",
+ "question": "of the labelled positive set - one random unregistered label per fingerprint entry, each a real dangling target at its provider - how many did dangle report as confirmed dangling?",
+ "numerator": 37,
+ "denominator": 66,
+ "rate": 0.5606,
+ "candidates_needing_a_human": 13,
+ "rows": [
+  {
+   "host": "dangle-hz57rbu7ka9a.github.io",
+   "provider": "github-pages",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-nfott6n9oi1u.herokuapp.com",
+   "provider": "heroku",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
+   "provider": "aws-s3",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
+   "provider": "aws-s3-website",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-1flro5n0xja0.netlify.app",
+   "provider": "netlify",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-7qeu45vuqrui.vercel.app",
+   "provider": "vercel",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-bs7e8xmmsuhe.web.app",
+   "provider": "firebase",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-l948ame4qezi.surge.sh",
+   "provider": "surge",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-wcq4w718qzuy.bitbucket.io",
+   "provider": "bitbucket",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-nh3s47669137.myshopify.com",
+   "provider": "shopify",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-4ukjfyn0fgvj.ghost.io",
+   "provider": "ghost",
+   "verdict": "claimed"
+  },
+  {
+   "host": "dangle-ot0nh44dnzl0.pantheonsite.io",
+   "provider": "pantheon",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-wfmg5pb0sbew.wpengine.com",
+   "provider": "wpengine",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-mn93wxgsnviz.up.railway.app",
+   "provider": "railway",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-ri63y6juj2lw.canny.io",
+   "provider": "canny",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-qfyheqrjkfvk.helpscoutdocs.com",
+   "provider": "helpscout",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-ywugxvntbh9g.uservoice.com",
+   "provider": "uservoice",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-j84kjwhjnqsi.uberflip.com",
+   "provider": "uberflip",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-4je7vs5c6ekk.mashery.com",
+   "provider": "mashery",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-2n7as48dd3fd.squarespace.com",
+   "provider": "squarespace",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-uwi7yb1nzmgc.ngrok.io",
+   "provider": "ngrok",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-ywyxzkjidn8t.kayako.com",
+   "provider": "kayako",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-ilg65au4acjt.hatenablog.com",
+   "provider": "hatenablog",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-46d5hbdvpy6y.helpjuice.com",
+   "provider": "helpjuice",
+   "verdict": "unverifiable"
+  },
+  {
+   "host": "dangle-mplp4dhy83nw.freshdesk.com",
+   "provider": "freshdesk",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-onnzr07hv3u9.readme.io",
+   "provider": "readme",
+   "verdict": "candidate"
+  },
+  {
+   "host": "dangle-n4jh6toz0d2w.onrender.com",
+   "provider": "render",
+   "verdict": "candidate"
+  },
+  {
+   "host": "dangle-tulzykxooyp3.intercom.help",
+   "provider": "intercom",
+   "verdict": "candidate"
+  },
+  {
+   "host": "dangle-fhaa46ngr8ld.tilda.ws",
+   "provider": "tilda",
+   "verdict": "candidate"
+  },
+  {
+   "host": "dangle-goemvfhfgg5m.webflow.io",
+   "provider": "webflow",
+   "verdict": "candidate"
+  },
+  {
+   "host": "dangle-v9zbi6da2dvo.wixsite.com",
+   "provider": "wix",
+   "verdict": "candidate"
+  },
+  {
+   "host": "dangle-36rbyam9d91v.bigcartel.com",
+   "provider": "bigcartel",
+   "verdict": "candidate"
+  },
+  {
+   "host": "dangle-3mtmbj8xxim1.leadpages.co",
+   "provider": "leadpages",
+   "verdict": "candidate"
+  },
+  {
+   "host": "dangle-1oikabfstq94.launchrock.com",
+   "provider": "launchrock",
+   "verdict": "claimed"
+  },
+  {
+   "host": "dangle-zcc3wbexxrcn.unbouncepages.com",
+   "provider": "unbounce",
+   "verdict": "candidate"
+  },
+  {
+   "host": "dangle-4gvz4su4tk06.smugmug.com",
+   "provider": "smugmug",
+   "verdict": "unverifiable"
+  },
+  {
+   "host": "dangle-rz30wu9uzgfp.animaapp.io",
+   "provider": "anima",
+   "verdict": "unverifiable"
+  },
+  {
+   "host": "dangle-azyzjtln0qwp.bettermode.io",
+   "provider": "bettermode",
+   "verdict": "candidate"
+  },
+  {
+   "host": "dangle-w05g53gblv3y.frontify.com",
+   "provider": "frontify",
+   "verdict": "candidate"
+  },
+  {
+   "host": "dangle-4zx892xhciva.tumblr.com",
+   "provider": "tumblr",
+   "verdict": "candidate"
+  },
+  {
+   "host": "dangle-l0aph6x2xm5x.zendesk.com",
+   "provider": "zendesk",
+   "verdict": "unverifiable"
+  },
+  {
+   "host": "dangle-pweqe626qnbz.agilecrm.com",
+   "provider": "agilecrm",
+   "verdict": "unverifiable"
+  },
+  {
+   "host": "dangle-x3uvieqesv1a.wordpress.com",
+   "provider": "wordpress",
+   "verdict": "unverifiable"
+  },
+  {
+   "host": "dangle-c56od7jcpgbg.strikingly.com",
+   "provider": "strikingly",
+   "verdict": "unverifiable"
+  },
+  {
+   "host": "dangle-nrss9egsqv3e.thinkific.com",
+   "provider": "thinkific",
+   "verdict": "candidate"
+  },
+  {
+   "host": "dangle-usp6ai1razoo.azurewebsites.net",
+   "provider": "azure-app-service",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-txbs7hk75wf9.cloudapp.azure.com",
+   "provider": "azure-cloudapp",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-74ue1q293hh6.trafficmanager.net",
+   "provider": "azure-traffic-manager",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-ugid4borqot8.cloudfront.net",
+   "provider": "cloudfront",
+   "verdict": "unverifiable"
+  },
+  {
+   "host": "dangle-5ul218oa7873.elb.amazonaws.com",
+   "provider": "elb",
+   "verdict": "dead_cname"
+  },
+  {
+   "host": "dangle-gktjhh9fzka0.fastly.net",
+   "provider": "fastly",
+   "verdict": "dead_cname"
+  },
+  {
+   "host": "dangle-e6lbvcszlbdc.digitaloceanspaces.com",
+   "provider": "digitalocean-spaces",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-blouysit61z9.ondigitalocean.app",
+   "provider": "digitalocean-app",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-p5acjldyz0hm.fly.dev",
+   "provider": "fly",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-mg5lc8l1rlgq.trydiscourse.com",
+   "provider": "discourse",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-7bccd46s0bxn.cargocollective.com",
+   "provider": "cargocollective",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-hnegiedefov8.jetbrains.space",
+   "provider": "jetbrains-space",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-5rd64j3j2ib2.elasticbeanstalk.com",
+   "provider": "elasticbeanstalk",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-ep1i8gw0z2h5.short.io",
+   "provider": "short-io",
+   "verdict": "unverifiable"
+  },
+  {
+   "host": "dangle-76bmj27psivb.tierranet.com",
+   "provider": "tierranet",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-nrilg3utxw3d.brightcove.com",
+   "provider": "brightcove",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-i2ycjm5xybmg.pingdom.com",
+   "provider": "pingdom",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-fwgfxy0n87sk.simplebooklet.com",
+   "provider": "simplebooklet",
+   "verdict": "unverifiable"
+  },
+  {
+   "host": "dangle-9jyeptaabmrg.instapage.com",
+   "provider": "instapage",
+   "verdict": "dangling"
+  },
+  {
+   "host": "dangle-wfit0q7bab1t.worksites.net",
+   "provider": "worksites",
+   "verdict": "unverifiable"
+  },
+  {
+   "host": "dangle-bphypiwak0od.zohopublic.in",
+   "provider": "zoho-forms",
+   "verdict": "unverifiable"
+  }
+ ],
+ "rows_from": "bench/data/dangle-positive.json",
+ "positives_from": "bench/data/positive-set.json",
+ "not_the_corpus_walk": "this count is over the 66 provider positives, not over the corpus walk (852 candidates, 481 claimed). Same tool, different denominator, and the two are never added together."
+}
