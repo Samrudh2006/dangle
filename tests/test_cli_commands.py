@@ -99,5 +99,35 @@ class EveryCommandRuns(unittest.TestCase):
         self.assertEqual(json.loads(out)["results"][0]["verdict"], "claimed")
 
 
+class InterruptTests(unittest.TestCase):
+    """Ctrl-C is a stop, not a crash."""
+
+    def test_ctrl_c_says_it_stopped_and_exits_130(self):
+        import signal
+        import subprocess
+        import sys
+        import time
+        code = ("import sys\n"
+                "from dangle import cli, engine\n"
+                "def slow(hosts, fpdb, **kw):\n"
+                "    import time; time.sleep(30)\n"
+                "    return []\n"
+                "engine.scan = slow\n"
+                "sys.exit(cli.main(['check', 'a.example.com']))\n")
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        proc = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, text=True, cwd=root)
+        try:
+            time.sleep(1.0)
+            proc.send_signal(signal.SIGINT)
+            _, err = proc.communicate(timeout=30)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+        self.assertEqual(proc.returncode, 130, err)
+        self.assertIn("interrupted", err)
+        self.assertNotIn("Traceback", err)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -406,6 +406,12 @@ def main(argv=None) -> int:
         print("cannot read %s: %s" % (exc.filename or "that file", exc.strerror or exc),
               file=sys.stderr)
         return 2
+    except KeyboardInterrupt:
+        # A stack trace is not what Ctrl-C means. Say the run stopped and use the
+        # exit code a shell expects, so a wrapper script can tell interrupted from
+        # failed.
+        print("interrupted: the run stopped before it finished", file=sys.stderr)
+        return 130
     except ValueError as exc:
         # A fingerprint file that is not JSON lands here; so does a malformed one.
         if args.fingerprints and getattr(args, "fingerprints", None):
