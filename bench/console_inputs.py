@@ -302,6 +302,33 @@ def run_normalization(browser, text, expected_host, ready_timeout=180, run_timeo
             "as_expected": host == expected_host, "page_errors": summarise_errors(browser.events)}
 
 
+def run_keyboard(browser, text, ready_timeout=180, run_timeout=120):
+    """Type a hostname, press Enter with a real key event, and see whether the page answers.
+
+    A click was the only way to run a lookup until 2026-12-29: the field ignored Enter, so a
+    keyboard user typed a name and got nothing.
+    """
+    browser.events = []
+    browser.goto(browser.url)
+    wait_for(browser, "document.getElementById('status').textContent.indexOf('engine ready') >= 0",
+             ready_timeout, "the engine to load")
+    browser.evaluate("(function(){var el=document.getElementById('host'); el.focus();"
+                     "el.value=%s; el.dispatchEvent(new Event('input',{bubbles:true}));})()"
+                     % json.dumps(text))
+    for kind, extra in (("keyDown", {}), ("char", {"text": "\r"}), ("keyUp", {})):
+        browser.send("Input.dispatchKeyEvent", type=kind, key="Enter", code="Enter",
+                     windowsVirtualKeyCode=13, nativeVirtualKeyCode=13, **extra)
+    try:
+        wait_for(browser, "document.getElementById('verdict').classList.contains('on')", 30,
+                 "the console to answer Enter")
+        ran = True
+    except Exception:
+        ran = False
+    return {"typed": text, "ran_on_enter": ran,
+            "status": (browser.evaluate("document.getElementById('status').textContent") or "").strip(),
+            "page_errors": summarise_errors(browser.events)}
+
+
 def summarise_errors(events) -> list:
     """What the page threw or logged as an error while it was being driven."""
     out = []
@@ -373,6 +400,9 @@ def main(argv=None):
             row["agrees_on_dns_only"] = (row["verdict"] == row["cli_no_http"].get("verdict"))
             rows.append(row)
             print("  %-44s %-14s %s" % (host, row["verdict"], row["zone"]), flush=True)
+        keyboard = run_keyboard(browser, "example.org")
+        print("  Enter in the field: %s" % ("ran the lookup" if keyboard["ran_on_enter"] else "DID NOTHING"),
+              flush=True)
         for text, expected_note, expected_host in NORMALIZATION_INPUTS:
             row = run_normalization(browser, text, expected_host)
             row["expected_note"] = expected_note
@@ -423,6 +453,7 @@ def main(argv=None):
                   "the verdict, because a refused input never gets a verdict",
         "inputs": rows,
         "normalizations": normalizations,
+        "keyboard": keyboard,
         "cli_agreement": {
             "inputs": len(rows),
             "agree_on_dns_only": sum(1 for r in rows if r["agrees_on_dns_only"]),

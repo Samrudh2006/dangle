@@ -135,6 +135,18 @@ def main() -> int:
             problems.append("%r threw or logged %d error(s): %s"
                             % (row.get("typed"), len(row["page_errors"]),
                                row["page_errors"][0].get("text")))
+    # A field that answers a mouse and ignores a keyboard is not usable by anyone who does not use
+    # a mouse. Measured 2026-12-29: Enter did nothing until it was added, so this holds it.
+    keyboard = record.get("keyboard") or {}
+    if not keyboard:
+        problems.append("the record does not show whether Enter in the hostname field runs a lookup; "
+                        "re-run bench/console_inputs.py")
+    elif not keyboard.get("ran_on_enter"):
+        problems.append("Enter in the hostname field did not run a lookup (status %r)"
+                        % keyboard.get("status"))
+    elif keyboard.get("page_errors"):
+        problems.append("pressing Enter threw or logged %d error(s): %s"
+                        % (len(keyboard["page_errors"]), keyboard["page_errors"][0].get("text")))
     if problems:
         for problem in problems:
             print("FAIL " + problem)
@@ -142,9 +154,10 @@ def main() -> int:
     if len(distinct) < 3 and record.get("verdict_note"):
         print("     %d distinct verdicts: %s" % (len(distinct), record["verdict_note"]))
     print("%d inputs, %d distinct verdicts (%s), console %s, %d screenshots, %d page errors; "
-          "%d inputs normalized as the page says"
+          "%d inputs normalized as the page says, Enter %s"
           % (len(inputs), len(distinct), ", ".join(sorted(distinct)), console_sha[:12],
-             len(inputs), sum(len(r.get("page_errors") or []) for r in inputs), len(normalizations)))
+             len(inputs), sum(len(r.get("page_errors") or []) for r in inputs), len(normalizations),
+             "runs a lookup" if (record.get("keyboard") or {}).get("ran_on_enter") else "does nothing"))
     return 0
 
 
