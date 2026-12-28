@@ -25,7 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from dangle import discover, engine  # noqa: E402
+from dangle import discover, engine, http  # noqa: E402
 
 EMPTY_TABLE = {"schema": 1, "entries": []}
 
@@ -46,6 +46,18 @@ def load_done(path):
                     continue
                 done[row["host"]] = row
     return done
+
+
+def _unregistered_head(measured, limit=4000):
+    pages = measured.get("unregistered") or []
+    if not pages or not pages[0].get("name"):
+        return None
+    try:
+        page = http.fetch("https://%s/" % pages[0]["name"], timeout=10.0)
+    except Exception:
+        return None
+    body = (page.get("body") or "").strip()
+    return body[:limit] if body else ""
 
 
 def row_for(host, table=None):
@@ -74,6 +86,9 @@ def row_for(host, table=None):
         # is a server default, not a provider page, and that difference is the candidate
         # rule for the false positive in bench/data/differential-false-positive.json.
         "unregistered_bytes": [p.get("bytes") for p in (measured.get("unregistered") or [])],
+        # The first 120 characters of the provider's unregistered-name page, so a rule
+        # keyed on what the page says can be tested against the corpus instead of guessed.
+        "unregistered_head": _unregistered_head(measured),
         "allocated_matched": (measured.get("control") or {}).get("ct_matched"),
         "host_status": (measured.get("host_response") or {}).get("status"),
         "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

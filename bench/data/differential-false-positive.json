@@ -47,5 +47,12 @@
   "result": "rejected on size alone: the 8 apex-matching dangling positives have unregistered pages of 101, 9, 1027, 47, 5262, 1863, 0 and 555 bytes, and one of them (dangle-tulzykxooyp3.intercom.help) is 9 bytes - smaller than the 19-byte page this false positive turns on. A size threshold would refuse a real finding",
   "measured_on": "bench/data/discover.jsonl, fresh run 2026-12-28 (23 dangling, 8 with an apex match)",
   "next_candidate": "the provider's own fingerprint marker: the heroku entry requires the body to contain 'No such app' and this zone serves '404 page not found', so the provider table already knows what its unclaimed page looks like and the differential does not consult it. Test: in the differential path, refuse when the matched provider has a body marker that the unregistered page does not contain. Needs the unregistered body text in the corpus rows, which they do not carry yet"
+ },
+ "rule_test_3": {
+  "tested": "refuse when the matched provider has a body marker (fingerprints.json match.body_all/body_any) that the unregistered page does not contain",
+  "result": "nearly free but not free: 7 of the 8 apex-matching dangling positives carry their provider's marker in the unregistered page, and one - dangle-zcc3wbexxrcn.unbouncepages.com, marker 'The requested URL was not found on this server.' - does not. So the rule removes this false positive at the cost of one real finding",
+  "measured_on": "bench/data/discover.jsonl, fresh run 2026-12-28, with the first 4000 characters of each provider's unregistered page recorded per row",
+  "note": "the first version of this test recorded only 120 characters and reported 3 of 8 missing; the markers sat further down the page. The head is 4000 characters now, and that correction is why the number changed",
+  "recommendation": "either ship the marker rule and state the cost (one real finding refused, named), or look at unbouncepages' provider first: its marker is a generic Apache sentence, so the marker itself may be the weak part rather than the rule"
  }
 }
