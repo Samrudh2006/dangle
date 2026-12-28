@@ -79,6 +79,17 @@ def main() -> int:
         if row.get("sha256") and row["sha256"] != current:
             problems.append("docs/engine/%s changed after the record was taken; re-run "
                             "bench/console_inputs.py" % row.get("file"))
+    # The page and the tool answer the same question with the same evidence, or one of them is
+    # wrong. The console decides on DNS alone, so the comparison is against --no-http.
+    agreement = record.get("cli_agreement") or {}
+    if not agreement:
+        problems.append("the record does not compare the console's verdicts with the command "
+                        "line's; re-run bench/console_inputs.py")
+    for row in inputs:
+        if not row.get("agrees_on_dns_only"):
+            problems.append("%s: the console said %r and `dangle check --no-http` said %r on the same "
+                            "evidence" % (row.get("host"), row.get("verdict"),
+                                          (row.get("cli_no_http") or {}).get("verdict")))
     for row in inputs:
         if row.get("page_errors"):
             problems.append("%s threw or logged %d error(s) while it was driven: %s"

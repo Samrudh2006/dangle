@@ -214,6 +214,27 @@ REFUSAL_INPUTS = (("-dash.com", "a hostname label cannot begin or end with a hyp
                   ("a" * 64 + ".com", "a hostname label cannot be longer than 63 characters"))
 
 
+def check_with_the_cli(hosts, no_http=False):
+    """The same host through the command line, on the channel the console uses.
+
+    The console has no cross-origin fetch, so it decides on DNS alone. The command line can be
+    told to do the same with --no-http, and then the two surfaces are answering the same
+    question with the same evidence. Recording both is the only way to know the page and the
+    tool agree: until 2026-12-28 nothing compared them, and the console was a rule behind the
+    validator for a day without it showing anywhere.
+    """
+    cmd = [sys.executable, "-m", "dangle", "check", "--json", "--from-file", "/dev/stdin"]
+    if no_http:
+        cmd.append("--no-http")
+    out = subprocess.run(cmd, cwd=ROOT, input="\n".join(hosts), capture_output=True, text=True,
+                         timeout=180)
+    if out.returncode not in (0, 1):
+        return {h: {"verdict": None, "decided_by": None, "error": out.stderr[-300:]} for h in hosts}
+    doc = json.loads(out.stdout)
+    return {r.get("host"): {"verdict": r.get("verdict"), "decided_by": r.get("decided_by")}
+            for r in (doc.get("results") or [])}
+
+
 def run_refusal(browser, text, ready_timeout=180):
     """Type an input the console should refuse before it asks anybody, and read the refusal.
 
@@ -293,6 +314,10 @@ def main(argv=None):
                           "m\u00fcnchen.de"]
     with open(os.path.join(ROOT, "docs", "console.html"), "rb") as fh:
         console_sha = hashlib.sha256(fh.read()).hexdigest()
+    # One command-line run per channel for every input, before the browser: a subprocess per
+    # host was most of this script's wall clock, and the browser part is what it is measuring.
+    cli_full = check_with_the_cli(hosts)
+    cli_dns = check_with_the_cli(hosts, no_http=True)
     browser = Browser()
     browser.url = args.url
     rows = []
@@ -301,6 +326,13 @@ def main(argv=None):
         for index, host in enumerate(hosts, start=1):
             shot = os.path.join(args.shot_dir, "console-input-%d.png" % index)
             row = run_host(browser, host, shot)
+            # The command line answers under the name it read, which for a name typed in its own
+            # script is the A-label, so the lookup has to use the same reading the page uses.
+            from dangle.cli import normalize_host
+            key = normalize_host(host)[0] or host
+            row["cli"] = cli_full.get(key) or cli_full.get(host) or {}
+            row["cli_no_http"] = cli_dns.get(key) or cli_dns.get(host) or {}
+            row["agrees_on_dns_only"] = (row["verdict"] == row["cli_no_http"].get("verdict"))
             rows.append(row)
             print("  %-44s %-14s %s" % (host, row["verdict"], row["zone"]), flush=True)
         for text, expected in REFUSAL_INPUTS:
@@ -330,18 +362,29 @@ def main(argv=None):
         "console_sha256": console_sha,
         "verdict_note": ("the verdicts are what the provider zones answered at the time, not a "
                         "constant, and the console decides on DNS alone because it has no "
-                        "cross-origin fetch. Two things moved this input on 2026-12-28: at 00:38 "
-                        "it read unverifiable because find_zone returned at the first SOA-bearing "
-                        "ancestor instead of continuing the walk - that was this repository's bug, "
-                        "fixed in 02f3a42 - and at 00:57 it reads unverifiable again on the fixed "
-                        "engine because us-east-1.amazonaws.com answers a name nobody registered, "
-                        "so the chain alone cannot decide. The note dates both so neither is "
-                        "mistaken for the other."),
+                        "cross-origin fetch. Three things moved the herokuapp input on 2026-12-28: "
+                        "at 00:38 it read unverifiable because find_zone returned at the first "
+                        "SOA-bearing ancestor instead of continuing the walk - this repository's "
+                        "bug, fixed in 02f3a42; at 00:57 it read unverifiable again because the "
+                        "provider's zone answers a name nobody registered, and the console replaced "
+                        "the engine's candidate with unverifiable, which put the page one word away "
+                        "from `dangle check --no-http` on the same evidence; and at 23:50 the console "
+                        "keeps the engine's verdict and says the wildcard in the reason instead. "
+                        "Every input now agrees with the command line on the DNS-only channel."),
         "method": "headless Chrome over the DevTools protocol: open the page, type the hostname into "
                   "the input, press the button, wait for the verdict element, read the console output "
                   "and the screenshot; a refusal is driven the same way and reads the status line instead of "
                   "the verdict, because a refused input never gets a verdict",
         "inputs": rows,
+        "cli_agreement": {
+            "inputs": len(rows),
+            "agree_on_dns_only": sum(1 for r in rows if r["agrees_on_dns_only"]),
+            "all_agree_on_dns_only": all(r["agrees_on_dns_only"] for r in rows),
+            "note": ("the console decides on DNS alone because it has no cross-origin fetch, so it is "
+                     "compared with `dangle check --no-http`, which decides on the same evidence. The "
+                     "command line's full verdict is recorded beside it, and differs where the "
+                     "provider's own HTTP reply is what separates a candidate from a finding."),
+        },
         "refusals": refusals,
         "refusals_asked_nobody": all(not r["asked_a_resolver"] for r in refusals),
         "refusals_note": ("each refusal is recorded with the words it must use, and the record fails "
