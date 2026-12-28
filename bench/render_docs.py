@@ -694,6 +694,13 @@ is a false positive. The flagged hosts are listed in <code>bench/data/baseline-h
 checked by hand.</p>
 <p>The two are deliberately not combined. A tool that reports everything has perfect detection and no quietness; the
 complaint about takeover scanners is exactly that trade.</p>
+<p><strong>The detection row is one label per provider, so it was drawn twice.</strong> A second run generated a fresh
+unregistered label for every one of the """ + str(_draw_agreement().get("shared") or 0) + """ providers and ran the same
+measurement with the table off: it reached the same decision on """ + str(_draw_agreement().get("same_decision") or 0) + """ of
+them, confirming """ + str(_draw_agreement().get("confirmed_second") or 0) + """ against the first draw's """ + str(_draw_agreement().get("confirmed_first") or 0) + """,
+and """ + str(_draw_agreement().get("differ") or 0) + """ providers moved. The decision is a property of the provider zone, not of the name
+drawn, so the hosts that get no page to compare are structurally undecidable rather than unluckily sampled. The second
+record is <code>bench/data/discover-draw2.json</code>.</p>
 
 <h2>Fingerprint liveness</h2>
 <p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the
