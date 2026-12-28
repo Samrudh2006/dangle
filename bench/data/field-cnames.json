@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T03:32:44Z",
+ "measured_at": "2026-12-28T03:35:13Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -69,11 +69,10 @@
   },
   {
    "domain": "huntington.com",
-   "hosts": 617,
-   "hosts_with_a_cname": 298,
-   "hosts_into_a_provider": 8,
+   "hosts": 847,
+   "hosts_with_a_cname": 269,
+   "hosts_into_a_provider": 3,
    "providers": [
-    "azure-cloudapp",
     "cloudfront",
     "elb"
    ],
@@ -83,20 +82,20 @@
      "ok": true,
      "status": null,
      "error": "http_429",
-     "count": 617,
-     "seconds": 16.8,
-     "unique": 617,
-     "shared": 0
+     "count": 312,
+     "seconds": 14.0,
+     "unique": 116,
+     "shared": 196
     },
     {
      "source": "crt.sh",
-     "ok": false,
-     "status": null,
-     "error": "http_502",
-     "count": 0,
-     "seconds": 25.4,
-     "unique": 0,
-     "shared": 0
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 731,
+     "seconds": 3.8,
+     "unique": 535,
+     "shared": 196
     }
    ]
   },
@@ -202,12 +201,11 @@
    ]
   }
  ],
- "hosts": 5211,
- "hosts_with_a_cname": 1381,
- "hosts_into_a_provider": 187,
- "per_thousand": 35.9,
+ "hosts": 5441,
+ "hosts_with_a_cname": 1352,
+ "hosts_into_a_provider": 182,
+ "per_thousand": 33.4,
  "providers": [
-  "azure-cloudapp",
   "cloudfront",
   "elasticbeanstalk",
   "elb",
@@ -220,52 +218,41 @@
  ],
  "examples": [
   {
-   "host": "abra.api.dev.nytimes.com",
+   "host": "calculators.huntington.com",
    "targets": [
-    "nytimes.map.fastly.net"
-   ],
-   "provider": "fastly",
-   "answered": true
-  },
-  {
-   "host": "adhoc.dev.nytimes.com",
-   "targets": [
-    "nytimes.map.fastly.net"
-   ],
-   "provider": "fastly",
-   "answered": true
-  },
-  {
-   "host": "api.dev.nytimes.com",
-   "targets": [
-    "nytimes.map.fastly.net"
-   ],
-   "provider": "fastly",
-   "answered": true
-  },
-  {
-   "host": "asterix.sbx.nytimes.com",
-   "targets": [
-    "nytimes.map.fastly.net"
-   ],
-   "provider": "fastly",
-   "answered": true
-  },
-  {
-   "host": "bestsellers.dev.nytimes.com",
-   "targets": [
-    "bestsellers-ext-dev-1-550535980.us-east-1.elb.amazonaws.com"
+    "lf-huntington.tools.leadfusion.com",
+    "cgw1.leadfusion.com",
+    "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
    ],
    "provider": "elb",
    "answered": true
+  },
+  {
+   "host": "educators.huntington.com",
+   "targets": [
+    "educators.tools.leadfusion.com",
+    "cgw1.leadfusion.com",
+    "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "image.email.huntington.com",
+   "targets": [
+    "tl1r3-n7fjc0pg8xyjsk5hx4pf10.image-sap.sfmc-content.com",
+    "d33rfzh3b1oeyz.cloudfront.net"
+   ],
+   "provider": "cloudfront",
+   "answered": true
   }
  ],
- "seconds": 25.3,
+ "seconds": 13.4,
  "scan": {
-  "hosts": 85,
+  "hosts": 88,
   "verdicts": {
-   "claimed": 42,
-   "not_a_candidate": 13,
+   "claimed": 44,
+   "not_a_candidate": 14,
    "unverifiable": 10,
    "dead_cname": 19,
    "dangling": 1
@@ -381,6 +368,10 @@
    },
    {
     "host": "bloom.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "calculators.huntington.com",
     "verdict": "claimed"
    },
    {
@@ -520,6 +511,10 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "educators.huntington.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "exchange.adobe.com",
     "verdict": "claimed"
    },
@@ -550,6 +545,10 @@
    {
     "host": "hlrcv.adobe.com",
     "verdict": "unverifiable"
+   },
+   {
+    "host": "image.email.huntington.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "ips.stage.adobe.com",
@@ -619,8 +618,8 @@
     "decided_by": "fingerprint"
    }
   ],
-  "candidates": 187,
-  "unscanned": 102,
+  "candidates": 182,
+  "unscanned": 94,
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",
