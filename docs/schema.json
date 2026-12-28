@@ -1,0 +1,273 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://samrudh2006.github.io/dangle/schema.json",
+ "title": "dangle check --json, schema 1",
+ "description": "The contract for the JSON dangle prints. Written down so a script can be built against it instead of against one observed run: every key here is present on every result, a value that does not apply is null rather than absent, and the verdict vocabulary is closed. tests/test_json_schema.py fails if the output stops matching this file.",
+ "type": "object",
+ "required": [
+  "schema",
+  "tool",
+  "version",
+  "started_at",
+  "finished_at",
+  "duration_ms",
+  "inputs",
+  "skipped_inputs",
+  "summary",
+  "results",
+  "sources",
+  "truncated"
+ ],
+ "properties": {
+  "schema": {
+   "const": 1
+  },
+  "tool": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string"
+  },
+  "started_at": {
+   "type": "string"
+  },
+  "finished_at": {
+   "type": "string"
+  },
+  "duration_ms": {
+   "type": "number"
+  },
+  "truncated": {
+   "type": "boolean"
+  },
+  "inputs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "type",
+     "value"
+    ],
+    "properties": {
+     "type": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "skipped_inputs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value",
+     "problem"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "problem": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "summary": {
+   "type": "object"
+  },
+  "sources": {
+   "type": "array"
+  },
+  "results": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/result"
+   }
+  }
+ },
+ "$defs": {
+  "result": {
+   "type": "object",
+   "required": [
+    "host",
+    "checked_at",
+    "verdict",
+    "reason",
+    "decided_by",
+    "provider",
+    "dns",
+    "http",
+    "evidence"
+   ],
+   "properties": {
+    "host": {
+     "type": "string"
+    },
+    "checked_at": {
+     "type": "string"
+    },
+    "verdict": {
+     "enum": [
+      "dangling",
+      "candidate",
+      "unverifiable",
+      "dead_cname",
+      "claimed",
+      "not_a_candidate",
+      "unresolved"
+     ]
+    },
+    "reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "decided_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "provider": {
+     "oneOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/provider"
+      }
+     ]
+    },
+    "dns": {
+     "$ref": "#/$defs/chain"
+    },
+    "http": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "evidence": {
+     "type": "object"
+    }
+   }
+  },
+  "provider": {
+   "type": "object",
+   "required": [
+    "id"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "service": {
+     "type": "string"
+    },
+    "class": {
+     "type": "string"
+    },
+    "claimable": {
+     "type": "boolean"
+    }
+   }
+  },
+  "chain": {
+   "type": "object",
+   "required": [
+    "name",
+    "hops",
+    "target",
+    "target_status",
+    "addresses",
+    "resolver",
+    "answered"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "target": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "target_status": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "addresses": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "resolver": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "answered": {
+     "type": "boolean"
+    },
+    "hops": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/hop"
+     }
+    }
+   }
+  },
+  "hop": {
+   "type": "object",
+   "required": [
+    "name",
+    "status"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string"
+    },
+    "target": {
+     "type": "string"
+    },
+    "ttl": {
+     "type": "number"
+    },
+    "addresses": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "aaaa_answers": {
+     "type": "number"
+    },
+    "resolver": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": "string"
+    },
+    "attempts": {
+     "type": "number"
+    }
+   }
+  }
+ }
+}
