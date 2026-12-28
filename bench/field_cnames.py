@@ -334,7 +334,12 @@ def main(argv=None):
     measured_this_run = 0
     for domain in domains:
         found = enum_mod.enumerate_domain(domain, ("certspotter", "crt.sh"), timeout=45.0)
-        hosts = found["hosts"][:args.limit] if args.limit else found["hosts"]
+        # What the sources returned, before the cap. A capped run that records only the
+        # names it kept reports its own slice as the domain's whole host count: on a
+        # shared suffix that is the difference between five hundred and fifty thousand,
+        # and the block would read as a measurement either way.
+        enumerated = found["hosts"]
+        hosts = enumerated[:args.limit] if args.limit else enumerated
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             rows = list(pool.map(lambda h: cname_of(h, fpdb, args.timeout), hosts))
         into_provider = [r for r in rows if r["provider"]]
@@ -343,14 +348,21 @@ def main(argv=None):
         total_into += len(into_provider)
         examples.extend(into_provider[:5])
         candidates.extend(r["host"] for r in into_provider)
-        blocks.append({
+        block = {
             "domain": domain,
             "hosts": len(rows),
             "hosts_with_a_cname": sum(1 for r in rows if r["targets"]),
             "hosts_into_a_provider": len(into_provider),
             "providers": sorted({r["provider"] for r in into_provider}),
             "sources": found["sources"],
-        })
+            "enumerated": len(enumerated),
+        }
+        if len(enumerated) > len(hosts):
+            # A floor, labelled as one. hosts is what was measured; enumerated is what the
+            # sources offered. Neither is the other, and the record says which is which.
+            block["truncated"] = True
+            block["enumeration_limit"] = args.limit
+        blocks.append(block)
         print("  %-20s %5d hosts, %3d into a provider" % (domain, len(rows), len(into_provider)),
               flush=True)
     previous = previous_doc.get("domains") or []
@@ -375,6 +387,9 @@ def main(argv=None):
         "per_thousand": round(1000.0 * total_into / max(1, total_hosts), 1),
         "providers": sorted({p for b in blocks for p in b["providers"]}),
         "examples": examples[:10],
+        # Which domains the enumeration was capped on, so a total that is a floor says so
+        # where the total is read rather than only inside the block it came from.
+        "truncated_domains": sorted(b["domain"] for b in blocks if b.get("truncated")),
         "seconds": round(time.time() - started, 1),
     }
     if total_hosts == 0:

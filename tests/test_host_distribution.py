@@ -62,6 +62,20 @@ class HostDistributionTest(unittest.TestCase):
         self.assertEqual(self.dist["companies"], len(blocks))
         self.assertGreater(self.dist["companies"], sub["companies"])
 
+    def test_a_capped_enumeration_is_carried_as_a_floor(self):
+        # A domain whose enumeration was capped reports the slice it kept. That slice is a
+        # floor, and the record says so where the total is read rather than only inside the
+        # block it came from.
+        capped = [b for b in self.field["domains"]
+                  if isinstance(b, dict) and b.get("truncated")]
+        self.assertEqual(self.dist["truncated_domains"],
+                         sorted(b["domain"] for b in capped))
+        for b in capped:
+            self.assertGreater(b.get("enumerated") or 0, b.get("hosts") or 0)
+            self.assertEqual(b.get("enumeration_limit"), b.get("hosts"))
+        self.assertEqual(self.dist["truncated_enumerated"],
+                         sum(b.get("enumerated") or 0 for b in capped))
+
     def test_the_largest_three_are_the_largest_three(self):
         blocks = [b for b in self.field["domains"] if isinstance(b, dict)]
         top = sorted(blocks, key=lambda b: -(b.get("hosts") or 0))[:3]

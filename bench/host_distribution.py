@@ -79,6 +79,12 @@ def main() -> int:
         # counts, so a reader can see how much of the headline rests on the large ones
         # without either number being computed over a set that changed underneath it.
         "ten_plus": _subset([b for b in blocks if (b.get("hosts") or 0) >= 10]),
+        # A capped enumeration makes every host total a floor. Carried here, where the page
+        # reads its figures, so the sentence that says so is built from the record rather
+        # than remembered.
+        "truncated_domains": sorted(b.get("domain") for b in blocks if b.get("truncated")),
+        "truncated_enumerated": sum(b.get("enumerated") or b.get("hosts") or 0
+                                    for b in blocks if b.get("truncated")),
         "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; "
                 "ten_plus is the same figure over companies with ten or more hostnames, reported beside the "
                 "total rather than instead of it",
@@ -89,6 +95,9 @@ def main() -> int:
     print("ten or more hostnames: %d companies, %d hosts, %d into a provider (%.1f per thousand)"
           % (out["ten_plus"]["companies"], out["ten_plus"]["hosts"],
              out["ten_plus"]["hosts_into_a_provider"], out["ten_plus"]["per_thousand"]))
+    if out["truncated_domains"]:
+        print("capped enumeration on %d domain(s): %s - host totals are a floor, not a count"
+              % (len(out["truncated_domains"]), ", ".join(out["truncated_domains"])))
     print("%d companies: hosts median %d (q1 %d, q3 %d), range %d-%d; the largest three hold "
           "%.1f%% of the hosts and %.1f%% of the candidates; %d companies have no CNAME at all"
           % (out["companies"], out["hosts_median"], out["hosts_quartile_1"], out["hosts_quartile_3"],

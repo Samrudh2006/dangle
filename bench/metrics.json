@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T08:58:39Z",
+ "built_at": "2026-12-28T09:01:24Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -65,7 +65,7 @@
   },
   "host_distribution": {
    "path": "bench/data/host-distribution.json",
-   "sha256": "3856eb02fcc45d61895e3f16340f5a7542c9c7cde573b1c41af547e194e81d2d"
+   "sha256": "050138f466ed112c1ecab425cc1d340479281db7e3c1790da2717a26f96b239c"
   },
   "finding_verification": {
    "path": "bench/data/finding-verification.json",
@@ -20299,6 +20299,8 @@
     "hosts_into_a_provider": 625,
     "per_thousand": 57.5
    },
+   "truncated_domains": [],
+   "truncated_enumerated": 0,
    "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"
   },
   "finding_verification": {

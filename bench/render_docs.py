@@ -228,7 +228,22 @@ def _distribution_paragraph():
                rec["top3_share_of_hosts"], rec["hosts"], rec["top3_share_of_candidates"],
                rec["hosts_into_a_provider"], rec["companies_with_no_cname"],
                rec["companies_under_10_hosts"])
-            + _ten_plus_sentence(rec))
+            + _ten_plus_sentence(rec) + _truncation_note(rec))
+
+
+def _truncation_note(rec: dict) -> str:
+    """Say when a host total is a floor, because a capped enumeration measured a slice."""
+    capped = rec.get("truncated_domains") or []
+    if not capped:
+        return ""
+    return ("<p><strong>One of these totals is a floor.</strong> The enumeration was capped on "
+            "%d of the %d domains (%s): the certificate sources offered %d hostnames there and "
+            "the record holds a bounded slice of them, so the host count above is a lower bound "
+            "rather than a count, and the rate over it is measured on what was kept. The "
+            "domains are kept in the corpus rather than dropped, and the cap is in the record "
+            "beside the number it affects.</p>"
+            % (len(capped), rec["companies"], ", ".join(capped),
+               rec.get("truncated_enumerated") or 0))
 
 
 def _ten_plus_sentence(rec: dict) -> str:
