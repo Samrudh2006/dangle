@@ -49,9 +49,9 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
 <p class="lede">The repository's own package, loaded into Pyodide and run here. Type a hostname and dangle asks a DNS-over-HTTPS resolver for the chain, matches it against its provider fingerprints, and says what the chain means. Nothing is uploaded.</p>
 <span class="status" id="status">loading the engine...</span>
 <div class="controls">
-<input id="host" value="dangle-nfott6n9oi1u.herokuapp.com" spellcheck="false" aria-label="hostname to check">
+<input id="host" value="dangle-nfott6n9oi1u.herokuapp.com" spellcheck="false" aria-label="hostname or URL to check" placeholder="blog.example.com or https://blog.example.com/post">
 <button class="primary" id="run" disabled>Check the chain</button>
-<span class="hint">one lookup per press, straight from this tab</span>
+<span class="hint">one lookup per press, straight from this tab &middot; a pasted URL or a name in its own script works too</span>
 </div>
 <div class="verdict" id="verdict"></div>
 <div class="term"><div class="bar"><span id="cmd">dangle check dangle-nfott6n9oi1u.herokuapp.com</span><span style="margin-left:auto" id="timing"></span></div><pre id="out">waiting for the engine...</pre></div>
