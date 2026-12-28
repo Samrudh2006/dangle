@@ -130,6 +130,14 @@ def _valid_hosts(hosts, quiet=False) -> list:
     return good
 
 
+def _typed_host(text: str, quiet: bool = False) -> str:
+    """Normalise one host given on the command line, saying so when it changed."""
+    host, notes = normalize_host(text)
+    if notes and not quiet:
+        print("read %r as %s (%s)" % (text, host, ", ".join(notes)), file=sys.stderr)
+    return host
+
+
 def _dedupe(seq) -> list:
     seen, out = set(), []
     for item in seq:
@@ -384,6 +392,12 @@ def main(argv=None) -> int:
     _stdout_utf8()
     parser = build_parser()
     args = parser.parse_args(argv)
+    # --json is offered on every subcommand and was wired to nothing: the report
+    # was emitted by args.format, so `dangle check host --json` printed text and a
+    # script that parsed it got a traceback instead of a document. The flag now
+    # means what its help says, and an explicit --format still wins.
+    if getattr(args, "json", False) and getattr(args, "format", "text") == "text":
+        args.format = "json"
     try:
         return args.func(args)
     except (FileNotFoundError, IsADirectoryError, PermissionError, NotADirectoryError) as exc:

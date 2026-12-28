@@ -1,0 +1,103 @@
+"""Every command runs, with the network replaced by a fake.
+
+This exists because a refactor deleted a helper and `dangle check <host>` raised
+NameError for two pushed commits while the whole suite stayed green: no test ran a
+command far enough to touch the deleted name, and CI has no network anyway. The
+fix is not a test for that one helper - it is a test that every command the parser
+offers can be reached and returns, offline, so a missing name fails here instead
+of in a stranger's terminal.
+"""
+from __future__ import annotations
+
+import io
+import json
+import os
+import tempfile
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from unittest import mock
+
+from dangle import cli, engine, enumerate as enum_mod
+
+CLEAN = {"host": "blog.example.com", "verdict": "claimed", "reason": "the provider resolved the name",
+         "provider": {"id": "github-pages", "service": "GitHub Pages"}, "dns": {"hops": [], "target": None},
+         "http": {}, "evidence": {}, "checked_at": "2026-12-28T00:00:00Z"}
+
+
+def fake_check_host(host, fpdb, **kw):
+    return dict(CLEAN, host=host)
+
+
+def fake_scan(hosts, fpdb, **kw):
+    return [dict(CLEAN, host=h) for h in hosts]
+
+
+class EveryCommandRuns(unittest.TestCase):
+    def setUp(self):
+        self.patches = [mock.patch.object(engine, "check_host", fake_check_host),
+                        mock.patch.object(engine, "scan", fake_scan),
+                        mock.patch.object(enum_mod, "enumerate_domain",
+                                          lambda domain, sources, timeout=None: {
+                                              "hosts": ["a.example.com"], "sources": [{"source": "crt.sh", "ok": True}]})]
+        for p in self.patches:
+            p.start()
+        self.addCleanup(lambda: [p.stop() for p in self.patches])
+
+    def run_cli(self, argv):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = cli.main(argv)
+        return code, out.getvalue(), err.getvalue()
+
+    def test_check_with_a_host_on_the_command_line(self):
+        # The point of this one: it reaches the code that normalises a host typed
+        # on the command line, which is where a deleted helper went unnoticed.
+        code, out, err = self.run_cli(["check", "blog.example.com", "--json"])
+        self.assertEqual(code, 0, err)
+        self.assertNotIn("Traceback", err)
+        self.assertEqual(json.loads(out)["results"][0]["host"], "blog.example.com")
+
+    def test_check_with_a_url_reads_the_host(self):
+        code, out, err = self.run_cli(["check", "https://blog.example.com/post"])
+        self.assertEqual(code, 0, err)
+        self.assertIn("read 'https://blog.example.com/post' as blog.example.com", err)
+
+    def test_check_from_a_file(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as fh:
+            fh.write("blog.example.com\nhello world\n")
+            path = fh.name
+        try:
+            code, out, err = self.run_cli(["check", "--from-file", path])
+            self.assertEqual(code, 0, err)
+            self.assertIn("1 input was not checked", out)
+        finally:
+            os.unlink(path)
+
+    def test_scan_a_domain(self):
+        code, out, err = self.run_cli(["scan", "example.com", "--quiet", "--json"])
+        self.assertEqual(code, 0, err)
+        self.assertEqual([r["host"] for r in json.loads(out)["results"]], ["a.example.com"])
+
+    def test_explain(self):
+        code, out, err = self.run_cli(["explain", "blog.example.com"])
+        self.assertEqual(code, 0, err)
+        self.assertEqual(json.loads(out)["results"][0]["host"], "blog.example.com")
+
+    def test_probe(self):
+        code, out, err = self.run_cli(["probe", "acme.herokuapp.com", "--json"])
+        self.assertEqual(code, 0, err)
+        self.assertEqual(json.loads(out)["results"][0]["host"], "acme.herokuapp.com")
+
+    def test_fingerprints_lists_without_network(self):
+        code, out, err = self.run_cli(["fingerprints", "--json"])
+        self.assertEqual(code, 0, err)
+        self.assertIn("entries", out)
+
+    def test_check_json_carries_the_verdict(self):
+        code, out, err = self.run_cli(["check", "blog.example.com", "--json"])
+        self.assertEqual(code, 0, err)
+        self.assertEqual(json.loads(out)["results"][0]["verdict"], "claimed")
+
+
+if __name__ == "__main__":
+    unittest.main()
