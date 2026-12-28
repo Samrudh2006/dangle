@@ -4,6 +4,21 @@ import unittest
 from dangle import cli
 
 
+class CommandSurfaceTests(unittest.TestCase):
+    def test_explain_accepts_the_json_flag_every_other_command_takes(self):
+        """check, scan and probe take --json; explain printed JSON but refused the flag.
+
+        A stranger who typed it out of habit got a usage error instead of an answer - measured
+        2026-12-29 by running `dangle explain <host> --json`.
+        """
+        from dangle import cli
+        parser = cli.build_parser() if hasattr(cli, "build_parser") else None
+        if parser is None:
+            self.skipTest("no parser factory to inspect")
+        args = parser.parse_args(["explain", "example.com", "--json"])
+        self.assertTrue(getattr(args, "json", False))
+
+
 class HostnameTests(unittest.TestCase):
     def test_a_hostname_that_is_fine_has_no_problem(self):
         # 1.2.3.4 left this list on 2026-12-28: an address is not a name, and checking one

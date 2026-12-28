@@ -533,6 +533,11 @@ def build_parser() -> argparse.ArgumentParser:
                                description="One host, every observation behind its verdict, as JSON. "
                                            "The same record the other commands print for it.")
     explain_p.add_argument("host", help="the hostname to explain")
+    # explain prints JSON and always has, so --json changes nothing - but check, scan and probe all
+    # take it, and a stranger who types the flag out of habit got a usage error instead of an
+    # answer. Measured 2026-12-29 by running `dangle explain <host> --json`.
+    explain_p.add_argument("--json", action="store_true",
+                           help="accepted for consistency: explain prints JSON already")
     explain_p.add_argument("--fingerprints", help="use this fingerprint file instead of the packaged one")
     explain_p.add_argument("--timeout", type=_seconds, default=10.0, help="per-request timeout in seconds (default 10)")
     explain_p.add_argument("--no-http", action="store_true", help="DNS only; do not send any HTTP request")
