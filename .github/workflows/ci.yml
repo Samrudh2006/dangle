@@ -72,6 +72,14 @@ jobs:
             printf "deb https://packages.termux.dev/apt/termux-main stable main\n" > "$PREFIX/etc/apt/sources.list"
             rm -f "$PREFIX"/etc/apt/sources.list.d/*.list 2>/dev/null || true
             cat "$PREFIX/etc/apt/sources.list"
+            # Writing the sources file is not enough, and the log says so: on 2026-12-29 the job
+            # fetched from mirror.rinarin.dev after this line had written packages.termux.dev, the
+            # same way it fetched from mirrors.sau.edu.cn and mirrors.sustech.edu.cn on earlier
+            # runs after the sed. Something in the pkg wrapper shipped in the image chooses a mirror
+            # of its own, so apt is pointed at this file explicitly on every call and told to ignore the
+            # parts directory. If the log still shows another host, that is the finding, not a
+            # reason to try again.
+            APT="apt-get -o Dir::Etc::sourcelist=$PREFIX/etc/apt/sources.list -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0"
             # Each attempt is bounded inside the container, not only by the job clock. On
             # 2026-12-28 the markers showed "step: apt attempt 1" and then fifteen minutes of
             # nothing: pkg update hung, the job clock killed the job, and one stuck mirror
@@ -113,10 +121,15 @@ jobs:
             index_ok=0
             while [ $attempts -lt 2 ]; do
               attempts=$((attempts+1))
-              if bounded 90 pkg update -y; then index_ok=1; break; fi
+              if bounded 75 $APT update -y; then index_ok=1; break; fi
               echo "retried the index after a failed attempt ($attempts of 2)"
+              # A mirror mid-sync is a window, not a state: the two attempts on 2026-12-29 were
+              # three seconds apart and both landed inside the same window. The partial lists are
+              # thrown away too, because apt reuses a bad index it already downloaded and the retry
+              # then fails for a reason the mirror has already stopped having.
+              rm -rf "$PREFIX"/var/lib/apt/lists/* 2>/dev/null || true
               rm -f "$PREFIX"/var/lib/dpkg/lock "$PREFIX"/var/lib/dpkg/lock-frontend 2>/dev/null || true
-              sleep 2
+              sleep 15
             done
             if [ $index_ok -ne 1 ]; then
               echo "::error::the package index failed twice inside the termux container; the log is above"
@@ -124,7 +137,7 @@ jobs:
               exit 1
             fi
             echo "index fetch: $attempts attempt(s)"
-            if bounded 300 pkg install -y python; then
+            if bounded 300 $APT install -y python; then
               echo "step: apt done"
             else
               echo "::error::apt failed in the termux container; the log is above"
