@@ -195,6 +195,52 @@ def run_host(browser, host, shot_path, ready_timeout=180, run_timeout=120):
             "console_output": output}
 
 
+# Inputs the console must refuse at its own check, before any resolver is asked, with the exact
+# words it must refuse them in. The two hyphen cases are the rule that arrived on 2026-12-28 and
+# had been missing from the console; the expected message is here so a console that accepts one of
+# these fails the record instead of being written down as a refusal.
+#
+# A unicode name is deliberately not in this list. The console turns one into punycode before it
+# checks anything, so it asks a resolver about xn--mnchen-3ya.de where the command line refuses
+# the typed name and tells you to write punycode yourself. That is the console being kinder to a
+# person than a script, and it is recorded as an input, not as a refusal.
+REFUSAL_INPUTS = (("-dash.com", "a hostname label cannot begin or end with a hyphen"),
+                  ("dash-.com", "a hostname label cannot begin or end with a hyphen"),
+                  ("not a host", "a hostname cannot contain a space"),
+                  ("a..b", "a hostname cannot have two dots in a row"),
+                  ("localhost", "a hostname needs a dot, like blog.example.com"))
+
+
+def run_refusal(browser, text, ready_timeout=180):
+    """Type an input the console should refuse before it asks anybody, and read the refusal.
+
+    The verdict path above waits for the verdict element to turn on. A refused input never gets
+    there: the console stops at its own hostname check and says why. Recording that path is the
+    only way to know the check in docs/console.html actually runs in a browser rather than
+    merely appearing in the source, which is how the console came to be a rule behind the
+    command line in the first place.
+    """
+    browser.events = []
+    browser.goto(browser.url)
+    wait_for(browser, "document.getElementById('status').textContent.indexOf('engine ready') >= 0",
+             ready_timeout, "the engine to load")
+    browser.evaluate("(function(){var el=document.getElementById('host');"
+                     "el.value=%s; el.dispatchEvent(new Event('input',{bubbles:true}));})()"
+                     % json.dumps(text))
+    browser.evaluate("document.getElementById('run').click()")
+    # Not merely "something changed": pressing the button sets the status to "asking the
+    # resolver..." on the way to a verdict, and a check that stopped there would record an
+    # accepted input as a refusal.
+    wait_for(browser, "(function(){var t=document.getElementById('status').textContent;"
+                      "return t.indexOf('engine ready') < 0 && t.indexOf('asking the resolver') < 0;})()",
+             30, "the console to refuse " + repr(text))
+    refused_with = (browser.evaluate("document.getElementById('status').textContent") or "").strip()
+    asked = browser.evaluate(
+        "document.getElementById('verdict').classList.contains('on')")
+    return {"input": text, "refused_with": refused_with, "asked_a_resolver": bool(asked),
+            "page_errors": summarise_errors(browser.events)}
+
+
 def summarise_errors(events) -> list:
     """What the page threw or logged as an error while it was being driven."""
     out = []
@@ -238,8 +284,10 @@ def main(argv=None):
             except OSError:
                 time.sleep(0.1)
         args.url = "http://127.0.0.1:%d/console.html" % port
+    refusals = []
     hosts = args.host or ["dangle-nfott6n9oi1u.herokuapp.com",
-                          "dangle-ii37ciu8cpku.s3.amazonaws.com", "example.com"]
+                          "dangle-ii37ciu8cpku.s3.amazonaws.com", "example.com",
+                          "m\u00fcnchen.de"]
     with open(os.path.join(ROOT, "docs", "console.html"), "rb") as fh:
         console_sha = hashlib.sha256(fh.read()).hexdigest()
     browser = Browser()
@@ -252,6 +300,12 @@ def main(argv=None):
             row = run_host(browser, host, shot)
             rows.append(row)
             print("  %-44s %-14s %s" % (host, row["verdict"], row["zone"]), flush=True)
+        for text, expected in REFUSAL_INPUTS:
+            row = run_refusal(browser, text)
+            row["expected"] = expected
+            row["as_expected"] = row["refused_with"] == expected
+            refusals.append(row)
+            print("  refused %-24r %s" % (text, row["refused_with"]), flush=True)
         # Inside the try: with --serve-local the origin is this process's own server, and
         # asking it for the engine after terminating it is a connection refused, which
         # reads as "the page serves a different engine" - the wrong conclusion from the
@@ -282,8 +336,15 @@ def main(argv=None):
                         "mistaken for the other."),
         "method": "headless Chrome over the DevTools protocol: open the page, type the hostname into "
                   "the input, press the button, wait for the verdict element, read the console output "
-                  "and the screenshot",
+                  "and the screenshot; a refusal is driven the same way and reads the status line instead of "
+                  "the verdict, because a refused input never gets a verdict",
         "inputs": rows,
+        "refusals": refusals,
+        "refusals_asked_nobody": all(not r["asked_a_resolver"] for r in refusals),
+        "refusals_note": ("each refusal is recorded with the words it must use, and the record fails "
+                          "if the console accepts the input instead. The last input is unicode: the "
+                          "console converts it to punycode and resolves it, where the command line "
+                          "refuses the typed name, so it is recorded as an input, not a refusal."),
         "distinct_verdicts": len(set(verdicts)),
         "verdicts": verdicts,
         "page_errors": errors,
@@ -296,7 +357,10 @@ def main(argv=None):
     print(json.dumps({k: v for k, v in doc.items() if k != "inputs"}, indent=1))
     if engine_check.get("all_match") is False:
         print("the page does not serve the engine in docs/engine/", file=sys.stderr)
-    return 0 if doc["distinct_verdicts"] >= 2 and doc["page_errors"] == 0 \
+    refusals_clean = (doc["refusals_asked_nobody"]
+                      and all(r["as_expected"] for r in refusals)
+                      and not any(r["page_errors"] for r in refusals))
+    return 0 if doc["distinct_verdicts"] >= 2 and doc["page_errors"] == 0 and refusals_clean \
         and engine_check.get("all_match") is not False else 1
 
 
