@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-28T09:44:46Z",
- "record_measured_at": "2026-12-28T09:42:23Z",
+ "measured_at": "2026-12-28T10:03:59Z",
+ "record_measured_at": "2026-12-28T10:02:28Z",
  "sampled": 20,
  "agreed": 14,
  "disagreed": 6,
@@ -13,9 +13,9 @@
  ],
  "seconds": 60.3,
  "disagreement_classes": {
-  "a_resource_answers_now": 1,
   "provider_answers_every_name": 4,
-  "the_network_did_not_answer": 1
+  "the_network_did_not_answer": 1,
+  "the_record_no_longer_has_a_cname": 1
  },
  "rule": "the first N hosts of each decided verdict in the record's own order; dangling is never sampled because the record holds a withheld host there",
  "rows": [
@@ -150,10 +150,10 @@
   {
    "host": "api.dev.nytimes.com",
    "recorded": "unverifiable",
-   "now": "claimed",
+   "now": "not_a_candidate",
    "agrees": false,
-   "why": "the provider resolved the name, so the resource exists",
-   "class": "a_resource_answers_now"
+   "why": "no_cname_into_a_takeover_prone_provider",
+   "class": "the_record_no_longer_has_a_cname"
   },
   {
    "host": "bookingmecm.itspublic.booking.com",

@@ -51,16 +51,34 @@ def load_fingerprints(path: str | None = None) -> dict:
         return _checked(json.load(fh), "fingerprints.json")
 
 
+def _norm_name(value) -> str:
+    """A DNS name as the resolver may spell it: lower case, no trailing root dot.
+
+    DNS names are case-insensitive and the canonical form ends in a root dot, so a
+    resolver is free to answer `ACME.HerokuApp.COM.` for `acme.herokuapp.com`. Comparing
+    those as strings made a provider match fail, and a failed match reads downstream as
+    "not a candidate" - a real dangling host quietly filed as a working one. Measured
+    2026-12-28 against the table: `X.GITHUB.IO` and `x.github.io.` both matched nothing
+    while `x.github.io` matched github-pages.
+    """
+    return (value or "").strip().lower().rstrip(".")
+
+
 def _first_match(value: str, fpdb: dict, skip_shared: bool = False) -> dict | None:
     """The first entry whose suffix or fragment this name belongs to."""
+    value = _norm_name(value)
+    if not value:
+        return None
     for entry in fpdb["entries"]:
         if skip_shared and entry.get("shared_cdn"):
             continue
         for suffix in entry.get("suffixes", []):
-            if value == suffix or value.endswith("." + suffix):
+            suffix = _norm_name(suffix)
+            if suffix and (value == suffix or value.endswith("." + suffix)):
                 return dict(entry, matched_target=value, matched_on="suffix:%s" % suffix)
         for frag in entry.get("suffix_contains", []):
-            if frag in value:
+            frag = _norm_name(frag)
+            if frag and frag in value:
                 return dict(entry, matched_target=value, matched_on="contains:%s" % frag)
     return None
 
@@ -189,7 +207,7 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
         record["reason"] = ("the CNAME chain loops back on itself (%s), so there is no target to ask "
                             "about" % " -> ".join(n for n in looped if n))
         return record
-    if any(h.get("status") == "CNAME" and (h.get("target") or "").lower() == record["host"].lower()
+    if any(h.get("status") == "CNAME" and _norm_name(h.get("target")) == _norm_name(record["host"])
            for h in hops):
         # A record that points at its own name is broken, and it is still a CNAME. Saying
         # "no CNAME into a takeover-prone provider" about it is a false statement about a

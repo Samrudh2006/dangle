@@ -1,8 +1,7 @@
 {
- "measured_at": "2026-12-28T08:46:49Z",
+ "measured_at": "2026-12-28T10:02:59Z",
  "not_measured": {
   "providers": [
-   "None",
    "azure-cloudapp",
    "fastly",
    "firebase",
@@ -18,29 +17,13 @@
  "hosts": 31,
  "by_provider": {
   "zendesk": 23,
-  "fastly": 5,
+  "fastly": 6,
   "azure-cloudapp": 1,
-  "None": 1,
   "firebase": 1
  },
  "disagrees_with_the_scan": [
   {
    "host": "api.dev.nytimes.com",
-   "scan_verdict": "unverifiable",
-   "rewalk_verdict": "claimed"
-  },
-  {
-   "host": "kraken-event-processor.auth.dev.nytimes.com",
-   "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
-  },
-  {
-   "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
-   "scan_verdict": "unverifiable",
-   "rewalk_verdict": "claimed"
-  },
-  {
-   "host": "www.messaging-sub.api.dev.nytimes.com",
    "scan_verdict": "unverifiable",
    "rewalk_verdict": "claimed"
   }
@@ -49,7 +32,7 @@
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 29,
+ "with_an_address": 30,
  "rows": [
   {
    "host": "agencywise.booking.com",
@@ -221,14 +204,14 @@
   },
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "kraken-event-processor.auth.dev.nytimes.com",
-   "target_status": "NXDOMAIN",
-   "target_addresses": 0,
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
+   "target_status": "NOERROR",
+   "target_addresses": 4,
    "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
    "address_would_decide": false
   },
   {
@@ -238,9 +221,9 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
    "address_would_decide": false
   },
   {
@@ -418,9 +401,9 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
    "address_would_decide": false
   }
  ]

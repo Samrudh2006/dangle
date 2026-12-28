@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T09:44:55Z",
+ "built_at": "2026-12-28T10:04:10Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,11 +41,11 @@
   },
   "claim_sources": {
    "path": "bench/data/claim-sources.json",
-   "sha256": "a6e504354318bcd311efbe99acb421dee1a65af578ddd2064dc7925bc823744c"
+   "sha256": "a19c1270bad9631fd70786373750ba7907cbd95e4c9b7f83ef53c99b99d4c465"
   },
   "console": {
    "path": "bench/data/console-inputs.json",
-   "sha256": "ce2bae2410a38e17ebf42716fdee77a5ed47e46c17d2b3624d00eb6816b0aa22"
+   "sha256": "dc64f74756cacf56b3abd36bf2d16cf680c395f7b922635658a482b2372f96f8"
   },
   "control_experiment": {
    "path": "bench/data/control-experiment.json",
@@ -61,11 +61,11 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "2c35ae328d28510945a3a2a5dc2cf2cdb334091da3084d39ca35ed4f7dd24199"
+   "sha256": "7ecd42b292c627f6a9020f97d143da6706e298d60d05df6d27fe82bfa6f18fff"
   },
   "host_distribution": {
    "path": "bench/data/host-distribution.json",
-   "sha256": "b689c9ed874f3358ae24fc48a96bd17110b3d2f89aaa04eb0238ad5b34aab6d4"
+   "sha256": "9d062b2e169cbdaf4146ff840a4baa32ca505824a52ee6198eb8c3882c5137a3"
   },
   "finding_verification": {
    "path": "bench/data/finding-verification.json",
@@ -118,8 +118,8 @@
    "undecided": 6
   },
   "field_cnames": {
-   "domains": 43,
-   "hosts": 11464,
+   "domains": 44,
+   "hosts": 11465,
    "into_a_provider": 632,
    "per_thousand": 55.1,
    "with_a_cname": 2625,
@@ -255,7 +255,7 @@
    "inputs": 3,
    "distinct_verdicts": 3,
    "page_errors": 0,
-   "boot_ms_median": 1503,
+   "boot_ms_median": 1543,
    "boot_ms_after": null,
    "boot_ms_before": null
   }
@@ -15262,7 +15262,7 @@
    "entries": 66,
    "list_rows": 76,
    "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
-   "measured_at": "2026-12-28T09:42:57Z",
+   "measured_at": "2026-12-28T10:02:59Z",
    "open_disputes": 0,
    "rows": [
     {
@@ -16005,10 +16005,10 @@
    ]
   },
   "console": {
-   "measured_at": "2026-12-28T09:44:55Z",
-   "engine_commit": "eee53f3",
+   "measured_at": "2026-12-28T10:04:09Z",
+   "engine_commit": "1d3c6be",
    "shipped_engine": {
-    "base": "http://127.0.0.1:44731/engine/",
+    "base": "http://127.0.0.1:37601/engine/",
     "files": [
      {
       "file": "__init__.py",
@@ -16042,9 +16042,9 @@
      },
      {
       "file": "engine.py",
-      "served_bytes": 23121,
+      "served_bytes": 23943,
       "identical": true,
-      "sha256": "91dbd59678b753ac2d9154b481a8c2f869d23a7e09dd859f6ef9f237f805b3c9"
+      "sha256": "de14b95ebfeeeae7ffe6a199c510606928f900e1ce98f67287690bbd768dbcea"
      },
      {
       "file": "enumerate.py",
@@ -16079,7 +16079,7 @@
     ],
     "all_match": true
    },
-   "page": "http://127.0.0.1:44731/console.html",
+   "page": "http://127.0.0.1:37601/console.html",
    "served_from": "the working tree",
    "console_sha256": "50b61085d3d727147002e122bc8036f5ffc58bf33fa9872f6e522071956da594",
    "verdict_note": "the verdicts are what the provider zones answered at the time, not a constant, and the console decides on DNS alone because it has no cross-origin fetch. Two things moved this input on 2026-12-28: at 00:38 it read unverifiable because find_zone returned at the first SOA-bearing ancestor instead of continuing the walk - that was this repository's bug, fixed in 02f3a42 - and at 00:57 it reads unverifiable again on the fixed engine because us-east-1.amazonaws.com answers a name nobody registered, so the chain alone cannot decide. The note dates both so neither is mistaken for the other.",
@@ -16092,11 +16092,11 @@
      "zone": "herokuapp.com",
      "provider": "heroku (Heroku, claimable=True)",
      "reason": "the zone herokuapp.com answers a name nobody registered, so the chain alone cannot say whether this name is dangling",
-     "timing": "483 ms in this tab",
-     "boot_ms": 2820,
+     "timing": "497 ms in this tab",
+     "boot_ms": 2756,
      "screenshot": "docs/img/console-input-1.png",
      "page_errors": [],
-     "console_output": "host      dangle-nfott6n9oi1u.herokuapp.com\nverdict   unverifiable\nchainonly candidate\nreason    the zone herokuapp.com answers a name nobody registered, so the chain alone cannot say whether this name is dangling\nprovider  heroku (Heroku, claimable=True)\nzone      herokuapp.com\nresolver  google\nchain\n  dangle-nfott6n9oi1u.herokuapp.com  CNAME  -> va06.ingress.herokuapp.com\n  va06.ingress.herokuapp.com  NOERROR\nsecond observation\n  probe dgvmu83sjir4eb.ingress.herokuapp.com  NOERROR  \n  probe dg1lxiervrchze.herokuapp.com  NOERROR  166.117.94.78,35.71.177.79,13.248.162.64,99.83.176.110\n\n{\n \"host\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n \"checked_at\": \"2026-12-28T09:44:51Z\",\n \"dns\": {\n  \"name\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n  \"hops\": [\n   {\n    \"name\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"va06.ingress.herokuapp.com\",\n    \"ttl\": 300,\n    \"resolver\": \"google\"\n   },\n   {\n    \"name\": \"va06.ingress.herokuapp.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"166.117.102.95\",\n     \"76.223.120.82\",\n     \"3.33.240.98\",\n     \"13.248.132.84\"\n    ],\n    \"resolver\": \"google\",\n    \"aaaa_answers\": 0\n   }\n  ],\n  \"target\": \"va06.ingress.herokuapp.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"166.117.102.95\",\n   \"76.223.120.82\",\n   \"3.33.240.98\",\n   \"13.248.132.84\"\n  ],\n  \"resolver\": \"google\",\n  \"answered\": true\n },\n \"verdict\": \"candidate\",\n \"reason\": \"dns_only_run\",\n \"provider\": {\n  \"id\": \"heroku\",\n  \"service\": \"Heroku\",\n  \"class\": \"confirming\",\n  \"claimable\": true,\n  \"claim_note\": \"app names are first-come; a new app takes the name\",\n  \"reference\": \"https://devcenter.heroku.com/articles/rename-app\",\n  \"matched_target\": \"va06.ingress.herokuapp.com\",\n  \"matched_on\": \"suffix:herokuapp.com\"\n },\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}"
+     "console_output": "host      dangle-nfott6n9oi1u.herokuapp.com\nverdict   unverifiable\nchainonly candidate\nreason    the zone herokuapp.com answers a name nobody registered, so the chain alone cannot say whether this name is dangling\nprovider  heroku (Heroku, claimable=True)\nzone      herokuapp.com\nresolver  google\nchain\n  dangle-nfott6n9oi1u.herokuapp.com  CNAME  -> ie01.ingress.herokuapp.com\n  ie01.ingress.herokuapp.com  NOERROR\nsecond observation\n  probe dg726y69zw3qxb.ingress.herokuapp.com  NOERROR  \n  probe dgr70s5qhh732c.herokuapp.com  NOERROR  166.117.123.69,35.71.141.2,166.117.83.124,166.117.195.59\n\n{\n \"host\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n \"checked_at\": \"2026-12-28T10:04:05Z\",\n \"dns\": {\n  \"name\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n  \"hops\": [\n   {\n    \"name\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"ie01.ingress.herokuapp.com\",\n    \"ttl\": 300,\n    \"resolver\": \"google\"\n   },\n   {\n    \"name\": \"ie01.ingress.herokuapp.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"166.117.125.185\",\n     \"35.71.139.13\",\n     \"166.117.10.166\",\n     \"99.83.231.39\"\n    ],\n    \"resolver\": \"google\",\n    \"aaaa_answers\": 0\n   }\n  ],\n  \"target\": \"ie01.ingress.herokuapp.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"166.117.125.185\",\n   \"35.71.139.13\",\n   \"166.117.10.166\",\n   \"99.83.231.39\"\n  ],\n  \"resolver\": \"google\",\n  \"answered\": true\n },\n \"verdict\": \"candidate\",\n \"reason\": \"dns_only_run\",\n \"provider\": {\n  \"id\": \"heroku\",\n  \"service\": \"Heroku\",\n  \"class\": \"confirming\",\n  \"claimable\": true,\n  \"claim_note\": \"app names are first-come; a new app takes the name\",\n  \"reference\": \"https://devcenter.heroku.com/articles/rename-app\",\n  \"matched_target\": \"ie01.ingress.herokuapp.com\",\n  \"matched_on\": \"suffix:herokuapp.com\"\n },\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}"
     },
     {
      "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
@@ -16105,11 +16105,11 @@
      "zone": "None",
      "provider": "aws-s3 (Amazon S3 bucket, claimable=True)",
      "reason": "dns_only_run",
-     "timing": "367 ms in this tab",
-     "boot_ms": 1503,
+     "timing": "386 ms in this tab",
+     "boot_ms": 1543,
      "screenshot": "docs/img/console-input-2.png",
      "page_errors": [],
-     "console_output": "host      dangle-ii37ciu8cpku.s3.amazonaws.com\nverdict   candidate\nchainonly candidate\nreason    dns_only_run\nprovider  aws-s3 (Amazon S3 bucket, claimable=True)\nzone      None\nresolver  google\nchain\n  dangle-ii37ciu8cpku.s3.amazonaws.com  CNAME  -> s3-1-w.amazonaws.com\n  s3-1-w.amazonaws.com  CNAME  -> s3-w.us-east-1.amazonaws.com\n  s3-w.us-east-1.amazonaws.com  NOERROR\nsecond observation\n  probe dgmzgt2j9m9z9z.us-east-1.amazonaws.com  NXDOMAIN  \n  probe dgazghlqv5y8t8.amazonaws.com  NXDOMAIN  \n\n{\n \"host\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n \"checked_at\": \"2026-12-28T09:44:53Z\",\n \"dns\": {\n  \"name\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n  \"hops\": [\n   {\n    \"name\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"s3-1-w.amazonaws.com\",\n    \"ttl\": 17132,\n    \"resolver\": \"google\"\n   },\n   {\n    \"name\": \"s3-1-w.amazonaws.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"s3-w.us-east-1.amazonaws.com\",\n    \"ttl\": 213,\n    \"resolver\": \"google\"\n   },\n   {\n    \"name\": \"s3-w.us-east-1.amazonaws.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"16.15.255.127\",\n     \"16.15.212.193\",\n     \"16.15.212.64\",\n     \"16.15.237.224\",\n     \"16.15.207.93\",\n     \"16.15.245.23\",\n     \"52.217.139.178\",\n     \"52.217.120.234\"\n    ],\n    \"resolver\": \"google\",\n    \"aaaa_answers\": 0\n   }\n  ],\n  \"target\": \"s3-w.us-east-1.amazonaws.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"16.15.255.127\",\n   \"16.15.212.193\",\n   \"16.15.212.64\",\n   \"16.15.237.224\",\n   \"16.15.207.93\",\n   \"16.15.245.23\",\n   \"52.217.139.178\",\n   \"52.217.120.234\"\n  ],\n  \"resolver\": \"google\",\n  \"answered\": true\n },\n \"verdict\": \"candidate\",\n \"reason\": \"dns_only_run\",\n \"provider\": {\n  \"id\": \"aws-s3\",\n  \"service\": \"Amazon S3 bucket\",\n  \"class\": \"confirming\",\n  \"claimable\": true,\n  \"claim_note\": \"bucket names are globally unique; anyone can create the name in their own account\",\n  \"reference\": \"https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingBucket.html\",\n  \"matched_target\": \"s3-1-w.amazonaws.com\",\n  \"matched_on\": \"contains:s3-1-w.\"\n },\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}"
+     "console_output": "host      dangle-ii37ciu8cpku.s3.amazonaws.com\nverdict   candidate\nchainonly candidate\nreason    dns_only_run\nprovider  aws-s3 (Amazon S3 bucket, claimable=True)\nzone      None\nresolver  google\nchain\n  dangle-ii37ciu8cpku.s3.amazonaws.com  CNAME  -> s3-1-w.amazonaws.com\n  s3-1-w.amazonaws.com  CNAME  -> s3-w.us-east-1.amazonaws.com\n  s3-w.us-east-1.amazonaws.com  NOERROR\nsecond observation\n  probe dgk3wmb3ylut4n.us-east-1.amazonaws.com  NXDOMAIN  \n  probe dgnu5zghgwv7ue.amazonaws.com  NXDOMAIN  \n\n{\n \"host\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n \"checked_at\": \"2026-12-28T10:04:07Z\",\n \"dns\": {\n  \"name\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n  \"hops\": [\n   {\n    \"name\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"s3-1-w.amazonaws.com\",\n    \"ttl\": 21600,\n    \"resolver\": \"google\"\n   },\n   {\n    \"name\": \"s3-1-w.amazonaws.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"s3-w.us-east-1.amazonaws.com\",\n    \"ttl\": 283,\n    \"resolver\": \"google\"\n   },\n   {\n    \"name\": \"s3-w.us-east-1.amazonaws.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"16.15.163.15\",\n     \"52.217.202.34\",\n     \"52.217.199.218\",\n     \"16.15.236.86\",\n     \"52.217.138.74\",\n     \"16.15.245.138\",\n     \"52.217.228.82\",\n     \"52.217.45.160\"\n    ],\n    \"resolver\": \"google\",\n    \"aaaa_answers\": 0\n   }\n  ],\n  \"target\": \"s3-w.us-east-1.amazonaws.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"16.15.163.15\",\n   \"52.217.202.34\",\n   \"52.217.199.218\",\n   \"16.15.236.86\",\n   \"52.217.138.74\",\n   \"16.15.245.138\",\n   \"52.217.228.82\",\n   \"52.217.45.160\"\n  ],\n  \"resolver\": \"google\",\n  \"answered\": true\n },\n \"verdict\": \"candidate\",\n \"reason\": \"dns_only_run\",\n \"provider\": {\n  \"id\": \"aws-s3\",\n  \"service\": \"Amazon S3 bucket\",\n  \"class\": \"confirming\",\n  \"claimable\": true,\n  \"claim_note\": \"bucket names are globally unique; anyone can create the name in their own account\",\n  \"reference\": \"https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingBucket.html\",\n  \"matched_target\": \"s3-1-w.amazonaws.com\",\n  \"matched_on\": \"contains:s3-1-w\"\n },\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}"
     },
     {
      "host": "example.com",
@@ -16118,11 +16118,11 @@
      "zone": "None",
      "provider": "None",
      "reason": "no_cname_into_a_takeover_prone_provider",
-     "timing": "306 ms in this tab",
-     "boot_ms": 1394,
+     "timing": "328 ms in this tab",
+     "boot_ms": 1478,
      "screenshot": "docs/img/console-input-3.png",
      "page_errors": [],
-     "console_output": "host      example.com\nverdict   not_a_candidate\nchainonly not_a_candidate\nreason    no_cname_into_a_takeover_prone_provider\nprovider  None\nzone      None\nresolver  google\nchain\n  example.com  NOERROR\nsecond observation\n  probe dg6dgcyztydea4.example.com  NOERROR  \n\n{\n \"host\": \"example.com\",\n \"checked_at\": \"2026-12-28T09:44:55Z\",\n \"dns\": {\n  \"name\": \"example.com\",\n  \"hops\": [\n   {\n    \"name\": \"example.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"172.66.147.243\",\n     \"104.20.23.154\",\n     \"2606:4700:10::ac42:93f3\",\n     \"2606:4700:10::6814:179a\"\n    ],\n    \"resolver\": \"google\",\n    \"aaaa_answers\": 2\n   }\n  ],\n  \"target\": \"example.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"172.66.147.243\",\n   \"104.20.23.154\",\n   \"2606:4700:10::ac42:93f3\",\n   \"2606:4700:10::6814:179a\"\n  ],\n  \"resolver\": \"google\",\n  \"answered\": true\n },\n \"verdict\": \"not_a_candidate\",\n \"reason\": \"no_cname_into_a_takeover_prone_provider\",\n \"provider\": null,\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}"
+     "console_output": "host      example.com\nverdict   not_a_candidate\nchainonly not_a_candidate\nreason    no_cname_into_a_takeover_prone_provider\nprovider  None\nzone      None\nresolver  google\nchain\n  example.com  NOERROR\nsecond observation\n  probe dgenpaej6urtd1.example.com  NOERROR  \n\n{\n \"host\": \"example.com\",\n \"checked_at\": \"2026-12-28T10:04:09Z\",\n \"dns\": {\n  \"name\": \"example.com\",\n  \"hops\": [\n   {\n    \"name\": \"example.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"104.20.23.154\",\n     \"172.66.147.243\",\n     \"2606:4700:10::6814:179a\",\n     \"2606:4700:10::ac42:93f3\"\n    ],\n    \"resolver\": \"google\",\n    \"aaaa_answers\": 2\n   }\n  ],\n  \"target\": \"example.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"104.20.23.154\",\n   \"172.66.147.243\",\n   \"2606:4700:10::6814:179a\",\n   \"2606:4700:10::ac42:93f3\"\n  ],\n  \"resolver\": \"google\",\n  \"answered\": true\n },\n \"verdict\": \"not_a_candidate\",\n \"reason\": \"no_cname_into_a_takeover_prone_provider\",\n \"provider\": null,\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}"
     }
    ],
    "distinct_verdicts": 3,
@@ -16133,9 +16133,9 @@
    ],
    "page_errors": 0,
    "boot_ms": [
-    1394,
-    1503,
-    2820
+    1478,
+    1543,
+    2756
    ]
   },
   "control_experiment": {
@@ -16626,7 +16626,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T09:42:23Z",
+   "measured_at": "2026-12-28T10:02:28Z",
    "domains": [
     {
      "domain": "aacrjournals.org",
@@ -17720,6 +17720,36 @@
      "enumerated": 12
     },
     {
+     "domain": "tapc.art",
+     "hosts": 1,
+     "hosts_with_a_cname": 0,
+     "hosts_into_a_provider": 0,
+     "providers": [],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 1,
+       "seconds": 0.3,
+       "unique": 1,
+       "shared": 0
+      },
+      {
+       "source": "crt.sh",
+       "ok": false,
+       "status": null,
+       "error": "TimeoutError: The read operation timed out",
+       "count": 0,
+       "seconds": 45.3,
+       "unique": 0,
+       "shared": 0
+      }
+     ],
+     "enumerated": 1
+    },
+    {
      "domain": "target.com",
      "hosts": 0,
      "hosts_with_a_cname": 0,
@@ -17973,7 +18003,7 @@
      ]
     }
    ],
-   "hosts": 11464,
+   "hosts": 11465,
    "hosts_with_a_cname": 2625,
    "hosts_into_a_provider": 632,
    "per_thousand": 55.1,
@@ -18033,7 +18063,7 @@
     }
    ],
    "enumerated_empty": [],
-   "seconds": 45.9,
+   "seconds": 45.5,
    "scan": {
     "hosts": 654,
     "verdicts": {
@@ -20696,19 +20726,19 @@
    }
   },
   "host_distribution": {
-   "companies": 43,
-   "hosts": 11464,
+   "companies": 44,
+   "hosts": 11465,
    "hosts_into_a_provider": 632,
-   "hosts_median": 21,
+   "hosts_median": 18,
    "hosts_quartile_1": 4,
    "hosts_quartile_3": 351,
    "hosts_decile_1": 1,
    "hosts_decile_9": 971,
-   "companies_under_10_hosts": 17,
+   "companies_under_10_hosts": 18,
    "hosts_min": 0,
    "hosts_max": 2540,
-   "companies_with_no_cname": 13,
-   "companies_with_no_candidate": 20,
+   "companies_with_no_cname": 14,
+   "companies_with_no_candidate": 21,
    "top3_share_of_hosts": 43.7,
    "top3_share_of_candidates": 25.9,
    "top3": [
@@ -20759,8 +20789,8 @@
    ],
    "enumerated_empty": [],
    "single_source": {
-    "companies": 18,
-    "hosts": 6578
+    "companies": 19,
+    "hosts": 6579
    },
    "truncated_enumerated": 0,
    "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"
