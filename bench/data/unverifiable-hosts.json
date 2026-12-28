@@ -1,8 +1,7 @@
 {
- "measured_at": "2026-12-28T15:31:47Z",
+ "measured_at": "2026-12-28T15:52:23Z",
  "not_measured": {
   "providers": [
-   "None",
    "azure-cloudapp",
    "elasticbeanstalk",
    "fastly",
@@ -20,18 +19,17 @@
  "hosts": 85,
  "by_provider": {
   "zendesk": 23,
-  "None": 4,
+  "fastly": 6,
   "azure-cloudapp": 51,
   "elasticbeanstalk": 2,
   "unbounce": 2,
-  "firebase": 1,
-  "fastly": 2
+  "firebase": 1
  },
  "disagrees_with_the_scan": [
   {
    "host": "api.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
+   "rewalk_verdict": "claimed"
   },
   {
    "host": "find.uniplaces.com",
@@ -41,12 +39,12 @@
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
+   "rewalk_verdict": "claimed"
   },
   {
    "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
+   "rewalk_verdict": "claimed"
   },
   {
    "host": "partnerships.uniplaces.com",
@@ -54,16 +52,21 @@
    "rewalk_verdict": "candidate"
   },
   {
+   "host": "www.messaging-custom-newsletters.dev.nytimes.com",
+   "scan_verdict": "unverifiable",
+   "rewalk_verdict": "claimed"
+  },
+  {
    "host": "www.messaging-sub.api.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
+   "rewalk_verdict": "claimed"
   }
  ],
  "address_signal_covers": [
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 78,
+ "with_an_address": 82,
  "rows": [
   {
    "host": "agencywise.booking.com",
@@ -79,14 +82,14 @@
   },
   {
    "host": "api.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "api.dev.nytimes.com",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
-   "target_addresses": 0,
-   "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "target_addresses": 4,
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   },
   {
@@ -499,26 +502,26 @@
   },
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "kraken-event-processor.auth.dev.nytimes.com",
-   "target_status": "NXDOMAIN",
-   "target_addresses": 0,
-   "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
+   "target_status": "NOERROR",
+   "target_addresses": 4,
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   },
   {
    "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "kraken-lire-ui-bff.auth.dev.nytimes.com",
-   "target_status": "NXDOMAIN",
-   "target_addresses": 0,
-   "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
+   "target_status": "NOERROR",
+   "target_addresses": 4,
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   },
   {
@@ -1068,21 +1071,21 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": null,
-   "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   },
   {
    "host": "www.messaging-sub.api.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "www.messaging-sub.api.dev.nytimes.com",
-   "target_status": "NXDOMAIN",
-   "target_addresses": 0,
-   "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
+   "target_status": "NOERROR",
+   "target_addresses": 4,
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   }
  ]

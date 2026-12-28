@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T15:31:03Z",
+ "measured_at": "2026-12-28T15:51:52Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -354,6 +354,37 @@
    ]
   },
   {
+   "domain": "cesium.com",
+   "hosts": 52,
+   "hosts_with_a_cname": 4,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 25,
+     "seconds": 0.6,
+     "unique": 0,
+     "shared": 25
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 52,
+     "seconds": 24.2,
+     "unique": 27,
+     "shared": 25
+    }
+   ],
+   "enumerated": 52,
+   "at": "2026-12-28T15:51:23Z"
+  },
+  {
    "domain": "claudpath.com",
    "hosts": 1,
    "hosts_with_a_cname": 0,
@@ -381,6 +412,39 @@
      "shared": 1
     }
    ]
+  },
+  {
+   "domain": "converse.co.jp",
+   "hosts": 8,
+   "hosts_with_a_cname": 2,
+   "hosts_into_a_provider": 2,
+   "providers": [
+    "shopify"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 5,
+     "seconds": 0.7,
+     "unique": 0,
+     "shared": 5
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 8,
+     "seconds": 27.8,
+     "unique": 3,
+     "shared": 5
+    }
+   ],
+   "enumerated": 8,
+   "at": "2026-12-28T15:51:52Z"
   },
   {
    "domain": "cwi.re",
@@ -2190,10 +2254,10 @@
    "enumerated": 6
   }
  ],
- "hosts": 13577,
- "hosts_with_a_cname": 3360,
- "hosts_into_a_provider": 784,
- "per_thousand": 57.7,
+ "hosts": 13637,
+ "hosts_with_a_cname": 3366,
+ "hosts_into_a_provider": 786,
+ "per_thousand": 57.6,
  "providers": [
   "azure-app-service",
   "azure-cloudapp",
@@ -2221,43 +2285,19 @@
  ],
  "examples": [
   {
-   "host": "api-pmg-bdd-approval-intern.eu.acxiom.com",
+   "host": "shop.converse.co.jp",
    "targets": [
-    "d14h8ppukven3f.cloudfront.net"
+    "shops.myshopify.com"
    ],
-   "provider": "cloudfront",
+   "provider": "shopify",
    "answered": true
   },
   {
-   "host": "api-pmg-bdd-web-intern.eu.acxiom.com",
+   "host": "www.converse.co.jp",
    "targets": [
-    "d9yd26yvd38a4.cloudfront.net"
+    "shops.myshopify.com"
    ],
-   "provider": "cloudfront",
-   "answered": true
-  },
-  {
-   "host": "assets.acxiom.com",
-   "targets": [
-    "d362mu52odh1fd.cloudfront.net"
-   ],
-   "provider": "cloudfront",
-   "answered": true
-  },
-  {
-   "host": "cipix.acxiom.com",
-   "targets": [
-    "thorelb-1025987290.eu-west-1.elb.amazonaws.com"
-   ],
-   "provider": "elb",
-   "answered": true
-  },
-  {
-   "host": "eu-interactive-dev-intern.acxiom.com",
-   "targets": [
-    "dug5y6tchcrl4.cloudfront.net"
-   ],
-   "provider": "cloudfront",
+   "provider": "shopify",
    "answered": true
   }
  ],
@@ -2295,11 +2335,11 @@
    ]
   }
  ],
- "seconds": 40.8,
+ "seconds": 53.4,
  "scan": {
-  "hosts": 806,
+  "hosts": 808,
   "verdicts": {
-   "claimed": 460,
+   "claimed": 462,
    "dead_cname": 68,
    "not_a_candidate": 192,
    "unverifiable": 85,
@@ -5035,6 +5075,11 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "shop.converse.co.jp",
+    "verdict": "claimed",
+    "at": "2026-12-28T15:52:02Z"
+   },
+   {
     "host": "shop.notifier.rms.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -5615,6 +5660,11 @@
     "verdict": "claimed"
    },
    {
+    "host": "www.converse.co.jp",
+    "verdict": "claimed",
+    "at": "2026-12-28T15:52:02Z"
+   },
+   {
     "host": "www.dev.nytimes.com",
     "verdict": "claimed"
    },
@@ -5693,7 +5743,7 @@
    "confirmed": 1,
    "downgraded": 3
   },
-  "candidates": 806,
+  "candidates": 808,
   "unscanned": 0,
   "redacted": [
    {

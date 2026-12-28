@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T15:32:49Z",
+ "built_at": "2026-12-28T15:53:25Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,7 +41,7 @@
   },
   "claim_sources": {
    "path": "bench/data/claim-sources.json",
-   "sha256": "94f2bfe04edc5e8fa2a34b5e660f73485021570306a1f1a1ea421bba8c85b597"
+   "sha256": "42f7ac7ec14a136f0d2c92747b83058f277f3ba36f19a59efc911ee87bdd6b10"
   },
   "console": {
    "path": "bench/data/console-inputs.json",
@@ -61,11 +61,11 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "988b682140ec4668ff613a75660a656203be7b83c83387c6ac8a9066faf57d1a"
+   "sha256": "db03d7d54cc12d23a5d54ce3ec38b46a87a31748ee5e7b842284f5aa971bad8f"
   },
   "host_distribution": {
    "path": "bench/data/host-distribution.json",
-   "sha256": "69a1f9f2edc231127a08f2411b00bfb8d65552c8a1c6ec9112217f1479a975e8"
+   "sha256": "d93f6bea8f8ba54358b57ae926e0acd7d68619b774c01dc6c891ec9afd2c8ad2"
   },
   "finding_verification": {
    "path": "bench/data/finding-verification.json",
@@ -118,15 +118,15 @@
    "undecided": 6
   },
   "field_cnames": {
-   "domains": 70,
-   "hosts": 13577,
-   "into_a_provider": 784,
-   "per_thousand": 57.7,
-   "with_a_cname": 3360,
-   "scan_scanned": 806,
-   "scan_candidates": 806,
+   "domains": 72,
+   "hosts": 13637,
+   "into_a_provider": 786,
+   "per_thousand": 57.6,
+   "with_a_cname": 3366,
+   "scan_scanned": 808,
+   "scan_candidates": 808,
    "scan_unscanned": 0,
-   "scan_claimed": 460,
+   "scan_claimed": 462,
    "scan_dead": 68,
    "scan_unverifiable": 85,
    "scan_dangling": 1,
@@ -15262,7 +15262,7 @@
    "entries": 66,
    "list_rows": 76,
    "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
-   "measured_at": "2026-12-28T15:31:32Z",
+   "measured_at": "2026-12-28T15:52:07Z",
    "open_disputes": 0,
    "rows": [
     {
@@ -16626,7 +16626,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T15:31:03Z",
+   "measured_at": "2026-12-28T15:51:52Z",
    "domains": [
     {
      "domain": "54ads.com",
@@ -16981,6 +16981,37 @@
      ]
     },
     {
+     "domain": "cesium.com",
+     "hosts": 52,
+     "hosts_with_a_cname": 4,
+     "hosts_into_a_provider": 0,
+     "providers": [],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 25,
+       "seconds": 0.6,
+       "unique": 0,
+       "shared": 25
+      },
+      {
+       "source": "crt.sh",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 52,
+       "seconds": 24.2,
+       "unique": 27,
+       "shared": 25
+      }
+     ],
+     "enumerated": 52,
+     "at": "2026-12-28T15:51:23Z"
+    },
+    {
      "domain": "claudpath.com",
      "hosts": 1,
      "hosts_with_a_cname": 0,
@@ -17008,6 +17039,39 @@
        "shared": 1
       }
      ]
+    },
+    {
+     "domain": "converse.co.jp",
+     "hosts": 8,
+     "hosts_with_a_cname": 2,
+     "hosts_into_a_provider": 2,
+     "providers": [
+      "shopify"
+     ],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 5,
+       "seconds": 0.7,
+       "unique": 0,
+       "shared": 5
+      },
+      {
+       "source": "crt.sh",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 8,
+       "seconds": 27.8,
+       "unique": 3,
+       "shared": 5
+      }
+     ],
+     "enumerated": 8,
+     "at": "2026-12-28T15:51:52Z"
     },
     {
      "domain": "cwi.re",
@@ -18817,10 +18881,10 @@
      "enumerated": 6
     }
    ],
-   "hosts": 13577,
-   "hosts_with_a_cname": 3360,
-   "hosts_into_a_provider": 784,
-   "per_thousand": 57.7,
+   "hosts": 13637,
+   "hosts_with_a_cname": 3366,
+   "hosts_into_a_provider": 786,
+   "per_thousand": 57.6,
    "providers": [
     "azure-app-service",
     "azure-cloudapp",
@@ -18848,43 +18912,19 @@
    ],
    "examples": [
     {
-     "host": "api-pmg-bdd-approval-intern.eu.acxiom.com",
+     "host": "shop.converse.co.jp",
      "targets": [
-      "d14h8ppukven3f.cloudfront.net"
+      "shops.myshopify.com"
      ],
-     "provider": "cloudfront",
+     "provider": "shopify",
      "answered": true
     },
     {
-     "host": "api-pmg-bdd-web-intern.eu.acxiom.com",
+     "host": "www.converse.co.jp",
      "targets": [
-      "d9yd26yvd38a4.cloudfront.net"
+      "shops.myshopify.com"
      ],
-     "provider": "cloudfront",
-     "answered": true
-    },
-    {
-     "host": "assets.acxiom.com",
-     "targets": [
-      "d362mu52odh1fd.cloudfront.net"
-     ],
-     "provider": "cloudfront",
-     "answered": true
-    },
-    {
-     "host": "cipix.acxiom.com",
-     "targets": [
-      "thorelb-1025987290.eu-west-1.elb.amazonaws.com"
-     ],
-     "provider": "elb",
-     "answered": true
-    },
-    {
-     "host": "eu-interactive-dev-intern.acxiom.com",
-     "targets": [
-      "dug5y6tchcrl4.cloudfront.net"
-     ],
-     "provider": "cloudfront",
+     "provider": "shopify",
      "answered": true
     }
    ],
@@ -18922,11 +18962,11 @@
      ]
     }
    ],
-   "seconds": 40.8,
+   "seconds": 53.4,
    "scan": {
-    "hosts": 806,
+    "hosts": 808,
     "verdicts": {
-     "claimed": 460,
+     "claimed": 462,
      "dead_cname": 68,
      "not_a_candidate": 192,
      "unverifiable": 85,
@@ -21662,6 +21702,11 @@
       "verdict": "not_a_candidate"
      },
      {
+      "host": "shop.converse.co.jp",
+      "verdict": "claimed",
+      "at": "2026-12-28T15:52:02Z"
+     },
+     {
       "host": "shop.notifier.rms.rakuten.co.jp",
       "verdict": "claimed"
      },
@@ -22242,6 +22287,11 @@
       "verdict": "claimed"
      },
      {
+      "host": "www.converse.co.jp",
+      "verdict": "claimed",
+      "at": "2026-12-28T15:52:02Z"
+     },
+     {
       "host": "www.dev.nytimes.com",
       "verdict": "claimed"
      },
@@ -22320,7 +22370,7 @@
      "confirmed": 1,
      "downgraded": 3
     },
-    "candidates": 806,
+    "candidates": 808,
     "unscanned": 0,
     "redacted": [
      {
@@ -22337,20 +22387,20 @@
    }
   },
   "host_distribution": {
-   "companies": 70,
-   "hosts": 13577,
-   "hosts_into_a_provider": 784,
-   "hosts_median": 16,
+   "companies": 72,
+   "hosts": 13637,
+   "hosts_into_a_provider": 786,
+   "hosts_median": 15,
    "hosts_quartile_1": 4,
-   "hosts_quartile_3": 162,
+   "hosts_quartile_3": 112,
    "hosts_decile_1": 1,
-   "hosts_decile_9": 813,
-   "companies_under_10_hosts": 27,
+   "hosts_decile_9": 443,
+   "companies_under_10_hosts": 28,
    "hosts_min": 0,
    "hosts_max": 2540,
    "companies_with_no_cname": 22,
-   "companies_with_no_candidate": 39,
-   "top3_share_of_hosts": 36.9,
+   "companies_with_no_candidate": 40,
+   "top3_share_of_hosts": 36.7,
    "top3_share_of_candidates": 20.9,
    "top3": [
     {
@@ -22370,10 +22420,10 @@
     }
    ],
    "ten_plus": {
-    "companies": 43,
-    "hosts": 13496,
+    "companies": 44,
+    "hosts": 13548,
     "hosts_into_a_provider": 775,
-    "per_thousand": 57.4
+    "per_thousand": 57.2
    },
    "truncated_domains": [],
    "attempted": [
@@ -22404,8 +22454,8 @@
    "leave_one_out": {
     "domain": "rakuten.co.jp",
     "candidates": 166,
-    "per_thousand_without": 49.6,
-    "per_thousand": 57.7,
+    "per_thousand_without": 49.5,
+    "per_thousand": 57.6,
     "points": 8.1
    },
    "single_source": {
