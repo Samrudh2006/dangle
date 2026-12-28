@@ -216,7 +216,7 @@ section.stats{display:flex;flex-wrap:wrap}
     </div>
     <ol class="mech">
       <li><div><h3>Two observations, or it is not a finding</h3><p>the record has to point into a provider that hands out names, and the provider's own reply has to say the name is free. One without the other is a candidate, not a takeover.</p></div><div class="proof">37 confirmed &middot; 13 candidates</div></li>
-      <li><div><h3>Every verdict keeps the reply it came from</h3><p>the chain hop by hop with the resolver that answered, the status and a hash of the body, the fingerprint that matched and the exact string in the response.</p></div><div class="proof">dangle explain &middot; JSON</div></li>
+      <li><div><h3>Every verdict keeps the reply it came from</h3><p>the chain hop by hop with the resolver that answered, the status and a hash of the body, the fingerprint that matched and the exact string in the response.</p></div><div class="proof"><a href="./schema.json">dangle explain &middot; JSON &middot; schema</a></div></li>
       <li><div><h3>The fingerprint list is re-probed, not trusted</h3><p>each of the 66 entries is re-probed with a random unregistered label, so a provider that changes its error page turns the build red instead of quietly breaking scans.</p></div><div class="proof">66 entries &middot; nightly --verify</div></li>
       <li class="beat"><p>Now the part where it is measured against the tools people already run.</p></li>
       <li><div><h3>Measured against subzy, subjack and nuclei</h3><p>on the same 66 labelled positives this tool confirms 37, subzy 17, subjack 11 and nuclei 8, each at the settings written down beside it.</p></div><div class="proof">37 &middot; 17 &middot; 11 &middot; 8 of 66</div></li>
