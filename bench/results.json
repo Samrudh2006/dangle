@@ -98,7 +98,7 @@
   "drifted": 0,
   "unreachable": 0,
   "unprobeable": 1,
-  "mismatched": 1
+  "mismatched": 0
  },
  "nuclei_full_tag_recheck": {
   "ran_at": "2026-12-27",

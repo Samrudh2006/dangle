@@ -138,10 +138,28 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install .
+      - name: Keep the verification record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fingerprint-verify
+          path: |
+            fingerprint-verify.json
+            fingerprint-verify.txt
+          if-no-files-found: warn
+          retention-days: 30
       - name: Every one of the 66 fingerprints is re-probed against its live provider
         run: |
           echo "re-probing all 66 providers: this is the full nightly coverage"
-          dangle fingerprints --verify
+          # The result has to land somewhere a person reads: a job that only exits 1 into a run
+          # nobody opens is a schedule that reports to nobody. The text goes to the run summary,
+          # which is the page the Actions UI shows first, and the JSON is kept as an artifact.
+          # One probe per provider, not two: the record is the JSON, and the text and the exit code
+          # are derived from it so the job cannot report one thing and exit on another.
+          dangle fingerprints --verify --json > fingerprint-verify.json || true
+          python scripts/verify_summary.py fingerprint-verify.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python -c "import json,sys; s=json.load(open('fingerprint-verify.json'))['summary']; sys.exit(0 if s['mismatched']==0 else 1)" || {
+            echo "drift or an unreachable provider: somebody needs to look" >&2; exit 1; }
           echo "all 66 re-probed"
 
   fingerprints-subset:

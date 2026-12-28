@@ -388,7 +388,7 @@ def _fingerprints(args) -> int:
             print(report.render_json(result))
         else:
             print(verify.render_text(result))
-        return 0 if result["summary"]["mismatched"] == 0 else 1
+        return verify.exit_code(result)
     if args.json:
         print(report.render_json(fpdb))
         return 0

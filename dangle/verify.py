@@ -132,9 +132,24 @@ def verify_all(fpdb: dict, concurrency: int = 8, timeout: float = 12.0, only=Non
         "unreachable": sum(1 for r in results if r["result"] == "unreachable"),
         "unprobeable": sum(1 for r in results if r["result"] == "unprobeable"),
     }
-    summary["mismatched"] = summary["drifted"] + summary["unreachable"] + summary["unprobeable"]
+    # An unprobeable entry is a decision, not a failure: zendesk redirects unregistered names to its
+    # own site, which the tool refuses to follow, so the entry says it cannot be probed and the
+    # provider's class still stands. Counting it here made the nightly job red every night for a
+    # condition accepted on purpose - a false alarm this file would have raised against itself.
+    # The exit code follows this field; the summary still reports the count.
+    summary["mismatched"] = summary["drifted"] + summary["unreachable"]
     return {"schema": 1, "tool": "dangle", "started_at": started, "fingerprints_probed_at": fpdb.get("probed_at"),
             "summary": summary, "results": results}
+
+
+def exit_code(doc: dict) -> int:
+    """0 when nothing needs a person, 1 when something does.
+
+    Drift and an unreachable provider need a person; an unprobeable entry is a condition that was
+    examined and accepted, and the summary still reports it. Counting it here made the nightly red
+    every night for a decision taken on purpose, which is how a guard becomes wallpaper.
+    """
+    return 0 if doc["summary"]["mismatched"] == 0 else 1
 
 
 def render_text(doc: dict) -> str:

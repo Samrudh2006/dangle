@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tool": "dangle",
- "started_at": "2026-12-28T20:02:35Z",
+ "started_at": "2026-12-28T20:06:57Z",
  "fingerprints_probed_at": "2026-12-24",
  "summary": {
   "entries": 66,
@@ -9,18 +9,18 @@
   "drifted": 0,
   "unreachable": 0,
   "unprobeable": 1,
-  "mismatched": 1
+  "mismatched": 0
  },
  "results": [
   {
    "id": "github-pages",
    "service": "GitHub Pages",
    "class": "confirming",
-   "label": "dangle-5ky36twjspil",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-eptqmb9ge845",
+   "checked_at": "2026-12-28T20:06:57Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-5ky36twjspil.github.io/",
+    "url": "https://dangle-eptqmb9ge845.github.io/",
     "status": 404,
     "expected_status": [
      404
@@ -39,11 +39,11 @@
    "id": "heroku",
    "service": "Heroku",
    "class": "confirming",
-   "label": "dangle-f7gq9uktxutf",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-d5o092bapbmk",
+   "checked_at": "2026-12-28T20:06:57Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-f7gq9uktxutf.herokuapp.com/",
+    "url": "https://dangle-d5o092bapbmk.herokuapp.com/",
     "status": 404,
     "expected_status": [
      404
@@ -62,11 +62,11 @@
    "id": "aws-s3",
    "service": "Amazon S3 bucket",
    "class": "confirming",
-   "label": "dangle-r904tz0vg54q",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-xkbs6evfgx2v",
+   "checked_at": "2026-12-28T20:06:57Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-r904tz0vg54q.s3.amazonaws.com/",
+    "url": "https://dangle-xkbs6evfgx2v.s3.amazonaws.com/",
     "status": 404,
     "expected_status": [
      404
@@ -76,8 +76,8 @@
      "NoSuchBucket"
     ],
     "markers_missing": [],
-    "body_sha256": "59d5d428329be8a6fb40c1d6db2416d665fc14262b91d9fb4492654f09c0429d",
-    "snippet": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message><BucketName>dangle-r904tz0vg54q</BucketName><RequestId>82K222X8Z4S2A1J0</Re",
+    "body_sha256": "961a3ccc869cb4a615ca8b4eaf0b346587440cfadbe2406a2162216df6a369a7",
+    "snippet": "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message><BucketName>dangle-xkbs6evfgx2v</BucketName><RequestId>VA0SE79C8Z1DD1QY</Re",
     "error": null
    }
   },
@@ -85,11 +85,11 @@
    "id": "aws-s3-website",
    "service": "Amazon S3 website endpoint",
    "class": "confirming",
-   "label": "dangle-5lm5a7sxozpr",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-o7lwfwt3vzdi",
+   "checked_at": "2026-12-28T20:06:57Z",
    "result": "match",
    "detail": {
-    "url": "http://dangle-5lm5a7sxozpr.s3-website-us-east-1.amazonaws.com/",
+    "url": "http://dangle-o7lwfwt3vzdi.s3-website-us-east-1.amazonaws.com/",
     "status": 404,
     "expected_status": [
      404
@@ -99,8 +99,8 @@
      "NoSuchBucket"
     ],
     "markers_missing": [],
-    "body_sha256": "7198cd56ae07240ffc603e6af5f6eb5f917a108e3310e5fbb4f53dae5ba4d0e9",
-    "snippet": "<html> <head><title>404 Not Found</title></head> <body> <h1>404 Not Found</h1> <ul> <li>Code: NoSuchBucket</li> <li>Message: The specified bucket does not exist</li> <li>BucketName: dangle-5lm5a7sxozp",
+    "body_sha256": "80f39dcd2d667846817f59f67b4c81373a774169e4c4c9f97e95f5422fa97669",
+    "snippet": "<html> <head><title>404 Not Found</title></head> <body> <h1>404 Not Found</h1> <ul> <li>Code: NoSuchBucket</li> <li>Message: The specified bucket does not exist</li> <li>BucketName: dangle-o7lwfwt3vzd",
     "error": null
    }
   },
@@ -108,11 +108,11 @@
    "id": "netlify",
    "service": "Netlify",
    "class": "confirming",
-   "label": "dangle-gmjrp7tpczdu",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-1avmqxjk0354",
+   "checked_at": "2026-12-28T20:06:57Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-gmjrp7tpczdu.netlify.app/",
+    "url": "https://dangle-1avmqxjk0354.netlify.app/",
     "status": 404,
     "expected_status": [
      404
@@ -123,8 +123,8 @@
      "Build and deploy your own site"
     ],
     "markers_missing": [],
-    "body_sha256": "841d194712f79bb49d6c43e01e1d01a4ba534111f023d96dc0f78ce5cfb9e38a",
-    "snippet": "Not Found - Request ID: 01MAZ3YS2MH8CZZMQMTQBK4HQD Build and deploy your own site for free: https://netlify.new/?utm_campaign=loops&utm_content=site-not-found-text&utm_medium=owned&utm_source=default-",
+    "body_sha256": "9e33a4fcf9c784599ea052e8ce186eda841ff75bf0d75027a0daf645e1153e8e",
+    "snippet": "Not Found - Request ID: 01MAZ46SM0Z6ZYSB9ZC81YN3BR Build and deploy your own site for free: https://netlify.new/?utm_campaign=loops&utm_content=site-not-found-text&utm_medium=owned&utm_source=default-",
     "error": null
    }
   },
@@ -132,11 +132,11 @@
    "id": "vercel",
    "service": "Vercel",
    "class": "confirming",
-   "label": "dangle-b643boebpq7k",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-icznkbug7kth",
+   "checked_at": "2026-12-28T20:06:57Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-b643boebpq7k.vercel.app/",
+    "url": "https://dangle-icznkbug7kth.vercel.app/",
     "status": 404,
     "expected_status": [
      404
@@ -146,8 +146,8 @@
      "DEPLOYMENT_NOT_FOUND"
     ],
     "markers_missing": [],
-    "body_sha256": "df6dc051c65b169bc9f486d11a0ec350d069c82bfdd5bd5d5c6f4873ed83e41c",
-    "snippet": "The deployment could not be found on Vercel. DEPLOYMENT_NOT_FOUND pdx1::6rkz5-1798488155203-7f2d8b4beeb3",
+    "body_sha256": "0437a55cc117961ecee797b193ef3d2ac3bd0390c0b4bcbf9a9019f0ce9bf4c7",
+    "snippet": "The deployment could not be found on Vercel. DEPLOYMENT_NOT_FOUND pdx1::p6lsg-1798488417902-2d86478dc6c3",
     "error": null
    }
   },
@@ -155,11 +155,11 @@
    "id": "firebase",
    "service": "Firebase Hosting",
    "class": "confirming",
-   "label": "dangle-58qouu24mnuw",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-fnictyx8xqjs",
+   "checked_at": "2026-12-28T20:06:57Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-58qouu24mnuw.web.app/",
+    "url": "https://dangle-fnictyx8xqjs.web.app/",
     "status": 404,
     "expected_status": [
      404
@@ -179,11 +179,11 @@
    "id": "surge",
    "service": "Surge",
    "class": "confirming",
-   "label": "dangle-3ir3vs7bik2b",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-qeyy4xrj3kcc",
+   "checked_at": "2026-12-28T20:06:57Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-3ir3vs7bik2b.surge.sh/",
+    "url": "https://dangle-qeyy4xrj3kcc.surge.sh/",
     "status": 404,
     "expected_status": [
      404
@@ -202,11 +202,11 @@
    "id": "bitbucket",
    "service": "Bitbucket Cloud",
    "class": "confirming",
-   "label": "dangle-ycblbdrkk8pi",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-jdtj508xl4gt",
+   "checked_at": "2026-12-28T20:06:57Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-ycblbdrkk8pi.bitbucket.io/",
+    "url": "https://dangle-jdtj508xl4gt.bitbucket.io/",
     "status": 404,
     "expected_status": [
      404
@@ -225,11 +225,11 @@
    "id": "shopify",
    "service": "Shopify",
    "class": "confirming",
-   "label": "dangle-jf1dgh5l88cb",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-6824390pltmt",
+   "checked_at": "2026-12-28T20:06:57Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-jf1dgh5l88cb.myshopify.com/",
+    "url": "https://dangle-6824390pltmt.myshopify.com/",
     "status": 404,
     "expected_status": [
      404
@@ -239,7 +239,7 @@
      "Store unavailable"
     ],
     "markers_missing": [],
-    "body_sha256": "b82605b409664324ee44519e4172d1f49f139222007d0eae297080d55036ad9e",
+    "body_sha256": "1b423c23b8d5ae2188018fe3d2431bcabfd5d6706e50b1c9eac2e9cba97b386d",
     "snippet": "<!DOCTYPE html> <html class=\"shop-404\" lang=\"en\"> <head> <meta charset=\"UTF-8\"> <title>Store unavailable</title> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"referr",
     "error": null
    }
@@ -248,11 +248,11 @@
    "id": "ghost",
    "service": "Ghost(Pro)",
    "class": "confirming",
-   "label": "dangle-8s0jblxsb8lv",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-erqwhx1c0zap",
+   "checked_at": "2026-12-28T20:06:57Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-8s0jblxsb8lv.ghost.io/",
+    "url": "https://dangle-erqwhx1c0zap.ghost.io/",
     "status": 404,
     "expected_status": [
      404
@@ -271,11 +271,11 @@
    "id": "pantheon",
    "service": "Pantheon",
    "class": "confirming",
-   "label": "dangle-l68yffafjuuu",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-9uhmp301c0uc",
+   "checked_at": "2026-12-28T20:06:57Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-l68yffafjuuu.pantheonsite.io/",
+    "url": "https://dangle-9uhmp301c0uc.pantheonsite.io/",
     "status": 404,
     "expected_status": [
      404
@@ -294,11 +294,11 @@
    "id": "wpengine",
    "service": "WP Engine",
    "class": "confirming",
-   "label": "dangle-dd98boyu1d1i",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-k6x4g6qbvqee",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-dd98boyu1d1i.wpengine.com/",
+    "url": "https://dangle-k6x4g6qbvqee.wpengine.com/",
     "status": 404,
     "expected_status": [
      404
@@ -318,11 +318,11 @@
    "id": "railway",
    "service": "Railway",
    "class": "confirming",
-   "label": "dangle-vaan5hc8ao71",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-yc4kppnzs39v",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-vaan5hc8ao71.up.railway.app/",
+    "url": "https://dangle-yc4kppnzs39v.up.railway.app/",
     "status": 404,
     "expected_status": [
      404
@@ -332,8 +332,8 @@
      "Application not found"
     ],
     "markers_missing": [],
-    "body_sha256": "46e638ce3b57050b5c0463204ac9ddba892d4b39bb130b2391f3b1a46279c5a5",
-    "snippet": "{\"status\":\"error\",\"code\":404,\"message\":\"Application not found\",\"request_id\":\"dhTG6HjOSZaid67Y9I3ezw\"}",
+    "body_sha256": "3f4a35d91e8601573371f734b165f780e708538871abe46eceda63658ad3fe71",
+    "snippet": "{\"status\":\"error\",\"code\":404,\"message\":\"Application not found\",\"request_id\":\"aL7w3NPeQmm3Hg1QnPRhug\"}",
     "error": null
    }
   },
@@ -341,11 +341,11 @@
    "id": "canny",
    "service": "Canny",
    "class": "confirming",
-   "label": "dangle-0w1pcn0jxgld",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-apsa45cat3hj",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-0w1pcn0jxgld.canny.io/",
+    "url": "https://dangle-apsa45cat3hj.canny.io/",
     "status": 404,
     "expected_status": [
      404
@@ -364,11 +364,11 @@
    "id": "helpscout",
    "service": "Help Scout Docs",
    "class": "confirming",
-   "label": "dangle-xmjerv3oy0qq",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-sychai6bnerv",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-xmjerv3oy0qq.helpscoutdocs.com/",
+    "url": "https://dangle-sychai6bnerv.helpscoutdocs.com/",
     "status": 404,
     "expected_status": [
      404
@@ -387,13 +387,13 @@
    "id": "uservoice",
    "service": "UserVoice",
    "class": "wildcard",
-   "label": "dangle-aghkyt5ag4ns",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-o7xohyck0a8q",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
     "dns_status": "NOERROR",
     "addresses": [
-     "79.127.221.146",
+     "212.102.46.118",
      "2400:52e0:1a05::1431:1"
     ]
    }
@@ -402,11 +402,11 @@
    "id": "uberflip",
    "service": "Uberflip",
    "class": "confirming",
-   "label": "dangle-50zqh7jk5450",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-13nht6pqovp9",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-50zqh7jk5450.uberflip.com/",
+    "url": "https://dangle-13nht6pqovp9.uberflip.com/",
     "status": 404,
     "expected_status": [
      404
@@ -425,11 +425,11 @@
    "id": "mashery",
    "service": "Mashery",
    "class": "confirming",
-   "label": "dangle-9z3l44gr3wkz",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-el2iblkdwshm",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-9z3l44gr3wkz.mashery.com/",
+    "url": "https://dangle-el2iblkdwshm.mashery.com/",
     "status": 404,
     "expected_status": [
      404
@@ -439,8 +439,8 @@
      "Unrecognized domain"
     ],
     "markers_missing": [],
-    "body_sha256": "854ee3055c3680e1ae3fdf27550767be87a4f4349292b62ac71bb449a0a1d68f",
-    "snippet": "Unrecognized domain <strong>dangle-9z3l44gr3wkz.mashery.com</strong>",
+    "body_sha256": "118615472cedc4a12b7d45de59f429351f7c7a949b286d000b93ade78fe621b6",
+    "snippet": "Unrecognized domain <strong>dangle-el2iblkdwshm.mashery.com</strong>",
     "error": null
    }
   },
@@ -448,11 +448,11 @@
    "id": "squarespace",
    "service": "Squarespace",
    "class": "confirming",
-   "label": "dangle-d6ebj47lfd7c",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-yr5qcda706se",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-d6ebj47lfd7c.squarespace.com/",
+    "url": "https://dangle-yr5qcda706se.squarespace.com/",
     "status": 404,
     "expected_status": [
      404
@@ -472,11 +472,11 @@
    "id": "ngrok",
    "service": "ngrok",
    "class": "confirming",
-   "label": "dangle-ujrtwitwroyh",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-cv5kxsr36no3",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-ujrtwitwroyh.ngrok.io/",
+    "url": "https://dangle-cv5kxsr36no3.ngrok.io/",
     "status": 404,
     "expected_status": [
      404
@@ -486,7 +486,7 @@
      "is offline. (ERR_NGROK_3200)"
     ],
     "markers_missing": [],
-    "body_sha256": "0a74867823c1a24807de55a6ce6666200ac5190801f24456b2df4566043cc611",
+    "body_sha256": "afc2a877f25a20fb699a2c4712d36374f8ab2a2e746169657af79d33d66935ec",
     "snippet": "<!DOCTYPE html> <html class=\"h-full\" lang=\"en-US\" dir=\"ltr\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <link rel=\"preload\" href=\"https://assets",
     "error": null
    }
@@ -495,11 +495,11 @@
    "id": "kayako",
    "service": "Kayako",
    "class": "confirming",
-   "label": "dangle-6xlansu42hlu",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-wopjbza49nfz",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-6xlansu42hlu.kayako.com/",
+    "url": "https://dangle-wopjbza49nfz.kayako.com/",
     "status": 490,
     "expected_status": [
      490
@@ -518,11 +518,11 @@
    "id": "hatenablog",
    "service": "Hatena Blog",
    "class": "confirming",
-   "label": "dangle-e10ej2o4gl6z",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-lhjve39dghdh",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-e10ej2o4gl6z.hatenablog.com/",
+    "url": "https://dangle-lhjve39dghdh.hatenablog.com/",
     "status": 404,
     "expected_status": [
      404
@@ -532,7 +532,7 @@
      "404 Blog is not found"
     ],
     "markers_missing": [],
-    "body_sha256": "e4b02f3f9d58e26ce1189196f908d8868d33715bbbca57e31d82bce1c28117bd",
+    "body_sha256": "c60de358178a7aac8e466209ab7d0be72539c6e926b9dd699443d150f10cdfce",
     "snippet": "<!DOCTYPE html> <html lang=\"ja\" data-admin-domain=\"//blog.hatena.ne.jp\" data-admin-origin=\"https://blog.hatena.ne.jp\" data-avail-langs=\"ja en\" data-data-layer=\"{&quot;hatenablog&quot;:{&quot;admin&quo",
     "error": null
    }
@@ -541,11 +541,11 @@
    "id": "helpjuice",
    "service": "Helpjuice",
    "class": "confirming",
-   "label": "dangle-xr0jwyof8qzm",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-03fwuwb5c1if",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-xr0jwyof8qzm.helpjuice.com/",
+    "url": "https://dangle-03fwuwb5c1if.helpjuice.com/",
     "status": 404,
     "expected_status": [
      404
@@ -564,11 +564,11 @@
    "id": "freshdesk",
    "service": "Freshdesk",
    "class": "confirming",
-   "label": "dangle-oat62ahvk9v8",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-kfg9usvkr53f",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-oat62ahvk9v8.freshdesk.com/",
+    "url": "https://dangle-kfg9usvkr53f.freshdesk.com/",
     "status": 404,
     "expected_status": [
      404
@@ -587,11 +587,11 @@
    "id": "readme",
    "service": "Readme.io",
    "class": "ambiguous",
-   "label": "dangle-7cc0huyy4srz",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-c5er5mii5nnc",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-7cc0huyy4srz.readme.io/",
+    "url": "https://dangle-c5er5mii5nnc.readme.io/",
     "status": 404,
     "expected_status": [
      404
@@ -610,11 +610,11 @@
    "id": "render",
    "service": "Render",
    "class": "ambiguous",
-   "label": "dangle-cxpxdujeubya",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-kxr151iwyteo",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-cxpxdujeubya.onrender.com/",
+    "url": "https://dangle-kxr151iwyteo.onrender.com/",
     "status": 404,
     "expected_status": [
      404
@@ -633,11 +633,11 @@
    "id": "intercom",
    "service": "Intercom",
    "class": "ambiguous",
-   "label": "dangle-4fytfv8vvac1",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-r13ijs1ysgam",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-4fytfv8vvac1.intercom.help/",
+    "url": "https://dangle-r13ijs1ysgam.intercom.help/",
     "status": 404,
     "expected_status": [
      404
@@ -656,11 +656,11 @@
    "id": "tilda",
    "service": "Tilda",
    "class": "ambiguous",
-   "label": "dangle-5ze8kussa3ka",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-xgf6y28ja0mk",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-5ze8kussa3ka.tilda.ws/",
+    "url": "https://dangle-xgf6y28ja0mk.tilda.ws/",
     "status": 404,
     "expected_status": [
      404
@@ -679,11 +679,11 @@
    "id": "webflow",
    "service": "Webflow",
    "class": "ambiguous",
-   "label": "dangle-p5g3gi8je32u",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-kacbvuzbpjta",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-p5g3gi8je32u.webflow.io/",
+    "url": "https://dangle-kacbvuzbpjta.webflow.io/",
     "status": 404,
     "expected_status": [
      404
@@ -702,11 +702,11 @@
    "id": "wix",
    "service": "Wix",
    "class": "ambiguous",
-   "label": "dangle-dnrd4r8hj77v",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-qrczqppqifdc",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-dnrd4r8hj77v.wixsite.com/",
+    "url": "https://dangle-qrczqppqifdc.wixsite.com/",
     "status": 404,
     "expected_status": [
      404
@@ -716,7 +716,7 @@
      "404 Error: Page Not Found"
     ],
     "markers_missing": [],
-    "body_sha256": "266b9dcb043894470387e140e80d8d6e2e0d9bd2a74d818911cfd4dcda367c0c",
+    "body_sha256": "ee0dcfe1ebea56c6b43b1996d3fbd520aec5f0c872363c06b6831f7a4963f1df",
     "snippet": "<!DOCTYPE html> <!-- --> <html> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <title>404 Error: Page Not Fou",
     "error": null
    }
@@ -725,11 +725,11 @@
    "id": "bigcartel",
    "service": "Big Cartel",
    "class": "ambiguous",
-   "label": "dangle-cgwfs8vuvnql",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-lvodnyntag6c",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-cgwfs8vuvnql.bigcartel.com/",
+    "url": "https://dangle-lvodnyntag6c.bigcartel.com/",
     "status": 404,
     "expected_status": [
      404
@@ -739,7 +739,7 @@
      "Page Not Found"
     ],
     "markers_missing": [],
-    "body_sha256": "0b4841daee8de8a5d7641fa2cebcb3a2df0c85b000a93f21e4dd9ddbac18c4e9",
+    "body_sha256": "869bf43a005e2a1b76d451cc57c0e2da8ebdc58a2411b86ac22a0661e0ab6937",
     "snippet": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /> <title>Page Not Found</title> <style> body { font-family: -app",
     "error": null
    }
@@ -748,11 +748,11 @@
    "id": "leadpages",
    "service": "Leadpages",
    "class": "ambiguous",
-   "label": "dangle-krazmmi7tzvn",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-u7puvwj4aqxu",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-krazmmi7tzvn.leadpages.co/",
+    "url": "https://dangle-u7puvwj4aqxu.leadpages.co/",
     "status": 404,
     "expected_status": [
      404
@@ -771,11 +771,11 @@
    "id": "launchrock",
    "service": "Launchrock",
    "class": "ambiguous",
-   "label": "dangle-ew5suu1lorau",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-0ms5xa461zks",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-ew5suu1lorau.launchrock.com/",
+    "url": "https://dangle-0ms5xa461zks.launchrock.com/",
     "status": 404,
     "expected_status": [
      404
@@ -794,11 +794,11 @@
    "id": "unbounce",
    "service": "Unbounce",
    "class": "ambiguous",
-   "label": "dangle-6w87wuxhy411",
-   "checked_at": "2026-12-28T20:02:35Z",
+   "label": "dangle-tbv2iuqg7maq",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "http://dangle-6w87wuxhy411.unbouncepages.com/",
+    "url": "http://dangle-tbv2iuqg7maq.unbouncepages.com/",
     "status": 404,
     "expected_status": [
      404
@@ -817,11 +817,11 @@
    "id": "smugmug",
    "service": "SmugMug",
    "class": "ambiguous",
-   "label": "dangle-c50fi3jl1nn3",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-h2aw9gvt3w65",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-c50fi3jl1nn3.smugmug.com/",
+    "url": "https://dangle-h2aw9gvt3w65.smugmug.com/",
     "status": 404,
     "expected_status": [
      404
@@ -831,7 +831,7 @@
      "Photo Sharing"
     ],
     "markers_missing": [],
-    "body_sha256": "f739f8c465f35000beb42ce1c6b21ba9c1d26a659459bd459ad1c2a1077de3ed",
+    "body_sha256": "9a3c0404ac9cab3f35775811dac0b9d92d256cb83cba5fba03fa914347a4af00",
     "snippet": "<!DOCTYPE HTML> <html xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:fb=\"http://ogp.me/ns/fb#\" class=\"sm-ua-unknown sm-browser-unknown sm-browser-unknown-0 sm-platform-unknown sm-nui\" lang=\"en\"> <head> <m",
     "error": null
    }
@@ -840,11 +840,11 @@
    "id": "anima",
    "service": "Anima",
    "class": "ambiguous",
-   "label": "dangle-rf2wu3teb8im",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-nnmpyogp237e",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-rf2wu3teb8im.animaapp.io/",
+    "url": "https://dangle-nnmpyogp237e.animaapp.io/",
     "status": 200,
     "expected_status": [
      200
@@ -861,11 +861,11 @@
    "id": "bettermode",
    "service": "Bettermode",
    "class": "ambiguous",
-   "label": "dangle-h6cg4216l7sv",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-52lixv2d5cco",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-h6cg4216l7sv.bettermode.io/",
+    "url": "https://dangle-52lixv2d5cco.bettermode.io/",
     "status": 404,
     "expected_status": [
      404
@@ -882,11 +882,11 @@
    "id": "frontify",
    "service": "Frontify",
    "class": "ambiguous",
-   "label": "dangle-8z3eydcnhg1p",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-f77nej12ppim",
+   "checked_at": "2026-12-28T20:06:58Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-8z3eydcnhg1p.frontify.com/",
+    "url": "https://dangle-f77nej12ppim.frontify.com/",
     "status": 404,
     "expected_status": [
      404
@@ -903,11 +903,11 @@
    "id": "tumblr",
    "service": "Tumblr",
    "class": "ambiguous",
-   "label": "dangle-web2es3kejja",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-igpndaxksvss",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-web2es3kejja.tumblr.com/",
+    "url": "https://dangle-igpndaxksvss.tumblr.com/",
     "status": 404,
     "expected_status": [
      404
@@ -926,8 +926,8 @@
    "id": "zendesk",
    "service": "Zendesk",
    "class": "blocked",
-   "label": "dangle-accfov66unaf",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-2xh50vj2cimg",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "unprobeable",
    "detail": {
     "why": "unregistered names in this zone redirect to www.zendesk.com, which dangle refuses to follow; the recorded 403 challenge was measured before that change (re-checked 2026-12-29)"
@@ -937,11 +937,11 @@
    "id": "agilecrm",
    "service": "Agile CRM",
    "class": "blocked",
-   "label": "dangle-4zyk6yfqkkdh",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-o6t3507w01tr",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-4zyk6yfqkkdh.agilecrm.com/",
+    "url": "https://dangle-o6t3507w01tr.agilecrm.com/",
     "status": 403,
     "expected_status": [
      403
@@ -951,7 +951,7 @@
      "Just a moment..."
     ],
     "markers_missing": [],
-    "body_sha256": "981a1eadf077cc9042136f53cacdd93c49a2d76d5d43186b7e2e89a82dc89260",
+    "body_sha256": "a12633bebc42fa3db26fedb0f3293f47192141a2cbdcae364f051e103786fcf9",
     "snippet": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam",
     "error": null
    }
@@ -960,11 +960,11 @@
    "id": "wordpress",
    "service": "WordPress.com",
    "class": "blocked",
-   "label": "dangle-nm4yts72tgwt",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-l56fd2qy99cu",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-nm4yts72tgwt.wordpress.com/",
+    "url": "https://dangle-l56fd2qy99cu.wordpress.com/",
     "status": 403,
     "expected_status": [
      403
@@ -983,11 +983,11 @@
    "id": "strikingly",
    "service": "Strikingly",
    "class": "blocked",
-   "label": "dangle-7ii3b3eekbuc",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-e314ohpupvbt",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-7ii3b3eekbuc.strikingly.com/",
+    "url": "https://dangle-e314ohpupvbt.strikingly.com/",
     "status": 403,
     "expected_status": [
      403
@@ -997,7 +997,7 @@
      "Request blocked"
     ],
     "markers_missing": [],
-    "body_sha256": "ea57e8ae04daf46598c402fb6ddd7f788a755ee260728fb758db22858973459b",
+    "body_sha256": "b72b6d6126857034b3cf9f21b16f6a147810995157bd0f8dce6f22f7c0260d75",
     "snippet": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <HTML><HEAD><META HTTP-EQUIV=\"Content-Type\" CONTENT=\"text/html; charset=iso-8859-1\"> <TITLE>ERROR",
     "error": null
    }
@@ -1006,11 +1006,11 @@
    "id": "thinkific",
    "service": "Thinkific",
    "class": "ambiguous",
-   "label": "dangle-18oahh9iyv8e",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-fganuubeihpb",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
-    "url": "https://dangle-18oahh9iyv8e.thinkific.com/",
+    "url": "https://dangle-fganuubeihpb.thinkific.com/",
     "status": 404,
     "expected_status": [
      404
@@ -1018,7 +1018,7 @@
     "status_ok": true,
     "markers_hit": [],
     "markers_missing": [],
-    "body_sha256": "158bf5dd2d3e5047668a0266ea79efccd40b0aee030033671bdc62c752742d6a",
+    "body_sha256": "83c8df4ad354137e1df961679581c222f387d20330bf7c025687b2f170ffd0e5",
     "snippet": "<!DOCTYPE html> <html> <head> <title>The page you were looking for doesn't exist (404)</title> <meta name=\"robots\" content=\"noindex\"> <style type=\"text/css\"> body { background:#fafafa; font-family: 'O",
     "error": null
    }
@@ -1027,8 +1027,8 @@
    "id": "azure-app-service",
    "service": "Azure App Service",
    "class": "nxdomain",
-   "label": "dangle-941nkb1kpqz7",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-wwdgmahcggrb",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1039,8 +1039,8 @@
    "id": "azure-cloudapp",
    "service": "Azure Cloudapp",
    "class": "nxdomain",
-   "label": "dangle-q5lrqqo7bqx3",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-t5dyvt37aqu1",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1051,8 +1051,8 @@
    "id": "azure-traffic-manager",
    "service": "Azure Traffic Manager",
    "class": "nxdomain",
-   "label": "dangle-53i5vtis5dji",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-vugodcw3a22y",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1063,8 +1063,8 @@
    "id": "cloudfront",
    "service": "Amazon CloudFront",
    "class": "wildcard",
-   "label": "dangle-72szwu4k1d7v",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-9106kog4i5os",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NOERROR",
@@ -1075,8 +1075,8 @@
    "id": "elb",
    "service": "AWS Elastic Load Balancer",
    "class": "nxdomain",
-   "label": "dangle-kow9nzguox8u",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-fjjoahxooh0y",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1087,8 +1087,8 @@
    "id": "fastly",
    "service": "Fastly",
    "class": "nxdomain",
-   "label": "dangle-mf0zn40ep2zg",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-rha5e1ggx5py",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1099,8 +1099,8 @@
    "id": "digitalocean-spaces",
    "service": "DigitalOcean Spaces",
    "class": "nxdomain",
-   "label": "dangle-9bi67xfokp43",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-rqwwf7ru1hbk",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1111,8 +1111,8 @@
    "id": "digitalocean-app",
    "service": "DigitalOcean App Platform",
    "class": "nxdomain",
-   "label": "dangle-pjhbnjrd5zm7",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-prvtjk37qw7u",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1123,8 +1123,8 @@
    "id": "fly",
    "service": "Fly.io",
    "class": "nxdomain",
-   "label": "dangle-qaz1y2ahj1on",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-1o5rgrwd4q4n",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1135,8 +1135,8 @@
    "id": "discourse",
    "service": "Discourse",
    "class": "nxdomain",
-   "label": "dangle-rvpacathypnq",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-ctaan70qsvc1",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1147,8 +1147,8 @@
    "id": "cargocollective",
    "service": "Cargo",
    "class": "nxdomain",
-   "label": "dangle-ukwhse8hhzm3",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-k23tjntma8u2",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1159,8 +1159,8 @@
    "id": "jetbrains-space",
    "service": "JetBrains Space",
    "class": "nxdomain",
-   "label": "dangle-etcj1o9fdhbm",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-e6e2g6mfdzt8",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1171,8 +1171,8 @@
    "id": "elasticbeanstalk",
    "service": "AWS Elastic Beanstalk",
    "class": "nxdomain",
-   "label": "dangle-xtmb9oapx85r",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-pfe87qa7iyx3",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1183,8 +1183,8 @@
    "id": "short-io",
    "service": "Short.io",
    "class": "wildcard",
-   "label": "dangle-4opgphqxofyx",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-rw8fapinirq7",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NOERROR",
@@ -1195,8 +1195,8 @@
    "id": "tierranet",
    "service": "Tierranet",
    "class": "nxdomain",
-   "label": "dangle-vr0j4o1usvwe",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-jvmceuv8b6zx",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1207,8 +1207,8 @@
    "id": "brightcove",
    "service": "Brightcove",
    "class": "nxdomain",
-   "label": "dangle-l0c8g8jdg3we",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-ebbbqhbualwz",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1219,8 +1219,8 @@
    "id": "pingdom",
    "service": "Pingdom",
    "class": "nxdomain",
-   "label": "dangle-n6mjicsyce1g",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-gb8c4dxdx7ro",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1231,8 +1231,8 @@
    "id": "simplebooklet",
    "service": "Simplebooklet",
    "class": "wildcard",
-   "label": "dangle-1pkx2b61t5zw",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-04pm2kl7ocp7",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NOERROR",
@@ -1245,8 +1245,8 @@
    "id": "instapage",
    "service": "Instapage",
    "class": "nxdomain",
-   "label": "dangle-r9rd7z98gwae",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-n76a12ezsd6r",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NXDOMAIN",
@@ -1257,16 +1257,16 @@
    "id": "worksites",
    "service": "Worksites",
    "class": "wildcard",
-   "label": "dangle-cf34316qn935",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-xgj3hesvzwat",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NOERROR",
     "addresses": [
      "104.21.64.231",
      "172.67.137.148",
-     "2606:4700:3036::6815:40e7",
-     "2606:4700:3034::ac43:8994"
+     "2606:4700:3034::ac43:8994",
+     "2606:4700:3036::6815:40e7"
     ]
    }
   },
@@ -1274,8 +1274,8 @@
    "id": "zoho-forms",
    "service": "Zoho Forms",
    "class": "wildcard",
-   "label": "dangle-17w5w4vwf6on",
-   "checked_at": "2026-12-28T20:02:36Z",
+   "label": "dangle-vtgbpk43s21p",
+   "checked_at": "2026-12-28T20:06:59Z",
    "result": "match",
    "detail": {
     "dns_status": "NOERROR",
