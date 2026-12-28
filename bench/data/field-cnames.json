@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T11:45:00Z",
+ "measured_at": "2026-12-28T12:06:20Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -717,6 +717,40 @@
      "shared": 9
     }
    ]
+  },
+  {
+   "domain": "intentsify.io",
+   "hosts": 59,
+   "hosts_with_a_cname": 18,
+   "hosts_into_a_provider": 5,
+   "providers": [
+    "elasticbeanstalk",
+    "elb",
+    "readme"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 27,
+     "seconds": 0.8,
+     "unique": 1,
+     "shared": 26
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 58,
+     "seconds": 33.1,
+     "unique": 32,
+     "shared": 26
+    }
+   ],
+   "enumerated": 59
   },
   {
    "domain": "iplocation.net",
@@ -1590,12 +1624,42 @@
      "shared": 0
     }
    ]
+  },
+  {
+   "domain": "zudanje.com",
+   "hosts": 6,
+   "hosts_with_a_cname": 4,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 6,
+     "seconds": 0.3,
+     "unique": 6,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "TimeoutError: The read operation timed out",
+     "count": 0,
+     "seconds": 45.3,
+     "unique": 0,
+     "shared": 0
+    }
+   ],
+   "enumerated": 6
   }
  ],
- "hosts": 11748,
- "hosts_with_a_cname": 2749,
- "hosts_into_a_provider": 640,
- "per_thousand": 54.5,
+ "hosts": 11813,
+ "hosts_with_a_cname": 2771,
+ "hosts_into_a_provider": 645,
+ "per_thousand": 54.6,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -1620,33 +1684,42 @@
  ],
  "examples": [
   {
-   "host": "boat-admin.nikkan-gendai.com",
+   "host": "data-quality.internal.intentsify.io",
    "targets": [
-    "boatrace-prod-public-alb-958219121.ap-northeast-1.elb.amazonaws.com"
+    "ai-internal-data-quality-dashboard.eba-jtvi7sw4.us-east-1.elasticbeanstalk.com"
+   ],
+   "provider": "elasticbeanstalk",
+   "answered": true
+  },
+  {
+   "host": "docs.intentsify.io",
+   "targets": [
+    "intentsifyio-fea0fafb.readmessl.com"
+   ],
+   "provider": "readme",
+   "answered": true
+  },
+  {
+   "host": "orbit.internal.intentsify.io",
+   "targets": [
+    "ai-internal-orbit-dashboard.eba-ernspdnm.us-east-1.elasticbeanstalk.com"
+   ],
+   "provider": "elasticbeanstalk",
+   "answered": true
+  },
+  {
+   "host": "tracking.intentsify.io",
+   "targets": [
+    "intentsify-production-lb-2132903992.us-west-1.elb.amazonaws.com"
    ],
    "provider": "elb",
    "answered": true
   },
   {
-   "host": "boat-dev-admin.nikkan-gendai.com",
+   "host": "videos.intentsify.io",
    "targets": [
-    "boatrace-dev-public-alb-1104651095.ap-northeast-1.elb.amazonaws.com"
-   ],
-   "provider": "elb",
-   "answered": true
-  },
-  {
-   "host": "boat-dev.nikkan-gendai.com",
-   "targets": [
-    "boatrace-dev-public-alb-1104651095.ap-northeast-1.elb.amazonaws.com"
-   ],
-   "provider": "elb",
-   "answered": true
-  },
-  {
-   "host": "boat.nikkan-gendai.com",
-   "targets": [
-    "boatrace-prod-public-alb-958219121.ap-northeast-1.elb.amazonaws.com"
+    "cert17.hippovideo.io",
+    "custom-lb-17-1011450666.us-east-1.elb.amazonaws.com"
    ],
    "provider": "elb",
    "answered": true
@@ -1677,14 +1750,14 @@
   }
  ],
  "enumerated_empty": [],
- "seconds": 16.8,
+ "seconds": 79.4,
  "scan": {
-  "hosts": 662,
+  "hosts": 667,
   "verdicts": {
-   "claimed": 386,
+   "claimed": 389,
    "dead_cname": 63,
    "not_a_candidate": 181,
-   "unverifiable": 31,
+   "unverifiable": 33,
    "dangling": 1
   },
   "rows": [
@@ -2473,6 +2546,11 @@
     "verdict": "claimed"
    },
    {
+    "host": "data-quality.internal.intentsify.io",
+    "verdict": "unverifiable",
+    "at": "2026-12-28T12:06:22Z"
+   },
+   {
     "host": "data.affiliate.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -2531,6 +2609,11 @@
    {
     "host": "docs.developer.yelp.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "docs.intentsify.io",
+    "verdict": "claimed",
+    "at": "2026-12-28T12:06:22Z"
    },
    {
     "host": "download.atlassian.com",
@@ -3329,6 +3412,11 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "orbit.internal.intentsify.io",
+    "verdict": "unverifiable",
+    "at": "2026-12-28T12:06:22Z"
+   },
+   {
     "host": "orchestration.adobe.com",
     "verdict": "not_a_candidate"
    },
@@ -4117,6 +4205,11 @@
     "verdict": "claimed"
    },
    {
+    "host": "tracking.intentsify.io",
+    "verdict": "claimed",
+    "at": "2026-12-28T12:06:22Z"
+   },
+   {
     "host": "trailblazer.salesforce.com",
     "verdict": "claimed"
    },
@@ -4203,6 +4296,11 @@
    {
     "host": "vendorsupport.flipkart.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "videos.intentsify.io",
+    "verdict": "claimed",
+    "at": "2026-12-28T12:06:22Z"
    },
    {
     "host": "viewerbuilder.adobe.com",
@@ -4355,7 +4453,7 @@
    "confirmed": 1,
    "downgraded": 1
   },
-  "candidates": 662,
+  "candidates": 667,
   "unscanned": 0,
   "redacted": [
    {

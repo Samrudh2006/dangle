@@ -1,14 +1,14 @@
 {
- "measured_at": "2026-12-28T11:49:13Z",
- "record_measured_at": "2026-12-28T11:45:00Z",
+ "measured_at": "2026-12-28T12:07:32Z",
+ "record_measured_at": "2026-12-28T12:06:20Z",
  "verdicts_drawn": {
   "oldest": null,
   "newest": null,
   "unstamped": 32
  },
  "sampled": 32,
- "agreed": 22,
- "disagreed": 10,
+ "agreed": 23,
+ "disagreed": 9,
  "per_verdict": 8,
  "verdicts_sampled": [
   "claimed",
@@ -16,11 +16,11 @@
   "not_a_candidate",
   "unverifiable"
  ],
- "seconds": 60.8,
+ "seconds": 60.9,
  "disagreement_classes": {
   "provider_answers_every_name": 6,
   "the_network_did_not_answer": 2,
-  "the_record_no_longer_has_a_cname": 2
+  "the_record_no_longer_has_a_cname": 1
  },
  "rule": "the first N hosts of each decided verdict in the record's own order; dangling is never sampled because the record holds a withheld host there",
  "rows": [
@@ -43,10 +43,10 @@
   {
    "host": "abra.api.dev.nytimes.com",
    "recorded": "claimed",
-   "now": "not_a_candidate",
-   "agrees": false,
-   "why": "no_cname_into_a_takeover_prone_provider",
-   "class": "the_record_no_longer_has_a_cname"
+   "now": "claimed",
+   "agrees": true,
+   "why": "the provider resolved the name, so the resource exists",
+   "class": null
   },
   {
    "host": "acc-learn-cdn.adobe.com",
