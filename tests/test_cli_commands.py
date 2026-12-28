@@ -180,6 +180,30 @@ class LimitTests(unittest.TestCase):
         self.assertNotIn("--limit stopped", out.getvalue())
 
 
+class HelpTextTests(unittest.TestCase):
+    """Every command and every flag explains itself.
+
+    explain shipped with five flags and no descriptions, which is the command the
+    landing page tells a visitor to use.
+    """
+
+    def test_every_subcommand_and_flag_has_help(self):
+        import argparse
+        parser = cli.build_parser()
+        missing = []
+        for action in parser._actions:
+            if isinstance(action, argparse._SubParsersAction):
+                for name, sub in action.choices.items():
+                    if not sub.description:
+                        missing.append("%s (description)" % name)
+                    for opt in sub._actions:
+                        if opt.dest in ("help",):
+                            continue
+                        if not opt.help:
+                            missing.append("%s %s" % (name, opt.option_strings or opt.dest))
+        self.assertEqual(missing, [], "flags with no help text: %s" % ", ".join(missing))
+
+
 class ModuleEntryPointTests(unittest.TestCase):
     """The README starts with `python3 -m dangle`, so that has to work from a clone."""
 

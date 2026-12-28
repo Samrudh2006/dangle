@@ -467,47 +467,61 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--verbose", action="store_true", help="print each host as it is checked")
         p.add_argument("--quiet", action="store_true", help="only the report, no progress notes")
 
-    scan_p = sub.add_parser("scan", help="enumerate a domain from certificate transparency and check every subdomain")
+    scan_p = sub.add_parser("scan", help="enumerate a domain from certificate transparency and check every subdomain",
+                            description="Enumerate a domain's subdomains from certificate transparency, then check "
+                                        "each one. --limit stops early; the report says how much of the list it "
+                                        "covered.")
     scan_p.add_argument("domains", nargs="*", help="apex domains to scan")
     scan_p.add_argument("--from-file", action="append",
                         help="file of hostnames to check (repeatable); - reads standard input")
     scan_p.add_argument("--hosts", nargs="*", help="extra hostnames to check")
     scan_p.add_argument("--sources", nargs="*", default=["certspotter", "crt.sh"],
                         choices=["certspotter", "crt.sh"], help="certificate transparency sources")
-    scan_p.add_argument("--enumerate-timeout", type=_seconds, default=60.0)
+    scan_p.add_argument("--enumerate-timeout", type=_seconds, default=60.0,
+                        help="per-source timeout for the certificate lookup, in seconds (default 60)")
     scan_p.add_argument("--limit", type=_count, help="stop after this many hosts (for a quick look); 0 means every host")
     common(scan_p)
     scan_p.set_defaults(func=_scan)
 
-    check_p = sub.add_parser("check", help="check explicit hostnames")
+    check_p = sub.add_parser("check", help="check explicit hostnames",
+                             description="Check hostnames you already have. A pasted URL is read as its host, a "
+                                         "name in its own script as its A-label, and what was dropped from an input "
+                                         "is printed rather than assumed.")
     check_p.add_argument("hosts", nargs="*", help="hostnames to check")
     check_p.add_argument("--from-file", action="append",
                          help="file of hostnames to check, one per line (repeatable)")
     common(check_p)
     check_p.set_defaults(func=_check)
 
-    explain_p = sub.add_parser("explain", help="one host, full evidence, JSON")
-    explain_p.add_argument("host")
-    explain_p.add_argument("--fingerprints")
-    explain_p.add_argument("--timeout", type=_seconds, default=10.0)
-    explain_p.add_argument("--no-http", action="store_true")
+    explain_p = sub.add_parser("explain", help="one host, full evidence, JSON",
+                               description="One host, every observation behind its verdict, as JSON. "
+                                           "The same record the other commands print for it.")
+    explain_p.add_argument("host", help="the hostname to explain")
+    explain_p.add_argument("--fingerprints", help="use this fingerprint file instead of the packaged one")
+    explain_p.add_argument("--timeout", type=_seconds, default=10.0, help="per-request timeout in seconds (default 10)")
+    explain_p.add_argument("--no-http", action="store_true", help="DNS only; do not send any HTTP request")
     explain_p.add_argument("--discover", dest="discover", action="store_true", default=True,
                            help="on by default: also measure the provider's unregistered-name page")
-    explain_p.add_argument("--no-discover", dest="discover", action="store_false")
+    explain_p.add_argument("--no-discover", dest="discover", action="store_false",
+                           help="table only; do not fetch the provider's unregistered-name page")
     explain_p.set_defaults(func=_explain)
 
-    probe_p = sub.add_parser("probe", help="ask a provider what it says about a name, without a CNAME")
+    probe_p = sub.add_parser("probe", help="ask a provider what it says about a name, without a CNAME",
+                             description="Ask the provider directly about a name in its own zone, with no CNAME "
+                                         "needed: the question dangle's second observation asks, on its own.")
     probe_p.add_argument("hosts", nargs="+", help="provider hostnames, e.g. acme.herokuapp.com")
     common(probe_p)
     probe_p.set_defaults(func=_probe)
 
-    fp_p = sub.add_parser("fingerprints", help="list the fingerprint database, or verify it against the providers")
+    fp_p = sub.add_parser("fingerprints", help="list the fingerprint database, or verify it against the providers",
+                          description="List the provider fingerprints, or re-probe every provider and report what "
+                                      "drifted. Verification asks the live provider, so it needs the network.")
     fp_p.add_argument("--verify", action="store_true", help="re-probe every provider and report drift")
-    fp_p.add_argument("--only", nargs="*", help="verify only these entry ids")
-    fp_p.add_argument("--json", action="store_true")
-    fp_p.add_argument("--fingerprints")
-    fp_p.add_argument("--timeout", type=_seconds, default=12.0)
-    fp_p.add_argument("--concurrency", type=_workers, default=8)
+    fp_p.add_argument("--only", nargs="*", help="verify only these entry ids (an unknown id is an error)")
+    fp_p.add_argument("--json", action="store_true", help="print the JSON report instead of text")
+    fp_p.add_argument("--fingerprints", help="use this fingerprint file instead of the packaged one")
+    fp_p.add_argument("--timeout", type=_seconds, default=12.0, help="per-request timeout in seconds (default 12)")
+    fp_p.add_argument("--concurrency", type=_workers, default=8, help="providers probed in parallel (default 8)")
     fp_p.set_defaults(func=_fingerprints)
     return parser
 
