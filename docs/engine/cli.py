@@ -412,7 +412,8 @@ def _emit(doc: dict, args) -> bool:
     """Write the report where it was asked for. False means it could not be written."""
     if args.out:
         text = report.render_json(doc) if args.format == "json" else (
-            report.render_csv(doc) if args.format == "csv" else report.render_text(doc, args.show_candidates))
+            report.render_csv(doc) if args.format == "csv" else report.render_text(doc, args.show_candidates,
+                                                                                    args.show_clean))
         try:
             with open(args.out, "w", encoding="utf-8", newline="") as fh:
                 fh.write(text + ("\n" if not text.endswith("\n") else ""))
@@ -436,7 +437,7 @@ def _emit(doc: dict, args) -> bool:
     elif args.format == "csv":
         sys.stdout.write(report.render_csv(doc))
     else:
-        print(report.render_text(doc, args.show_candidates))
+        print(report.render_text(doc, args.show_candidates, args.show_clean))
     return True
 
 
@@ -509,6 +510,8 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--no-discover", dest="discover", action="store_false",
                        help="table only; do not fetch the provider's unregistered-name page")
         p.add_argument("--show-candidates", action="store_true", help="show candidates with their evidence")
+        p.add_argument("--show-clean", action="store_true",
+                       help="show every decided host that is not a finding, with its reason")
         p.add_argument("--fail-on", choices=["dangling", "candidate", "never"], default="dangling",
                        help="what makes the exit code non-zero: a finding (1), a candidate (1), or "
                             "nothing (0). A run where no host could be decided exits 3 regardless, "
@@ -570,7 +573,9 @@ def build_parser() -> argparse.ArgumentParser:
     probe_p.add_argument("--from-file", action="append",
                          help="file of provider hostnames, one per line (repeatable)")
     common(probe_p)
-    probe_p.set_defaults(func=_probe)
+    # probe asks about names the reader chose, so the reason each one came back with is the answer,
+    # not a detail to ask for twice. --show-clean is on by default here and off everywhere else.
+    probe_p.set_defaults(func=_probe, show_clean=True)
 
     fp_p = sub.add_parser("fingerprints", help="list the fingerprint database, or verify it against the providers",
                           description="List the provider fingerprints, or re-probe every provider and report what "

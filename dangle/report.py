@@ -94,7 +94,7 @@ def _discovery_lines(record: dict) -> list:
     return out
 
 
-def render_text(doc: dict, show_candidates: bool = False) -> str:
+def render_text(doc: dict, show_candidates: bool = False, show_clean: bool = False) -> str:
     out = []
     results = doc["results"]
     findings = [r for r in results if r["verdict"] == engine.FINDING]
@@ -136,6 +136,16 @@ def render_text(doc: dict, show_candidates: bool = False) -> str:
                 if http_line:
                     out.append("    http       %s" % http_line)
                 out.extend(_discovery_lines(r))
+        out.append("")
+
+    if show_clean and others:
+        # A decided host that is not a finding still has a reason, and for `dangle probe` that reason
+        # is the whole answer: "1 clean" to the question "would a record pointing here be claimable?"
+        # tells a reader nothing about why. Measured 2026-12-29 on `dangle probe herokuapp.com`,
+        # which printed the summary and not one word about the zone root it had just recognised.
+        out.append("DECIDED (%d)  - checked, and not a finding" % len(others))
+        for r in others:
+            out.append("  %-44s %-16s %s" % (r["host"], r["verdict"], r.get("reason")))
         out.append("")
 
     s = doc["summary"]
