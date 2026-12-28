@@ -1,18 +1,18 @@
 {
- "measured_at": "2026-12-28T00:46:47Z",
- "oldest_row_at": "2026-12-28T00:45:12Z",
+ "measured_at": "2026-12-28T01:09:30Z",
+ "oldest_row_at": "2026-12-28T01:07:51Z",
  "rows_fresh_this_run": 454,
  "method": "every host checked with an empty fingerprint database and --discover, so nothing is confirmed from a table: the decision comes from the provider's own unregistered-name page and its controls",
  "table": "empty",
  "positives": {
   "hosts": 66,
-  "confirmed": 22,
+  "confirmed": 23,
   "decisions": {
    "no_unowned_page_measured": 30,
-   "host_matches_unowned_page": 22,
-   "host_differs_from_unowned_page": 12,
-   "unowned_page_unstable": 1,
-   "unregistered_name_answered_with_success": 1
+   "host_matches_unowned_page": 23,
+   "host_differs_from_unowned_page": 11,
+   "unregistered_name_answered_with_success": 1,
+   "unowned_page_unstable": 1
   }
  },
  "field": {
@@ -20,7 +20,8 @@
   "confirmed": 0,
   "decisions": {
    "no_unowned_page_measured": 380,
-   "host_differs_from_unowned_page": 5,
+   "host_differs_from_unowned_page": 4,
+   "unowned_page_unstable": 1,
    "unregistered_name_answered_with_success": 1,
    "host_did_not_answer": 2
   }
@@ -43,9 +44,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "field"
   },
   {
@@ -59,9 +61,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "field"
   },
   {
@@ -75,9 +78,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "field"
   },
   {
@@ -91,9 +95,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:33Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "field"
   },
   {
@@ -107,9 +112,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:33Z",
+   "checked_at": "2026-12-28T01:08:18Z",
    "corpus": "field"
   },
   {
@@ -123,9 +129,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:33Z",
+   "checked_at": "2026-12-28T01:08:18Z",
    "corpus": "field"
   },
   {
@@ -139,9 +146,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:33Z",
+   "checked_at": "2026-12-28T01:08:18Z",
    "corpus": "field"
   },
   {
@@ -155,9 +163,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:33Z",
+   "checked_at": "2026-12-28T01:08:18Z",
    "corpus": "field"
   },
   {
@@ -171,9 +180,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:33Z",
+   "checked_at": "2026-12-28T01:08:18Z",
    "corpus": "field"
   },
   {
@@ -187,9 +197,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:33Z",
+   "checked_at": "2026-12-28T01:08:18Z",
    "corpus": "field"
   },
   {
@@ -203,9 +214,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:33Z",
+   "checked_at": "2026-12-28T01:08:18Z",
    "corpus": "field"
   },
   {
@@ -219,9 +231,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:33Z",
+   "checked_at": "2026-12-28T01:08:18Z",
    "corpus": "field"
   },
   {
@@ -235,9 +248,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:34Z",
+   "checked_at": "2026-12-28T01:08:18Z",
    "corpus": "field"
   },
   {
@@ -251,9 +265,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:34Z",
+   "checked_at": "2026-12-28T01:08:18Z",
    "corpus": "field"
   },
   {
@@ -267,9 +282,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:34Z",
+   "checked_at": "2026-12-28T01:08:18Z",
    "corpus": "field"
   },
   {
@@ -283,9 +299,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:34Z",
+   "checked_at": "2026-12-28T01:08:18Z",
    "corpus": "field"
   },
   {
@@ -299,9 +316,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:34Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -315,9 +333,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:34Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -331,9 +350,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:34Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -347,9 +367,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:34Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -363,9 +384,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:34Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -379,9 +401,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:34Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -395,9 +418,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:34Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -411,9 +435,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:34Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -427,9 +452,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:34Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -443,9 +469,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -459,9 +486,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -475,9 +503,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -491,9 +520,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -507,9 +537,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:19Z",
    "corpus": "field"
   },
   {
@@ -523,9 +554,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -539,9 +571,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -555,9 +588,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -571,9 +605,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -587,9 +622,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -603,9 +639,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -619,9 +656,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -635,9 +673,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -651,9 +690,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -667,9 +707,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -683,9 +724,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -699,9 +741,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -715,9 +758,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -731,9 +775,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:35Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -747,9 +792,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -763,9 +809,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -779,9 +826,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -795,9 +843,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -811,9 +860,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -827,9 +877,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:20Z",
    "corpus": "field"
   },
   {
@@ -843,9 +894,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -859,9 +911,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -875,9 +928,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -891,9 +945,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -907,9 +962,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -923,9 +979,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -939,9 +996,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -955,9 +1013,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -971,9 +1030,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -987,9 +1047,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -1003,9 +1064,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -1019,9 +1081,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -1035,9 +1098,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -1051,9 +1115,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:36Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -1067,9 +1132,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -1083,9 +1149,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -1099,9 +1166,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -1115,9 +1183,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -1131,9 +1200,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -1147,9 +1217,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:21Z",
    "corpus": "field"
   },
   {
@@ -1163,9 +1234,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1179,9 +1251,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1195,9 +1268,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1211,9 +1285,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1227,9 +1302,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1243,9 +1319,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1259,9 +1336,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1275,9 +1353,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1291,9 +1370,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1307,9 +1387,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1323,9 +1404,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1339,9 +1421,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1355,9 +1438,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1371,9 +1455,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1387,9 +1472,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1403,9 +1489,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1419,9 +1506,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1435,9 +1523,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1451,9 +1540,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1467,9 +1557,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:37Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1483,9 +1574,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1499,9 +1591,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1515,9 +1608,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1531,9 +1625,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1547,9 +1642,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1563,9 +1659,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1579,9 +1676,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1595,9 +1693,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1611,9 +1710,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "field"
   },
   {
@@ -1627,9 +1727,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1643,9 +1744,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1659,9 +1761,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1675,9 +1778,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1691,9 +1795,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1707,9 +1812,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1723,9 +1829,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1739,9 +1846,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1755,9 +1863,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1771,9 +1880,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1787,9 +1897,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1803,9 +1914,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1819,9 +1931,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1835,9 +1948,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1851,9 +1965,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1867,9 +1982,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:38Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1883,9 +1999,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1899,9 +2016,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1915,9 +2033,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1931,9 +2050,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1947,9 +2067,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1963,9 +2084,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1979,9 +2101,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -1995,9 +2118,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -2011,9 +2135,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -2027,9 +2152,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -2043,9 +2169,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -2059,9 +2186,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -2075,9 +2203,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -2091,9 +2220,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:23Z",
    "corpus": "field"
   },
   {
@@ -2107,9 +2237,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2123,9 +2254,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2139,9 +2271,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2155,9 +2288,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2171,9 +2305,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2187,9 +2322,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2203,9 +2339,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2219,9 +2356,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2249,9 +2387,13 @@
    "anchor_matched": [
     "www.sites.hscoscdn30.net"
    ],
+   "unregistered_bytes": [
+    2823,
+    2823
+   ],
    "allocated_matched": 0,
    "host_status": 301,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2265,9 +2407,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:39Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2281,9 +2424,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2297,9 +2441,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2313,9 +2458,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2329,9 +2475,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2345,9 +2492,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2361,9 +2509,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2377,9 +2526,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2393,9 +2543,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:41Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2409,9 +2560,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2425,9 +2577,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2441,9 +2594,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2457,9 +2611,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2473,9 +2628,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2489,9 +2645,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2505,9 +2662,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2521,9 +2679,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2537,9 +2696,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2553,9 +2713,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2569,9 +2730,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2585,9 +2747,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:24Z",
    "corpus": "field"
   },
   {
@@ -2601,9 +2764,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2617,9 +2781,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:40Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2633,9 +2798,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:41Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2649,9 +2815,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:41Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2665,9 +2832,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:41Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2681,9 +2849,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:41Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2697,9 +2866,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:41Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2713,9 +2883,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:41Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2743,9 +2914,13 @@
    "anchor_matched": [
     "www.sites.hscoscdn30.net"
    ],
+   "unregistered_bytes": [
+    2823,
+    2823
+   ],
    "allocated_matched": 0,
    "host_status": 301,
-   "checked_at": "2026-12-28T00:45:41Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2759,9 +2934,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:41Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2775,9 +2951,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2791,9 +2968,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:41Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2807,9 +2985,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:41Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2823,9 +3002,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:41Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2839,9 +3019,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:41Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2855,9 +3036,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2871,9 +3053,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2887,9 +3070,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2903,9 +3087,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2919,9 +3104,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:25Z",
    "corpus": "field"
   },
   {
@@ -2935,9 +3121,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -2951,9 +3138,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -2967,9 +3155,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -2983,9 +3172,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -2999,9 +3189,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3015,9 +3206,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3031,9 +3223,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3047,9 +3240,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3063,9 +3257,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3079,9 +3274,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3095,9 +3291,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3111,9 +3308,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3127,9 +3325,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3143,9 +3342,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3159,9 +3359,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3175,9 +3376,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3191,9 +3393,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3207,9 +3410,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3223,9 +3427,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:42Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3239,9 +3444,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3255,9 +3461,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3271,9 +3478,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3287,9 +3495,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3303,9 +3512,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3319,9 +3529,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3335,9 +3546,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "field"
   },
   {
@@ -3351,9 +3563,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3367,9 +3580,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3383,9 +3597,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3399,9 +3614,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3415,9 +3631,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3431,9 +3648,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3447,9 +3665,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3463,9 +3682,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3479,9 +3699,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3495,9 +3716,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3511,9 +3733,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3527,9 +3750,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3543,9 +3767,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3559,9 +3784,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3575,9 +3801,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3591,9 +3818,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3607,9 +3835,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3623,9 +3852,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3639,9 +3869,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3655,9 +3886,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3671,9 +3903,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3687,9 +3920,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3703,9 +3937,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3719,9 +3954,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3735,9 +3971,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:27Z",
    "corpus": "field"
   },
   {
@@ -3751,9 +3988,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:28Z",
    "corpus": "field"
   },
   {
@@ -3767,9 +4005,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:28Z",
    "corpus": "field"
   },
   {
@@ -3783,9 +4022,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:28Z",
    "corpus": "field"
   },
   {
@@ -3799,9 +4039,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:28Z",
    "corpus": "field"
   },
   {
@@ -3815,9 +4056,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:28Z",
    "corpus": "field"
   },
   {
@@ -3831,9 +4073,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:28Z",
    "corpus": "field"
   },
   {
@@ -3847,9 +4090,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:28Z",
    "corpus": "field"
   },
   {
@@ -3863,9 +4107,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:44Z",
+   "checked_at": "2026-12-28T01:08:28Z",
    "corpus": "field"
   },
   {
@@ -3879,9 +4124,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:45Z",
+   "checked_at": "2026-12-28T01:08:28Z",
    "corpus": "field"
   },
   {
@@ -3895,9 +4141,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:45Z",
+   "checked_at": "2026-12-28T01:08:28Z",
    "corpus": "field"
   },
   {
@@ -3911,9 +4158,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:45Z",
+   "checked_at": "2026-12-28T01:08:28Z",
    "corpus": "field"
   },
   {
@@ -3927,9 +4175,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:45Z",
+   "checked_at": "2026-12-28T01:08:28Z",
    "corpus": "field"
   },
   {
@@ -3943,9 +4192,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:45Z",
+   "checked_at": "2026-12-28T01:08:28Z",
    "corpus": "field"
   },
   {
@@ -3959,9 +4209,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:45Z",
+   "checked_at": "2026-12-28T01:08:29Z",
    "corpus": "field"
   },
   {
@@ -3975,9 +4226,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:45Z",
+   "checked_at": "2026-12-28T01:08:29Z",
    "corpus": "field"
   },
   {
@@ -3991,9 +4243,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:45Z",
+   "checked_at": "2026-12-28T01:08:29Z",
    "corpus": "field"
   },
   {
@@ -4007,9 +4260,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:46Z",
+   "checked_at": "2026-12-28T01:08:29Z",
    "corpus": "field"
   },
   {
@@ -4023,9 +4277,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:46Z",
+   "checked_at": "2026-12-28T01:08:29Z",
    "corpus": "field"
   },
   {
@@ -4039,9 +4294,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:46Z",
+   "checked_at": "2026-12-28T01:08:29Z",
    "corpus": "field"
   },
   {
@@ -4055,9 +4311,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:46Z",
+   "checked_at": "2026-12-28T01:08:29Z",
    "corpus": "field"
   },
   {
@@ -4071,9 +4328,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:46Z",
+   "checked_at": "2026-12-28T01:08:29Z",
    "corpus": "field"
   },
   {
@@ -4087,9 +4345,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:46Z",
+   "checked_at": "2026-12-28T01:08:29Z",
    "corpus": "field"
   },
   {
@@ -4103,9 +4362,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:46Z",
+   "checked_at": "2026-12-28T01:08:29Z",
    "corpus": "field"
   },
   {
@@ -4119,9 +4379,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:46Z",
+   "checked_at": "2026-12-28T01:08:29Z",
    "corpus": "field"
   },
   {
@@ -4149,9 +4410,13 @@
    "anchor_matched": [
     "www.cloudhub.io"
    ],
+   "unregistered_bytes": [
+    11755,
+    11755
+   ],
    "allocated_matched": 0,
    "host_status": null,
-   "checked_at": "2026-12-28T00:46:46Z",
+   "checked_at": "2026-12-28T01:09:30Z",
    "corpus": "field"
   },
   {
@@ -4165,9 +4430,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:47Z",
+   "checked_at": "2026-12-28T01:08:29Z",
    "corpus": "field"
   },
   {
@@ -4195,9 +4461,13 @@
    "anchor_matched": [
     "www.cloudhub.io"
    ],
+   "unregistered_bytes": [
+    11755,
+    11755
+   ],
    "allocated_matched": 0,
    "host_status": null,
-   "checked_at": "2026-12-28T00:46:47Z",
+   "checked_at": "2026-12-28T01:09:30Z",
    "corpus": "field"
   },
   {
@@ -4211,9 +4481,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:46Z",
+   "checked_at": "2026-12-28T01:08:29Z",
    "corpus": "field"
   },
   {
@@ -4237,9 +4508,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    308,
+    308
+   ],
    "allocated_matched": 0,
    "host_status": 401,
-   "checked_at": "2026-12-28T00:45:47Z",
+   "checked_at": "2026-12-28T01:08:30Z",
    "corpus": "field"
   },
   {
@@ -4259,13 +4534,21 @@
     "found": 0,
     "ct_available": false,
     "ct_matched": 0,
-    "anchor_matched": [],
+    "anchor_matched": [
+     "global.fastly.net"
+    ],
     "refused": false
    },
-   "anchor_matched": [],
+   "anchor_matched": [
+    "global.fastly.net"
+   ],
+   "unregistered_bytes": [
+    310,
+    309
+   ],
    "allocated_matched": 0,
    "host_status": 200,
-   "checked_at": "2026-12-28T00:45:47Z",
+   "checked_at": "2026-12-28T01:08:30Z",
    "corpus": "field"
   },
   {
@@ -4279,9 +4562,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:47Z",
+   "checked_at": "2026-12-28T01:08:30Z",
    "corpus": "field"
   },
   {
@@ -4295,9 +4579,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:47Z",
+   "checked_at": "2026-12-28T01:08:30Z",
    "corpus": "field"
   },
   {
@@ -4311,9 +4596,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:47Z",
+   "checked_at": "2026-12-28T01:08:30Z",
    "corpus": "field"
   },
   {
@@ -4327,9 +4613,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:47Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4343,9 +4630,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:30Z",
    "corpus": "field"
   },
   {
@@ -4359,9 +4647,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4375,9 +4664,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4391,9 +4681,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4407,9 +4698,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4423,9 +4715,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4439,9 +4732,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4455,9 +4749,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4471,9 +4766,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4487,9 +4783,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4503,9 +4800,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4519,9 +4817,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4535,9 +4834,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4551,9 +4851,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4567,9 +4868,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4583,9 +4885,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4599,9 +4902,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4615,9 +4919,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4631,9 +4936,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4647,9 +4953,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4663,9 +4970,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4679,9 +4987,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4695,9 +5004,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:48Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4711,9 +5021,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4727,9 +5038,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4743,9 +5055,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:31Z",
    "corpus": "field"
   },
   {
@@ -4759,9 +5072,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4775,9 +5089,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4791,9 +5106,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4807,9 +5123,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4823,9 +5140,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4839,9 +5157,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4855,9 +5174,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4871,9 +5191,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4887,9 +5208,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4903,9 +5225,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4919,9 +5242,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4935,9 +5259,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4951,9 +5276,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4967,9 +5293,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4983,9 +5310,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -4999,9 +5327,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -5015,9 +5344,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -5031,9 +5361,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -5047,9 +5378,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -5063,9 +5395,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5079,9 +5412,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5095,9 +5429,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -5111,9 +5446,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:49Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -5127,9 +5463,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:32Z",
    "corpus": "field"
   },
   {
@@ -5143,9 +5480,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5159,9 +5497,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5175,9 +5514,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5191,21 +5531,22 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
    "host": "quotes.igvita.com",
    "verdict": "not_a_candidate",
    "decided_by": "fingerprint",
-   "discovery": "host_differs_from_unowned_page",
+   "discovery": "unowned_page_unstable",
    "zone": "tumblr.com",
    "reason": "no_cname_into_a_takeover_prone_provider",
-   "discovery_reason": "the host's page is not the provider's unregistered-name page",
+   "discovery_reason": "two unregistered names got different pages (token_count_differs), so there is no unregistered-name page to compare against",
    "unregistered_status": [
-    404,
+    429,
     404
    ],
    "control": {
@@ -5217,9 +5558,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    2440,
+    4306
+   ],
    "allocated_matched": 0,
-   "host_status": 200,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "host_status": null,
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5233,9 +5578,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5249,9 +5595,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5265,9 +5612,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5281,9 +5629,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5297,9 +5646,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5313,9 +5663,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5329,9 +5680,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5345,9 +5697,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5361,9 +5714,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:50Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5377,9 +5731,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5393,9 +5748,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5409,9 +5765,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5425,9 +5782,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5441,9 +5799,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5457,9 +5816,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:33Z",
    "corpus": "field"
   },
   {
@@ -5473,9 +5833,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5489,9 +5850,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5505,9 +5867,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5521,9 +5884,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5537,9 +5901,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5553,9 +5918,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5569,9 +5935,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5585,9 +5952,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5601,9 +5969,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5617,9 +5986,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5633,9 +6003,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5649,9 +6020,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5665,9 +6037,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5681,9 +6054,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5697,9 +6071,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5713,9 +6088,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5729,9 +6105,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:51Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5759,9 +6136,13 @@
    "anchor_matched": [
     "www.tt.omtrdc.net"
    ],
+   "unregistered_bytes": [
+    0,
+    0
+   ],
    "allocated_matched": 0,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5775,9 +6156,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:34Z",
    "corpus": "field"
   },
   {
@@ -5791,9 +6173,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -5807,9 +6190,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -5823,9 +6207,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -5839,9 +6224,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -5855,9 +6241,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -5871,9 +6258,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -5887,9 +6275,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -5903,9 +6292,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -5919,9 +6309,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -5935,9 +6326,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -5951,9 +6343,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -5967,9 +6360,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -5983,9 +6377,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:52Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -5999,9 +6394,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6015,9 +6411,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -6031,9 +6428,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:35Z",
    "corpus": "field"
   },
   {
@@ -6047,9 +6445,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6063,9 +6462,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6079,9 +6479,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6095,9 +6496,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6111,9 +6513,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6127,9 +6530,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6143,9 +6547,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6159,9 +6564,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6175,9 +6581,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6191,9 +6598,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6207,9 +6615,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6223,9 +6632,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6239,9 +6649,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6255,9 +6666,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6271,9 +6683,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6287,9 +6700,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:53Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6303,9 +6717,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:54Z",
+   "checked_at": "2026-12-28T01:08:37Z",
    "corpus": "field"
   },
   {
@@ -6319,9 +6734,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:54Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6335,9 +6751,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:54Z",
+   "checked_at": "2026-12-28T01:08:36Z",
    "corpus": "field"
   },
   {
@@ -6354,16 +6771,20 @@
    ],
    "control": {
     "source": "hackertarget",
-    "found": 0,
-    "ct_available": false,
+    "found": 50,
+    "ct_available": true,
     "ct_matched": 0,
     "anchor_matched": [],
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    206,
+    206
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:21Z",
+   "checked_at": "2026-12-28T01:08:07Z",
    "corpus": "positive"
   },
   {
@@ -6377,9 +6798,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:30Z",
+   "checked_at": "2026-12-28T01:08:15Z",
    "corpus": "positive"
   },
   {
@@ -6403,9 +6825,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    3282,
+    3282
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:26Z",
+   "checked_at": "2026-12-28T01:08:11Z",
    "corpus": "positive"
   },
   {
@@ -6429,9 +6855,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    38654,
+    38654
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:30Z",
+   "checked_at": "2026-12-28T01:08:15Z",
    "corpus": "positive"
   },
   {
@@ -6455,9 +6885,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    1386,
+    1386
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:30Z",
+   "checked_at": "2026-12-28T01:08:15Z",
    "corpus": "positive"
   },
   {
@@ -6471,9 +6905,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:26Z",
+   "checked_at": "2026-12-28T01:08:11Z",
    "corpus": "positive"
   },
   {
@@ -6487,9 +6922,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:30Z",
+   "checked_at": "2026-12-28T01:08:15Z",
    "corpus": "positive"
   },
   {
@@ -6503,9 +6939,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:24Z",
+   "checked_at": "2026-12-28T01:08:09Z",
    "corpus": "positive"
   },
   {
@@ -6519,21 +6956,22 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:12Z",
+   "checked_at": "2026-12-28T01:07:52Z",
    "corpus": "positive"
   },
   {
    "host": "dangle-4zx892xhciva.tumblr.com",
    "verdict": "not_a_candidate",
    "decided_by": "fingerprint",
-   "discovery": "host_differs_from_unowned_page",
+   "discovery": "unowned_page_unstable",
    "zone": "tumblr.com",
    "reason": "no_cname_into_a_takeover_prone_provider",
-   "discovery_reason": "the host's page is not the provider's unregistered-name page",
+   "discovery_reason": "two unregistered names got different pages (token_count_differs), so there is no unregistered-name page to compare against",
    "unregistered_status": [
-    404,
+    429,
     404
    ],
    "control": {
@@ -6545,9 +6983,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    2440,
+    4306
+   ],
    "allocated_matched": 0,
-   "host_status": 404,
-   "checked_at": "2026-12-28T00:45:31Z",
+   "host_status": null,
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6561,9 +7003,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6577,9 +7020,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6593,9 +7037,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6609,9 +7054,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6625,9 +7071,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6651,9 +7098,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    107,
+    107
+   ],
    "allocated_matched": 2,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:17Z",
+   "checked_at": "2026-12-28T01:07:57Z",
    "corpus": "positive"
   },
   {
@@ -6667,9 +7118,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6693,9 +7145,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    6229,
+    6229
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:31Z",
+   "checked_at": "2026-12-28T01:08:16Z",
    "corpus": "positive"
   },
   {
@@ -6709,9 +7165,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6731,9 +7188,13 @@
     "reason": "the provider did not answer for a name nobody registered"
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    0,
+    0
+   ],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:46:12Z",
+   "checked_at": "2026-12-28T01:08:57Z",
    "corpus": "positive"
   },
   {
@@ -6750,16 +7211,20 @@
    ],
    "control": {
     "source": "hackertarget",
-    "found": 0,
-    "ct_available": false,
-    "ct_matched": 0,
+    "found": 50,
+    "ct_available": true,
+    "ct_matched": 2,
     "anchor_matched": [],
     "refused": false
    },
    "anchor_matched": [],
-   "allocated_matched": 0,
+   "unregistered_bytes": [
+    21265,
+    21265
+   ],
+   "allocated_matched": 2,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:33Z",
+   "checked_at": "2026-12-28T01:08:10Z",
    "corpus": "positive"
   },
   {
@@ -6783,9 +7248,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    919,
+    919
+   ],
    "allocated_matched": 0,
    "host_status": 403,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6799,9 +7268,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6815,9 +7285,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6841,9 +7312,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    574,
+    574
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:30Z",
+   "checked_at": "2026-12-28T01:08:16Z",
    "corpus": "positive"
   },
   {
@@ -6857,9 +7332,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6873,9 +7349,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6899,9 +7376,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    906,
+    906
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:29Z",
+   "checked_at": "2026-12-28T01:08:16Z",
    "corpus": "positive"
   },
   {
@@ -6915,9 +7396,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6934,16 +7416,20 @@
    ],
    "control": {
     "source": "hackertarget",
-    "found": 0,
-    "ct_available": false,
-    "ct_matched": 0,
+    "found": 50,
+    "ct_available": true,
+    "ct_matched": 2,
     "anchor_matched": [],
     "refused": false
    },
    "anchor_matched": [],
-   "allocated_matched": 0,
+   "unregistered_bytes": [
+    9115,
+    9115
+   ],
+   "allocated_matched": 2,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:29Z",
+   "checked_at": "2026-12-28T01:08:02Z",
    "corpus": "positive"
   },
   {
@@ -6957,9 +7443,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -6973,9 +7460,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:12Z",
+   "checked_at": "2026-12-28T01:07:51Z",
    "corpus": "positive"
   },
   {
@@ -7003,9 +7491,13 @@
    "anchor_matched": [
     "www.hatenablog.com"
    ],
+   "unregistered_bytes": [
+    12205,
+    12205
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:28Z",
+   "checked_at": "2026-12-28T01:08:13Z",
    "corpus": "positive"
   },
   {
@@ -7022,16 +7514,20 @@
    ],
    "control": {
     "source": "hackertarget",
-    "found": 0,
-    "ct_available": false,
-    "ct_matched": 0,
+    "found": 50,
+    "ct_available": true,
+    "ct_matched": 4,
     "anchor_matched": [],
     "refused": false
    },
    "anchor_matched": [],
-   "allocated_matched": 0,
+   "unregistered_bytes": [
+    8440,
+    8440
+   ],
+   "allocated_matched": 4,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:25Z",
+   "checked_at": "2026-12-28T01:08:11Z",
    "corpus": "positive"
   },
   {
@@ -7059,9 +7555,13 @@
    "anchor_matched": [
     "zendesk.com"
    ],
+   "unregistered_bytes": [
+    0,
+    0
+   ],
    "allocated_matched": 0,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:31Z",
+   "checked_at": "2026-12-28T01:08:16Z",
    "corpus": "positive"
   },
   {
@@ -7085,9 +7585,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    8253,
+    8253
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:47Z",
+   "checked_at": "2026-12-28T01:08:13Z",
    "corpus": "positive"
   },
   {
@@ -7101,9 +7605,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -7120,9 +7625,9 @@
    ],
    "control": {
     "source": "hackertarget",
-    "found": 0,
-    "ct_available": false,
-    "ct_matched": 0,
+    "found": 50,
+    "ct_available": true,
+    "ct_matched": 3,
     "anchor_matched": [
      "up.railway.app",
      "www.up.railway.app"
@@ -7133,19 +7638,23 @@
     "up.railway.app",
     "www.up.railway.app"
    ],
-   "allocated_matched": 0,
+   "unregistered_bytes": [
+    101,
+    101
+   ],
+   "allocated_matched": 3,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:20Z",
+   "checked_at": "2026-12-28T01:08:01Z",
    "corpus": "positive"
   },
   {
    "host": "dangle-mplp4dhy83nw.freshdesk.com",
-   "verdict": "not_a_candidate",
-   "decided_by": "fingerprint",
-   "discovery": "unowned_page_unstable",
+   "verdict": "dangling",
+   "decided_by": "differential",
+   "discovery": "host_matches_unowned_page",
    "zone": "freshdesk.com",
-   "reason": "no_cname_into_a_takeover_prone_provider",
-   "discovery_reason": "two unregistered names got different pages (token_count_differs), so there is no unregistered-name page to compare against",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in freshdesk.com",
+   "discovery_reason": "the host gets the same page and status the provider serves for a name nobody has registered in freshdesk.com",
    "unregistered_status": [
     404,
     404
@@ -7159,9 +7668,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    1164,
+    1127
+   ],
    "allocated_matched": 0,
-   "host_status": null,
-   "checked_at": "2026-12-28T00:45:27Z",
+   "host_status": 404,
+   "checked_at": "2026-12-28T01:08:12Z",
    "corpus": "positive"
   },
   {
@@ -7191,9 +7704,13 @@
     "origin.onrender.com.cdn.cloudflare.net",
     "www.origin.onrender.com.cdn.cloudflare.net"
    ],
+   "unregistered_bytes": [
+    149,
+    149
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:27Z",
+   "checked_at": "2026-12-28T01:08:12Z",
    "corpus": "positive"
   },
   {
@@ -7221,9 +7738,13 @@
    "anchor_matched": [
     "herokuapp.com"
    ],
+   "unregistered_bytes": [
+    555,
+    555
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:43Z",
+   "checked_at": "2026-12-28T01:08:26Z",
    "corpus": "positive"
   },
   {
@@ -7253,9 +7774,13 @@
     "myshopify.com",
     "www.myshopify.com"
    ],
+   "unregistered_bytes": [
+    9690,
+    9690
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:26Z",
+   "checked_at": "2026-12-28T01:08:22Z",
    "corpus": "positive"
   },
   {
@@ -7269,9 +7794,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -7295,9 +7821,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    21002,
+    21002
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:18Z",
    "corpus": "positive"
   },
   {
@@ -7325,9 +7855,13 @@
    "anchor_matched": [
     "www.readmessl.com"
    ],
+   "unregistered_bytes": [
+    26494,
+    26494
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:28Z",
+   "checked_at": "2026-12-28T01:08:12Z",
    "corpus": "positive"
   },
   {
@@ -7351,9 +7885,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    566,
+    566
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:58Z",
+   "checked_at": "2026-12-28T01:08:37Z",
    "corpus": "positive"
   },
   {
@@ -7367,9 +7905,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -7399,9 +7938,13 @@
     "agilecrm.com",
     "www.agilecrm.com"
    ],
+   "unregistered_bytes": [
+    5262,
+    5257
+   ],
    "allocated_matched": 0,
    "host_status": 403,
-   "checked_at": "2026-12-28T00:45:31Z",
+   "checked_at": "2026-12-28T01:08:16Z",
    "corpus": "positive"
   },
   {
@@ -7418,9 +7961,9 @@
    ],
    "control": {
     "source": "hackertarget",
-    "found": 0,
-    "ct_available": false,
-    "ct_matched": 0,
+    "found": 50,
+    "ct_available": true,
+    "ct_matched": 4,
     "anchor_matched": [
      "helpscoutdocs.com",
      "www.helpscoutdocs.com"
@@ -7431,9 +7974,13 @@
     "helpscoutdocs.com",
     "www.helpscoutdocs.com"
    ],
-   "allocated_matched": 0,
+   "unregistered_bytes": [
+    1027,
+    1027
+   ],
+   "allocated_matched": 4,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:23Z",
+   "checked_at": "2026-12-28T01:08:15Z",
    "corpus": "positive"
   },
   {
@@ -7450,16 +7997,20 @@
    ],
    "control": {
     "source": "hackertarget",
-    "found": 0,
-    "ct_available": false,
-    "ct_matched": 0,
+    "found": 50,
+    "ct_available": true,
+    "ct_matched": 4,
     "anchor_matched": [],
     "refused": false
    },
    "anchor_matched": [],
-   "allocated_matched": 0,
+   "unregistered_bytes": [
+    3198,
+    3198
+   ],
+   "allocated_matched": 4,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:21Z",
+   "checked_at": "2026-12-28T01:08:05Z",
    "corpus": "positive"
   },
   {
@@ -7473,9 +8024,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:30Z",
+   "checked_at": "2026-12-28T01:08:15Z",
    "corpus": "positive"
   },
   {
@@ -7503,9 +8055,13 @@
    "anchor_matched": [
     "www.intercom.help"
    ],
+   "unregistered_bytes": [
+    9,
+    9
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:29Z",
+   "checked_at": "2026-12-28T01:08:14Z",
    "corpus": "positive"
   },
   {
@@ -7519,9 +8075,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -7535,9 +8092,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:32Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -7551,9 +8109,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:31Z",
+   "checked_at": "2026-12-28T01:08:16Z",
    "corpus": "positive"
   },
   {
@@ -7577,9 +8136,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    2326,
+    2326
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:26Z",
+   "checked_at": "2026-12-28T01:08:10Z",
    "corpus": "positive"
   },
   {
@@ -7603,9 +8166,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    2344,
+    2345
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:29Z",
+   "checked_at": "2026-12-28T01:08:14Z",
    "corpus": "positive"
   },
   {
@@ -7633,9 +8200,13 @@
    "anchor_matched": [
     "frontify.com"
    ],
+   "unregistered_bytes": [
+    0,
+    0
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:31Z",
+   "checked_at": "2026-12-28T01:08:17Z",
    "corpus": "positive"
   },
   {
@@ -7649,9 +8220,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:12Z",
+   "checked_at": "2026-12-28T01:07:52Z",
    "corpus": "positive"
   },
   {
@@ -7671,9 +8243,13 @@
     "reason": "the provider did not answer for a name nobody registered"
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    0,
+    0
+   ],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:46:12Z",
+   "checked_at": "2026-12-28T01:08:57Z",
    "corpus": "positive"
   },
   {
@@ -7690,16 +8266,20 @@
    ],
    "control": {
     "source": "hackertarget",
-    "found": 0,
-    "ct_available": false,
-    "ct_matched": 0,
+    "found": 50,
+    "ct_available": true,
+    "ct_matched": 4,
     "anchor_matched": [],
     "refused": false
    },
    "anchor_matched": [],
-   "allocated_matched": 0,
+   "unregistered_bytes": [
+    1957,
+    1957
+   ],
+   "allocated_matched": 4,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:18Z",
+   "checked_at": "2026-12-28T01:07:59Z",
    "corpus": "positive"
   },
   {
@@ -7729,9 +8309,13 @@
     "wordpress.com",
     "www.wordpress.com"
    ],
+   "unregistered_bytes": [
+    1863,
+    1863
+   ],
    "allocated_matched": 0,
    "host_status": 403,
-   "checked_at": "2026-12-28T00:45:31Z",
+   "checked_at": "2026-12-28T01:08:16Z",
    "corpus": "positive"
   },
   {
@@ -7745,9 +8329,10 @@
    "unregistered_status": [],
    "control": {},
    "anchor_matched": [],
+   "unregistered_bytes": [],
    "allocated_matched": null,
    "host_status": null,
-   "checked_at": "2026-12-28T00:45:12Z",
+   "checked_at": "2026-12-28T01:07:51Z",
    "corpus": "positive"
   },
   {
@@ -7764,16 +8349,20 @@
    ],
    "control": {
     "source": "hackertarget",
-    "found": 0,
-    "ct_available": false,
+    "found": 50,
+    "ct_available": true,
     "ct_matched": 0,
     "anchor_matched": [],
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    2321,
+    2321
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:23Z",
+   "checked_at": "2026-12-28T01:08:09Z",
    "corpus": "positive"
   },
   {
@@ -7797,9 +8386,13 @@
     "refused": false
    },
    "anchor_matched": [],
+   "unregistered_bytes": [
+    113,
+    113
+   ],
    "allocated_matched": 0,
    "host_status": 490,
-   "checked_at": "2026-12-28T00:45:27Z",
+   "checked_at": "2026-12-28T01:08:12Z",
    "corpus": "positive"
   },
   {
@@ -7827,9 +8420,13 @@
    "anchor_matched": [
     "www.unbouncepages.com"
    ],
+   "unregistered_bytes": [
+    47,
+    47
+   ],
    "allocated_matched": 0,
    "host_status": 404,
-   "checked_at": "2026-12-28T00:45:30Z",
+   "checked_at": "2026-12-28T01:08:16Z",
    "corpus": "positive"
   }
  ]
