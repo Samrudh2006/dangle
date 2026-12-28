@@ -1,8 +1,7 @@
 {
- "measured_at": "2026-12-28T05:51:59Z",
+ "measured_at": "2026-12-28T05:54:34Z",
  "not_measured": {
   "providers": [
-   "None",
    "azure-cloudapp",
    "elasticbeanstalk",
    "elb",
@@ -17,15 +16,14 @@
   "why_it_matters": "every target in this record answers with an address today, which is a fact about the target and not a verdict on the name: at a provider whose name-release rule is unmeasured, an address cannot be read as 'live'. Applying the CloudFront rule here would be the same defect as the generic Apache not-found page withdrawn from the Unbounce entry - a claim carried by a signal that does not mean what the claim needs it to mean"
  },
  "what": "each host the field scan could not decide, re-walked: where its CNAME lands, whether that target answered with an address, and whether the address signal measured in bench/data/empty-answer-signal.json covers that provider",
- "hosts": 43,
+ "hosts": 50,
  "by_provider": {
   "elb": 17,
-  "zendesk": 16,
-  "fastly": 5,
+  "zendesk": 23,
+  "fastly": 6,
   "elasticbeanstalk": 2,
   "azure-cloudapp": 1,
-  "firebase": 1,
-  "None": 1
+  "firebase": 1
  },
  "disagrees_with_the_scan": [
   {
@@ -46,14 +44,14 @@
   {
    "host": "www.messaging-custom-newsletters.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
+   "rewalk_verdict": "claimed"
   }
  ],
  "address_signal_covers": [
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 41,
+ "with_an_address": 49,
  "rows": [
   {
    "host": "activate.stage.adobe.com",
@@ -524,6 +522,78 @@
    "address_would_decide": false
   },
   {
+   "host": "security.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "bookingsecurity.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 302,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
+   "host": "taxi-support.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "ridewayz.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
+   "host": "taxi-webform.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "bcomwebform.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
+   "host": "taxisuppliers-support.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "taxisuppliers.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
+   "host": "ticketedtransport-support.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "ticketedtransport.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
+   "host": "travelcommunities.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "travelcommunities.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
    "host": "ucs.orion-prd.mercadolibre.com",
    "provider": "elb",
    "class": "nxdomain",
@@ -533,6 +603,18 @@
    "page_status": null,
    "verdict": "unverifiable",
    "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'ucs.orion-prd.mercadolibre.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "wfm.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "bookingcsworkforce.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
    "address_would_decide": false
   },
   {
@@ -549,14 +631,14 @@
   },
   {
    "host": "www.messaging-custom-newsletters.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "www.messaging-custom-newsletters.dev.nytimes.com",
-   "target_status": "NXDOMAIN",
-   "target_addresses": 0,
-   "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
+   "target_status": "NOERROR",
+   "target_addresses": 4,
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   },
   {

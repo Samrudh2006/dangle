@@ -597,13 +597,13 @@
    "answered": true
   }
  ],
- "seconds": 26.3,
+ "seconds": 13.6,
  "scan": {
-  "hosts": 544,
+  "hosts": 567,
   "verdicts": {
-   "claimed": 371,
-   "not_a_candidate": 89,
-   "unverifiable": 43,
+   "claimed": 372,
+   "not_a_candidate": 104,
+   "unverifiable": 50,
    "dead_cname": 40,
    "dangling": 1
   },
@@ -2385,12 +2385,36 @@
     "verdict": "claimed"
    },
    {
+    "host": "secure-admin.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "secure-distribution-xml.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "secure-iphone-xml.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "secure-supply-xml.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "secure.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "secure.partners.wayfair.com",
     "verdict": "claimed"
    },
    {
     "host": "secure.rat.rakuten.co.jp",
     "verdict": "claimed"
+   },
+   {
+    "host": "security.booking.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "select.nytimes.com",
@@ -2533,6 +2557,14 @@
     "verdict": "claimed"
    },
    {
+    "host": "suite.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "supply-xml.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "support.accounts.id.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -2569,6 +2601,22 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "taxi-support.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "taxi-webform.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "taxi.sg.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "taxisuppliers-support.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "terms.yelp.com",
     "verdict": "not_a_candidate"
    },
@@ -2593,6 +2641,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "test.partner.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "testbusiness.yelp.com",
     "verdict": "claimed"
    },
@@ -2607,6 +2659,10 @@
    {
     "host": "thumbnail.image.rakuten.co.jp",
     "verdict": "claimed"
+   },
+   {
+    "host": "ticketedtransport-support.booking.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "tiles.nytimes.com",
@@ -2645,6 +2701,14 @@
     "verdict": "claimed"
    },
    {
+    "host": "travelagents.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "travelcommunities.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "trendingmachine.yelp.com",
     "verdict": "claimed"
    },
@@ -2659,6 +2723,10 @@
    {
     "host": "trustacademy.salesforce.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "uat.partner.booking.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "ucs.orion-prd.mercadolibre.com",
@@ -2677,6 +2745,10 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "updates-xml.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "ux.mercadolibre.com",
     "verdict": "not_a_candidate"
    },
@@ -2691,6 +2763,10 @@
    {
     "host": "viewerbuilder.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "visitors.booking.com",
+    "verdict": "claimed"
    },
    {
     "host": "vsim.api.mobile.rakuten.co.jp",
@@ -2713,6 +2789,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "wfm.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "withheld-until-the-owner-is-told",
     "verdict": "dangling"
    },
@@ -2723,6 +2803,10 @@
    {
     "host": "www.asterix.sbx.nytimes.com",
     "verdict": "unverifiable"
+   },
+   {
+    "host": "www.booking.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "www.business.yelp.com",
@@ -2743,6 +2827,10 @@
    {
     "host": "www.homedelivery.nytimes.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "www.join.booking.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "www.makethecut.adobe.com",
@@ -2781,6 +2869,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "your.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "yt-ols.adobe.com",
     "verdict": "claimed"
    }
@@ -2792,38 +2884,14 @@
     "decided_by": "fingerprint"
    }
   ],
-  "queue": [
-   "secure-admin.booking.com",
-   "secure-distribution-xml.booking.com",
-   "secure-iphone-xml.booking.com",
-   "secure-supply-xml.booking.com",
-   "secure.booking.com",
-   "security.booking.com",
-   "suite.booking.com",
-   "supply-xml.booking.com",
-   "taxi-support.booking.com",
-   "taxi-webform.booking.com",
-   "taxi.sg.booking.com",
-   "taxisuppliers-support.booking.com",
-   "test.partner.booking.com",
-   "ticketedtransport-support.booking.com",
-   "travelagents.booking.com",
-   "travelcommunities.booking.com",
-   "uat.partner.booking.com",
-   "updates-xml.booking.com",
-   "visitors.booking.com",
-   "wfm.booking.com",
-   "www.booking.com",
-   "www.join.booking.com",
-   "your.booking.com"
-  ],
+  "queue": [],
   "second_opinion": {
    "checked": 0,
    "confirmed": 0,
    "downgraded": []
   },
   "candidates": 567,
-  "unscanned": 23,
+  "unscanned": 0,
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",
