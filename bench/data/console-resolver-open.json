@@ -1,8 +1,8 @@
 {
  "measured_at": "2026-12-29T01:52:00Z",
- "status": "open, cause identified",
+ "status": "resolved 2026-12-29T02:11Z",
  "question": "The console in docs/ asks one DNS-over-HTTPS resolver (google). Its page said the second, cloudflare, sends no Access-Control-Allow-Origin header, so a browser cannot read its answer. Is that true?",
- "answer": "No, not at the header level. Both endpoints answer a plain request from a page, and cloudflare's preflight allows the accept header. The console's own request path still fails against cloudflare, and the cause is not established.",
+ "answer": "The endpoint was never the problem. The page's shim called pyodide.http.open_url, which sends no accept header; Cloudflare's JSON endpoint answers 400 without accept: application/dns-json and 200 with it, while Google's answers either way. The shim now sends the header with a synchronous XMLHttpRequest, and the console reports resolver cloudflare with no page errors.",
  "evidence": [
   "curl -D- -H 'Origin: https://samrudh2006.github.io' -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=example.com&type=A' returns 200 with access-control-allow-origin: * (2026-12-29T01:51Z)",
   "the same endpoint answers an OPTIONS preflight with access-control-allow-origin: *, access-control-allow-methods: POST, GET and access-control-allow-headers: accept",
@@ -11,6 +11,7 @@
   "cloudflare-dns.com/dns-query returns 400 when the accept header is absent, and 200 when it is present; adding ct=application/dns-json to the query string does not help (2026-12-29T01:56Z)"
  ],
  "what_was_not_done": "dns.py and docs/console.html were reverted to 10ce91f rather than flipping the resolver list on a half-diagnosis: changing it would make the page claim a resolver it cannot show.",
- "next_step": "the shim in docs/console.html calls pyodide.http.open_url(url), which sends no accept header; cloudflare's JSON endpoint answers 400 without one and google's does not care, which is why one resolver works and the other cannot. Fix the shim to send accept: application/dns-json (pyodide.http.pyfetch with headers, run synchronously), then set cloudflare's works_in_a_browser flag in dangle/dns.py and drive the console in a browser to prove a second resolver is used.",
- "owner": "the dangle lane"
+ "next_step": "watch the console after the deploy: a synchronous XHR blocks the main thread for the length of a lookup, which is the same wait the page already shows as 'asking the resolver'.",
+ "owner": "the dangle lane",
+ "fix": "docs/console.html: _get() uses XMLHttpRequest with the accept header (pyodide's run_sync raises 'No suspender' from this call stack, so the async pyfetch route does not work here). dangle/dns.py: cloudflare's works_in_a_browser flag is True. Measured: console verdict candidate, resolver cloudflare, 0 page exceptions, 0 network failures, no 400s in the page log."
 }

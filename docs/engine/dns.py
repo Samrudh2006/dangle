@@ -26,7 +26,7 @@ import urllib.request
 # works. A resolver that cannot answer where it is listed is a claim the page cannot
 # keep.
 RESOLVERS = [
-    ("cloudflare", "https://cloudflare-dns.com/dns-query", False),
+    ("cloudflare", "https://cloudflare-dns.com/dns-query", True),
     ("google", "https://dns.google/resolve", True),
 ]
 

@@ -59,7 +59,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
 <ul>
 <li>It makes two observations, both over DNS: the CNAME chain, and whether the provider's own zone answers a name nobody has registered. A zone that answers any name (herokuapp.com, github.io, every CDN apex) cannot tell you anything about the name under test, so that verdict is unverifiable; a zone that answers only the names it has allocated leaves a candidate. Which of the two a provider is can change within hours, and the S3 case shows both: on 2026-12-28 the same host read candidate at 00:12, unverifiable at 00:38 and candidate again at 02:36, because what <code>us-east-1.amazonaws.com</code> answers for a name nobody registered changed underneath it. The verdict beside each input below is what the zone answered when that record was taken, and the reason is recorded next to it. The command line can fetch the provider's page, so it reads the same S3 host as dangling with the provider's own <code>NoSuchBucket</code> body rather than depending on the zone's behaviour.</li>
 <li>The engine is shipped with this page, so it is the code in the repository at the commit that built it. The Python runtime itself (Pyodide) is still fetched from a CDN on first load: offline, the page does not start.</li>
-<li>A finding needs two observations, and in this tab the second one is put to one resolver: the console asks Google's endpoint. Both public DNS-over-HTTPS endpoints answer a plain request from a page - measured 2026-12-29 - so what keeps this page on one resolver is its own request path, not the endpoints, and that is an open item rather than a settled limit; <span class="mono">bench/data/console-resolver-open.json</span> holds the measurement and the next step. So a host whose verdict would need the second resolver is reported here as unconfirmed, with the reason, rather than as a finding. The command line asks both and can confirm it.</li>
+<li>A finding needs two observations, and this page can put the second one to either public DNS-over-HTTPS endpoint the command line uses: both answer a request from a page, and the console reads both as of 2026-12-29 (the shim had been sending no accept header, which Cloudflare's endpoint refuses - <span class="mono">bench/data/console-resolver-open.json</span> keeps the measurement). What this page still cannot do is the HTTP half: it decides on DNS alone, so a host whose verdict needs the provider's own reply is reported here as a candidate or as undecidable, with the reason, rather than as a finding. The command line asks the provider and can confirm it. That is a limit of this page, not of the tool.</li>
 </ul></div>
 </main>
 <footer><div class="wrap">dangle &middot; the checker above is the repository's own package, shipped with this page and identical to it byte for byte</div></footer>
@@ -139,10 +139,23 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
     "    def getcode(self): return 200",
     "    def __enter__(self): return self",
     "    def __exit__(self, *a): return False",
+    "# The accept header is not decoration: cloudflare-dns.com/dns-query answers 400 without",
+    "# accept: application/dns-json and 200 with it, while dns.google answers either way. The page",
+    "# used open_url, which sends no accept header, so cloudflare could never be used from here",
+    "# and the limit sentence said so as if the endpoint were at fault. Measured 2026-12-29.",
+    "def _get(url):",
+    "    # Synchronous on purpose: the lookup is already blocking, and run_sync cannot be used",
+    "    # here - pyodide raises 'No suspender' when it is called from this call stack.",
+    "    from js import XMLHttpRequest",
+    "    xhr = XMLHttpRequest.new()",
+    "    xhr.open('GET', url, False)",
+    "    xhr.setRequestHeader('accept', 'application/dns-json')",
+    "    xhr.send()",
+    "    return xhr.responseText",
     "def _urlopen(req, timeout=None, **kw):",
     "    url = getattr(req, 'full_url', str(req))",
     "    if 'dns-query' in url or 'dns.google' in url:",
-    "        return _R(open_url(url).read())",
+    "        return _R(_get(url))",
     "    raise OSError('a browser cannot fetch ' + url)",
     "urllib.request.urlopen = _urlopen",
     "from dangle import engine",
