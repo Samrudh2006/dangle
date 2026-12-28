@@ -20,6 +20,7 @@ def to_document(results: list, meta: dict) -> dict:
         "inputs": meta.get("inputs", []),
         "sources": meta.get("sources", []),
         "skipped_inputs": meta.get("skipped_inputs", []),
+        "truncated": meta.get("truncated"),
         "summary": summary,
         "results": sorted(results, key=lambda r: (engine.VERDICT_ORDER.index(r["verdict"])
                                                   if r["verdict"] in engine.VERDICT_ORDER else 99,
@@ -157,6 +158,11 @@ def render_text(doc: dict, show_candidates: bool = False) -> str:
                        % (s["unverifiable"], "" if s["unverifiable"] == 1 else "s"))
         else:
             out.append("No dangling records found. A clean run is the normal result.")
+    truncated = doc.get("truncated") or None
+    if truncated:
+        out.append("NOTE  --limit stopped this run at %d of %d hosts; nothing here is a statement "
+                   "about the other %d"
+                   % (truncated["checked"], truncated["given"], truncated["given"] - truncated["checked"]))
     skipped = doc.get("skipped_inputs") or []
     if skipped:
         shown = ", ".join("%r (%s)" % (s.get("value"), s.get("problem")) for s in skipped[:3])

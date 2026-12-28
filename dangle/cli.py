@@ -171,8 +171,15 @@ def _scan(args) -> int:
         for host, problem in skipped:
             print("skipping %r: %s" % (host, problem), file=sys.stderr)
     hosts = good
+    given = len(hosts)
+    truncated = None
     if args.limit:
         hosts = hosts[:args.limit]
+        if len(hosts) < given:
+            # --limit is for a run that cannot finish otherwise, and the run has to
+            # say that it looked at part of the list: "100 hosts checked" reads as
+            # the whole field when the field was 900.
+            truncated = {"checked": len(hosts), "given": given}
     if not hosts:
         print("no hosts to check: give a domain, --from-file or a host", file=sys.stderr)
         return 2
@@ -190,6 +197,7 @@ def _scan(args) -> int:
         "inputs": inputs,
         "sources": sources,
         "skipped_inputs": [{"value": h, "problem": p} for h, p in skipped],
+        "truncated": truncated,
     })
     _emit(doc, args)
     return _exit_code(doc, args.fail_on)

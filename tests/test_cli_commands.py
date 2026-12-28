@@ -99,6 +99,33 @@ class EveryCommandRuns(unittest.TestCase):
         self.assertEqual(json.loads(out)["results"][0]["verdict"], "claimed")
 
 
+class LimitTests(unittest.TestCase):
+    """--limit stops a run, and the run says so."""
+
+    def test_a_limited_run_does_not_read_as_the_whole_list(self):
+        with mock.patch.object(engine, "scan", fake_scan), \
+                mock.patch.object(enum_mod, "enumerate_domain",
+                                  lambda domain, sources, timeout=None: {
+                                      "hosts": ["a.example.com", "b.example.com", "c.example.com"],
+                                      "sources": []}):
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                code = cli.main(["scan", "example.com", "--limit", "2", "--quiet"])
+        self.assertEqual(code, 0, err.getvalue())
+        self.assertIn("--limit stopped this run at 2 of 3 hosts", out.getvalue())
+        self.assertIn("nothing here is a statement about the other 1", out.getvalue())
+
+    def test_a_run_under_the_limit_says_nothing_about_a_limit(self):
+        with mock.patch.object(engine, "scan", fake_scan), \
+                mock.patch.object(enum_mod, "enumerate_domain",
+                                  lambda domain, sources, timeout=None: {
+                                      "hosts": ["a.example.com"], "sources": []}):
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                cli.main(["scan", "example.com", "--limit", "5", "--quiet"])
+        self.assertNotIn("--limit stopped", out.getvalue())
+
+
 class InterruptTests(unittest.TestCase):
     """Ctrl-C is a stop, not a crash."""
 
