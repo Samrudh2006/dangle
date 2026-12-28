@@ -1,19 +1,19 @@
 {
- "companies": 57,
- "hosts": 12141,
- "hosts_into_a_provider": 760,
+ "companies": 59,
+ "hosts": 12543,
+ "hosts_into_a_provider": 763,
  "hosts_median": 15,
  "hosts_quartile_1": 4,
- "hosts_quartile_3": 180,
+ "hosts_quartile_3": 305,
  "hosts_decile_1": 1,
  "hosts_decile_9": 927,
  "companies_under_10_hosts": 23,
  "hosts_min": 0,
  "hosts_max": 2540,
  "companies_with_no_cname": 17,
- "companies_with_no_candidate": 30,
- "top3_share_of_hosts": 41.2,
- "top3_share_of_candidates": 21.6,
+ "companies_with_no_candidate": 31,
+ "top3_share_of_hosts": 39.9,
+ "top3_share_of_candidates": 21.5,
  "top3": [
   {
    "domain": "adobe.com",
@@ -32,10 +32,10 @@
   }
  ],
  "ten_plus": {
-  "companies": 34,
-  "hosts": 12068,
-  "hosts_into_a_provider": 754,
-  "per_thousand": 62.5
+  "companies": 36,
+  "hosts": 12470,
+  "hosts_into_a_provider": 757,
+  "per_thousand": 60.7
  },
  "truncated_domains": [],
  "attempted": [
@@ -64,13 +64,13 @@
  "leave_one_out": {
   "domain": "rakuten.co.jp",
   "candidates": 166,
-  "per_thousand_without": 53.9,
-  "per_thousand": 62.6,
-  "points": 8.7
+  "per_thousand_without": 52.3,
+  "per_thousand": 60.8,
+  "points": 8.5
  },
  "single_source": {
-  "companies": 25,
-  "hosts": 6683
+  "companies": 26,
+  "hosts": 7074
  },
  "truncated_enumerated": 0,
  "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"

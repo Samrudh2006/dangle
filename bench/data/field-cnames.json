@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T13:07:08Z",
+ "measured_at": "2026-12-28T13:28:08Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -1063,6 +1063,38 @@
    ]
   },
   {
+   "domain": "mychart.org",
+   "hosts": 11,
+   "hosts_with_a_cname": 7,
+   "hosts_into_a_provider": 3,
+   "providers": [
+    "azure-traffic-manager"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 8,
+     "seconds": 0.4,
+     "unique": 2,
+     "shared": 6
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 9,
+     "seconds": 5.7,
+     "unique": 3,
+     "shared": 6
+    }
+   ],
+   "enumerated": 11
+  },
+  {
    "domain": "newarab.com",
    "hosts": 3,
    "hosts_with_a_cname": 2,
@@ -1561,6 +1593,36 @@
    "enumerated": 1
   },
   {
+   "domain": "ufz.de",
+   "hosts": 391,
+   "hosts_with_a_cname": 9,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 391,
+     "seconds": 10.0,
+     "unique": 391,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "TimeoutError: The read operation timed out",
+     "count": 0,
+     "seconds": 45.3,
+     "unique": 0,
+     "shared": 0
+    }
+   ],
+   "enumerated": 391
+  },
+  {
    "domain": "utiqcontent.com",
    "hosts": 1,
    "hosts_with_a_cname": 0,
@@ -1785,10 +1847,10 @@
    "enumerated": 6
   }
  ],
- "hosts": 12141,
- "hosts_with_a_cname": 3025,
- "hosts_into_a_provider": 760,
- "per_thousand": 62.6,
+ "hosts": 12543,
+ "hosts_with_a_cname": 3041,
+ "hosts_into_a_provider": 763,
+ "per_thousand": 60.8,
  "providers": [
   "azure-app-service",
   "azure-cloudapp",
@@ -1815,52 +1877,33 @@
  ],
  "examples": [
   {
-   "host": "admin.gsuite.m-files.com",
+   "host": "auth.mychart.org",
    "targets": [
-    "goomfiext.web.app"
-   ],
-   "provider": "firebase",
-   "answered": true
-  },
-  {
-   "host": "admin.workspace.m-files.com",
-   "targets": [
-    "goomfiext.web.app"
-   ],
-   "provider": "firebase",
-   "answered": true
-  },
-  {
-   "host": "ahti-estimator.services.m-files.com",
-   "targets": [
-    "polite-forest-0e8086e03.7.azurestaticapps.net",
-    "azurestaticapps7.trafficmanager.net",
-    "msha-slice-7-wus2-1.msha-slice-7-wus2-1-ase.p.azurewebsites.net",
-    "waws-prod-mwh-43d85f22.sip.p.azurewebsites.windows.net"
+    "epicproxy.et4084.epichosted.com",
+    "epicproxy-et4084-epichosted-com.trafficmanager.net",
+    "d1-epicproxy.et4084.epichosted.com"
    ],
    "provider": "azure-traffic-manager",
    "answered": true
   },
   {
-   "host": "api-internal.eus2.integration.dev.m-files.com",
+   "host": "central.mychart.org",
    "targets": [
-    "app-ipaas-dev-eus2-eea0.azurewebsites.net",
-    "app-ipaas-dev-eus2-eea0.privatelink.azurewebsites.net",
-    "waws-prod-bn1-287.sip.azurewebsites.windows.net",
-    "waws-prod-bn1-287-6547.eastus2.cloudapp.azure.com"
+    "mychart.et4084.epichosted.com",
+    "mychart-et4084-epichosted-com.trafficmanager.net",
+    "d1-mychart.et4084.epichosted.com"
    ],
-   "provider": "azure-app-service",
+   "provider": "azure-traffic-manager",
    "answered": true
   },
   {
-   "host": "api-internal.sdc.integration.dev.m-files.com",
+   "host": "tst-auth.mychart.org",
    "targets": [
-    "app-ipaas-dev-sdc-dfb9.azurewebsites.net",
-    "app-ipaas-dev-sdc-dfb9.privatelink.azurewebsites.net",
-    "waws-prod-sec-031.sip.azurewebsites.windows.net",
-    "waws-prod-sec-031-f936.swedencentral.cloudapp.azure.com"
+    "epicproxy-np.et4084.epichosted.com",
+    "epicproxy-np-et4084-epichosted-com.trafficmanager.net",
+    "d1-epicproxy-np.et4084.epichosted.com"
    ],
-   "provider": "azure-app-service",
+   "provider": "azure-traffic-manager",
    "answered": true
   }
  ],
@@ -1889,11 +1932,11 @@
   }
  ],
  "enumerated_empty": [],
- "seconds": 28.1,
+ "seconds": 59.9,
  "scan": {
-  "hosts": 782,
+  "hosts": 785,
   "verdicts": {
-   "claimed": 453,
+   "claimed": 456,
    "dead_cname": 63,
    "not_a_candidate": 182,
    "unverifiable": 83,
@@ -2244,6 +2287,11 @@
    {
     "host": "auth.booking.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "auth.mychart.org",
+    "verdict": "claimed",
+    "at": "2026-12-28T13:28:10Z"
    },
    {
     "host": "author.agc.adobe.com",
@@ -2624,6 +2672,11 @@
    {
     "host": "cdnme.jsuol.com.br",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "central.mychart.org",
+    "verdict": "claimed",
+    "at": "2026-12-28T13:28:10Z"
    },
    {
     "host": "cgen-stage.adobe.com",
@@ -4903,6 +4956,11 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "tst-auth.mychart.org",
+    "verdict": "claimed",
+    "at": "2026-12-28T13:28:10Z"
+   },
+   {
     "host": "tunnelserver.mdmvpntest.dev.m-files.com",
     "verdict": "unverifiable",
     "at": "2026-12-28T12:47:54Z"
@@ -5167,7 +5225,7 @@
    "confirmed": 1,
    "downgraded": 1
   },
-  "candidates": 782,
+  "candidates": 785,
   "unscanned": 0,
   "redacted": [
    {
