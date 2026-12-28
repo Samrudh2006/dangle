@@ -47,12 +47,15 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--timeout", type=float, default=6.0)
     ap.add_argument("--out", default=os.path.join(ROOT, "bench", "data", "field-cnames.json"))
+    ap.add_argument("--scan", action="store_true",
+                    help="run the whole tool over the hosts that point into a provider, which is "
+                         "the precision measurement this file exists to make possible")
     args = ap.parse_args(argv)
 
     started = time.time()
     fpdb = engine.load_fingerprints()
     domains = args.domain or ["huntington.com"]
-    blocks, total_hosts, total_into, examples = [], 0, 0, []
+    blocks, total_hosts, total_into, examples, candidates = [], 0, 0, [], []
     for domain in domains:
         found = enum_mod.enumerate_domain(domain, ("certspotter", "crt.sh"), timeout=45.0)
         hosts = found["hosts"][:args.limit] if args.limit else found["hosts"]
@@ -62,6 +65,7 @@ def main(argv=None):
         total_hosts += len(rows)
         total_into += len(into_provider)
         examples.extend(into_provider[:5])
+        candidates.extend(r["host"] for r in into_provider)
         blocks.append({
             "domain": domain,
             "hosts": len(rows),
@@ -83,6 +87,23 @@ def main(argv=None):
         "examples": examples[:10],
         "seconds": round(time.time() - started, 1),
     }
+    if total_hosts == 0:
+        # A run where both certificate sources refused is not a measurement of how often
+        # real hosts point at providers. Writing it would replace the last real record
+        # with a zero and the page would then claim a rate of nothing.
+        print("no hosts enumerated for any domain (%s); %s left unchanged"
+              % (", ".join(b["domain"] for b in blocks), os.path.basename(args.out)))
+        return 1
+    if args.scan:
+        scanned = engine.scan(candidates, fpdb, concurrency=args.workers, timeout=10.0, discover=True)
+        doc["scan"] = {
+            "hosts": len(scanned),
+            "verdicts": {v: sum(1 for r in scanned if r["verdict"] == v)
+                         for v in sorted({r["verdict"] for r in scanned})},
+            "findings": [{"host": r["host"], "reason": r.get("reason"),
+                          "decided_by": r.get("decided_by")}
+                         for r in scanned if r["verdict"] == engine.FINDING],
+        }
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1)
         fh.write("\n")
