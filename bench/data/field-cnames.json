@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T09:20:37Z",
+ "measured_at": "2026-12-28T09:25:45Z",
  "domains": [
   {
    "domain": "aacrjournals.org",
@@ -599,6 +599,36 @@
    ]
   },
   {
+   "domain": "iplocation.net",
+   "hosts": 7,
+   "hosts_with_a_cname": 1,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0,
+     "seconds": 12.6,
+     "unique": 0,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 7,
+     "seconds": 32.0,
+     "unique": 7,
+     "shared": 0
+    }
+   ],
+   "enumerated": 7
+  },
+  {
    "domain": "joyreels.com",
    "hosts": 6,
    "hosts_with_a_cname": 2,
@@ -903,6 +933,36 @@
      "shared": 0
     }
    ]
+  },
+  {
+   "domain": "pornoperso.com",
+   "hosts": 5,
+   "hosts_with_a_cname": 1,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 4,
+     "seconds": 0.3,
+     "unique": 0,
+     "shared": 4
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 5,
+     "seconds": 44.8,
+     "unique": 1,
+     "shared": 4
+    }
+   ],
+   "enumerated": 5
   },
   {
    "domain": "rakuten.co.jp",
@@ -1226,8 +1286,8 @@
    ]
   }
  ],
- "hosts": 11439,
- "hosts_with_a_cname": 2623,
+ "hosts": 11451,
+ "hosts_with_a_cname": 2625,
  "hosts_into_a_provider": 632,
  "per_thousand": 55.2,
  "providers": [
@@ -1265,23 +1325,28 @@
  "attempted": [
   {
    "domain": "amzndns.com",
-   "at": "2026-12-28T09:20:10Z",
+   "at": "2026-12-28T09:32:01Z",
    "why": "every certificate source refused: certspotter http_429",
    "first_at": "2026-12-28T09:18:25Z"
+  },
+  {
+   "domain": "boerse.de",
+   "at": "2026-12-28T09:30:41Z",
+   "why": "every certificate source refused: certspotter http_429, crt.sh TimeoutError: The read operation timed out"
+  },
+  {
+   "domain": "cuponomia.com.br",
+   "at": "2026-12-28T09:29:50Z",
+   "why": "every certificate source refused: certspotter http_429, crt.sh http_502"
   },
   {
    "domain": "ngrok-free.dev",
    "at": "2026-12-28T09:04:26Z",
    "why": "every certificate source refused: certspotter http_403, crt.sh http_502"
-  },
-  {
-   "domain": "verywellfamily.com",
-   "at": "2026-12-28T09:19:03Z",
-   "why": "every certificate source refused: certspotter http_429, crt.sh http_502"
   }
  ],
  "enumerated_empty": [],
- "seconds": 45.8,
+ "seconds": 37.8,
  "scan": {
   "hosts": 654,
   "verdicts": {

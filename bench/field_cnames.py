@@ -424,10 +424,16 @@ def main(argv=None):
         # Domains the sources would not enumerate, with the reason each one gave. Kept out
         # of the company counts and in the record, so "undecided" is visible instead of
         # looking like a domain that has no hostnames.
-        "attempted": merge_attempts(previous_doc.get("attempted") or [], attempts),
+        # A refusal on a later pass must not relabel a domain this record already measured:
+        # verywellfamily.com was refused twice, enumerated on the third try, and then sat in
+        # both lists. Measured domains win.
+        "attempted": [a for a in merge_attempts(previous_doc.get("attempted") or [], attempts)
+                      if a["domain"] not in {b["domain"] for b in blocks}],
         # Domains the sources answered cleanly and returned no hostnames for. A measured
         # zero, kept apart from the refusals above.
-        "enumerated_empty": merge_attempts(previous_doc.get("enumerated_empty") or [], empty),
+        "enumerated_empty": [a for a in merge_attempts(previous_doc.get("enumerated_empty") or [],
+                                                       empty)
+                             if a["domain"] not in {b["domain"] for b in blocks}],
         "seconds": round(time.time() - started, 1),
     }
     if total_hosts == 0:

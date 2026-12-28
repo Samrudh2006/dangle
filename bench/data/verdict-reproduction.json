@@ -1,9 +1,9 @@
 {
- "measured_at": "2026-12-28T09:22:54Z",
- "record_measured_at": "2026-12-28T09:20:37Z",
+ "measured_at": "2026-12-28T09:28:52Z",
+ "record_measured_at": "2026-12-28T09:25:45Z",
  "sampled": 20,
- "agreed": 14,
- "disagreed": 6,
+ "agreed": 13,
+ "disagreed": 7,
  "per_verdict": 5,
  "verdicts_sampled": [
   "claimed",
@@ -15,7 +15,7 @@
  "disagreement_classes": {
   "provider_answers_every_name": 4,
   "the_network_did_not_answer": 1,
-  "the_record_no_longer_has_a_cname": 1
+  "the_record_no_longer_has_a_cname": 2
  },
  "rule": "the first N hosts of each decided verdict in the record's own order; dangling is never sampled because the record holds a withheld host there",
  "rows": [
@@ -38,10 +38,10 @@
   {
    "host": "abra.api.dev.nytimes.com",
    "recorded": "claimed",
-   "now": "claimed",
-   "agrees": true,
-   "why": "the provider resolved the name, so the resource exists",
-   "class": null
+   "now": "not_a_candidate",
+   "agrees": false,
+   "why": "no_cname_into_a_takeover_prone_provider",
+   "class": "the_record_no_longer_has_a_cname"
   },
   {
    "host": "acc-learn-cdn.adobe.com",

@@ -51,6 +51,23 @@ class ThinRunTest(unittest.TestCase):
         with mock.patch.object(field_cnames.enum_mod, "enumerate_domain", return_value=stub):
             field_cnames.main(["--domain", "example.com", "--out", self.out])
 
+    def test_a_refusal_does_not_relabel_a_domain_that_was_measured(self):
+        # verywellfamily.com was refused twice, enumerated on the third attempt, and then
+        # appeared both as a measured company and as an undecided one.
+        before = json.load(open(self.out, encoding="utf-8"))
+        before["domains"][0]["domain"] = "measured.example"
+        before["attempted"] = [{"domain": "measured.example", "at": "2026-12-28T00:00:00Z",
+                                "why": "every certificate source refused: crt.sh http_502"}]
+        with open(self.out, "w", encoding="utf-8") as fh:
+            json.dump(before, fh, indent=1)
+        stub = {"hosts": [], "sources": [{"source": "crt.sh", "ok": False, "error": "http_429"}]}
+        with mock.patch.object(field_cnames.enum_mod, "enumerate_domain", return_value=stub):
+            field_cnames.main(["--domain", "measured.example", "--out", self.out])
+        with open(self.out, encoding="utf-8") as fh:
+            after = json.load(fh)
+        self.assertEqual(after["attempted"], [])
+        self.assertEqual([b["domain"] for b in after["domains"]], ["measured.example"])
+
     def test_a_run_without_scan_keeps_the_scan_block(self):
         # Measured 2026-12-28: a two-domain enumeration run without --scan rewrote the
         # record with no scan block, taking 654 scanned rows, their verdicts and the
