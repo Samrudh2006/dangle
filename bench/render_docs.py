@@ -147,6 +147,25 @@ def _empty_answer():
     return (built.get("figures") or built).get("empty_answer") or {}
 
 
+def _field_scan():
+    """How much of the field candidate set has actually been decided."""
+    path = os.path.join(HERE, "data", "field-cnames.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh) or {}
+    scan = doc.get("scan") or {}
+    verdicts = scan.get("verdicts") or {}
+    return {"hosts": doc.get("hosts"), "into": doc.get("hosts_into_a_provider"),
+            "domains": len(doc.get("domains") or []),
+            "candidates": scan.get("candidates"), "decided": len(scan.get("rows") or []),
+            "unscanned": scan.get("unscanned"),
+            "claimed": verdicts.get("claimed"), "dead": verdicts.get("dead_cname"),
+            "not_a_candidate": verdicts.get("not_a_candidate"),
+            "unverifiable": verdicts.get("unverifiable"),
+            "withheld": 1 if scan.get("redacted") else 0}
+
+
 def _unverifiable():
     """Which providers have a measured name-release rule, and where the undecided hosts sit."""
     path = os.path.join(HERE, "data", "unverifiable-hosts.json")
@@ -805,6 +824,13 @@ rather than being decided by a rule taken somewhere else. Every one of those """
 today, which is a fact about the target and not a verdict on the name: an address can be read as
 "still live" only where a deleted name was measured to lose its address.
 <code>bench/unverifiable_hosts.py</code> re-takes it and names the provider each host sits at.</p>
+<p><strong>How much of the field corpus has actually been decided.</strong> Of """ + str(_field_scan().get("hosts") or 0) + """ hostnames enumerated
+from certificate transparency across """ + str(_field_scan().get("domains") or 0) + """ domains, """ + str(_field_scan().get("into") or 0) + """ point into a
+provider that has a fingerprint here, and """ + str(_field_scan().get("decided") or 0) + """ of those """ + str(_field_scan().get("candidates") or 0) + """ have been decided: """ + str(_field_scan().get("claimed") or 0) + """ claimed,
+""" + str(_field_scan().get("dead") or 0) + """ dead, """ + str(_field_scan().get("not_a_candidate") or 0) + """ not a candidate, """ + str(_field_scan().get("unverifiable") or 0) + """ undecidable and """ + str(_field_scan().get("withheld") or 0) + """ withheld until
+its owner is told. The """ + str(_field_scan().get("unscanned") or 0) + """ left are names an earlier enumeration found and the record did not keep,
+which is the defect D-10 fixes going forward; they are counted here rather than left out, because a
+coverage number that silently excludes them is not one. <code>bench/field_cnames.py</code> re-takes it.</p>
 <p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME
 target that answers NOERROR with no address is treated as a dead record. Of """ + str(_empty_answer().get("live_names") or 0) + """ distribution names behind hosts that serve a real
 site, """ + str(_empty_answer().get("live_with_an_address") or 0) + """ answer with an address; """ + str(_empty_answer().get("deleted_names") or 0) + """ deleted distributions and """ + str(_empty_answer().get("random_names") or 0) + """ names nobody registered answer with
