@@ -42,6 +42,13 @@ class ChainEndTests(unittest.TestCase):
         self.assertEqual(record["verdict"], engine.UNVERIFIABLE)
         self.assertIn("did not end", record["reason"])
 
+    def test_a_cname_that_points_at_itself_is_unverifiable(self):
+        # Broken, and still a CNAME: "no CNAME into a provider" is false about it.
+        hops = [{"name": "a.example.com", "status": "CNAME", "target": "a.example.com", "resolver": "t"}]
+        record = self.run_chain(chain(hops, "a.example.com", "NOERROR"))
+        self.assertEqual(record["verdict"], engine.UNVERIFIABLE)
+        self.assertIn("points at the name itself", record["reason"])
+
     def test_a_host_with_no_cname_is_still_not_a_candidate(self):
         hops = [{"name": "www.example.com", "status": "NOERROR", "addresses": ["203.0.113.1"],
                  "resolver": "t"}]

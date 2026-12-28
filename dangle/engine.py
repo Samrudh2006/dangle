@@ -189,6 +189,14 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
         record["reason"] = ("the CNAME chain loops back on itself (%s), so there is no target to ask "
                             "about" % " -> ".join(n for n in looped if n))
         return record
+    if any(h.get("status") == "CNAME" and (h.get("target") or "").lower() == record["host"].lower()
+           for h in hops):
+        # A record that points at its own name is broken, and it is still a CNAME. Saying
+        # "no CNAME into a takeover-prone provider" about it is a false statement about a
+        # host that has one.
+        record["verdict"] = UNVERIFIABLE
+        record["reason"] = "the CNAME points at the name itself, so there is no target to ask about"
+        return record
     if chain.get("target_status") == "TOO_MANY_HOPS":
         record["verdict"] = UNVERIFIABLE
         record["reason"] = ("the CNAME chain did not end within %d hops, so there is no target to ask "
