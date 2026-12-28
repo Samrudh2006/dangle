@@ -1186,9 +1186,10 @@
     "body_all": []
    },
    "claimable": true,
-   "claim_note": "the environment cname is chosen when the environment is created",
+   "claim_note": "the environment cname is chosen when the environment is created; the community list marks this provider vulnerable, and its issue #194 notes that the region-qualified form (<env>.<region>.elasticbeanstalk.com) is the case that has been demonstrated, so a name in the other form is a dangling record whose claimability is stated by the list rather than tested here",
    "reference": "https://docs.aws.amazon.com/elasticbeanstalk/",
-   "probe_status": null
+   "probe_status": null,
+   "claim_reference": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md"
   },
   {
    "id": "short-io",
