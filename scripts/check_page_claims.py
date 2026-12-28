@@ -32,12 +32,19 @@ def record_claims():
 
     That paragraph used to date nothing and to assert a certificate-transparency
     refusal that had ended, both typed against a state that later moved. The page
-    derives both from bench/results.json now, and this checks the derivation held.
+    derives both from the record it cites, bench/data/discover.json, so this reads the
+    same file - it read bench/results.json's copy of that run, which is a different
+    snapshot of it, and after a fresh run the page was right and the guard was wrong.
+    results.json stays as the fallback for a checkout that predates the split.
     """
     import json
-    with open(os.path.join(ROOT, "bench", "results.json"), encoding="utf-8") as fh:
-        results = json.load(fh)
-    disc = results.get("discovery") or {}
+    path = os.path.join(ROOT, "bench", "data", "discover.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            disc = json.load(fh)
+    else:
+        with open(os.path.join(ROOT, "bench", "results.json"), encoding="utf-8") as fh:
+            disc = (json.load(fh).get("discovery") or {})
     control = disc.get("ct_control") or {}
     refused = control.get("refused")
     if isinstance(refused, bool):
