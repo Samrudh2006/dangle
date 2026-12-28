@@ -1,0 +1,15 @@
+{
+ "measured_at": "2026-12-29T01:52:00Z",
+ "status": "open",
+ "question": "The console in docs/ asks one DNS-over-HTTPS resolver (google). Its page said the second, cloudflare, sends no Access-Control-Allow-Origin header, so a browser cannot read its answer. Is that true?",
+ "answer": "No, not at the header level. Both endpoints answer a plain request from a page, and cloudflare's preflight allows the accept header. The console's own request path still fails against cloudflare, and the cause is not established.",
+ "evidence": [
+  "curl -D- -H 'Origin: https://samrudh2006.github.io' -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=example.com&type=A' returns 200 with access-control-allow-origin: * (2026-12-29T01:51Z)",
+  "the same endpoint answers an OPTIONS preflight with access-control-allow-origin: *, access-control-allow-methods: POST, GET and access-control-allow-headers: accept",
+  "a fetch inside docs/console.html to both endpoints returns 200 for each, with and without the tool's user-agent header (2026-12-29T01:53Z)",
+  "driving the console with run=1 and cloudflare enabled logs a series of HTTP 400 responses and reports resolver google, with no page exception"
+ ],
+ "what_was_not_done": "dns.py and docs/console.html were reverted to 10ce91f rather than flipping the resolver list on a half-diagnosis: changing it would make the page claim a resolver it cannot show.",
+ "next_step": "instrument the pyodide _urlopen shim in docs/console.html to print the exact request it builds (url, headers, method) for a cloudflare query, and compare it with the fetch that returns 200. The shim's request shape is the suspect, not the resolver list.",
+ "owner": "the dangle lane"
+}
