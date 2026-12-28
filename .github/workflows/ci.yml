@@ -61,21 +61,47 @@ jobs:
           # minutes with no word about which step stalled. A wall clock on the container names
           # the failure - the container did not finish - instead of leaving it to be guessed
           # from a cancelled job.
-          if ! timeout 300 docker run --rm -v "$PWD:/src:ro" termux/termux-docker:x86_64 bash -lc '
+          if ! timeout 420 docker run --rm -v "$PWD:/src:ro" termux/termux-docker:x86_64 bash -lc '
             set -e
             echo "step: mirror"
             sed -i "s#https://termux.librehat.com/apt#https://packages.termux.dev/apt#g" "$PREFIX/etc/apt/sources.list"
             grep -q packages.termux.dev "$PREFIX/etc/apt/sources.list"
+            # Each attempt is bounded inside the container, not only by the job clock. On
+            # 2026-12-28 the markers showed "step: apt attempt 1" and then fifteen minutes of
+            # nothing: pkg update hung, the job clock killed the job, and one stuck mirror
+            # cost the whole run. A bound per command with a kill and one retry turns that
+            # into a named failure the next attempt can survive.
+            bounded() {
+              limit=$1; shift
+              "$@" >>"$HOME/apt.log" 2>&1 &
+              pid=$!
+              n=0
+              while kill -0 $pid 2>/dev/null; do
+                n=$((n+1))
+                if [ $n -gt $limit ]; then
+                  echo "bounded: $* exceeded ${limit}s, killing it"
+                  kill $pid 2>/dev/null
+                  wait $pid 2>/dev/null
+                  return 124
+                fi
+                sleep 1
+              done
+              wait $pid
+            }
+            # Measured on a run that worked (c76abc3): update plus install took 85 seconds, so
+            # the bounds are 60 for the index and 120 for the install - generous against the
+            # working case, tight against the fifteen-minute stall.
+            : >"$HOME/apt.log"
             ok=0
-            for attempt in 1 2 3; do
+            for attempt in 1 2; do
               echo "step: apt attempt $attempt"
-              if pkg update -y >"$HOME/apt.log" 2>&1 && pkg install -y python >>"$HOME/apt.log" 2>&1; then
+              if bounded 60 pkg update -y && bounded 120 pkg install -y python; then
                 ok=1; break
               fi
               echo "apt attempt $attempt failed; retrying"; sleep 10
             done
             if [ "$ok" != 1 ]; then
-              echo "::error::pkg install python failed three times; the log is above"
+              echo "::error::pkg install python failed on both attempts; the log is above"
               tail -40 "$HOME/apt.log"
               exit 1
             fi
@@ -90,7 +116,7 @@ jobs:
             dangle fingerprints --verify --only github-pages
             echo "step: done"
           '; then
-            echo "::error::the termux container did not finish within 300s, or a step inside it failed"
+            echo "::error::the termux container did not finish within 420s, or a step inside it failed"
             exit 1
           fi
 
