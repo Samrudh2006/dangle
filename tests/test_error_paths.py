@@ -82,8 +82,10 @@ class DroppedInputTests(unittest.TestCase):
             fh.write("blog.example.com\nhello world\n")
             path = fh.name
         try:
+            # --timeout 0 leaves the one real host unresolved, which is exit 3 on its
+            # own (nothing decided); the note is what this test is about.
             code, out, err = self._run(["check", "--from-file", path, "--quiet", "--timeout", "0"])
-            self.assertEqual(code, 0)
+            self.assertEqual(code, 3)
             self.assertIn("1 input was not checked", out)
             self.assertIn("a hostname cannot contain a space", out)
             self.assertEqual(err, "")

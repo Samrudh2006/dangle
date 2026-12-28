@@ -319,6 +319,13 @@ def _exit_code(doc: dict, fail_on: str) -> int:
         return 1
     if fail_on == "candidate" and doc["summary"]["candidates"] > 0:
         return 1
+    s = doc["summary"]
+    if s["hosts_checked"] and s["hosts_checked"] - s["unresolved"] == 0:
+        # Nothing was decided: every host went unresolved. Exiting 0 here is the
+        # false green in a CI job - the check "passed" because DNS was down, not
+        # because the name was clean. 3 is its own code so a script can tell this
+        # from a finding (1) and from a usage error (2).
+        return 3
     return 0
 
 
@@ -348,7 +355,9 @@ def build_parser() -> argparse.ArgumentParser:
                        help="table only; do not fetch the provider's unregistered-name page")
         p.add_argument("--show-candidates", action="store_true", help="show candidates with their evidence")
         p.add_argument("--fail-on", choices=["dangling", "candidate", "never"], default="dangling",
-                       help="exit 1 when this verdict is present (default dangling)")
+                       help="what makes the exit code non-zero: a finding (1), a candidate (1), or "
+                            "nothing (0). A run where no host could be decided exits 3 regardless, "
+                            "unless --fail-on never says otherwise (default dangling)")
         p.add_argument("--verbose", action="store_true", help="print each host as it is checked")
         p.add_argument("--quiet", action="store_true", help="only the report, no progress notes")
 

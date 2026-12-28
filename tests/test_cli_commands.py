@@ -126,6 +126,30 @@ class LimitTests(unittest.TestCase):
         self.assertNotIn("--limit stopped", out.getvalue())
 
 
+class ExitCodeTests(unittest.TestCase):
+    """A run that decided nothing must not exit like a clean one."""
+
+    def _code(self, verdict, *extra):
+        record = {"host": "a.example.com", "verdict": verdict, "reason": "x", "provider": {},
+                  "dns": {"hops": [], "target": None}, "http": {}, "evidence": {}, "checked_at": "t"}
+        with mock.patch.object(engine, "check_host", lambda h, f, **k: dict(record, host=h)):
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                return cli.main(["check", "a.example.com"] + list(extra))
+
+    def test_nothing_decided_is_its_own_exit_code(self):
+        # CI would otherwise read a DNS outage as a clean bill of health.
+        self.assertEqual(self._code("unresolved"), 3)
+
+    def test_a_clean_run_is_zero(self):
+        self.assertEqual(self._code("claimed"), 0)
+
+    def test_fail_on_never_still_means_never(self):
+        self.assertEqual(self._code("unresolved", "--fail-on", "never"), 0)
+
+    def test_a_finding_is_one(self):
+        self.assertEqual(self._code("dangling"), 1)
+
+
 class InterruptTests(unittest.TestCase):
     """Ctrl-C is a stop, not a crash."""
 
