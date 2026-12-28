@@ -283,13 +283,25 @@ def _explain(args) -> int:
 def _probe(args) -> int:
     """Ask the provider what it says about these names, with no CNAME needed."""
     fpdb = engine.load_fingerprints(args.fingerprints)
+    # The same check the other commands make. Without it, `dangle probe "hello world"`
+    # asked the resolver about a string that was never a hostname and reported the
+    # answer as a clean result.
+    hosts, skipped = _valid_hosts_split(_dedupe([_typed_host(h, args.quiet) for h in args.hosts]))
+    if skipped and not args.quiet:
+        for host, problem in skipped:
+            print("skipping %r: %s" % (host, problem), file=sys.stderr)
+    if not hosts:
+        print("no valid hostnames given; pass a provider name, like acme.herokuapp.com",
+              file=sys.stderr)
+        return 2
     results = []
-    for host in _dedupe([_typed_host(h, args.quiet) for h in args.hosts]):
+    for host in hosts:
         results.append(engine.check_host(host, fpdb, do_http=not args.no_http,
                                          timeout=args.timeout, assume_target=True,
                                          discover=args.discover))
     doc = report.to_document(results, {"started_at": None, "finished_at": None, "duration_ms": None,
-                                       "inputs": [{"type": "probe", "value": h} for h in args.hosts],
+                                       "inputs": [{"type": "probe", "value": h} for h in hosts],
+                                       "skipped_inputs": [{"value": h, "problem": p} for h, p in skipped],
                                        "sources": []})
     if not _emit(doc, args):
         return 2

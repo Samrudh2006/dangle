@@ -100,6 +100,18 @@ class EveryCommandRuns(unittest.TestCase):
         self.assertEqual(code, 0, err)
         self.assertIn("entries", out)
 
+    def test_probe_refuses_an_input_that_was_never_a_hostname(self):
+        # It answered "1 clean" about the string "hello world" before this.
+        code, out, err = self.run_cli(["probe", "hello world"])
+        self.assertEqual(code, 2)
+        self.assertIn("cannot contain a space", err)
+        self.assertNotIn("A clean run", out)
+
+    def test_probe_still_checks_a_real_name(self):
+        code, out, err = self.run_cli(["probe", "acme.herokuapp.com", "--json"])
+        self.assertEqual(code, 0, err)
+        self.assertEqual(json.loads(out)["results"][0]["host"], "acme.herokuapp.com")
+
     def test_check_json_carries_the_verdict(self):
         code, out, err = self.run_cli(["check", "blog.example.com", "--json"])
         self.assertEqual(code, 0, err)
