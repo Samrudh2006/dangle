@@ -288,15 +288,10 @@
      "not associated with any active site"
     ]
    },
-   "claimable": true,
-   "claim_note": "the install name can be created on another account",
-   "reference": "https://wpengine.com/support/domains/",
-   "probe_status": 404,
-   "claim_disputed": {
-    "list_status": "not vulnerable",
-    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
-    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
-   }
+   "claimable": false,
+   "claim_note": "a WP Engine environment name is unique and cannot have been used before, and the documentation says four times that a deleted environment's name cannot be reused, so the name a removed install leaves behind is held by the provider",
+   "reference": "https://wpengine.com/support/environments/",
+   "probe_status": 404
   },
   {
    "id": "railway",
