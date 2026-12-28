@@ -180,6 +180,25 @@ class LimitTests(unittest.TestCase):
         self.assertNotIn("--limit stopped", out.getvalue())
 
 
+class ModuleEntryPointTests(unittest.TestCase):
+    """The README starts with `python3 -m dangle`, so that has to work from a clone."""
+
+    def test_python_dash_m_runs_the_same_entry_point(self):
+        import subprocess
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        proc = subprocess.run([sys.executable, "-m", "dangle", "--version"], cwd=root,
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("dangle", proc.stdout)
+
+    def test_the_readme_first_command_is_the_one_that_works(self):
+        readme = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                   "README.md"), encoding="utf-8").read()
+        self.assertIn("python3 -m dangle check", readme)
+        self.assertTrue(os.path.exists(os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dangle", "__main__.py")))
+
+
 class NumericFlagTests(unittest.TestCase):
     """A number that cannot mean anything is refused, not silently reinterpreted."""
 
