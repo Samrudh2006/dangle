@@ -102,7 +102,29 @@ jobs:
             # runner, short enough that a hung mirror fails inside the container clock.
             : >"$HOME/apt.log"
             rm -f "$PREFIX"/var/lib/dpkg/lock "$PREFIX"/var/lib/dpkg/lock-frontend 2>/dev/null || true
-            if bounded 90 pkg update -y && bounded 300 pkg install -y python; then
+            # The index gets two attempts; the install gets one.
+            #
+            # Measured twice on 2026-12-29: the job failed fetching the index from
+            # mirrors.sau.edu.cn with "File has unexpected size" and a hash that did not match the
+            # Release file it came with, on commits with no code change between them. That is a
+            # mirror mid-sync, and one retry is the right answer to it. A package that fails to
+            # install twice is a real signal, so the install is not retried.
+            attempts=0
+            index_ok=0
+            while [ $attempts -lt 2 ]; do
+              attempts=$((attempts+1))
+              if bounded 90 pkg update -y; then index_ok=1; break; fi
+              echo "retried the index after a failed attempt ($attempts of 2)"
+              rm -f "$PREFIX"/var/lib/dpkg/lock "$PREFIX"/var/lib/dpkg/lock-frontend 2>/dev/null || true
+              sleep 2
+            done
+            if [ $index_ok -ne 1 ]; then
+              echo "::error::the package index failed twice inside the termux container; the log is above"
+              tail -40 "$HOME/apt.log"
+              exit 1
+            fi
+            echo "index fetch: $attempts attempt(s)"
+            if bounded 300 pkg install -y python; then
               echo "step: apt done"
             else
               echo "::error::apt failed in the termux container; the log is above"
