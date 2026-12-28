@@ -1,5 +1,5 @@
 {
-  "cites_the_list": 1,
+  "cites_the_list": 2,
   "counts": {
     "agree": 46,
     "not_on_the_list": 14,
@@ -9,7 +9,7 @@
   "entries": 66,
   "list_rows": 76,
   "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
-  "measured_at": "2026-12-28T03:54:13Z",
+  "measured_at": "2026-12-28T03:55:01Z",
   "rows": [
     {
       "agreement": "agree",
@@ -716,7 +716,7 @@
     },
     {
       "agreement": "table_claims_claimable_list_says_no",
-      "cites_the_list": false,
+      "cites_the_list": true,
       "claimable": true,
       "id": "instapage",
       "list_provider": "Instapage",

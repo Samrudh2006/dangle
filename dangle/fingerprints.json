@@ -1312,14 +1312,10 @@
     "body_all": []
    },
    "claimable": true,
-   "claim_note": "the page subdomain is free to create",
+   "claim_note": "a page name is verified only by the CNAME, so a name whose account is gone can be claimed by anyone who points at it; Instapage's documentation says as much, and the community list's own open issue #349 reports two takeovers, one in August 2025, while the list's row still reads not vulnerable. The table keeps claimable and cites the issue that contradicts the list",
    "reference": "https://help.instapage.com/",
    "probe_status": null,
-   "claim_disputed": {
-    "list_status": "not vulnerable",
-    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
-    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
-   }
+   "claim_reference": "https://github.com/EdOverflow/can-i-take-over-xyz/issues/349"
   },
   {
    "id": "worksites",
