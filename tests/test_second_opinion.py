@@ -1,118 +1,88 @@
 #!/usr/bin/env python3
-"""The second opinion a finding needs, tested against resolvers that answer on cue.
+"""A dangling verdict is not a finding until a public resolver agrees.
 
-D-12: a finding is what the verification step would confirm. The function that asks the
-second resolver is the one place that decides whether a single observation becomes a
-finding, so its three questions and its three outcomes are pinned here - both resolvers
-agreeing, one disagreeing, and only one being askable (which is where a browser lands,
-because one of the two DoH endpoints sends no CORS header).
+On 2026-12-28 the scan called a booking.com host dangling while both Google and Cloudflare found
+an address for its target. The record was about to carry a stranger's host as a takeover finding on
+the strength of one resolver answering oddly, so every dangling verdict is now asked again.
 """
 from __future__ import annotations
 
+import os
+import sys
 import unittest
-from unittest import mock
 
-from dangle import dns, verify
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "bench"))
 
-
-def answers(table):
-    """A fake dns.query: the table maps (name, rrtype, resolver) to an answer."""
-    def fake(name, rrtype=1, timeout=8.0, resolver=None):
-        key = (name.lower(), rrtype, resolver)
-        if key in table:
-            return table[key]
-        return {"name": name, "answered": True, "status": "NXDOMAIN", "records": [], "resolver": resolver}
-    return fake
+import field_cnames  # noqa: E402
+import verify_finding  # noqa: E402
 
 
-def cname_answer(target, resolver):
-    return {"name": "x", "answered": True, "status": "NOERROR",
-            "records": [{"name": "x", "data": target, "ttl": 60}], "resolver": resolver}
+def block(host="dangle.example.test"):
+    return {"rows": [{"host": host, "verdict": "dangling"},
+                     {"host": "plain.example.test", "verdict": "claimed"}],
+            "findings": [{"host": host, "reason": "cname_target_missing_and_name_is_claimable"}],
+            "verdicts": {"dangling": 1, "claimed": 1},
+            "hosts": 2}
 
 
-def empty_answer(resolver):
-    return {"name": "x", "answered": True, "status": "NOERROR", "records": [], "resolver": resolver}
+class SecondOpinionTest(unittest.TestCase):
+    def setUp(self):
+        self.calls = []
+        self.answer = "not_confirmed"
 
+    def stub(self, host, label, timeout, labels):
+        self.calls.append(host)
+        return {"verdict": self.answer}
 
-def address_answer(resolver):
-    return {"name": "x", "answered": True, "status": "NOERROR",
-            "records": [{"name": "x", "data": "203.0.113.9", "ttl": 60}], "resolver": resolver}
+    def run_pass(self, monkey, hashes=None):
+        original = verify_finding.verify
+        verify_finding.verify = monkey
+        try:
+            return field_cnames.second_opinion(block(), hashes or set())
+        finally:
+            verify_finding.verify = original
 
+    def test_an_unconfirmed_dangling_verdict_is_downgraded(self):
+        redacted, report = self.run_pass(self.stub)
+        self.assertEqual(report["downgraded"][0]["host"], "dangle.example.test")
+        self.assertEqual(redacted["rows"][0]["verdict"], "unverifiable")
+        self.assertEqual(redacted["verdicts"], {"unverifiable": 1, "claimed": 1})
+        self.assertEqual(redacted["findings"], [])
 
-HOST = "app.example.com"
-TARGET = "acme-app.azurewebsites.net"
+    def test_a_confirmed_one_stays_a_finding(self):
+        self.answer = "dangling_confirmed"
+        redacted, report = self.run_pass(self.stub)
+        self.assertEqual(report["confirmed"], 1)
+        self.assertEqual(redacted["rows"][0]["verdict"], "dangling")
+        self.assertEqual(len(redacted["findings"]), 1)
 
+    def test_an_already_verified_host_is_not_asked_again(self):
+        hashes = {field_cnames._host_hash("dangle.example.test")}
+        redacted, report = self.run_pass(self.stub, hashes)
+        self.assertEqual(report["checked"], 0)
+        self.assertEqual(self.calls, [])
 
-class SecondOpinionTests(unittest.TestCase):
-    def run_confirm(self, table, resolvers=("google", "cloudflare")):
-        with mock.patch.object(dns, "query", answers(table)):
-            return verify.confirm_missing_target(HOST, TARGET, resolvers=list(resolvers))
+    def test_the_withheld_label_is_never_asked_about(self):
+        """A label is not a hostname: asking about it downgraded the finding being protected."""
+        original = verify_finding.verify
+        verify_finding.verify = self.stub
+        try:
+            redacted, report = field_cnames.second_opinion(
+                {"rows": [{"host": field_cnames.PLACEHOLDER, "verdict": "dangling"}],
+                 "findings": [{"host": field_cnames.PLACEHOLDER}],
+                 "verdicts": {"dangling": 1}, "hosts": 1}, set())
+        finally:
+            verify_finding.verify = original
+        self.assertEqual(report["checked"], 0)
+        self.assertEqual(redacted["rows"][0]["verdict"], "dangling")
 
-    def test_two_resolvers_agreeing_confirm_it(self):
-        table = {}
-        for r in ("google", "cloudflare"):
-            table[(HOST, 5, r)] = cname_answer(TARGET, r)
-            table[(TARGET, 1, r)] = empty_answer(r)
-        got = self.run_confirm(table)
-        self.assertEqual(got["verdict"], "confirmed", got["why"])
-        self.assertEqual(set(got["resolvers"]), {"google", "cloudflare"})
-
-    def test_a_target_that_still_has_an_address_is_not_confirmed(self):
-        table = {}
-        for r in ("google", "cloudflare"):
-            table[(HOST, 5, r)] = cname_answer(TARGET, r)
-            table[(TARGET, 1, r)] = address_answer(r)
-        got = self.run_confirm(table)
-        self.assertEqual(got["verdict"], "not_confirmed")
-        self.assertIn("did not confirm", got["why"])
-
-    def test_a_zone_that_answers_its_unregistered_names_is_not_confirmed(self):
-        # The control question: if names nobody registered answer too, the zone is not
-        # telling us anything about this name.
-        table = {}
-        for r in ("google", "cloudflare"):
-            table[(HOST, 5, r)] = cname_answer(TARGET, r)
-            table[(TARGET, 1, r)] = empty_answer(r)
-        fake = answers(table)
-
-        def zone_answers_everything(name, rrtype=1, timeout=8.0, resolver=None):
-            if name.startswith("dangle-confirm-"):
-                return {"name": name, "answered": True, "status": "NOERROR", "records": [], "resolver": resolver}
-            return fake(name, rrtype, timeout, resolver)
-
-        with mock.patch.object(dns, "query", zone_answers_everything):
-            got = verify.confirm_missing_target(HOST, TARGET, resolvers=["google", "cloudflare"])
-        self.assertEqual(got["verdict"], "not_confirmed")
-
-    def test_one_resolver_is_single_source_not_a_finding(self):
-        table = {}
-        for r in ("google", "cloudflare"):
-            table[(HOST, 5, r)] = cname_answer(TARGET, r)
-            table[(TARGET, 1, r)] = empty_answer(r)
-        fake = answers(table)
-
-        def only_google(name, rrtype=1, timeout=8.0, resolver=None):
-            if resolver == "cloudflare":
-                return {"name": name, "answered": False, "status": "UNANSWERED", "records": [],
-                        "resolver": None}
-            return fake(name, rrtype, timeout, resolver)
-
-        with mock.patch.object(dns, "query", only_google):
-            got = verify.confirm_missing_target(HOST, TARGET, resolvers=["google", "cloudflare"])
-        self.assertEqual(got["verdict"], "single_source")
-        self.assertIn("never put twice", got["why"])
-
-    def test_a_host_that_no_longer_points_at_the_target_is_not_confirmed(self):
-        table = {}
-        for r in ("google", "cloudflare"):
-            table[(HOST, 5, r)] = cname_answer("something-else.example.net", r)
-            table[(TARGET, 1, r)] = empty_answer(r)
-        got = self.run_confirm(table)
-        self.assertEqual(got["verdict"], "not_confirmed")
-
-    def test_no_separate_target_cannot_be_confirmed(self):
-        got = verify.confirm_missing_target(HOST, HOST, resolvers=["google", "cloudflare"])
-        self.assertEqual(got["verdict"], "not_confirmed")
+    def test_a_resolver_that_cannot_be_asked_is_not_an_agreement(self):
+        def boom(*a, **k):
+            raise RuntimeError("resolver down")
+        redacted, report = self.run_pass(boom)
+        self.assertEqual(redacted["rows"][0]["verdict"], "unverifiable")
 
 
 if __name__ == "__main__":
