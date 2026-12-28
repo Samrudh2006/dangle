@@ -184,6 +184,15 @@ def _unverifiable():
         return json.load(fh) or {}
 
 
+def _elb_names():
+    """Whether the public route to an ELB name-release rule is open, and what it said."""
+    path = os.path.join(HERE, "data", "elb-names.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh) or {}
+
+
 def _undecided_paragraph():
     """Which providers the undecided hosts sit at, written from the counts that exist.
 
@@ -231,6 +240,15 @@ def _undecided_paragraph():
                  "as 'still live' only where a deleted name was measured to lose its address. "
                  "<code>bench/unverifiable_hosts.py</code> re-takes it and names the "
                  "provider each host sits at.</p>" % address_clause)
+    elb = _elb_names()
+    if elb:
+        sentence = sentence[:-4] + (
+            " The public route to the ELB rule was tried as well - a certificate-transparency sample "
+            "of ELB names that no longer resolve would be evidence even without a load balancer to "
+            "delete - and it is closed: %s answered %s for %s, so there is no public sample either. "
+            "<code>bench/elb_names.py</code> re-takes it.</p>"
+            % (elb.get("source") or "the source", elb.get("source_error") or "nothing",
+               elb.get("zone") or "the ELB zone"))
     return sentence
 
 

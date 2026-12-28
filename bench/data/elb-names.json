@@ -1,0 +1,15 @@
+{
+ "absent": 0,
+ "conclusion": "the observational route is closed as well: the source refused the zone, so nothing is known about ELB name release from public data either",
+ "empty_answer": 0,
+ "measured_at": "2026-12-28T06:17:04Z",
+ "names": 0,
+ "resolved": 0,
+ "sampled": 0,
+ "source": "crt.sh",
+ "source_error": "HTTPError: HTTP Error 502: Bad Gateway",
+ "source_ok": false,
+ "source_rows": null,
+ "what": "an ELB zone asked of certificate transparency, and what the names it returns answer today: a name that had a certificate and now resolves to nothing is a name that went away",
+ "zone": "us-east-1.elb.amazonaws.com"
+}
