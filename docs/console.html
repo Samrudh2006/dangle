@@ -208,12 +208,15 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
     "RESULT = chr(10).join(L)"
   ].join("\n");
   function showVerdict(text){
-    var v = (text.match(/verdict\s+(\S+)/) || [])[1] || "-";
-    var p = (text.match(/provider\s+(\S+)/) || [])[1] || "-";
+    // Anchored at the start of a line: the reason text can contain the same words, and on
+    // 2026-12-29 a reason ending "...the provider's own zone root, so there is no name inside the
+    // zone to claim" made the card show ZONE PROBED "root," instead of the zone the engine probed.
+    var v = (text.match(/^verdict\s+(\S+)/m) || [])[1] || "-";
+    var p = (text.match(/^provider\s+(\S+)/m) || [])[1] || "-";
     var bad = /dangling/i.test(v);
     var html = '<div class="' + (bad ? "bad" : "good") + '"><span class="lab">verdict</span><b>' + esc(v) + "</b></div>";
     html += '<div><span class="lab">provider</span><b>' + esc(p) + "</b></div>";
-    var z = (text.match(/zone\s+(\S+)/) || [])[1];
+    var z = (text.match(/^zone\s+(\S+)/m) || [])[1];
     if (z && z !== "None") html += '<div><span class="lab">zone probed</span><b>' + esc(z) + "</b></div>";
     var r = (text.match(/resolver\s+(\S+)/) || [])[1];
     if (r) html += '<div><span class="lab">resolver</span><b>' + esc(r) + "</b></div>";
