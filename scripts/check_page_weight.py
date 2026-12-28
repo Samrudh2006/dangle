@@ -18,32 +18,40 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECORD = os.path.join(ROOT, "bench", "data", "page-weight.json")
 
-# (what, glob or path, budget in bytes). The budget is what was chosen, not what was measured: it is
-# roughly 25% above today's number, so ordinary edits pass and a jump is a decision rather than an
-# accident.
+# (what, glob or path, budget in bytes, expected number of files). The budget is what was chosen,
+# not what was measured: roughly 25% above today's number, so ordinary edits pass and a jump is a
+# decision rather than an accident. The file count is here because bytes alone do not see a bundle
+# growing sideways: eleven modules becoming thirteen with the same total passes a byte budget and
+# is exactly the change that adds a dependency without anybody deciding to.
 BUDGETS = [
-    ("landing page", "docs/index.html", 40_000),
-    ("console page", "docs/console.html", 30_000),
-    ("facts page", "docs/facts.html", 40_000),
-    ("site page", "site/index.html", 40_000),
-    ("stylesheet", "docs/theme.css", 12_000),
-    ("engine shipped with the console", "docs/engine/*.py", 200_000),
+    ("landing page", "docs/index.html", 40_000, 1),
+    ("console page", "docs/console.html", 30_000, 1),
+    ("facts page", "docs/facts.html", 40_000, 1),
+    ("site page", "site/index.html", 40_000, 1),
+    ("stylesheet", "docs/theme.css", 12_000, 1),
+    ("engine shipped with the console", "docs/engine/*", 200_000, 11),
 ]
 
 
 def main() -> int:
     problems, rows = [], []
-    for what, pattern, budget in BUDGETS:
+    for what, pattern, budget, expected_files in BUDGETS:
         paths = sorted(glob.glob(os.path.join(ROOT, pattern)))
         if not paths:
             problems.append("%s: nothing matches %s" % (what, pattern))
             continue
         size = sum(os.path.getsize(path) for path in paths)
-        rows.append({"what": what, "path": pattern, "files": len(paths), "bytes": size,
-                     "budget": budget, "within_budget": size <= budget})
+        rows.append({"what": what, "path": pattern, "files": len(paths),
+                     "expected_files": expected_files, "bytes": size, "budget": budget,
+                     "within_budget": size <= budget and len(paths) == expected_files})
         if size > budget:
             problems.append("%s is %d bytes (%d files), over its %d-byte budget by %d"
                             % (what, size, len(paths), budget, size - budget))
+        if len(paths) != expected_files:
+            problems.append("%s is %d files and the record expects %d (%s); a bundle that changes "
+                            "shape is a decision, not a side effect"
+                            % (what, len(paths), expected_files,
+                               ", ".join(sorted(os.path.basename(p) for p in paths))))
     doc = {
         "measured_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "method": "file sizes of what this repository serves; the Pyodide runtime the console "
@@ -59,9 +67,10 @@ def main() -> int:
     if problems:
         return 1
     biggest = max(rows, key=lambda row: row["bytes"])
-    print("%d files measured, %d bytes in total; the largest is the %s at %d of its %d-byte budget"
+    print("%d files measured, %d bytes in total; the largest is the %s at %d of its %d-byte budget "
+          "in %d file(s)"
           % (sum(row["files"] for row in rows), doc["total_bytes"], biggest["what"],
-             biggest["bytes"], biggest["budget"]))
+             biggest["bytes"], biggest["budget"], biggest["files"]))
     return 0
 
 
