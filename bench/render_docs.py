@@ -377,6 +377,12 @@ def readme(results):
                          % (mc["field_hosts"] - mc["field_decidable"], mc["field_hosts"],
                             mc["field_decidable"], mc["field_hosts_confirmed"]))
             lines.append("")
+        if mc.get("field_with_provider_cname") == 0:
+            lines.append("And none of the %d carries a CNAME into a takeover-prone provider, so the differential "
+                         "channel had nothing to decide there at all: the zero says the corpus holds no "
+                         "candidates, which is a weaker claim than precision and is the one the record "
+                         "supports." % mc["field_hosts"])
+            lines.append("")
         lines.append("The second row is the one that matters for noise: every host in the field corpus is a "
                      "real subdomain of a real company and none of them is a dangling record, so every "
                      "confirmation there would be a false positive. The record is `bench/data/discover.json`, "

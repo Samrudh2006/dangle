@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T00:28:55Z",
+ "built_at": "2026-12-28T00:32:16Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -88,6 +88,7 @@
    "positives_rate_among_decidable": 61.1,
    "field_hosts": 388,
    "field_hosts_confirmed": 0,
+   "field_with_provider_cname": 0,
    "field_decidable": 8,
    "field_rate_among_decidable": 0.0,
    "ct_control_refused": true

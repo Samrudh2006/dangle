@@ -104,6 +104,10 @@ def figures(data: dict) -> dict:
             "field_hosts_confirmed": disc["field"]["confirmed"],
             # The same split for the field corpus: how many of those real hosts got a
             # page to compare at all, so "0 of 388" is not read as 388 decisions.
+            "field_with_provider_cname": sum(
+                1 for row in (disc.get("rows") or [])
+                if row.get("corpus") == "field"
+                and row.get("reason") != "no_cname_into_a_takeover_prone_provider"),
             "field_decidable": (disc["field"]["hosts"]
                                 - (disc["field"].get("decisions") or {})
                                 .get("no_unowned_page_measured", 0)),
