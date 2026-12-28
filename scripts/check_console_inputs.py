@@ -90,6 +90,22 @@ def main() -> int:
             problems.append("%s: the console said %r and `dangle check --no-http` said %r on the same "
                             "evidence" % (row.get("host"), row.get("verdict"),
                                           (row.get("cli_no_http") or {}).get("verdict")))
+    # The landing page's entry point: Use now has to land on a run, and the name it looks up has
+    # to be in the URL so the arrival is deterministic and a reader can see what was checked.
+    index = os.path.join(ROOT, "docs", "index.html")
+    if os.path.exists(index):
+        with open(index, encoding="utf-8") as fh:
+            page = fh.read()
+        if "console.html?run=1&amp;i=" not in page:
+            problems.append("docs/index.html: Use now does not carry ?run=1&i=<name>, so the "
+                            "arrival has nothing to look up")
+    with open(CONSOLE, encoding="utf-8") as fh:
+        source = fh.read()
+    for needle in ('params.get("run")', 'params.get("i")'):
+        if needle not in source:
+            problems.append("docs/console.html does not read %s, so ?run=1 has no entry point"
+                            % needle)
+
     for row in inputs:
         if row.get("page_errors"):
             problems.append("%s threw or logged %d error(s) while it was driven: %s"

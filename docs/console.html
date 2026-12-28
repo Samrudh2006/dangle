@@ -106,8 +106,17 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
       out.textContent = "ready. type a hostname and press Check the chain.";
       // ?run=1 is the entry point the landing page's Use now uses: a visitor who follows that link
       // should arrive at a page that is already computing, not at a page that says ready and waits
-      // for a second press. A visitor who opens the console plainly still gets the quiet page.
-      if (/[?&]run=1\b/.test(location.search)) {
+      // for a second press. ?i=<name> says which name to look up, so the arrival is deterministic
+      // and the reader can see what was looked up; without it the example name is used. A visitor
+      // who opens the console plainly still gets the quiet page.
+      var params = new URLSearchParams(location.search);
+      if (params.get("i")) {
+        // The input carries an example name in its value attribute, so it is never empty: an
+        // explicit ?i= has to replace it, not defer to it.
+        hostEl.value = params.get("i");
+        hostEl.dispatchEvent(new Event("input", {bubbles: true}));
+      }
+      if (params.get("run") === "1") {
         if (!hostEl.value) {
           hostEl.value = "dangle-nfott6n9oi1u.herokuapp.com";
           hostEl.dispatchEvent(new Event("input", {bubbles: true}));
