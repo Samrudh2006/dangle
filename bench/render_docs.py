@@ -127,6 +127,16 @@ def _field_cnames():
     return (built.get("figures") or built).get("field_cnames") or {}
 
 
+def _draw_agreement():
+    """The two-draw comparison, read from the built metrics so check_page can guard it."""
+    path = os.path.join(HERE, "metrics.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        built = json.load(fh) or {}
+    return (built.get("figures") or built).get("draw_agreement") or {}
+
+
 def _measured_channel():
     """The measured-channel figures, read from the built metrics so check_page guards them."""
     path = os.path.join(HERE, "metrics.json")
@@ -384,6 +394,18 @@ def readme(results):
                          % (mc["positives"], mc["positives"] - mc["positives_decidable"],
                             mc["positives_decidable"], mc["positives_confirmed_without_a_table"],
                             pct(mc["positives_rate_among_decidable"] / 100.0)))
+            lines.append("")
+        draws = _draw_agreement()
+        if draws.get("shared"):
+            lines.append("That rate is one label per provider, so it could be a property of the names drawn "
+                         "rather than of the providers. A second run drew a fresh label for every one of the "
+                         "same providers and reached the same decision on %d of %d of them, confirming %d "
+                         "against the first run's %d. The decision is a fact about the zone, not about the "
+                         "name: the %d hosts that get no page to compare are structurally undecidable, not "
+                         "unlucky."
+                         % (draws["same_decision"], draws["shared"], draws.get("confirmed_second") or 0,
+                            draws.get("confirmed_first") or 0,
+                            (mc.get("positives") or 0) - (mc.get("positives_decidable") or 0)))
             lines.append("")
         lines.append("The positives figure moves by one host between runs, and on the volatile half rather "
                      "than the DNS half: `dangle-pweqe626qnbz.agilecrm.com` read dangling at 17:12Z and "

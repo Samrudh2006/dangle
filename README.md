@@ -79,6 +79,8 @@ That claim is measured with the table switched off - an empty fingerprint databa
 
 The headline is out of 66 because 30 of those hosts get no page to compare and no verdict either way. Among the 36 the channel could decide, it confirmed 23 - 63.9%.
 
+That rate is one label per provider, so it could be a property of the names drawn rather than of the providers. A second run drew a fresh label for every one of the same providers and reached the same decision on 66 of 66 of them, confirming 23 against the first run's 23. The decision is a fact about the zone, not about the name: the 30 hosts that get no page to compare are structurally undecidable, not unlucky.
+
 The positives figure moves by one host between runs, and on the volatile half rather than the DNS half: `dangle-pweqe626qnbz.agilecrm.com` read dangling at 17:12Z and not_a_candidate at 21:29Z on 2026-12-27 because the page the provider serves for it stopped matching the page it serves for a name nobody registered. A run of this measurement is a reading of a moving provider, not a constant.
 
 The field row splits the same way: 380 of those 388 hosts got no page to compare, and of the 8 the channel could decide it flagged 0.

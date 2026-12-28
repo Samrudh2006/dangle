@@ -30,6 +30,7 @@ SOURCES = [
     ("fingerprints", "dangle/fingerprints.json"),
     ("discover", "bench/data/discover.json"),
     ("discover_with_table", "bench/data/discover-with-table.json"),
+    ("discover_draw2", "bench/data/discover-draw2.json"),
     ("console", "bench/data/console-inputs.json"),
     ("control_experiment", "bench/data/control-experiment.json"),
     ("discover_cost", "bench/data/discover-cost.json"),
@@ -52,6 +53,33 @@ def load(rel: str):
 def sha(rel: str) -> str:
     with open(os.path.join(ROOT, rel), "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
+
+
+def _draw_agreement(first, second):
+    """Did a second, independently drawn label per provider reach the same decision?
+
+    The headline rate is one label per provider, so it could be a property of the
+    names drawn rather than of the providers. This compares the two runs provider by
+    provider: the same zone, a label neither run had seen. A provider whose decision
+    moves between draws makes the rate label luck and the page has to say so; a
+    provider whose decision holds is a fact about the zone.
+    """
+    def by_zone(record):
+        out = {}
+        for row in record.get("rows", []):
+            if row.get("corpus") != "positive":
+                continue
+            zone = row.get("zone") or (row["host"].split(".", 1)[1] if "." in row["host"] else row["host"])
+            out[zone] = row.get("discovery")
+        return out
+    a, b = by_zone(first), by_zone(second)
+    shared = sorted(set(a) & set(b))
+    differ = [z for z in shared if a[z] != b[z]]
+    return {"providers_first": len(a), "providers_second": len(b),
+            "shared": len(shared), "same_decision": len(shared) - len(differ),
+            "differ": len(differ), "differing_zones": differ,
+            "confirmed_first": (first.get("positives") or {}).get("confirmed"),
+            "confirmed_second": (second.get("positives") or {}).get("confirmed")}
 
 
 def figures(data: dict) -> dict:
@@ -94,6 +122,7 @@ def figures(data: dict) -> dict:
             "per_thousand": data["field_cnames"]["per_thousand"],
             "with_a_cname": data["field_cnames"]["hosts_with_a_cname"],
         },
+        "draw_agreement": _draw_agreement(disc, data["discover_draw2"]),
         "measured_channel": {
             "positives": disc["positives"]["hosts"],
             "positives_confirmed_without_a_table": disc["positives"]["confirmed"],
