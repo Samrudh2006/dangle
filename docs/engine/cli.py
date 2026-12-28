@@ -117,6 +117,13 @@ def hostname_problem(host: str):
         return "a hostname needs a dot, like blog.example.com"
     if len(host) > 253:
         return "a hostname cannot be longer than 253 characters"
+    # A label may not begin or end with a hyphen. "-dash.com" passed every check above and
+    # went to the resolver, which answers "no such name" for it - the same blame-DNS-for-a-typo
+    # problem this function exists to prevent. Measured 2026-12-28, feeding the CLI a file of
+    # junk inputs.
+    for label in host.strip(".").split("."):
+        if label.startswith("-") or label.endswith("-"):
+            return "a hostname label cannot begin or end with a hyphen"
     return None
 
 
