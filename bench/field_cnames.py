@@ -190,6 +190,11 @@ def scan_queue(previous_scan, candidates, rows):
     return sorted((set((previous_scan or {}).get("queue") or []) | set(candidates)) - decided)
 
 
+def scan_has_work(previous_scan, candidates):
+    """Whether there is anything to scan: new candidates, or queued names not yet decided."""
+    return bool(scan_todo(previous_scan, candidates))
+
+
 def scan_todo(previous_scan, candidates, max_scan=0):
     """Which candidates this run should scan: new ones first, then the carried queue."""
     already = {row.get("host") for row in ((previous_scan or {}).get("rows") or [])}
@@ -287,7 +292,11 @@ def main(argv=None):
               % (", ".join(b["domain"] for b in blocks), os.path.basename(args.out)))
         return 1
     previous_scan = previous_doc.get("scan") or {}
-    if args.scan and candidates:
+    # A run whose enumeration came back empty can still have work: the queue holds names an
+    # earlier run found and this one has not decided. Gating the scan on `candidates` alone
+    # stranded 45 yelp.com names on 2026-12-28, minutes after the queue was added for exactly
+    # that case - the source refused the domain and the queue could not be reached.
+    if args.scan and scan_has_work(previous_scan, candidates):
         # A partial scan has to move forward. Taking the first N candidates every time
         # re-scanned the same N and never reached the rest: measured on 2026-12-28, two
         # runs with --max-scan 40 and 20 left the record at the same 40 of 73.

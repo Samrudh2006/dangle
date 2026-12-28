@@ -45,6 +45,15 @@ class ScanQueueTest(unittest.TestCase):
         self.assertEqual(scan_queue(previous, ["a.example.test"], [{"host": "a.example.test"}]),
                          [])
 
+    def test_a_run_with_no_new_candidates_still_has_work_from_the_queue(self):
+        """The scan gate has to ask the queue too, not just this run's candidates."""
+        previous = {"rows": [{"host": "a.example.test"}], "queue": ["b.example.test"]}
+        self.assertTrue(field_cnames.scan_has_work(previous, []))
+        self.assertTrue(field_cnames.scan_has_work(previous, ["c.example.test"]))
+
+    def test_nothing_to_do_is_nothing_to_do(self):
+        self.assertFalse(field_cnames.scan_has_work({"rows": [], "queue": []}, []))
+
     def test_max_scan_still_caps_the_run(self):
         previous = {"rows": [], "queue": []}
         self.assertEqual(len(scan_todo(previous, ["x%d.test" % i for i in range(10)], 3)), 3)

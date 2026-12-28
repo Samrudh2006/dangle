@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T04:55:13Z",
+ "measured_at": "2026-12-28T05:03:21Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -33,6 +33,39 @@
      "seconds": 13.4,
      "unique": 2540,
      "shared": 0
+    }
+   ]
+  },
+  {
+   "domain": "atlassian.com",
+   "hosts": 313,
+   "hosts_with_a_cname": 74,
+   "hosts_into_a_provider": 15,
+   "providers": [
+    "cloudfront",
+    "elb",
+    "wpengine"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": null,
+     "error": "http_429",
+     "count": 32,
+     "seconds": 13.9,
+     "unique": 18,
+     "shared": 14
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 295,
+     "seconds": 7.9,
+     "unique": 281,
+     "shared": 14
     }
    ]
   },
@@ -237,12 +270,46 @@
      "shared": 34
     }
    ]
+  },
+  {
+   "domain": "yelp.com",
+   "hosts": 90,
+   "hosts_with_a_cname": 59,
+   "hosts_into_a_provider": 55,
+   "providers": [
+    "cloudfront",
+    "elb",
+    "fastly",
+    "readme"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0,
+     "seconds": 12.6,
+     "unique": 0,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 90,
+     "seconds": 6.8,
+     "unique": 90,
+     "shared": 0
+    }
+   ]
   }
  ],
- "hosts": 5945,
- "hosts_with_a_cname": 1459,
- "hosts_into_a_provider": 198,
- "per_thousand": 33.3,
+ "hosts": 6348,
+ "hosts_with_a_cname": 1592,
+ "hosts_into_a_provider": 268,
+ "per_thousand": 42.2,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -255,65 +322,69 @@
   "helpjuice",
   "heroku",
   "netlify",
+  "readme",
   "shopify",
   "vercel",
+  "wpengine",
   "zendesk"
  ],
  "examples": [
   {
-   "host": "brand.washingtonpost.com",
+   "host": "352789.notify.yelp.com",
    "targets": [
-    "c-b8a35827cf309a758661ef134b78e1d9.frontify.com"
+    "m.sni.global.fastly.net"
    ],
-   "provider": "frontify",
+   "provider": "fastly",
    "answered": true
   },
   {
-   "host": "crosswalker.washingtonpost.com",
+   "host": "admin.stageg.yelp.com",
    "targets": [
-    "crosswalker.vercel.app"
+    "yelpcdn.map.fastly.net"
    ],
-   "provider": "vercel",
+   "provider": "fastly",
    "answered": true
   },
   {
-   "host": "helpcenter.washingtonpost.com",
+   "host": "admin.yelp.com",
    "targets": [
-    "washposthelp.zendesk.com"
+    "yelpcdn.map.fastly.net"
    ],
-   "provider": "zendesk",
+   "provider": "fastly",
    "answered": true
   },
   {
-   "host": "jobs.washingtonpost.com",
+   "host": "aura.yelp.com",
    "targets": [
-    "wpinf-rdr1-1228855995.us-east-1.elb.amazonaws.com"
+    "m.sni.global.fastly.net"
    ],
-   "provider": "elb",
+   "provider": "fastly",
    "answered": true
   },
   {
-   "host": "legalsadv.washingtonpost.com",
+   "host": "biz.stageg.yelp.com",
    "targets": [
-    "twp-legals-prod.ipublishadportal.com",
-    "webserverlb4.ipublishadportal.com",
-    "adportalwebserverlb-4-1022237479.us-east-1.elb.amazonaws.com"
+    "yelpcdn.map.fastly.net"
    ],
-   "provider": "elb",
+   "provider": "fastly",
    "answered": true
   }
  ],
- "seconds": 44.0,
+ "seconds": 14.0,
  "scan": {
-  "hosts": 216,
+  "hosts": 275,
   "verdicts": {
-   "claimed": 139,
-   "not_a_candidate": 29,
+   "claimed": 173,
+   "not_a_candidate": 49,
    "unverifiable": 19,
-   "dead_cname": 28,
+   "dead_cname": 33,
    "dangling": 1
   },
   "rows": [
+   {
+    "host": "352789.notify.yelp.com",
+    "verdict": "claimed"
+   },
    {
     "host": "abra.api.dev.nytimes.com",
     "verdict": "claimed"
@@ -336,6 +407,18 @@
    },
    {
     "host": "adhoc.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "admin.stageg.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "admin.testopia.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "admin.yelp.com",
     "verdict": "claimed"
    },
    {
@@ -367,6 +450,10 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "answers.atlassian.com",
+    "verdict": "dead_cname"
+   },
+   {
     "host": "api.appexchange.salesforce.com",
     "verdict": "claimed"
    },
@@ -383,6 +470,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "api.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "appexchange.salesforce.com",
     "verdict": "claimed"
    },
@@ -395,8 +486,20 @@
     "verdict": "claimed"
    },
    {
+    "host": "atlaskit.atlassian.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "aura.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "author.agc.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "auto-api.yelp.com",
+    "verdict": "claimed"
    },
    {
     "host": "awc.adobe.com",
@@ -415,12 +518,40 @@
     "verdict": "claimed"
    },
    {
+    "host": "bangsinsurance.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "bestsellers.dev.nytimes.com",
     "verdict": "unverifiable"
    },
    {
     "host": "bestsellers.nytimes.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "biz-app.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "biz.stageg.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "biz.testopia.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "biz.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "blog.developer.atlassian.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "blog.yelp.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "blogs.adobe.com",
@@ -439,12 +570,40 @@
     "verdict": "claimed"
    },
    {
+    "host": "brands-old.yelp.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "brands-staging.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "brands.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "business.stageg.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "business.testopia.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "business.yelp.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "c.ssl.shopify.com",
     "verdict": "claimed"
    },
    {
     "host": "calculators.huntington.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "cameraeatsfirst.yelp.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "capi.dev.nytimes.com",
@@ -460,6 +619,10 @@
    },
    {
     "host": "cdn-stg-ffc.oobesaas.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "cdn.atlassian.com",
     "verdict": "not_a_candidate"
    },
    {
@@ -503,12 +666,28 @@
     "verdict": "claimed"
    },
    {
+    "host": "chiefpizzaofficer.yelp.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "ckraken-event-processor.auth.dev.nytimes.com",
     "verdict": "claimed"
    },
    {
     "host": "ckraken-lire-ui-bff.auth.dev.nytimes.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "clicks.notify.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "clicks.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "cloudtoken-update.atlassian.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "cms-workflow-cf.dev.nytimes.com",
@@ -521,6 +700,10 @@
    {
     "host": "coldfusion.adobe.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "common-admin-cdn.atlassian.com",
+    "verdict": "dead_cname"
    },
    {
     "host": "community.adobe.com",
@@ -567,6 +750,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "cpfs-cdn.atlassian.com",
+    "verdict": "dead_cname"
+   },
+   {
     "host": "createpdf.adobe.com",
     "verdict": "not_a_candidate"
    },
@@ -588,6 +775,10 @@
    },
    {
     "host": "d.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "data.yelp.com",
     "verdict": "claimed"
    },
    {
@@ -613,6 +804,26 @@
    {
     "host": "docs.developer.salesforce.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "docs.developer.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "download.atlassian.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "downloads-cdn.atlassian.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "downloads-origin.atlassian.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "downloads.atlassian.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "dpsapps.adobe.com",
@@ -659,6 +870,14 @@
     "verdict": "claimed"
    },
    {
+    "host": "es.m.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "es.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "et.nytimes.com",
     "verdict": "claimed"
    },
@@ -695,6 +914,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "fusion.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "g.ssl.shopify.com",
     "verdict": "claimed"
    },
@@ -703,8 +926,16 @@
     "verdict": "claimed"
    },
    {
+    "host": "groove.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "h.ssl.shopify.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "hatch.yelp.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "hbrcv.adobe.com",
@@ -749,6 +980,10 @@
    {
     "host": "image.email.huntington.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "images.yelp.com",
+    "verdict": "claimed"
    },
    {
     "host": "integrate.hubspot.com",
@@ -807,6 +1042,14 @@
     "verdict": "claimed"
    },
    {
+    "host": "link.engagement.atlassian.com",
+    "verdict": "dead_cname"
+   },
+   {
+    "host": "link.notifications.atlassian.com",
+    "verdict": "dead_cname"
+   },
+   {
     "host": "links.e1.nytimes.com",
     "verdict": "claimed"
    },
@@ -819,7 +1062,19 @@
     "verdict": "claimed"
    },
    {
+    "host": "m.stageg.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "m.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "marketinghub.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "mcp-xai.yelp.com",
     "verdict": "claimed"
    },
    {
@@ -931,6 +1186,10 @@
     "verdict": "unverifiable"
    },
    {
+    "host": "product-downloads.atlassian.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "projects.nytimes.com",
     "verdict": "claimed"
    },
@@ -979,6 +1238,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "s.yelp.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "salescollateral.adobe.com",
     "verdict": "dead_cname"
    },
@@ -1003,6 +1266,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "seatme.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "select.nytimes.com",
     "verdict": "claimed"
    },
@@ -1023,6 +1290,14 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "sp.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "stageg.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "staging.admin.salesforce.com",
     "verdict": "not_a_candidate"
    },
@@ -1036,6 +1311,10 @@
    },
    {
     "host": "staging.startups.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "static.px.yelp.com",
     "verdict": "claimed"
    },
    {
@@ -1075,6 +1354,14 @@
     "verdict": "claimed"
    },
    {
+    "host": "tacotrailblazer.yelp.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "terms.yelp.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "test-ipublishportal.washingtonpost.com",
     "verdict": "claimed"
    },
@@ -1111,8 +1398,20 @@
     "verdict": "claimed"
    },
    {
+    "host": "trends.yelp.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "trust.yelp.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "trustacademy.salesforce.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "update.atlassian.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "update.translate.adobe.com",
@@ -1175,6 +1474,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "www.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "yt-ols.adobe.com",
     "verdict": "claimed"
    }
@@ -1186,9 +1489,23 @@
     "decided_by": "fingerprint"
    }
   ],
-  "candidates": 216,
+  "candidates": 275,
   "unscanned": 0,
-  "queue": [],
+  "queue": [
+   "knowledge.yelp.com",
+   "m.testopia.yelp.com",
+   "mobile.yelp.com",
+   "partner-api.yelp.com",
+   "proze.yelp.com",
+   "restaurants.yelp.com",
+   "simulator-partner-api.yelp.com",
+   "static.seatme.yelp.com",
+   "testbusiness.yelp.com",
+   "testopia.yelp.com",
+   "trendingmachine.yelp.com",
+   "www.business.yelp.com",
+   "www.edge-fl.yelp.com"
+  ],
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",
