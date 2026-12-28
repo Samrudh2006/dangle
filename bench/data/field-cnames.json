@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T08:43:20Z",
+ "measured_at": "2026-12-28T08:49:11Z",
  "domains": [
   {
    "domain": "aacrjournals.org",
@@ -285,6 +285,38 @@
      "seconds": 28.9,
      "unique": 443,
      "shared": 0
+    }
+   ]
+  },
+  {
+   "domain": "helium.io",
+   "hosts": 23,
+   "hosts_with_a_cname": 7,
+   "hosts_into_a_provider": 3,
+   "providers": [
+    "elb",
+    "railway"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 17,
+     "seconds": 0.5,
+     "unique": 0,
+     "shared": 17
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 23,
+     "seconds": 3.5,
+     "unique": 6,
+     "shared": 17
     }
    ]
   },
@@ -863,10 +895,10 @@
    ]
   }
  ],
- "hosts": 10868,
- "hosts_with_a_cname": 2578,
- "hosts_into_a_provider": 628,
- "per_thousand": 57.8,
+ "hosts": 10891,
+ "hosts_with_a_cname": 2585,
+ "hosts_into_a_provider": 631,
+ "per_thousand": 57.9,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -880,6 +912,7 @@
   "helpjuice",
   "heroku",
   "netlify",
+  "railway",
   "readme",
   "shopify",
   "tumblr",
@@ -889,20 +922,35 @@
  ],
  "examples": [
   {
-   "host": "playable.cwi.re",
+   "host": "catalog.mobile.helium.io",
    "targets": [
-    "2c3b89bb61ad50734523e52bf4fbb5c9.leadfamly.com",
-    "d352rjkyw2nwr7.cloudfront.net"
+    "kwrafzr2.up.railway.app"
    ],
-   "provider": "cloudfront",
+   "provider": "railway",
+   "answered": true
+  },
+  {
+   "host": "entropy.helium.io",
+   "targets": [
+    "mainnet-iot-alb-1423288866.us-west-2.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "trino.helium.io",
+   "targets": [
+    "k8s-internet-carrier-prod-alb-1837593342.us-west-2.elb.amazonaws.com"
+   ],
+   "provider": "elb",
    "answered": true
   }
  ],
- "seconds": 13.6,
+ "seconds": 3.8,
  "scan": {
-  "hosts": 650,
+  "hosts": 653,
   "verdicts": {
-   "claimed": 377,
+   "claimed": 380,
    "dead_cname": 63,
    "not_a_candidate": 178,
    "unverifiable": 31,
@@ -1382,6 +1430,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "catalog.mobile.helium.io",
+    "verdict": "claimed"
+   },
+   {
     "host": "cbt.mercadolibre.com",
     "verdict": "not_a_candidate"
    },
@@ -1799,6 +1851,10 @@
    },
    {
     "host": "edy.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "entropy.helium.io",
     "verdict": "claimed"
    },
    {
@@ -3326,6 +3382,10 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "trino.helium.io",
+    "verdict": "claimed"
+   },
+   {
     "host": "trust.yelp.com",
     "verdict": "not_a_candidate"
    },
@@ -3528,7 +3588,7 @@
    "confirmed": 1,
    "downgraded": 1
   },
-  "candidates": 650,
+  "candidates": 653,
   "unscanned": 0,
   "redacted": [
    {
