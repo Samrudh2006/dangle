@@ -27,13 +27,20 @@ def _stdout_utf8() -> None:
 
 
 def _read_hosts(path: str) -> list:
-    hosts = []
+    """Read a list of names, one per line. "-" reads standard input."""
+    if path == "-":
+        return _read_lines(sys.stdin)
     with open(path, "r", encoding="utf-8", errors="replace") as fh:
-        for line in fh:
-            line = line.strip()
-            if not line or line.startswith("#"):
-                continue
-            hosts.append(normalize_host(line)[0])
+        return _read_lines(fh)
+
+
+def _read_lines(fh) -> list:
+    hosts = []
+    for line in fh:
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        hosts.append(normalize_host(line)[0])
     return hosts
 
 
@@ -199,7 +206,8 @@ def _scan(args) -> int:
         "skipped_inputs": [{"value": h, "problem": p} for h, p in skipped],
         "truncated": truncated,
     })
-    _emit(doc, args)
+    if not _emit(doc, args):
+        return 2
     return _exit_code(doc, args.fail_on)
 
 
@@ -230,7 +238,8 @@ def _check(args) -> int:
         "skipped_inputs": [{"value": h, "problem": p} for h, p in skipped],
         "sources": [],
     })
-    _emit(doc, args)
+    if not _emit(doc, args):
+        return 2
     return _exit_code(doc, args.fail_on)
 
 
@@ -261,7 +270,8 @@ def _probe(args) -> int:
     doc = report.to_document(results, {"started_at": None, "finished_at": None, "duration_ms": None,
                                        "inputs": [{"type": "probe", "value": h} for h in args.hosts],
                                        "sources": []})
-    _emit(doc, args)
+    if not _emit(doc, args):
+        return 2
     return _exit_code(doc, args.fail_on)
 
 
@@ -294,22 +304,31 @@ def _fingerprints(args) -> int:
     return 0
 
 
-def _emit(doc: dict, args) -> None:
+def _emit(doc: dict, args) -> bool:
+    """Write the report where it was asked for. False means it could not be written."""
     if args.out:
         text = report.render_json(doc) if args.format == "json" else (
             report.render_csv(doc) if args.format == "csv" else report.render_text(doc, args.show_candidates))
-        with open(args.out, "w", encoding="utf-8", newline="") as fh:
-            fh.write(text + ("\n" if not text.endswith("\n") else ""))
+        try:
+            with open(args.out, "w", encoding="utf-8", newline="") as fh:
+                fh.write(text + ("\n" if not text.endswith("\n") else ""))
+        except OSError as exc:
+            # A directory that is not there is a write that failed, and saying
+            # "cannot read" about an output path sends the reader to the wrong end
+            # of the command.
+            print("cannot write %s: %s" % (args.out, exc.strerror or exc), file=sys.stderr)
+            return False
         if not args.quiet:
             print("wrote %s" % args.out, file=sys.stderr)
         if args.format == "json" and not args.print_report:
-            return
+            return True
     if args.format == "json":
         print(report.render_json(doc))
     elif args.format == "csv":
         sys.stdout.write(report.render_csv(doc))
     else:
         print(report.render_text(doc, args.show_candidates))
+    return True
 
 
 def _exit_code(doc: dict, fail_on: str) -> int:
@@ -363,7 +382,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     scan_p = sub.add_parser("scan", help="enumerate a domain from certificate transparency and check every subdomain")
     scan_p.add_argument("domains", nargs="*", help="apex domains to scan")
-    scan_p.add_argument("--from-file", action="append", help="file of hostnames to check (repeatable)")
+    scan_p.add_argument("--from-file", action="append",
+                        help="file of hostnames to check (repeatable); - reads standard input")
     scan_p.add_argument("--hosts", nargs="*", help="extra hostnames to check")
     scan_p.add_argument("--sources", nargs="*", default=["certspotter", "crt.sh"],
                         choices=["certspotter", "crt.sh"], help="certificate transparency sources")

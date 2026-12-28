@@ -127,6 +127,45 @@ class LimitTests(unittest.TestCase):
         self.assertNotIn("--limit stopped", out.getvalue())
 
 
+class FileAndStdinTests(unittest.TestCase):
+    """A list can come from a file, from stdin, or from neither - and a report that
+    cannot be written is a failure, not a quiet success."""
+
+    def run_cli(self, argv, stdin_text=None):
+        out, err = io.StringIO(), io.StringIO()
+        stdin = io.StringIO(stdin_text) if stdin_text is not None else io.StringIO("")
+        with mock.patch.object(engine, "scan", fake_scan), \
+                mock.patch.object(engine, "check_host", fake_check_host), \
+                mock.patch("sys.stdin", stdin):
+            with redirect_stdout(out), redirect_stderr(err):
+                code = cli.main(argv)
+        return code, out.getvalue(), err.getvalue()
+
+    def test_a_dash_reads_standard_input(self):
+        code, out, err = self.run_cli(["check", "--from-file", "-", "--quiet", "--json"],
+                                      stdin_text="blog.example.com\n# a comment\n\n")
+        self.assertEqual(code, 0, err)
+        self.assertEqual([r["host"] for r in json.loads(out)["results"]], ["blog.example.com"])
+
+    def test_a_directory_named_as_a_file_is_a_read_error(self):
+        code, out, err = self.run_cli(["check", "--from-file", os.path.dirname(os.path.abspath(__file__))])
+        self.assertEqual(code, 2)
+        self.assertIn("cannot read", err)
+
+    def test_an_unwritable_report_path_says_write_and_fails(self):
+        missing = os.path.join(tempfile.mkdtemp(), "no-such-dir", "report.json")
+        code, out, err = self.run_cli(["check", "blog.example.com", "--out", missing, "--format", "json"])
+        self.assertEqual(code, 2)
+        self.assertIn("cannot write %s" % missing, err)
+        self.assertNotIn("cannot read", err)
+
+    def test_a_report_that_can_be_written_is_written(self):
+        path = os.path.join(tempfile.mkdtemp(), "report.json")
+        code, out, err = self.run_cli(["check", "blog.example.com", "--out", path, "--format", "json", "--quiet"])
+        self.assertEqual(code, 0, err)
+        self.assertEqual(json.load(open(path))["results"][0]["host"], "blog.example.com")
+
+
 class ExitCodeTests(unittest.TestCase):
     """A run that decided nothing must not exit like a clean one."""
 
