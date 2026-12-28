@@ -162,7 +162,14 @@ def _match_host_as_target(host: str, fpdb: dict) -> dict | None:
     host = host.lower().rstrip(".")
     for entry in fpdb["entries"]:
         for suffix in entry.get("suffixes", []):
-            if host == suffix or host.endswith("." + suffix):
+            if host == suffix:
+                # The provider's own zone root, not a name inside it. Matching it as a target
+                # made `dangle probe herokuapp.com` report Heroku's own apex as a finding, on the
+                # strength of Heroku answering "No such app" for a name that is not an app -
+                # measured 2026-12-28. The flag lets the caller say why instead of claiming it.
+                return dict(entry, matched_target=host, matched_on="suffix:%s" % suffix,
+                            matched_the_zone_itself=True)
+            if host.endswith("." + suffix):
                 return dict(entry, matched_target=host, matched_on="suffix:%s" % suffix)
         for frag in entry.get("suffix_contains", []):
             if frag in host:
@@ -226,6 +233,21 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
         # `dangle probe`: the host is the provider name itself, so there is no CNAME to
         # follow. This answers "if a record pointed here, would the name be claimable?"
         provider = _match_host_as_target(host, fpdb)
+        if provider is not None and provider.get("matched_the_zone_itself"):
+            # The provider's own zone root: Heroku answers "No such app" for it because it is not
+            # an app, and reading that as a finding made `dangle probe herokuapp.com` report the
+            # provider's own apex as claimable. Measured 2026-12-28.
+            record["provider"] = {k: provider.get(k) for k in
+                                  ("id", "service", "class", "claimable", "claim_note", "reference",
+                                   "matched_target", "matched_on")}
+            record["verdict"] = NOT_A_CANDIDATE
+            record["reason"] = ("the name is the provider's own zone root, so a record pointing here "
+                                "points at the provider itself and there is nothing at the apex to claim")
+            # The measured channel cannot help here: the apex gets the provider's unregistered-name
+            # page because that is what it is, so the differential matches by construction and
+            # turned this answer back into a finding.
+            record["evidence"]["zone_root"] = True
+            return record
     if provider is None:
         record["verdict"] = NOT_A_CANDIDATE
         record["reason"] = "no_cname_into_a_takeover_prone_provider"
@@ -385,6 +407,8 @@ def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.
     record = _fingerprint_check(host, fpdb, do_http=do_http, timeout=timeout,
                                 assume_target=assume_target, confirm=confirm)
     record.setdefault("decided_by", "fingerprint")
+    if (record.get("evidence") or {}).get("zone_root"):
+        return record
     if not discover or not do_http or record["verdict"] == FINDING:
         return record
     chain = record.get("dns") or {}
