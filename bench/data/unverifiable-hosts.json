@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T06:39:15Z",
+ "measured_at": "2026-12-28T08:46:49Z",
  "not_measured": {
   "providers": [
    "None",
@@ -18,16 +18,16 @@
  "hosts": 31,
  "by_provider": {
   "zendesk": 23,
-  "fastly": 3,
+  "fastly": 5,
   "azure-cloudapp": 1,
-  "None": 3,
+  "None": 1,
   "firebase": 1
  },
  "disagrees_with_the_scan": [
   {
-   "host": "bookingmecm.itspublic.booking.com",
+   "host": "api.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "dangling"
+   "rewalk_verdict": "claimed"
   },
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
@@ -37,12 +37,7 @@
   {
    "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
-  },
-  {
-   "host": "www.messaging-custom-newsletters.dev.nytimes.com",
-   "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
+   "rewalk_verdict": "claimed"
   },
   {
    "host": "www.messaging-sub.api.dev.nytimes.com",
@@ -54,7 +49,7 @@
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 27,
+ "with_an_address": 29,
  "rows": [
   {
    "host": "agencywise.booking.com",
@@ -75,9 +70,9 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": null,
-   "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   },
   {
@@ -88,8 +83,8 @@
    "target_status": "NXDOMAIN",
    "target_addresses": 0,
    "page_status": null,
-   "verdict": "dangling",
-   "reason": "cname_target_missing_and_name_is_claimable",
+   "verdict": "unverifiable",
+   "reason": "the CNAME target does not exist, but nobody has measured whether a deleted resource's name goes back to that state at this provider, so this is one observation and not a finding",
    "address_would_decide": false
   },
   {
@@ -238,14 +233,14 @@
   },
   {
    "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "kraken-lire-ui-bff.auth.dev.nytimes.com",
-   "target_status": "NXDOMAIN",
-   "target_addresses": 0,
-   "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
+   "target_status": "NOERROR",
+   "target_addresses": 4,
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   },
   {
@@ -278,7 +273,7 @@
    "class": "confirming",
    "target": "nyt-adtech-dev.web.app",
    "target_status": "NOERROR",
-   "target_addresses": 1,
+   "target_addresses": 2,
    "page_status": null,
    "verdict": "unverifiable",
    "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'pcm.nytimes.com'. (_ssl.c:1009)>",
@@ -406,14 +401,14 @@
   },
   {
    "host": "www.messaging-custom-newsletters.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "www.messaging-custom-newsletters.dev.nytimes.com",
-   "target_status": "NXDOMAIN",
-   "target_addresses": 0,
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
+   "target_status": "NOERROR",
+   "target_addresses": 4,
    "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
    "address_would_decide": false
   },
   {
