@@ -40,6 +40,7 @@ SOURCES = [
     ("discover_cost", "bench/data/discover-cost.json"),
     ("scan_run", "bench/data/scan-run.json"),
     ("field_cnames", "bench/data/field-cnames.json"),
+    ("host_distribution", "bench/data/host-distribution.json"),
     ("finding_verification", "bench/data/finding-verification.json"),
     ("source_availability", "bench/data/source-availability.json"),
     ("fingerprint_drift", "bench/data/fingerprint-drift.json"),

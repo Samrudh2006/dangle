@@ -1,0 +1,35 @@
+{
+ "companies": 23,
+ "hosts": 10815,
+ "hosts_into_a_provider": 621,
+ "hosts_median": 305,
+ "hosts_quartile_1": 16,
+ "hosts_quartile_3": 927,
+ "hosts_decile_1": 1,
+ "hosts_decile_9": 1137,
+ "companies_under_10_hosts": 4,
+ "hosts_min": 0,
+ "hosts_max": 2540,
+ "companies_with_no_cname": 5,
+ "companies_with_no_candidate": 5,
+ "top3_share_of_hosts": 46.3,
+ "top3_share_of_candidates": 26.4,
+ "top3": [
+  {
+   "domain": "adobe.com",
+   "hosts": 2540,
+   "hosts_into_a_provider": 73
+  },
+  {
+   "domain": "expedia.com",
+   "hosts": 1329,
+   "hosts_into_a_provider": 72
+  },
+  {
+   "domain": "salesforce.com",
+   "hosts": 1137,
+   "hosts_into_a_provider": 19
+  }
+ ],
+ "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json"
+}

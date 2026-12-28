@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T08:15:08Z",
+ "built_at": "2026-12-28T08:18:54Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -62,6 +62,10 @@
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
    "sha256": "dc25732450ac7694bc7beba6901f766782f826c3bab1c0137f73f0804fc488b0"
+  },
+  "host_distribution": {
+   "path": "bench/data/host-distribution.json",
+   "sha256": "5defd94e3520bff871fad0f9db1742267878d1da1992bf6517ea12609c9da9eb"
   },
   "finding_verification": {
    "path": "bench/data/finding-verification.json",
@@ -20032,6 +20036,41 @@
      }
     ]
    }
+  },
+  "host_distribution": {
+   "companies": 23,
+   "hosts": 10815,
+   "hosts_into_a_provider": 621,
+   "hosts_median": 305,
+   "hosts_quartile_1": 16,
+   "hosts_quartile_3": 927,
+   "hosts_decile_1": 1,
+   "hosts_decile_9": 1137,
+   "companies_under_10_hosts": 4,
+   "hosts_min": 0,
+   "hosts_max": 2540,
+   "companies_with_no_cname": 5,
+   "companies_with_no_candidate": 5,
+   "top3_share_of_hosts": 46.3,
+   "top3_share_of_candidates": 26.4,
+   "top3": [
+    {
+     "domain": "adobe.com",
+     "hosts": 2540,
+     "hosts_into_a_provider": 73
+    },
+    {
+     "domain": "expedia.com",
+     "hosts": 1329,
+     "hosts_into_a_provider": 72
+    },
+    {
+     "domain": "salesforce.com",
+     "hosts": 1137,
+     "hosts_into_a_provider": 19
+    }
+   ],
+   "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json"
   },
   "finding_verification": {
    "measured_at": "2026-12-28T05:36:52Z",

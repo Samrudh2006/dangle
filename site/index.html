@@ -93,6 +93,7 @@ its owner is told. The union is larger than any one run's count because each enu
 slightly different set of names; a coverage number taken from the last run alone would undercount
 what has been decided, and one taken from a run that was wide and never kept would overcount it.
 <code>bench/field_cnames.py</code> re-takes it.</p>
+<p><strong>What that rate rests on.</strong> The corpus is drawn by Tranco rank, not by size, so a small site lands in it as often as a large one. Across 23 companies the median is 305 hostnames, the middle half runs from 16 to 927, and the tenth to ninetieth decile runs from 1 to 1137 - the smallest company contributed 0 and the largest 2540. The three largest hold 46.3% of the 10815 hostnames and 26.4% of the 621 candidates, 5 companies have no CNAME at all, and 4 contributed fewer than ten hostnames. None of those are dropped to make the rate cleaner: the tail is part of the measurement, and a rate quoted without it would read as though every company contributes a share in proportion to its size. <code>bench/host_distribution.py</code> re-takes it from the record's own per-company blocks.</p>
 <p><strong>A dangling verdict is not a finding until a public resolver agrees.</strong> The scan
 decides by its own resolver chain and one page fetch, and that is one opinion. Every dangling verdict
 it produces is asked again of Google and Cloudflare before the record is written: of 2 such verdicts, 1 was confirmed and 1 was downgraded to

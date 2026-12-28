@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""How the field corpus is spread across the companies in it.
+
+The page quotes a rate per thousand hosts, and a rate is only readable if a reader can
+see what it rests on: twenty-three companies whose host counts run from one to a few
+thousand, or twenty-three comparable ones. Three small companies in a row make that
+question worth answering with a number rather than a shrug.
+
+    python3 bench/host_distribution.py
+
+Writes bench/data/host-distribution.json. Every figure is computed from the record's own
+per-domain blocks, so it moves when the record does and cannot be typed wrong.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RECORD = os.path.join(ROOT, "bench", "data", "field-cnames.json")
+OUT = os.path.join(ROOT, "bench", "data", "host-distribution.json")
+
+
+def quantile(values, fraction):
+    """The nearest-rank quantile: small samples here, so no interpolation."""
+    if not values:
+        return 0
+    ordered = sorted(values)
+    rank = max(1, min(len(ordered), int(round(fraction * len(ordered) + 0.5))))
+    return ordered[rank - 1]
+
+
+def main() -> int:
+    with open(RECORD, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    blocks = [b for b in doc.get("domains") or [] if isinstance(b, dict)]
+    if not blocks:
+        print("the record holds no domains", file=sys.stderr)
+        return 2
+    hosts = [b.get("hosts") or 0 for b in blocks]
+    into = [b.get("hosts_into_a_provider") or 0 for b in blocks]
+    total_hosts = sum(hosts)
+    top = sorted(blocks, key=lambda b: -(b.get("hosts") or 0))[:3]
+    top_hosts = sum(b.get("hosts") or 0 for b in top)
+    top_into = sum(b.get("hosts_into_a_provider") or 0 for b in top)
+    out = {
+        "companies": len(blocks),
+        "hosts": total_hosts,
+        "hosts_into_a_provider": sum(into),
+        "hosts_median": quantile(hosts, 0.5),
+        "hosts_quartile_1": quantile(hosts, 0.25),
+        "hosts_quartile_3": quantile(hosts, 0.75),
+        "hosts_decile_1": quantile(hosts, 0.1),
+        "hosts_decile_9": quantile(hosts, 0.9),
+        "companies_under_10_hosts": sum(1 for h in hosts if h < 10),
+        "hosts_min": min(hosts),
+        "hosts_max": max(hosts),
+        "companies_with_no_cname": sum(1 for b in blocks if not (b.get("hosts_with_a_cname") or 0)),
+        "companies_with_no_candidate": sum(1 for b in blocks if not (b.get("hosts_into_a_provider") or 0)),
+        "top3_share_of_hosts": round(100.0 * top_hosts / max(1, total_hosts), 1),
+        "top3_share_of_candidates": round(100.0 * top_into / max(1, sum(into)), 1),
+        "top3": [{"domain": b.get("domain"), "hosts": b.get("hosts"),
+                  "hosts_into_a_provider": b.get("hosts_into_a_provider")} for b in top],
+        "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json",
+    }
+    with open(OUT, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, indent=1)
+        fh.write("\n")
+    print("%d companies: hosts median %d (q1 %d, q3 %d), range %d-%d; the largest three hold "
+          "%.1f%% of the hosts and %.1f%% of the candidates; %d companies have no CNAME at all"
+          % (out["companies"], out["hosts_median"], out["hosts_quartile_1"], out["hosts_quartile_3"],
+             out["hosts_min"], out["hosts_max"], out["top3_share_of_hosts"],
+             out["top3_share_of_candidates"], out["companies_with_no_cname"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

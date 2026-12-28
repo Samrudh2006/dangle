@@ -202,6 +202,42 @@ def _elb_names():
         return json.load(fh) or {}
 
 
+def _distribution_paragraph():
+    """What the per-thousand rate rests on, from the per-company blocks themselves.
+
+    A rate per thousand over a corpus with long tails on both ends invites the wrong
+    inference: a reader assumes a typical company yields a proportional share. Three
+    companies here contribute hundreds of hosts each and four contribute fewer than ten,
+    so the rate is an average over a spread, and the spread is the honest context.
+    """
+    rec = _host_distribution()
+    if not rec or not rec.get("companies"):
+        return ""
+    return ("<p><strong>What that rate rests on.</strong> The corpus is drawn by Tranco rank, not by "
+            "size, so a small site lands in it as often as a large one. Across %d companies the "
+            "median is %d hostnames, the middle half runs from %d to %d, and the tenth to ninetieth "
+            "decile runs from %d to %d - the smallest company contributed %d and the largest %d. The "
+            "three largest hold %.1f%% of the %d hostnames and %.1f%% of the %d candidates, %d "
+            "companies have no CNAME at all, and %d contributed fewer than ten hostnames. None of "
+            "those are dropped to make the rate cleaner: the tail is part of the measurement, and a "
+            "rate quoted without it would read as though every company contributes a share in "
+            "proportion to its size. <code>bench/host_distribution.py</code> re-takes it from the "
+            "record's own per-company blocks.</p>"
+            % (rec["companies"], rec["hosts_median"], rec["hosts_quartile_1"], rec["hosts_quartile_3"],
+               rec["hosts_decile_1"], rec["hosts_decile_9"], rec["hosts_min"], rec["hosts_max"],
+               rec["top3_share_of_hosts"], rec["hosts"], rec["top3_share_of_candidates"],
+               rec["hosts_into_a_provider"], rec["companies_with_no_cname"],
+               rec["companies_under_10_hosts"]))
+
+
+def _host_distribution():
+    path = os.path.join(HERE, "data", "host-distribution.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh) or {}
+
+
 def _undecided_paragraph():
     """Which providers the undecided hosts sit at, written from the counts that exist.
 
@@ -983,6 +1019,7 @@ slightly different set of names; a coverage number taken from the last run alone
 what has been decided, and one taken from a run that was wide and never kept would overcount it.
 """ + (str(_field_scan().get("unscanned") or 0) + """ names are still queued, which D-10 keeps so a
 wide hour is not lost. """ if _field_scan().get("unscanned") else "") + """<code>bench/field_cnames.py</code> re-takes it.</p>
+""" + _distribution_paragraph() + """
 <p><strong>A dangling verdict is not a finding until a public resolver agrees.</strong> The scan
 decides by its own resolver chain and one page fetch, and that is one opinion. Every dangling verdict
 it produces is asked again of Google and Cloudflare before the record is written: of """ + str(_field_scan().get("opinions_checked") or 0) + """ such verdicts, """ + str(_field_scan().get("opinions_confirmed") or 0) + """ """ + ("was" if (_field_scan().get("opinions_confirmed") or 0) == 1 else "were") + """ confirmed and """ + str(_field_scan().get("opinions_downgraded") or 0) + """ """ + ("was" if (_field_scan().get("opinions_downgraded") or 0) == 1 else "were") + """ downgraded to
