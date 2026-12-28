@@ -8,7 +8,10 @@ from dangle import engine
 
 def chain(hops, target_status="NOERROR", answered=True):
     return {"name": hops[0]["name"], "hops": hops, "target": hops[-1].get("target") or hops[-1]["name"],
-            "target_status": target_status, "addresses": [], "answered": answered}
+            # The chain carries the final hop's addresses, which is what the engine reads to
+            # tell "resolves to something" from "answers with no address at all".
+            "target_status": target_status,
+            "addresses": hops[-1].get("addresses") or [], "answered": answered}
 
 
 def cname(name, target):
@@ -30,6 +33,21 @@ class FakeHttp:
 
     def __call__(self, host, timeout=10.0):
         return self.payload
+
+
+class NoAddressIsDeadTest(unittest.TestCase):
+    def setUp(self):
+        self.fpdb = engine.load_fingerprints()
+
+    def test_a_target_that_answers_with_no_address_is_a_dead_cname(self):
+        # CloudFront answers NOERROR with an empty answer for a deleted distribution, and
+        # five real company hosts read "unverifiable" for that until 2026-12-28.
+        hops = [cname("api.docs.example.com", "d18ab3jea8g7s5.cloudfront.net"),
+                {"name": "d18ab3jea8g7s5.cloudfront.net", "status": "NOERROR", "addresses": []}]
+        fake = chain(hops)
+        with mock.patch.object(engine.dns, "cname_chain", return_value=fake):
+            record = engine.check_host("api.docs.example.com", self.fpdb, timeout=1.0, do_http=False)
+        self.assertEqual(record["verdict"], engine.DEAD)
 
 
 class EngineTests(unittest.TestCase):

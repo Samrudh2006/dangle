@@ -169,9 +169,19 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
                            "matched_target", "matched_on")}
 
     target_status = chain.get("target_status") if chain.get("hops") else None
+    target_addresses = chain.get("addresses") or []
+    # Case 1a: the target answers, and answers with no address. CloudFront does this for a
+    # distribution that has been deleted - NOERROR, empty answer - and the old code fell
+    # through to an HTTP fetch that failed with a DNS error, so five real company hosts read
+    # "unverifiable, check by hand" when the useful answer is "the record points at nothing".
+    # Treated exactly like NXDOMAIN, because that is what it is.
+    if target_status == "NOERROR" and not target_addresses:
+        target_status = "NXDOMAIN"
     # Case 1: the CNAME target itself does not exist.
     if target_status == "NXDOMAIN":
-        record["evidence"]["dns"] = "CNAME target %s does not resolve (NXDOMAIN)" % chain.get("target")
+        record["evidence"]["dns"] = ("CNAME target %s does not resolve (%s)"
+                                     % (chain.get("target"),
+                                        "no address" if not target_addresses else "NXDOMAIN"))
         if not provider.get("claimable"):
             record["verdict"] = DEAD
             record["reason"] = "cname_target_missing_but_a_stranger_cannot_claim_that_name"
