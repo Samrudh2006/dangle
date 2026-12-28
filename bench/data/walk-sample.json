@@ -28,15 +28,14 @@
  ],
  "sampled_done": [],
  "why": "four companies running added no candidate and the undecidable count did not move; the plateau is the finding, and confirming it company by company for another 17 hours is not worth the time it costs",
- "sampled_measured": 15,
+ "sampled_measured": 16,
  "sampled_refused": [
   "yrterzku.com",
-  "heinemann.com",
   "esilnet.com"
  ],
- "sampled_hosts": 1141,
- "sampled_candidates": 19,
- "sampled_per_thousand": 16.7,
+ "sampled_hosts": 1301,
+ "sampled_candidates": 38,
+ "sampled_per_thousand": 29.2,
  "measured": [
   {
    "domain": "jaydenha.uk",
@@ -84,6 +83,11 @@
    "hosts_into_a_provider": 2
   },
   {
+   "domain": "heinemann.com",
+   "hosts": 160,
+   "hosts_into_a_provider": 19
+  },
+  {
    "domain": "ympa4nv2ql.ru",
    "hosts": 1,
    "hosts_into_a_provider": 0
@@ -114,5 +118,5 @@
    "hosts_into_a_provider": 0
   }
  ],
- "result": "the sample added 19 candidates over 1141 hostnames in 15 companies - the plateau the last four walked companies showed did not survive the sample"
+ "result": "the sample added 38 candidates over 1301 hostnames in 16 companies - the plateau the last four walked companies showed did not survive the sample"
 }

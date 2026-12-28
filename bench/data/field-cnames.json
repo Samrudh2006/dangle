@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T17:28:16Z",
+ "measured_at": "2026-12-28T17:33:23Z",
  "domains": [
   {
    "domain": "399vvu3uu7.com",
@@ -968,6 +968,40 @@
      "shared": 0
     }
    ]
+  },
+  {
+   "domain": "heinemann.com",
+   "hosts": 160,
+   "hosts_with_a_cname": 57,
+   "hosts_into_a_provider": 19,
+   "providers": [
+    "cloudfront",
+    "elb"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 126,
+     "seconds": 1.9,
+     "unique": 8,
+     "shared": 118
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 152,
+     "seconds": 35.8,
+     "unique": 34,
+     "shared": 118
+    }
+   ],
+   "enumerated": 160,
+   "at": "2026-12-28T17:33:23Z"
   },
   {
    "domain": "helium.io",
@@ -3048,10 +3082,10 @@
    "enumerated": 6
   }
  ],
- "hosts": 15056,
- "hosts_with_a_cname": 3532,
- "hosts_into_a_provider": 810,
- "per_thousand": 53.8,
+ "hosts": 15216,
+ "hosts_with_a_cname": 3589,
+ "hosts_into_a_provider": 829,
+ "per_thousand": 54.5,
  "providers": [
   "azure-app-service",
   "azure-cloudapp",
@@ -3079,42 +3113,41 @@
  ],
  "examples": [
   {
-   "host": "api-production.smartkarma.com",
+   "host": "platform.cert.heinemann.com",
    "targets": [
-    "sk-production-623796477.ap-southeast-1.elb.amazonaws.com"
-   ],
-   "provider": "elb",
-   "answered": true
-  },
-  {
-   "host": "api-staging.smartkarma.com",
-   "targets": [
-    "sk-web-staging-288690416.ap-southeast-1.elb.amazonaws.com"
-   ],
-   "provider": "elb",
-   "answered": true
-  },
-  {
-   "host": "api.smartkarma.com",
-   "targets": [
-    "sk-production-623796477.ap-southeast-1.elb.amazonaws.com"
-   ],
-   "provider": "elb",
-   "answered": true
-  },
-  {
-   "host": "bounce.send.smartkarma.com",
-   "targets": [
-    "links2.resend-dns.com",
-    "d36ii0tzkiz19l.cloudfront.net"
+    "dh2lp5v1dsdcl.cloudfront.net"
    ],
    "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "datacloud.smartkarma.com",
+   "host": "platform.heinemann.com",
    "targets": [
-    "sk-production-623796477.ap-southeast-1.elb.amazonaws.com"
+    "d2k3yqsidc7nyw.cloudfront.net"
+   ],
+   "provider": "cloudfront",
+   "answered": true
+  },
+  {
+   "host": "sample-v1.dev.webnp.heinemann.com",
+   "targets": [
+    "webnp01-hc-dev-nginx-proxy-lb-787333371.us-east-1.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "test.fpdms.heinemann.com",
+   "targets": [
+    "hmn-odms-production-alb-1480942079.us-east-1.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "test.iplms.heinemann.com",
+   "targets": [
+    "hmn-odms-production-alb-1480942079.us-east-1.elb.amazonaws.com"
    ],
    "provider": "elb",
    "answered": true
@@ -3144,11 +3177,6 @@
    "why": "every certificate source refused: certspotter http_429, crt.sh http_502"
   },
   {
-   "domain": "heinemann.com",
-   "at": "2026-12-28T17:28:51Z",
-   "why": "every certificate source refused: certspotter http_429, crt.sh http_502"
-  },
-  {
    "domain": "ngrok-free.dev",
    "at": "2026-12-28T09:04:26Z",
    "why": "every certificate source refused: certspotter http_403, crt.sh http_502"
@@ -3170,13 +3198,13 @@
    ]
   }
  ],
- "seconds": 13.4,
+ "seconds": 37.9,
  "scan": {
-  "hosts": 832,
+  "hosts": 844,
   "verdicts": {
-   "claimed": 480,
+   "claimed": 486,
    "dead_cname": 69,
-   "not_a_candidate": 197,
+   "not_a_candidate": 203,
    "unverifiable": 85,
    "dangling": 1
   },
@@ -5467,6 +5495,16 @@
     "verdict": "claimed"
    },
    {
+    "host": "platform.cert.heinemann.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T17:33:44Z"
+   },
+   {
+    "host": "platform.heinemann.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T17:33:44Z"
+   },
+   {
     "host": "play.jysk.ee",
     "verdict": "not_a_candidate",
     "at": "2026-12-28T17:20:52Z"
@@ -5785,6 +5823,11 @@
    {
     "host": "samizdat-graphql.stg.nytimes.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "sample-v1.dev.webnp.heinemann.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:33:44Z"
    },
    {
     "host": "sandbox.api.wayfair.com",
@@ -6294,6 +6337,16 @@
     "verdict": "claimed"
    },
    {
+    "host": "test.fpdms.heinemann.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:33:44Z"
+   },
+   {
+    "host": "test.iplms.heinemann.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:33:44Z"
+   },
+   {
     "host": "test.partner.booking.com",
     "verdict": "not_a_candidate"
    },
@@ -6547,6 +6600,16 @@
     "verdict": "claimed"
    },
    {
+    "host": "web-delivery-v1.dev.webnp.heinemann.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:33:44Z"
+   },
+   {
+    "host": "web-delivery-v1.int.webnp.heinemann.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T17:33:44Z"
+   },
+   {
     "host": "web-gateway.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -6584,6 +6647,31 @@
     "host": "wpdev.m-files.com",
     "verdict": "claimed",
     "at": "2026-12-28T12:47:54Z"
+   },
+   {
+    "host": "writeapp.platform.cert.flight.heinemann.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:33:44Z"
+   },
+   {
+    "host": "writeapp.platform.flight.heinemann.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:33:44Z"
+   },
+   {
+    "host": "writecf-pdfs.platform.cert.flight.heinemann.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T17:33:44Z"
+   },
+   {
+    "host": "writecf-pdfs.platform.flight.heinemann.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T17:33:44Z"
+   },
+   {
+    "host": "writecf-submissions.platform.cert.flight.heinemann.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T17:33:44Z"
    },
    {
     "host": "ws-staging.smartkarma.com",
@@ -6687,7 +6775,15 @@
     "decided_by": "fingerprint"
    }
   ],
-  "queue": [],
+  "queue": [
+   "writecf-submissions.platform.flight.heinemann.com",
+   "writechat-media.platform.cert.flight.heinemann.com",
+   "writechat-media.platform.flight.heinemann.com",
+   "writechat.platform.cert.flight.heinemann.com",
+   "writechat.platform.flight.heinemann.com",
+   "writestatic.platform.cert.flight.heinemann.com",
+   "writestatic.platform.flight.heinemann.com"
+  ],
   "second_opinion": {
    "checked": 0,
    "confirmed": 0,
@@ -6698,8 +6794,8 @@
    "confirmed": 1,
    "downgraded": 3
   },
-  "candidates": 832,
-  "unscanned": 0,
+  "candidates": 851,
+  "unscanned": 7,
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",

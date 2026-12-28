@@ -228,7 +228,8 @@ def _distribution_paragraph():
                rec["top3_share_of_hosts"], rec["hosts"], rec["top3_share_of_candidates"],
                rec["hosts_into_a_provider"], rec["companies_with_no_cname"],
                rec["companies_under_10_hosts"])
-            + _ten_plus_sentence(rec) + _leave_one_out_note(rec) + _truncation_note(rec)
+            + _ten_plus_sentence(rec) + _leave_one_out_note(rec) + _folded_paragraph()
+            + _truncation_note(rec)
             + _single_source_note(rec)
             + _refused_note(rec) + _sample_paragraph() + _reproduction_paragraph()
             + _walk_yield_sentence())
@@ -392,6 +393,43 @@ def _minutes_between(start, end) -> str:
     if minutes < 1:
         return "less than a minute"
     return "%d minute%s" % (minutes, "" if minutes == 1 else "s")
+
+
+def _folded_paragraph() -> str:
+    """The one number that answers the reader's question, and the others beside it.
+
+    Main's ruling, 2026-12-28: the page leads with the folded estimate for the whole corpus and
+    shows the walked and sampled rates beside it, each labelled by what it describes, because a
+    rate that only appears in a table is a rate nobody reads.
+    """
+    est = _record("folded-estimate.json")
+    if not est.get("folded_per_thousand"):
+        return ""
+    return ("<p><strong>The rate for the whole corpus: %.1f per thousand.</strong> That is the "
+            "estimate a reader wants - what the 200 corpus domains would yield - and it is built "
+            "by counting the %d companies walked and estimating the %d that were not from the "
+            "sample: %.1f hostnames and %.1f candidates per sampled company, giving about %d "
+            "hostnames and %d candidates in the rest. The range is %.1f to %.1f, a bootstrap over "
+            "the %d sampled companies rather than a formula that pretends they are alike. Two "
+            "figures sit beside it and are not alternatives to it: %.1f per thousand is the "
+            "walked corpus alone, which is higher because the walk covered the ranks where the "
+            "candidates are, and %.1f is the sample alone, which is lower for the same reason. The "
+            "sample was taken every %dth domain in rank order - systematic, not random - so if rank "
+            "correlates with anything measured here the sample carries a bias a random one would "
+            "not, and that is the estimate's main weakness rather than its range. "
+            "<code>bench/folded_estimate.py</code> re-takes all of it.</p>"
+            % (est["folded_per_thousand"], est["walked_companies"], est["unwalked_companies"],
+               est["sample_hosts"] / max(1, est["sampled_companies"]),
+               est["sample_candidates"] / max(1, est["sampled_companies"]),
+               est["estimated_hosts_in_the_rest"], est["estimated_candidates_in_the_rest"],
+               est["folded_low"], est["folded_high"], est["sampled_companies"],
+               est["walked_per_thousand"], est["sample_per_thousand"],
+               _sample_step()))
+
+
+def _sample_step() -> int:
+    rec = _record("walk-sample.json")
+    return int(rec.get("step") or 0)
 
 
 def _leave_one_out_note(rec: dict) -> str:

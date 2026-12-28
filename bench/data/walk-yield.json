@@ -1,22 +1,21 @@
 {
  "pace": {
-  "companies": 32,
+  "companies": 33,
   "from": "2026-12-28T14:49:18Z",
-  "to": "2026-12-28T17:28:16Z",
-  "minutes": 159.0,
+  "to": "2026-12-28T17:33:23Z",
+  "minutes": 164.1,
   "per_hour": 12.1,
   "projected_hours": 9.3
  },
  "corpus_size": 200,
  "walked": 88,
- "companies_in_record": 97,
+ "companies_in_record": 98,
  "remaining": 112,
  "refused": [
   "amzndns.com",
   "boerse.de",
   "cuponomia.com.br",
   "esilnet.com",
-  "heinemann.com",
   "ngrok-free.dev",
   "yrterzku.com"
  ],
@@ -28,8 +27,8 @@
  },
  "last_window": {
   "companies": 10,
-  "hosts": 247,
-  "hosts_into_a_provider": 17
+  "hosts": 407,
+  "hosts_into_a_provider": 36
  },
  "rule": "walked domains in Tranco rank order, taken from bench/data/corpus.json; the first and last windows are the first and last N walked companies in that order"
 }

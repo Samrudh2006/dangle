@@ -113,6 +113,19 @@ class HostDistributionTest(unittest.TestCase):
         into = sum(b.get("hosts_into_a_provider") or 0 for b in blocks) - (worst["hosts_into_a_provider"])
         self.assertAlmostEqual(loo["per_thousand_without"], round(1000.0 * into / hosts, 1), places=1)
 
+    def test_the_folded_estimate_sits_between_the_walk_and_the_sample(self):
+        # The lead figure is an estimate, so it has to be defensible from the two things it
+        # folds: it cannot be outside the range the walked corpus and the sample bracket.
+        est = load("folded-estimate.json")
+        low, high = sorted([est["walked_per_thousand"], est["sample_per_thousand"]])
+        self.assertGreaterEqual(est["folded_per_thousand"], low - 1)
+        self.assertLessEqual(est["folded_per_thousand"], high + 1)
+        self.assertLessEqual(est["folded_low"], est["folded_per_thousand"])
+        self.assertGreaterEqual(est["folded_high"], est["folded_per_thousand"])
+        with open(os.path.join(ROOT, "docs", "facts.html"), encoding="utf-8") as fh:
+            page = fh.read()
+        self.assertIn("%.1f per thousand" % est["folded_per_thousand"], page)
+
     def test_the_reproduction_figure_on_the_page_is_the_record_s(self):
         # A snapshot number is only worth quoting beside its time, and it must not drift from
         # the record it is drawn from.
