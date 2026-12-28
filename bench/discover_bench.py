@@ -66,6 +66,11 @@ def row_for(host, table=None):
         "discovery_reason": measured.get("reason"),
         "unregistered_status": [p.get("status") for p in measured.get("unregistered", [])],
         "control": {k: v for k, v in (measured.get("control") or {}).items() if k != "checked"},
+        # Kept because a rule change has to be tested against these: an apex that serves
+        # the same page as an unregistered name is the shape that produced the
+        # false positive in bench/data/differential-false-positive.json.
+        "anchor_matched": list((measured.get("control") or {}).get("anchor_matched") or []),
+        "allocated_matched": (measured.get("control") or {}).get("ct_matched"),
         "host_status": (measured.get("host_response") or {}).get("status"),
         "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }

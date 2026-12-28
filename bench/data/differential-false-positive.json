@@ -28,5 +28,18 @@
   "the control that would catch this - an allocated name matching the unregistered page - is deliberately non-vetoing since the control experiment, because passive-DNS names are mostly abandoned and the veto cost three real positives (github.io, vercel.app, web.app)"
  ],
  "not_a_claim": "nothing about this host has been presented as a takeover anywhere; the host was not touched beyond the GETs the tool makes",
- "next_step": "test the apex rule as a veto against the 66 labelled positives before changing any code: if no confirmed positive has its apex matching its unregistered page, the rule is free and would refuse this case; if some do, the rule costs real findings and the fix has to be narrower. bench/data/discover.jsonl does not carry anchor_matched, so the corpus run has to record it first"
+ "next_step": "test the apex rule as a veto against the 66 labelled positives before changing any code: if no confirmed positive has its apex matching its unregistered page, the rule is free and would refuse this case; if some do, the rule costs real findings and the fix has to be narrower. bench/data/discover.jsonl does not carry anchor_matched, so the corpus run has to record it first",
+ "rule_test": {
+  "tested": "refuse when the apex or www serves the same page as an unregistered name",
+  "result": "rejected: 8 of the 22 confirmed dangling positives in the labelled corpus have exactly that shape, so the rule would lose eight real findings to stop one false positive",
+  "measured_on": "bench/data/discover.jsonl, fresh run 2026-12-28",
+  "corpus": {
+   "positives": 66,
+   "dangling": 22,
+   "dangling_with_an_apex_match": 8,
+   "dangling_with_an_allocated_name_match": 1,
+   "non_dangling_with_an_apex_match": 5
+  },
+  "narrower_candidate": "the page here is a generic server default ('404 page not found', 19 bytes, server redirectv2), not a provider-specific page. A rule keyed on a generic body plus an apex match is the next thing to test; it needs the same 22 positives as its control"
+ }
 }
