@@ -85,15 +85,24 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     started = time.time()
+    previous_doc = {}
+    if os.path.exists(args.out):
+        try:
+            with open(args.out, encoding="utf-8") as fh:
+                previous_doc = json.load(fh) or {}
+        except (OSError, ValueError):
+            previous_doc = {}
     fpdb = engine.load_fingerprints()
     domains = args.domain or ["huntington.com"]
     blocks, total_hosts, total_into, examples, candidates = [], 0, 0, [], []
+    measured_this_run = 0
     for domain in domains:
         found = enum_mod.enumerate_domain(domain, ("certspotter", "crt.sh"), timeout=45.0)
         hosts = found["hosts"][:args.limit] if args.limit else found["hosts"]
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             rows = list(pool.map(lambda h: cname_of(h, fpdb, args.timeout), hosts))
         into_provider = [r for r in rows if r["provider"]]
+        measured_this_run += len(rows)
         total_hosts += len(rows)
         total_into += len(into_provider)
         examples.extend(into_provider[:5])
@@ -108,18 +117,21 @@ def main(argv=None):
         })
         print("  %-20s %5d hosts, %3d into a provider" % (domain, len(rows), len(into_provider)),
               flush=True)
-    previous = []
-    if os.path.exists(args.out):
-        try:
-            with open(args.out, encoding="utf-8") as fh:
-                previous = json.load(fh).get("domains") or []
-        except (OSError, ValueError):
-            previous = []
+    previous = previous_doc.get("domains") or []
     blocks = merge_blocks(previous, blocks)
     total_hosts = sum(b["hosts"] for b in blocks)
     total_into = sum(b["hosts_into_a_provider"] for b in blocks)
+    # A run that enumerated nothing measured nothing, and the record must not move:
+    # measured_at would claim a fresh measurement, and examples would be rebuilt from an
+    # empty list. Measured 2026-12-28, when a second adobe run enumerated zero hosts and
+    # rewrote both.
+    fresh = measured_this_run > 0
+    if not examples and previous_doc.get("examples"):
+        examples = previous_doc["examples"]
     doc = {
-        "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "measured_at": (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) if fresh
+                        else previous_doc.get("measured_at")
+                        or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())),
         "domains": blocks,
         "hosts": total_hosts,
         "hosts_with_a_cname": sum(b["hosts_with_a_cname"] for b in blocks),
@@ -136,13 +148,7 @@ def main(argv=None):
         print("no hosts enumerated for any domain (%s); %s left unchanged"
               % (", ".join(b["domain"] for b in blocks), os.path.basename(args.out)))
         return 1
-    previous_scan = {}
-    if os.path.exists(args.out):
-        try:
-            with open(args.out, encoding="utf-8") as fh:
-                previous_scan = json.load(fh).get("scan") or {}
-        except (OSError, ValueError):
-            previous_scan = {}
+    previous_scan = previous_doc.get("scan") or {}
     if args.scan and candidates:
         todo = candidates[:args.max_scan] if args.max_scan else candidates
         scanned = engine.scan(todo, fpdb, concurrency=args.workers, timeout=10.0, discover=True)

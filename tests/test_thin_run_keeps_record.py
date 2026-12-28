@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""A run that enumerated nothing must leave the record exactly as it was.
+
+On 2026-12-28 a second adobe run found zero hosts - both certificate sources answered
+nothing - and the record it wrote kept the scan block but rebuilt the examples list as
+empty and moved measured_at forward. Both are the same failure: the record claimed a
+measurement that did not happen. This drives the script with a stub enumerator and
+requires what is on disk to stay put.
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "bench"))
+SPEC = importlib.util.spec_from_file_location("field_cnames",
+                                              os.path.join(ROOT, "bench", "field_cnames.py"))
+field_cnames = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(field_cnames)
+
+
+class ThinRunTest(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.out = os.path.join(self.dir, "field-cnames.json")
+        self.before = {
+            "measured_at": "2026-12-28T02:56:30Z",
+            "domains": [{"domain": "example.com", "hosts": 100, "hosts_with_a_cname": 10,
+                         "hosts_into_a_provider": 2, "providers": ["fastly"], "sources": []}],
+            "hosts": 100, "hosts_with_a_cname": 10, "hosts_into_a_provider": 2,
+            "per_thousand": 20.0, "providers": ["fastly"],
+            "examples": [{"host": "a.example.com", "targets": ["x.fastly.net"],
+                          "provider": "fastly", "answered": True}],
+            "seconds": 1.0,
+        }
+        with open(self.out, "w", encoding="utf-8") as fh:
+            json.dump(self.before, fh, indent=1)
+
+    def tearDown(self):
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def run_with(self, hosts):
+        stub = {"hosts": hosts, "sources": [{"source": "crt.sh", "ok": not hosts, "count": len(hosts)}]}
+        with mock.patch.object(field_cnames.enum_mod, "enumerate_domain", return_value=stub):
+            field_cnames.main(["--domain", "example.com", "--out", self.out])
+
+    def test_a_run_with_no_hosts_keeps_the_timestamp_and_the_examples(self):
+        self.run_with([])
+        with open(self.out, encoding="utf-8") as fh:
+            after = json.load(fh)
+        self.assertEqual(after["measured_at"], self.before["measured_at"])
+        self.assertEqual(after["examples"], self.before["examples"])
+        self.assertEqual(after["domains"], self.before["domains"])
+
+    def test_a_run_that_did_measure_moves_the_timestamp(self):
+        self.run_with(["one.example.com"])
+        with open(self.out, encoding="utf-8") as fh:
+            after = json.load(fh)
+        self.assertNotEqual(after["measured_at"], self.before["measured_at"])
+
+
+if __name__ == "__main__":
+    unittest.main()
