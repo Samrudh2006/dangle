@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T04:15:47Z",
+ "measured_at": "2026-12-28T04:34:17Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -220,59 +220,54 @@
  ],
  "examples": [
   {
-   "host": "calculators.huntington.com",
+   "host": "b.ssl.shopify.com",
    "targets": [
-    "lf-huntington.tools.leadfusion.com",
-    "cgw1.leadfusion.com",
-    "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
+    "shops.myshopify.com"
    ],
-   "provider": "elb",
+   "provider": "shopify",
    "answered": true
   },
   {
-   "host": "educators.huntington.com",
+   "host": "c.ssl.shopify.com",
    "targets": [
-    "educators.tools.leadfusion.com",
-    "cgw1.leadfusion.com",
-    "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
+    "shops.myshopify.com"
    ],
-   "provider": "elb",
+   "provider": "shopify",
    "answered": true
   },
   {
-   "host": "hnbcmgqa.huntington.com",
+   "host": "d.ssl.shopify.com",
    "targets": [
-    "hnbcmgqa.eastus2.cloudapp.azure.com"
+    "shops.myshopify.com"
    ],
-   "provider": "azure-cloudapp",
+   "provider": "shopify",
    "answered": true
   },
   {
-   "host": "image.email.huntington.com",
+   "host": "e.ssl.shopify.com",
    "targets": [
-    "tl1r3-n7fjc0pg8xyjsk5hx4pf10.image-sap.sfmc-content.com",
-    "d33rfzh3b1oeyz.cloudfront.net"
+    "shops.myshopify.com"
    ],
-   "provider": "cloudfront",
+   "provider": "shopify",
    "answered": true
   },
   {
-   "host": "privatebank.investmentsecuredlending.huntington.com",
+   "host": "f.ssl.shopify.com",
    "targets": [
-    "core-extco-1xxxs6a6v8o4z-185679490.us-east-1.elb.amazonaws.com"
+    "shops.myshopify.com"
    ],
-   "provider": "elb",
+   "provider": "shopify",
    "answered": true
   }
  ],
  "seconds": 45.3,
  "scan": {
-  "hosts": 91,
+  "hosts": 105,
   "verdicts": {
-   "claimed": 46,
-   "not_a_candidate": 14,
+   "claimed": 58,
+   "not_a_candidate": 15,
    "unverifiable": 11,
-   "dead_cname": 19,
+   "dead_cname": 20,
    "dangling": 1
   },
   "rows": [
@@ -369,6 +364,10 @@
     "verdict": "unverifiable"
    },
    {
+    "host": "b.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "bestsellers.dev.nytimes.com",
     "verdict": "unverifiable"
    },
@@ -389,6 +388,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "c.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "calculators.huntington.com",
     "verdict": "claimed"
    },
@@ -406,6 +409,10 @@
    },
    {
     "host": "cdn-stg-ffc.oobesaas.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "cdn1-origin.hubspot.com",
     "verdict": "not_a_candidate"
    },
    {
@@ -481,6 +488,10 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "d.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "demo.adobe.com",
     "verdict": "claimed"
    },
@@ -503,6 +514,10 @@
    {
     "host": "drmtest2.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "e.ssl.shopify.com",
+    "verdict": "claimed"
    },
    {
     "host": "ebook.adobe.com",
@@ -541,6 +556,10 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "f.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "facebook.ols.adobe.com",
     "verdict": "claimed"
    },
@@ -549,7 +568,15 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "g.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "genuine.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "h.ssl.shopify.com",
     "verdict": "claimed"
    },
    {
@@ -569,16 +596,32 @@
     "verdict": "claimed"
    },
    {
+    "host": "i.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "image.email.huntington.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "integrate.hubspot.com",
+    "verdict": "dead_cname"
    },
    {
     "host": "ips.stage.adobe.com",
     "verdict": "dead_cname"
    },
    {
+    "host": "j.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "jss.corp.salesforce.com",
     "verdict": "unverifiable"
+   },
+   {
+    "host": "k.ssl.shopify.com",
+    "verdict": "claimed"
    },
    {
     "host": "kuler-api.adobe.com",
@@ -589,7 +632,15 @@
     "verdict": "claimed"
    },
    {
+    "host": "l.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "link.99u.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "m.ssl.shopify.com",
     "verdict": "claimed"
    },
    {
@@ -649,8 +700,15 @@
    }
   ],
   "candidates": 185,
-  "unscanned": 94,
-  "queue": [],
+  "unscanned": 80,
+  "queue": [
+   "n.ssl.shopify.com",
+   "o.ssl.shopify.com",
+   "p.ssl.shopify.com",
+   "q.ssl.shopify.com",
+   "r.ssl.shopify.com",
+   "s.ssl.shopify.com"
+  ],
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",

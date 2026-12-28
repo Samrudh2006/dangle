@@ -91,9 +91,9 @@ today, which is a fact about the target and not a verdict on the name: an addres
 <code>bench/unverifiable_hosts.py</code> re-takes it and names the provider each host sits at.</p>
 <p><strong>How much of the field corpus has actually been decided.</strong> Of 5521 hostnames enumerated
 from certificate transparency across 6 domains, 185 point into a
-provider that has a fingerprint here, and 91 of those 185 have been decided: 46 claimed,
-19 dead, 14 not a candidate, 11 undecidable and 1 withheld until
-its owner is told. The 94 left are names an earlier enumeration found and the record did not keep,
+provider that has a fingerprint here, and 105 of those 185 have been decided: 58 claimed,
+20 dead, 15 not a candidate, 11 undecidable and 1 withheld until
+its owner is told. The 80 left are names an earlier enumeration found and the record did not keep,
 which is the defect D-10 fixes going forward; they are counted here rather than left out, because a
 coverage number that silently excludes them is not one. <code>bench/field_cnames.py</code> re-takes it.</p>
 <p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME
