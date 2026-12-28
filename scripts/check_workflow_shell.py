@@ -90,13 +90,65 @@ def check(script):
     return problems
 
 
+def job_blocks(path: str):
+    """(job name, lines) for each job in a workflow, without a YAML library.
+
+    The guards run on a bare interpreter with no dependencies, so this reads the two levels of
+    indentation the workflows actually use rather than pulling in a parser.
+    """
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.read().splitlines()
+    jobs = []
+    in_jobs = False
+    current, body = None, []
+    for line in lines:
+        if line.strip() == "jobs:" and not line.startswith(" "):
+            in_jobs = True
+            continue
+        if not in_jobs:
+            continue
+        if line and not line.startswith(" ") and line.strip():
+            break
+        if line.startswith("  ") and not line.startswith("   ") and line.rstrip().endswith(":"):
+            if current:
+                jobs.append((current, body))
+            current, body = line.strip()[:-1], []
+            continue
+        if current:
+            body.append(line)
+    if current:
+        jobs.append((current, body))
+    return jobs
+
+
+def job_rules(workflows):
+    """Two standing rules about CI jobs, checked rather than remembered.
+
+    Every job carries timeout-minutes: an unbounded job is one that hangs the queue rather than
+    failing. And the termux job never writes to /tmp, because the container clock and the sandbox
+    there are not the runner's.
+    """
+    problems = []
+    for path in workflows:
+        rel = os.path.relpath(path, ROOT)
+        for name, body in job_blocks(path):
+            text = "\n".join(body)
+            if "timeout-minutes:" not in text:
+                problems.append("%s: job %s has no timeout-minutes" % (rel, name))
+            if name == "termux" and "/tmp" in text:
+                problems.append("%s: the termux job writes to /tmp, which it must not" % rel)
+    return problems
+
+
 def main() -> int:
     workflows = sorted(glob.glob(os.path.join(ROOT, ".github", "workflows", "*.yml")))
     if not workflows:
         print("no workflow files found")
         return 1
     total = 0
-    failures = []
+    # The job rules are failures too, not warnings: a guard that prints FAIL and exits 0 is the
+    # shape this file exists to catch in other people's work.
+    failures = list(job_rules(workflows))
     for path in workflows:
         for job_name, step_name, script in run_blocks(path):
             total += 1
