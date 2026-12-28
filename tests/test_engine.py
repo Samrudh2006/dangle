@@ -122,6 +122,15 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(record["verdict"], engine.UNVERIFIABLE)
         self.assertIn("one observation and not a finding", record["reason"])
 
+    def test_an_empty_answer_at_a_claimable_provider_is_still_a_finding(self):
+        # The other half of D-12: NoError with no address is a state the project measured
+        # at these providers, so it stays a finding; NXDOMAIN does not and does not.
+        record = self.run_host([cname("app.example.com", "acme-app.azurewebsites.net"),
+                                {"name": "acme-app.azurewebsites.net", "status": "NOERROR",
+                                 "addresses": [], "resolver": "test"}], target_status="NOERROR")
+        self.assertEqual(record["verdict"], engine.FINDING)
+        self.assertEqual(record["reason"], "cname_target_missing_and_name_is_claimable")
+
     def test_a_missing_cname_target_at_cloudfront_is_not_claimable(self):
         record = self.run_host([cname("cdn.example.com", "d111111abcdef8.cloudfront.net"),
                                 terminal("d111111abcdef8.cloudfront.net", "NXDOMAIN")], target_status="NXDOMAIN")

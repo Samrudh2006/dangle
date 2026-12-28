@@ -199,10 +199,14 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
     # through to an HTTP fetch that failed with a DNS error, so five real company hosts read
     # "unverifiable, check by hand" when the useful answer is "the record points at nothing".
     # Treated exactly like NXDOMAIN, because that is what it is.
-    # An empty answer is a measured state for the providers the project probed (their
-    # zone answers a name nobody registered with nothing at all), so it stays a finding
-    # when the rest of the evidence agrees. NXDOMAIN is not the same claim and is kept
-    # apart below: see D-12.
+    # Two states that look alike and are not. An EMPTY ANSWER - NoError with no address
+    # - is a state this project measured at the providers it probed: their zone answers a
+    # name nobody registered with nothing at all. That measurement is what lets an empty
+    # answer be a finding. A name that answers NXDOMAIN is a different claim: it says the
+    # name does not exist, and nobody has measured that a resource which was deleted
+    # returns its name to that state at that provider, which is the step a finding needs.
+    # The two are separated here and the verdicts differ because of it (D-12). A future
+    # reader who merges them turns one of them back into a false positive.
     empty_answer = target_status == "NOERROR" and not target_addresses
     if empty_answer:
         target_status = "NXDOMAIN"
