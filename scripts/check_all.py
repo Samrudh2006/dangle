@@ -277,6 +277,16 @@ def _visible_numbers(page: str, limit: int = 8) -> list:
     return out
 
 
+def _self_test_exempt() -> dict:
+    """Visible numbers that are rules of the method, not measurements, with their reasons."""
+    try:
+        with open(CONFIG, encoding="utf-8") as fh:
+            value = json.load(fh).get("self_test_exempt") or {}
+    except (OSError, ValueError):
+        return {}
+    return {str(k): str(v) for k, v in value.items()}
+
+
 def _break(page: str, figure: str) -> str:
     """Append a digit to the first place that figure is written in the markup."""
     at = page.find(">" + figure)
@@ -299,15 +309,21 @@ def self_test() -> int:
         return 1
     with open(page, encoding="utf-8") as fh:
         original = fh.read()
-    figures = _visible_numbers(original)
+    # Every number in the visible text, not the first eight: a sample of the page proves a sample
+    # of the page. The exemptions are numbers that are rules of the method rather than
+    # measurements, and each one carries its reason in scripts/check_all.json, so an exemption
+    # added to make the run green is visible in the diff.
+    figures = _visible_numbers(original, limit=40)
     if not figures:
         print("no number in the visible text to break", file=sys.stderr)
         return 1
+    exempt = _self_test_exempt()
+    testable = [f for f in figures if f not in exempt]
 
     page_guards = [p for p, _ in guards() if _supports(p, "--page")]
     if page_guards:
         caught = 0
-        for figure in figures:
+        for figure in testable:
             broken_path = os.path.join(tempfile.mkdtemp(), "index.html")
             with open(broken_path, "w", encoding="utf-8") as fh:
                 fh.write(_break(original, figure))
@@ -316,9 +332,13 @@ def self_test() -> int:
             if rejected:
                 caught += 1
         floor = _floor()
-        print("%s %d of %d broken numbers rejected by a page guard (floor %d)"
-              % ("ok  " if caught >= floor else "FAIL", caught, len(figures), floor))
-        return 0 if caught >= floor else 1
+        ok = caught >= floor and caught == len(testable)
+        print("%s %d of %d broken numbers rejected by a page guard (floor %d)%s"
+              % ("ok  " if ok else "FAIL", caught, len(testable), floor,
+                 ("; exempt as rules of the method: %s" % ", ".join(sorted(exempt))) if exempt else ""))
+        for figure in exempt:
+            print("     exempt %r: %s" % (figure, exempt[figure]))
+        return 0 if ok else 1
 
     # No --page route: break the real page once, run every guard, restore it.
     caught = 0
