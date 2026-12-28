@@ -32,6 +32,7 @@ SOURCES = [
     ("discover_with_table", "bench/data/discover-with-table.json"),
     ("discover_draw2", "bench/data/discover-draw2.json"),
     ("table_on_undecidable", "bench/data/table-on-undecidable.json"),
+    ("positive_shape", "bench/data/positive-shape.json"),
     ("console", "bench/data/console-inputs.json"),
     ("control_experiment", "bench/data/control-experiment.json"),
     ("discover_cost", "bench/data/discover-cost.json"),
@@ -124,6 +125,13 @@ def figures(data: dict) -> dict:
             "with_a_cname": data["field_cnames"]["hosts_with_a_cname"],
         },
         "draw_agreement": _draw_agreement(disc, data["discover_draw2"]),
+        "positive_shape": {
+            "hosts": data["positive_shape"].get("hosts"),
+            "with_a_cname": (data["positive_shape"].get("with_a_cname") or {}).get("hosts"),
+            "with_a_cname_confirmed": (data["positive_shape"].get("with_a_cname") or {}).get("confirmed"),
+            "no_cname": (data["positive_shape"].get("no_cname") or {}).get("hosts"),
+            "no_cname_confirmed": (data["positive_shape"].get("no_cname") or {}).get("confirmed"),
+        },
         "table_on_undecidable": {
             "hosts": data["table_on_undecidable"].get("hosts"),
             "findings": (data["table_on_undecidable"].get("verdicts") or {}).get("dangling"),

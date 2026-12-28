@@ -127,6 +127,16 @@ def _field_cnames():
     return (built.get("figures") or built).get("field_cnames") or {}
 
 
+def _positive_shape():
+    """How many labelled positives carry a CNAME, and how many of each shape confirmed."""
+    path = os.path.join(HERE, "metrics.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        built = json.load(fh) or {}
+    return (built.get("figures") or built).get("positive_shape") or {}
+
+
 def _table_on_undecidable():
     """What the shipped table says about the hosts the measured channel could not decide."""
     path = os.path.join(HERE, "metrics.json")
@@ -732,6 +742,10 @@ name registered at the provider's own zone, which is not the shape of a dangling
 subdomain that points into such a name. """ + str(_table_on_undecidable().get("host_zone_in_table") or 0) + """ of the """ + str(_table_on_undecidable().get("hosts") or 0) + """ have their own zone in the
 fingerprint table already, so this is the labelled corpus's shape, not a gap in the table.
 <code>bench/table_on_undecidable.py</code> re-takes it.</p>
+<p><strong>Those labels are two shapes.</strong> """ + str(_positive_shape().get("with_a_cname") or 0) + """ of the """ + str(_positive_shape().get("hosts") or 0) + """ carry a CNAME and """ + str(_positive_shape().get("no_cname") or 0) + """ resolve
+at the provider's own zone with none. The channel confirms """ + str(_positive_shape().get("no_cname_confirmed") or 0) + """ of the second shape and """ + str(_positive_shape().get("with_a_cname_confirmed") or 0) + """ of the first, so the no-CNAME
+group is not a handicap - it is where most of the confirmations are. <code>bench/positive_shape.py</code> re-takes
+it, row by row, with each host's target and both verdicts.</p>
 
 <h2>Fingerprint liveness</h2>
 <p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the

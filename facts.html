@@ -69,6 +69,10 @@ name registered at the provider's own zone, which is not the shape of a dangling
 subdomain that points into such a name. 29 of the 30 have their own zone in the
 fingerprint table already, so this is the labelled corpus's shape, not a gap in the table.
 <code>bench/table_on_undecidable.py</code> re-takes it.</p>
+<p><strong>Those labels are two shapes.</strong> 18 of the 66 carry a CNAME and 48 resolve
+at the provider's own zone with none. The channel confirms 20 of the second shape and 3 of the first, so the no-CNAME
+group is not a handicap - it is where most of the confirmations are. <code>bench/positive_shape.py</code> re-takes
+it, row by row, with each host's target and both verdicts.</p>
 
 <h2>Fingerprint liveness</h2>
 <p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the

@@ -1,0 +1,488 @@
+{
+  "hosts": 66,
+  "measured_at": "2026-12-28T02:22:13Z",
+  "no_cname": {
+    "confirmed": 20,
+    "decisions": {
+      "host_differs_from_unowned_page": 8,
+      "host_matches_unowned_page": 20,
+      "no_unowned_page_measured": 19,
+      "unregistered_name_answered_with_success": 1
+    },
+    "hosts": 48
+  },
+  "rows": [
+    {
+      "has_cname": false,
+      "host": "dangle-1flro5n0xja0.netlify.app",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-1flro5n0xja0.netlify.app"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-1oikabfstq94.launchrock.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "candidate",
+      "target": "legacy-apps-production-2089176803.us-east-1.elb.amazonaws.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-2n7as48dd3fd.squarespace.com",
+      "measured_decision": "host_differs_from_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-2n7as48dd3fd.squarespace.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-36rbyam9d91v.bigcartel.com",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-36rbyam9d91v.bigcartel.com"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-3mtmbj8xxim1.leadpages.co",
+      "measured_decision": "host_differs_from_unowned_page",
+      "table_verdict": "candidate",
+      "target": "custom-proxy.leadpages.net"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-46d5hbdvpy6y.helpjuice.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "dangling",
+      "target": "d279wn0r5doaz5.cloudfront.net"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-4gvz4su4tk06.smugmug.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "candidate",
+      "target": "dq33tynpwunh.cloudfront.net"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-4je7vs5c6ekk.mashery.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "dangling",
+      "target": "ptl-star-mashery-com-v2-624658862.us-east-1.elb.amazonaws.com"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-4ukjfyn0fgvj.ghost.io",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "dangling",
+      "target": "ghost.map.fastly.net"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-4zx892xhciva.tumblr.com",
+      "measured_decision": "host_differs_from_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-4zx892xhciva.tumblr.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-5rd64j3j2ib2.elasticbeanstalk.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-5rd64j3j2ib2.elasticbeanstalk.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-5ul218oa7873.elb.amazonaws.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-5ul218oa7873.elb.amazonaws.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-74ue1q293hh6.trafficmanager.net",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-74ue1q293hh6.trafficmanager.net"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-76bmj27psivb.tierranet.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-76bmj27psivb.tierranet.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-7bccd46s0bxn.cargocollective.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-7bccd46s0bxn.cargocollective.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-7qeu45vuqrui.vercel.app",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-7qeu45vuqrui.vercel.app"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-9jyeptaabmrg.instapage.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-9jyeptaabmrg.instapage.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-azyzjtln0qwp.bettermode.io",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-azyzjtln0qwp.bettermode.io"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-blouysit61z9.ondigitalocean.app",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-blouysit61z9.ondigitalocean.app"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-bphypiwak0od.zohopublic.in",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "unverifiable",
+      "target": "zs-in2-lcpre-h2.zohopublic.in"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-bs7e8xmmsuhe.web.app",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-bs7e8xmmsuhe.web.app"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-c56od7jcpgbg.strikingly.com",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-c56od7jcpgbg.strikingly.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-e6lbvcszlbdc.digitaloceanspaces.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-e6lbvcszlbdc.digitaloceanspaces.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-ep1i8gw0z2h5.short.io",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-ep1i8gw0z2h5.short.io"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-fhaa46ngr8ld.tilda.ws",
+      "measured_decision": "host_differs_from_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-fhaa46ngr8ld.tilda.ws"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-fwgfxy0n87sk.simplebooklet.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "unverifiable",
+      "target": "simplebooklet.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-gktjhh9fzka0.fastly.net",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-gktjhh9fzka0.fastly.net"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-goemvfhfgg5m.webflow.io",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-goemvfhfgg5m.webflow.io"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-hnegiedefov8.jetbrains.space",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-hnegiedefov8.jetbrains.space"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-hz57rbu7ka9a.github.io",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-hz57rbu7ka9a.github.io"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-i2ycjm5xybmg.pingdom.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-i2ycjm5xybmg.pingdom.com"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "dangling",
+      "target": "s3-w.us-east-1.amazonaws.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-ilg65au4acjt.hatenablog.com",
+      "measured_decision": "host_differs_from_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-ilg65au4acjt.hatenablog.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-j84kjwhjnqsi.uberflip.com",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-j84kjwhjnqsi.uberflip.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-l0aph6x2xm5x.zendesk.com",
+      "measured_decision": "unregistered_name_answered_with_success",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-l0aph6x2xm5x.zendesk.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-l948ame4qezi.surge.sh",
+      "measured_decision": "host_differs_from_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-l948ame4qezi.surge.sh"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-mg5lc8l1rlgq.trydiscourse.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-mg5lc8l1rlgq.trydiscourse.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-mn93wxgsnviz.up.railway.app",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-mn93wxgsnviz.up.railway.app"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-mplp4dhy83nw.freshdesk.com",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-mplp4dhy83nw.freshdesk.com"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-n4jh6toz0d2w.onrender.com",
+      "measured_decision": "host_differs_from_unowned_page",
+      "table_verdict": "candidate",
+      "target": "gcp-us-west1-1.origin.onrender.com.cdn.cloudflare.net"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-nfott6n9oi1u.herokuapp.com",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "dangling",
+      "target": "va03.ingress.herokuapp.com"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-nh3s47669137.myshopify.com",
+      "measured_decision": "host_differs_from_unowned_page",
+      "table_verdict": "dangling",
+      "target": "shops.myshopify.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-nrilg3utxw3d.brightcove.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-nrilg3utxw3d.brightcove.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-nrss9egsqv3e.thinkific.com",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-nrss9egsqv3e.thinkific.com"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-onnzr07hv3u9.readme.io",
+      "measured_decision": "host_differs_from_unowned_page",
+      "table_verdict": "candidate",
+      "target": "cname.readmessl.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-ot0nh44dnzl0.pantheonsite.io",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-ot0nh44dnzl0.pantheonsite.io"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-p5acjldyz0hm.fly.dev",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-p5acjldyz0hm.fly.dev"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-pweqe626qnbz.agilecrm.com",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-pweqe626qnbz.agilecrm.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-qfyheqrjkfvk.helpscoutdocs.com",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-qfyheqrjkfvk.helpscoutdocs.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-ri63y6juj2lw.canny.io",
+      "measured_decision": "host_differs_from_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-ri63y6juj2lw.canny.io"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-rz30wu9uzgfp.animaapp.io",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "candidate",
+      "target": "d2bpbxj073a3ev.cloudfront.net"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-tulzykxooyp3.intercom.help",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-tulzykxooyp3.intercom.help"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-txbs7hk75wf9.cloudapp.azure.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-txbs7hk75wf9.cloudapp.azure.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-ugid4borqot8.cloudfront.net",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-ugid4borqot8.cloudfront.net"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-usp6ai1razoo.azurewebsites.net",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-usp6ai1razoo.azurewebsites.net"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-uwi7yb1nzmgc.ngrok.io",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-uwi7yb1nzmgc.ngrok.io"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-v9zbi6da2dvo.wixsite.com",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "candidate",
+      "target": "cfd.wixsite.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-w05g53gblv3y.frontify.com",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-w05g53gblv3y.frontify.com"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-wcq4w718qzuy.bitbucket.io",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "dangling",
+      "target": "bitbucket.io"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-wfit0q7bab1t.worksites.net",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-wfit0q7bab1t.worksites.net"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-wfmg5pb0sbew.wpengine.com",
+      "measured_decision": "host_differs_from_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-wfmg5pb0sbew.wpengine.com"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-x3uvieqesv1a.wordpress.com",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "unverifiable",
+      "target": "lb.wordpress.com"
+    },
+    {
+      "has_cname": true,
+      "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
+      "measured_decision": "no_unowned_page_measured",
+      "table_verdict": "dangling",
+      "target": "s3-website.us-east-1.amazonaws.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-ywugxvntbh9g.uservoice.com",
+      "measured_decision": "host_differs_from_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-ywugxvntbh9g.uservoice.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-ywyxzkjidn8t.kayako.com",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-ywyxzkjidn8t.kayako.com"
+    },
+    {
+      "has_cname": false,
+      "host": "dangle-zcc3wbexxrcn.unbouncepages.com",
+      "measured_decision": "host_matches_unowned_page",
+      "table_verdict": "not_a_candidate",
+      "target": "dangle-zcc3wbexxrcn.unbouncepages.com"
+    }
+  ],
+  "seconds": 16.3,
+  "with_a_cname": {
+    "confirmed": 3,
+    "decisions": {
+      "host_differs_from_unowned_page": 4,
+      "host_matches_unowned_page": 3,
+      "no_unowned_page_measured": 11
+    },
+    "hosts": 18
+  }
+}
