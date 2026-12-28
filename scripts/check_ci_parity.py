@@ -111,7 +111,13 @@ def declarations() -> dict:
         return {}
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    global WORKFLOWS
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if "--workflows" in argv:
+        # A fixture workflow, so the guard can be proved to fail on a check nobody declared.
+        folder = argv[argv.index("--workflows") + 1]
+        WORKFLOWS = sorted(glob.glob(os.path.join(folder, "*.yml")) + glob.glob(os.path.join(folder, "*.yaml")))
     if not WORKFLOWS:
         print("no workflow files found")
         return 1
