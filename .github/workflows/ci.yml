@@ -12,6 +12,7 @@ jobs:
   test:
     name: ${{ matrix.os }} / python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -43,6 +44,7 @@ jobs:
   termux:
     name: termux (aarch64 userland via docker)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Run inside a Termux userland
@@ -78,6 +80,7 @@ jobs:
     name: all 66 fingerprints re-probed (nightly and manual runs; push runs check 8)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -93,6 +96,7 @@ jobs:
   fingerprints-subset:
     name: 8 of 66 fingerprints re-probed (every run, so green means something)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -106,6 +110,7 @@ jobs:
 
   guards:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:

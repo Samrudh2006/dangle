@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Every CI job must have a time limit, because a hung job reads as a healthy one.
+
+On 2026-12-28 the termux job sat in progress for fifty minutes on a push whose other eight
+jobs were green. Nothing in the repo said whether the code was fine: the job had no
+timeout, so a container that never returned would hold the run open for hours and read, at a
+glance, as "still running" rather than as a failure. A job without a limit can hide a
+breakage indefinitely, which is worse than a red job.
+"""
+from __future__ import annotations
+
+import os
+import re
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WORKFLOW = os.path.join(ROOT, ".github", "workflows", "ci.yml")
+
+
+class WorkflowTimeoutTest(unittest.TestCase):
+    def test_every_job_has_a_time_limit(self):
+        with open(WORKFLOW, encoding="utf-8") as fh:
+            lines = fh.read().split("\n")
+        jobs, current, inside = {}, None, False
+        for line in lines:
+            if line.rstrip() == "jobs:":
+                inside = True
+                continue
+            if inside and line and not line.startswith(" "):
+                inside = False  # a new top-level key ends the jobs block
+            head = re.match(r"^  ([A-Za-z0-9_-]+):\s*$", line) if inside else None
+            if head:
+                current = head.group(1)
+                jobs[current] = False
+            elif current and line.strip().startswith("timeout-minutes:"):
+                jobs[current] = True
+        self.assertTrue(jobs, "no jobs parsed out of the workflow")
+        missing = sorted(name for name, has in jobs.items() if not has)
+        self.assertEqual(missing, [], "jobs with no timeout-minutes: %s" % ", ".join(missing))
+
+    def test_the_limit_is_a_number_of_minutes(self):
+        with open(WORKFLOW, encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip().startswith("timeout-minutes:"):
+                    value = line.split(":", 1)[1].strip()
+                    self.assertTrue(value.isdigit(), "not a whole number: %r" % value)
+                    self.assertGreater(int(value), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
