@@ -75,6 +75,10 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--timeout", type=float, default=6.0)
     ap.add_argument("--out", default=os.path.join(ROOT, "bench", "data", "field-cnames.json"))
+    ap.add_argument("--max-scan", type=int, default=0,
+                    help="scan at most this many candidates in one run; 0 scans them all. A "
+                         "domain with a hundred candidates cannot be scanned inside one "
+                         "command, and the merge keeps what earlier runs scanned")
     ap.add_argument("--scan", action="store_true",
                     help="run the whole tool over the hosts that point into a provider, which is "
                          "the precision measurement this file exists to make possible")
@@ -140,7 +144,8 @@ def main(argv=None):
         except (OSError, ValueError):
             previous_scan = {}
     if args.scan and candidates:
-        scanned = engine.scan(candidates, fpdb, concurrency=args.workers, timeout=10.0, discover=True)
+        todo = candidates[:args.max_scan] if args.max_scan else candidates
+        scanned = engine.scan(todo, fpdb, concurrency=args.workers, timeout=10.0, discover=True)
         doc["scan"] = {
             "hosts": len(scanned),
             "verdicts": {v: sum(1 for r in scanned if r["verdict"] == v)
@@ -151,6 +156,11 @@ def main(argv=None):
                          for r in scanned if r["verdict"] == engine.FINDING],
         }
         doc["scan"] = merge_scans(previous_scan, doc["scan"])
+        # How much of the candidate set the record actually covers. A partial run that
+        # reported only what it scanned would read as "this many candidates, these
+        # verdicts" and hide the rest.
+        doc["scan"]["candidates"] = len(candidates)
+        doc["scan"]["unscanned"] = max(0, len(candidates) - len(doc["scan"].get("rows") or []))
     elif args.scan:
         # A scan with nothing to scan is not a result. Keeping the previous block is the
         # same rule the totals get above, one level down.

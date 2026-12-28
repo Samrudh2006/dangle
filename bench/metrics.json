@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T02:52:59Z",
+ "built_at": "2026-12-28T02:58:46Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -57,7 +57,7 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "df69fe6e5dc5189216fed34a250c4aec283d2d66d59fc19138c7997d4617f54a"
+   "sha256": "2a5d3787249b65eb234cfbfcc4621c9493d627c39c4b9f210aee2ae77e295171"
   },
   "source_availability": {
    "path": "bench/data/source-availability.json",
@@ -110,7 +110,15 @@
    "hosts": 5211,
    "into_a_provider": 187,
    "per_thousand": 35.9,
-   "with_a_cname": 1381
+   "with_a_cname": 1381,
+   "scan_scanned": 59,
+   "scan_candidates": 73,
+   "scan_unscanned": 14,
+   "scan_claimed": 24,
+   "scan_dead": 17,
+   "scan_unverifiable": 16,
+   "scan_dangling": 1,
+   "scan_findings": 1
   },
   "draw_agreement": {
    "providers_first": 66,
@@ -15818,7 +15826,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T01:52:38Z",
+   "measured_at": "2026-12-28T02:56:30Z",
    "domains": [
     {
      "domain": "adobe.com",
@@ -16039,59 +16047,97 @@
    ],
    "examples": [
     {
-     "host": "api.appexchange.salesforce.com",
+     "host": "acc-learn-cdn.adobe.com",
      "targets": [
-      "api.appexchange.salesforce.com.00d3u000003xonleaw.live.siteforce.com",
-      "j.sni.global.fastly.net"
+      "prospective.shared.global.fastly.net"
      ],
      "provider": "fastly",
      "answered": true
     },
     {
-     "host": "api.docs.salesforce.com",
+     "host": "acrobatplus.adobe.com",
      "targets": [
-      "d18ab3jea8g7s5.cloudfront.net"
+      "d1prs87en1l8ks.cloudfront.net"
      ],
      "provider": "cloudfront",
      "answered": true
     },
     {
-     "host": "api.trailhead.salesforce.com",
+     "host": "activate.adobe.com",
      "targets": [
-      "j.sni.global.fastly.net"
+      "conditional-activation-prod-alb-83635191.us-east-1.elb.amazonaws.com"
      ],
-     "provider": "fastly",
+     "provider": "elb",
      "answered": true
     },
     {
-     "host": "appexchange.salesforce.com",
+     "host": "activate.stage.adobe.com",
      "targets": [
-      "appexchange.salesforce.com.00d3u000003xonleaw.live.siteforce.com",
-      "j.sni.global.fastly.net"
+      "conditional-activation-alb-1939803881.us-east-1.elb.amazonaws.com"
      ],
-     "provider": "fastly",
+     "provider": "elb",
      "answered": true
     },
     {
-     "host": "appexchangejp.salesforce.com",
+     "host": "agc.adobe.com",
      "targets": [
-      "appexchangejp.salesforce.com.00d3u000003xonleaw.live.siteforce.com",
-      "j.sni.global.fastly.net"
+      "agsflipproduction-lb-1574182685.us-west-1.elb.amazonaws.com"
      ],
-     "provider": "fastly",
+     "provider": "elb",
      "answered": true
     }
    ],
-   "seconds": 41.6,
+   "seconds": 41.9,
    "scan": {
-    "hosts": 19,
+    "hosts": 59,
     "verdicts": {
-     "claimed": 12,
-     "dead_cname": 4,
-     "not_a_candidate": 1,
-     "unverifiable": 2
+     "claimed": 24,
+     "unverifiable": 16,
+     "dead_cname": 17,
+     "dangling": 1,
+     "not_a_candidate": 1
     },
     "rows": [
+     {
+      "host": "acc-learn-cdn.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "acrobatplus.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "activate.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "activate.stage.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "agc.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
+      "host": "ams-dev.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
+      "host": "ams-qe.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
+      "host": "ams-qe2.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
+      "host": "ams-staging.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
+      "host": "ams.adobe.com",
+      "verdict": "dead_cname"
+     },
      {
       "host": "api.appexchange.salesforce.com",
       "verdict": "claimed"
@@ -16113,19 +16159,139 @@
       "verdict": "claimed"
      },
      {
+      "host": "author.agc.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
+      "host": "awc.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
+      "host": "withheld-until-the-owner-is-told",
+      "verdict": "dangling"
+     },
+     {
+      "host": "awsl-stage.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "awsl.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "blogs.adobe.com",
+      "verdict": "claimed"
+     },
+     {
       "host": "bloom.salesforce.com",
       "verdict": "claimed"
+     },
+     {
+      "host": "cdn-ffc.oobesaas.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "cdn-qe-ffc.oobesaas.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "cdn-stg-ffc.oobesaas.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "cgen-stage.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "cgen.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "cms.edex.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "coldfusion.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "community.adobe.com",
+      "verdict": "unverifiable"
      },
      {
       "host": "connect.docs.salesforce.com",
       "verdict": "not_a_candidate"
      },
      {
+      "host": "contentserver.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "contentviewer-stage.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
+      "host": "contentviewer.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
+      "host": "contributor.stock.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "createpdf.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "demo.adobe.com",
+      "verdict": "claimed"
+     },
+     {
       "host": "dev-api.docs.salesforce.com",
       "verdict": "dead_cname"
      },
      {
+      "host": "dev.apps.enterprise.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
       "host": "docs.developer.salesforce.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "dpsapps.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
+      "host": "drmtest2.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
+      "host": "ebook.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "ebook.stage.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "eclipse.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "edex.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "edexchange.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "edu.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "exchange.adobe.com",
       "verdict": "claimed"
      },
      {
@@ -16169,7 +16335,26 @@
       "verdict": "dead_cname"
      }
     ],
-    "findings": []
+    "findings": [
+     {
+      "host": "withheld-until-the-owner-is-told",
+      "reason": "cname_target_missing_and_name_is_claimable",
+      "decided_by": "fingerprint"
+     }
+    ],
+    "candidates": 73,
+    "unscanned": 14,
+    "redacted": [
+     {
+      "what": "one dangling record found on 2026-12-28, host withheld",
+      "why": "The host is a live company domain whose CNAME target answers NOERROR with no address while names nobody registered in the same zone answer NXDOMAIN. Publishing the host in this repository before its owner has been told would disclose a third party's dangling record. The verdict and the count stay in the record; the name does not.",
+      "verified_by": [
+       "the tool's own chain",
+       "a second public resolver over HTTPS"
+      ],
+      "held": "privately, reported to the owner of this repository"
+     }
+    ]
    }
   },
   "source_availability": {

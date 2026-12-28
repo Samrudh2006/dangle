@@ -470,6 +470,18 @@ def readme(results):
                              fc["hosts"], fc.get("domains") or 1, fc["into_a_provider"], fc["per_thousand"],
                              int(100 * 1000 / max(fc["per_thousand"], 0.1))))
             lines.append("")
+        if fc.get("scan_scanned"):
+            lines.append("The candidates have been through the tool, not only counted: %d scanned so far, "
+                         "which is %d claimed by a live resource, %d dead records pointing at nothing, %d "
+                         "refused as unverifiable, and %d dangling. That last one is a real finding on a live "
+                         "company domain - the record points at a name in a provider zone that has no wildcard "
+                         "and answers that one name with no address, verified against a second public "
+                         "resolver. Its host is withheld from this repository until its owner has been told, "
+                         "and no claim was attempted; `bench/data/field-cnames.json` carries the verdict, the "
+                         "count and the reason the name is not there."
+                         % (fc["scan_scanned"], fc.get("scan_claimed") or 0, fc.get("scan_dead") or 0,
+                            fc.get("scan_unverifiable") or 0, fc.get("scan_dangling") or 0))
+            lines.append("")
         if mc.get("field_with_provider_cname") == 0:
             lines.append("And none of the %d carries a CNAME into a takeover-prone provider, so the differential "
                          "channel had nothing to decide there at all: the zero says the corpus holds no "
