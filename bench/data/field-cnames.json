@@ -633,8 +633,8 @@
   "verdicts": {
    "claimed": 372,
    "dead_cname": 63,
-   "not_a_candidate": 170,
-   "unverifiable": 33,
+   "not_a_candidate": 172,
+   "unverifiable": 31,
    "dangling": 1
   },
   "rows": [
@@ -940,11 +940,11 @@
    },
    {
     "host": "awsl-stage.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "awsl.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "b.ssl.shopify.com",

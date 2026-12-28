@@ -1196,7 +1196,10 @@
    "claim_note": "the environment cname is chosen when the environment is created; the community list marks this provider vulnerable, and its issue #194 notes that the region-qualified form (<env>.<region>.elasticbeanstalk.com) is the case that has been demonstrated, so a name in the other form is a dangling record whose claimability is stated by the list rather than tested here",
    "reference": "https://docs.aws.amazon.com/elasticbeanstalk/",
    "probe_status": null,
-   "claim_reference": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md"
+   "claim_reference": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
+   "address_decides": true,
+   "address_decides_note": "an Elastic Beanstalk environment name resolves only while the environment exists: measured 2026-12-28, both live names behind undecided hosts answered with an address and none of three names nobody registered did (bench/data/provider-address-elasticbeanstalk.json)",
+   "address_decides_record": "bench/data/provider-address-elasticbeanstalk.json"
   },
   {
    "id": "short-io",

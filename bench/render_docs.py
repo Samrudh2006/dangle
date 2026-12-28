@@ -275,6 +275,25 @@ def _undecided_paragraph():
                zendesk_addr.get("live_with_an_address") or 0, zendesk_addr.get("live_names") or 0,
                zendesk_addr.get("unregistered_with_an_address") or 0,
                zendesk_addr.get("unregistered_names") or 0))
+        eb_addr = _provider_address("elasticbeanstalk")
+        fastly_addr = _provider_address("fastly")
+        firebase_addr = _provider_address("firebase")
+        if eb_addr:
+            fastly_live = fastly_addr.get("live_names") or 0
+            eb_clause = (" Elastic Beanstalk was measured the same way and declares it as well: "
+                         "%d of %d live names answered with an address and %d of %d names nobody "
+                         "registered did."
+                         % (eb_addr.get("live_with_an_address") or 0, eb_addr.get("live_names") or 0,
+                            eb_addr.get("unregistered_with_an_address") or 0,
+                            eb_addr.get("unregistered_names") or 0))
+            others_clause = (" Fastly was measured and did not declare it - %d %s an anecdote about a "
+                             "provider, not a measurement of it - and Firebase's zone answers with "
+                             "an address for %d of %d names nobody registered, so an address there "
+                             "means nothing."
+                             % (fastly_live, "live name is" if fastly_live == 1 else "live names are",
+                                firebase_addr.get("unregistered_with_an_address") or 0,
+                                firebase_addr.get("unregistered_names") or 0))
+            sentence = sentence[:-4] + eb_clause + others_clause + "</p>"
     return sentence
 
 

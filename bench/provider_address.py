@@ -55,6 +55,9 @@ def main(argv=None):
     ap.add_argument("--zone", required=True)
     ap.add_argument("--limit", type=int, default=10)
     ap.add_argument("--random", type=int, default=3)
+    ap.add_argument("--min-live", type=int, default=2,
+                    help="how many live names a measurement needs before it can say anything; a "
+                         "single name is an anecdote about a provider, not a measurement of it")
     ap.add_argument("--timeout", type=float, default=6.0)
     ap.add_argument("--out", default=None)
     args = ap.parse_args(argv)
@@ -66,7 +69,7 @@ def main(argv=None):
     unregistered = [ask(n, args.timeout) for n in random_names]
     live_with = [r for r in live if r["addresses"]]
     random_with = [r for r in unregistered if r["addresses"]]
-    sound = bool(live) and len(live_with) == len(live) and not random_with
+    sound = (len(live) >= args.min_live and len(live_with) == len(live) and not random_with)
     record = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "provider": args.provider,
@@ -78,6 +81,7 @@ def main(argv=None):
         "live_with_an_address": len(live_with),
         "unregistered_names": len(unregistered),
         "unregistered_with_an_address": len(random_with),
+        "min_live": args.min_live,
         "rule_sound": sound,
         "live": live,
         "unregistered": unregistered,
@@ -86,8 +90,9 @@ def main(argv=None):
         "the address is a usable signal for this provider in the safe direction: an address means the "
         "name exists, so a host whose target has one is not dangling" if sound else
         "the measurement does not support the rule for this provider: %d of %d live names answered "
-        "with an address and %d of %d unregistered names did"
-        % (len(live_with), len(live), len(random_with), len(unregistered)))
+        "with an address, %d of %d unregistered names did, and at least %d live names are needed "
+        "before the answer means anything"
+        % (len(live_with), len(live), len(random_with), len(unregistered), args.min_live))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(record, fh, indent=1, sort_keys=True)

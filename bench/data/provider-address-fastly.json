@@ -1,0 +1,37 @@
+{
+ "conclusion": "the measurement does not support the rule for this provider: 1 of 1 live names answered with an address, 0 of 3 unregistered names did, and at least 2 live names are needed before the answer means anything",
+ "live": [
+  {
+   "addresses": 4,
+   "name": "nytimes.map.fastly.net",
+   "status": "NOERROR"
+  }
+ ],
+ "live_names": 1,
+ "live_with_an_address": 1,
+ "measured_at": "2026-12-28T06:28:45Z",
+ "min_live": 2,
+ "provider": "fastly",
+ "rule_sound": false,
+ "unregistered": [
+  {
+   "addresses": 0,
+   "name": "dangle-addr-ca978112ca.fastly.net",
+   "status": "NXDOMAIN"
+  },
+  {
+   "addresses": 0,
+   "name": "dangle-addr-3e23e81600.fastly.net",
+   "status": "NXDOMAIN"
+  },
+  {
+   "addresses": 0,
+   "name": "dangle-addr-2e7d2c03a9.fastly.net",
+   "status": "NXDOMAIN"
+  }
+ ],
+ "unregistered_names": 3,
+ "unregistered_with_an_address": 0,
+ "what": "names behind hosts the field scan could not decide, and names nobody registered, asked of DNS: an address is usable as a liveness signal only if the live names all answer with one and no unregistered name does",
+ "zone": "fastly.net"
+}

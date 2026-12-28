@@ -1,0 +1,30 @@
+{
+ "conclusion": "the measurement does not support the rule for this provider: 0 of 0 live names answered with an address and 3 of 3 unregistered names did",
+ "live": [],
+ "live_names": 0,
+ "live_with_an_address": 0,
+ "measured_at": "2026-12-28T06:28:24Z",
+ "provider": "firebase",
+ "rule_sound": false,
+ "unregistered": [
+  {
+   "addresses": 1,
+   "name": "dangle-addr-ca978112ca.firebaseapp.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 1,
+   "name": "dangle-addr-3e23e81600.firebaseapp.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 1,
+   "name": "dangle-addr-2e7d2c03a9.firebaseapp.com",
+   "status": "NOERROR"
+  }
+ ],
+ "unregistered_names": 3,
+ "unregistered_with_an_address": 3,
+ "what": "names behind hosts the field scan could not decide, and names nobody registered, asked of DNS: an address is usable as a liveness signal only if the live names all answer with one and no unregistered name does",
+ "zone": "firebaseapp.com"
+}
