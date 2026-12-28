@@ -79,6 +79,16 @@ def _rescan(args):
     scan = doc.get("scan") or {}
     hosts = [row["host"] for row in scan.get("rows") or []
              if row["host"] != "withheld-until-the-owner-is-told"]
+    if args.rescan_provider:
+        # A rule that applies to one provider re-decides that provider's hosts and no others: the
+        # whole block takes longer than a command allows, and re-asking 600 hosts to settle 50 is
+        # work nobody asked for. The provider of each undecided host is in the walk record.
+        path = os.path.join(ROOT, "bench", "data", "unverifiable-hosts.json")
+        with open(path, encoding="utf-8") as fh:
+            rows = (json.load(fh) or {}).get("rows") or []
+        wanted = {r["host"] for r in rows if r.get("provider") == args.rescan_provider}
+        hosts = [h for h in hosts if h in wanted]
+        print("re-deciding %d host(s) at %s" % (len(hosts), args.rescan_provider))
     fpdb = engine.load_fingerprints()
     fresh = engine.scan(hosts, fpdb, concurrency=args.workers, timeout=10.0, discover=True)
     block = {
@@ -94,6 +104,23 @@ def _rescan(args):
     merged["unscanned"] = scan.get("unscanned")
     if scan.get("redacted"):
         merged["redacted"] = scan["redacted"]
+    # A rescan writes the scan block just as a scan does, so it carries the same protocol: every
+    # dangling verdict is asked of two public resolvers, a confirmed one is withheld by hash, and
+    # the record is not written at all if a confirmed finding has no hash to hide behind.
+    known = withheld_hashes()
+    merged, opinion = second_opinion(merged, known)
+    merged, _rewritten = redact_known_findings(merged, known)
+    prev = (scan.get("second_opinion_totals") or {})
+    merged["second_opinion_totals"] = {
+        "checked": (prev.get("checked") or 0) + opinion["checked"],
+        "confirmed": (prev.get("confirmed") or 0) + opinion["confirmed"],
+        "downgraded": (prev.get("downgraded") or 0) + len(opinion["downgraded"]),
+    }
+    unheld = unheld_findings(merged.get("rows") or [], known)
+    if unheld:
+        print("refusing to write: %d confirmed finding(s) have no hash in "
+              "bench/data/finding-verification.json" % len(unheld))
+        return 1
     doc["scan"] = merged
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1)
@@ -274,6 +301,8 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--timeout", type=float, default=6.0)
     ap.add_argument("--out", default=os.path.join(ROOT, "bench", "data", "field-cnames.json"))
+    ap.add_argument("--rescan-provider", default=None,
+                    help="with --rescan, re-decide only the undecided hosts at this provider")
     ap.add_argument("--rescan", action="store_true",
                     help="re-check the hosts already in the scan block instead of enumerating; "
                          "used when a rule change alters how those hosts are decided")

@@ -633,8 +633,8 @@
   "verdicts": {
    "claimed": 372,
    "dead_cname": 63,
-   "not_a_candidate": 120,
-   "unverifiable": 83,
+   "not_a_candidate": 170,
+   "unverifiable": 33,
    "dangling": 1
   },
   "rows": [
@@ -672,7 +672,7 @@
    },
    {
     "host": "activate.stage.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "ad.rms.rakuten.co.jp",
@@ -780,7 +780,7 @@
    },
    {
     "host": "api-ext-shadow.fspdecaf.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "api-ichiba-gateway.rakuten.co.jp",
@@ -924,7 +924,7 @@
    },
    {
     "host": "authoring.cgs.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "auto-api.yelp.com",
@@ -980,7 +980,7 @@
    },
    {
     "host": "bestsellers.dev.nytimes.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "bestsellers.nytimes.com",
@@ -1172,23 +1172,23 @@
    },
    {
     "host": "cgs-tt-service-authoring.us-west-2.prod.lodgingshared.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "cgs-tt-service-dev.us-west-2.test.lodgingshared.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "cgs-tt-service-int.us-west-2.test.lodgingshared.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "cgs-tt-service-prod.us-west-2.prod.lodgingshared.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "cgs-tt-service-test.us-west-2.test.lodgingshared.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "chainssupport.booking.com",
@@ -1296,11 +1296,11 @@
    },
    {
     "host": "cooking-admin.em.nytimes.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "cooking-admin.stg.nytimes.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "cooking-preview.dev.nytimes.com",
@@ -1408,7 +1408,7 @@
    },
    {
     "host": "dev.cgs.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "dining.rakuten.co.jp",
@@ -1476,7 +1476,7 @@
    },
    {
     "host": "ebook.stage.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "ecappfrm.rakuten.co.jp",
@@ -1640,11 +1640,11 @@
    },
    {
     "host": "gpt-admin-tools-kumo-fnt.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "gpt-admin-tools-kumo-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "greatbritaincdn.expedia.com",
@@ -1764,7 +1764,7 @@
    },
    {
     "host": "hlrcv.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "hnbcmgqa.huntington.com",
@@ -1820,7 +1820,7 @@
    },
    {
     "host": "int.cgs.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "integrate.hubspot.com",
@@ -1828,7 +1828,7 @@
    },
    {
     "host": "internal-api.mercadolibre.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "iphone-xml-aws.booking.com",
@@ -1864,11 +1864,11 @@
    },
    {
     "host": "jss.corp.salesforce.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "jss.wayfair.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "k.ssl.shopify.com",
@@ -1968,7 +1968,7 @@
    },
    {
     "host": "lps-landing-pages.us-west-2.prod.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "m.arcade.rakuten.co.jp",
@@ -2168,7 +2168,7 @@
    },
    {
     "host": "nginx.m-int-prd.mercadolibre.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "noramchains.booking.com",
@@ -2200,11 +2200,11 @@
    },
    {
     "host": "opex.prod.monitoring.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "opex.test.monitoring.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "orate.adobe.com",
@@ -2236,51 +2236,51 @@
    },
    {
     "host": "pacman-3ds-lab.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "pacman-3ds-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "pacman-descriptor-lab.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "pacman-descriptor-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "pacman-mid-lab.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "pacman-mid-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "pacman-parameter-manager-lab.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "pacman-parameter-manager-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "pacman-sonic-expedia-rules-lab.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "pacman-sonic-expedia-rules-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "pacman-sonic-merchant-preferences-lab.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "pacman-sonic-merchant-preferences-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "panic.booking.com",
@@ -2316,7 +2316,7 @@
    },
    {
     "host": "pay-payment-notification-listener-maui-publi.us-west-2.test.payments.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "pay.adobe.com",
@@ -2400,11 +2400,11 @@
    },
    {
     "host": "privatebank.qainvestmentsecuredlending.huntington.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "prod.cgs.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "prodeng.mercadolibre.com",
@@ -2508,7 +2508,7 @@
    },
    {
     "host": "readerscert.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "realestate.rakuten.co.jp",
@@ -2520,11 +2520,11 @@
    },
    {
     "host": "realtime-dev.global-selling.mercadolibre.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "realtime-dev.sellers.mercadolibre.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "realtime-prod.global-selling.mercadolibre.com",
@@ -2532,7 +2532,7 @@
    },
    {
     "host": "realtime-prod.sellers.mercadolibre.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "recipe.rakuten.co.jp",
@@ -2568,7 +2568,7 @@
    },
    {
     "host": "reviewsvc.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "reward.rakuten.co.jp",
@@ -2644,7 +2644,7 @@
    },
    {
     "host": "sdl-agent.mercadolibre.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "seatme.yelp.com",
@@ -2920,7 +2920,7 @@
    },
    {
     "host": "test.cgs.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "test.developer.salesforce.com",
@@ -2992,7 +2992,7 @@
    },
    {
     "host": "travelads-admin-tools-web.us-west-2.prod.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "travelagents.booking.com",
@@ -3024,7 +3024,7 @@
    },
    {
     "host": "ucs.orion-prd.mercadolibre.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "universidad.mercadolibre.com",
@@ -3048,11 +3048,11 @@
    },
    {
     "host": "vector.prod.monitoring.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "vector.test.monitoring.expedia.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "vendedores.mercadolibre.com",
@@ -3202,17 +3202,6 @@
     "decided_by": "fingerprint"
    }
   ],
-  "queue": [],
-  "second_opinion": {
-   "checked": 0,
-   "confirmed": 0,
-   "downgraded": []
-  },
-  "second_opinion_totals": {
-   "checked": 2,
-   "confirmed": 1,
-   "downgraded": 1
-  },
   "candidates": 639,
   "unscanned": 0,
   "redacted": [
@@ -3226,6 +3215,17 @@
     "held": "privately, reported to the owner of this repository",
     "re_scan_note": "A later scan re-discovers this host from certificate transparency and writes its real name again. Any run that scans a domain containing it must redact it again before committing; tests/test_field_scan_record.py fails if it is missed."
    }
-  ]
+  ],
+  "second_opinion": {
+   "checked": 0,
+   "confirmed": 0,
+   "downgraded": []
+  },
+  "queue": [],
+  "second_opinion_totals": {
+   "checked": 2,
+   "confirmed": 1,
+   "downgraded": 1
+  }
  }
 }

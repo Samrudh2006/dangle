@@ -1053,7 +1053,10 @@
    "claimable": false,
    "claim_note": "load balancer names are unique inside an account, not claimable by a stranger",
    "reference": "https://docs.aws.amazon.com/elasticloadbalancing/",
-   "probe_status": null
+   "probe_status": null,
+   "address_decides": true,
+   "address_decides_note": "a load balancer's name resolves only while the load balancer exists: measured 2026-12-28, ten live names behind hosts the scan could not decide answered with an address and none of three names nobody registered did (bench/data/provider-address-elb.json)",
+   "address_decides_record": "bench/data/provider-address-elb.json"
   },
   {
    "id": "fastly",
