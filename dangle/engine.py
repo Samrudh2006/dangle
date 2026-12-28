@@ -179,6 +179,22 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
         record["evidence"]["note"] = "no DoH resolver answered; the host is unknown, not missing"
         return record
 
+    # A chain that never ends is not a chain with no provider in it. It used to fall
+    # through to "no_cname_into_a_takeover_prone_provider" - a decided verdict, and a
+    # false statement about a host that has two CNAMEs and a loop between them.
+    hops = chain.get("hops") or []
+    if any(h.get("note") == "loop" for h in hops):
+        looped = [h.get("name") for h in hops]
+        record["verdict"] = UNVERIFIABLE
+        record["reason"] = ("the CNAME chain loops back on itself (%s), so there is no target to ask "
+                            "about" % " -> ".join(n for n in looped if n))
+        return record
+    if chain.get("target_status") == "TOO_MANY_HOPS":
+        record["verdict"] = UNVERIFIABLE
+        record["reason"] = ("the CNAME chain did not end within %d hops, so there is no target to ask "
+                            "about" % len(hops))
+        return record
+
     provider = match_provider(chain, fpdb)
     if provider is None and assume_target:
         # `dangle probe`: the host is the provider name itself, so there is no CNAME to
