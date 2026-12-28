@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T02:29:13Z",
+ "built_at": "2026-12-28T02:31:51Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -34,6 +34,10 @@
   "positive_shape": {
    "path": "bench/data/positive-shape.json",
    "sha256": "55e68fff4fd01f601c28ab4e297e2eac46a645fe36b98cf54b1bc8cc3eab0ff6"
+  },
+  "empty_answer": {
+   "path": "bench/data/empty-answer-signal.json",
+   "sha256": "d56126539f8231e7b9b17e6585de77a263760d6652c04aa06ffd369a015f9ec2"
   },
   "console": {
    "path": "bench/data/console-inputs.json",
@@ -121,6 +125,15 @@
    "confirmed_first": 24,
    "confirmed_second": 23,
    "unstable_second": 2
+  },
+  "empty_answer": {
+   "live_names": 3,
+   "live_with_an_address": 3,
+   "deleted_names": 2,
+   "deleted_empty": 2,
+   "random_names": 2,
+   "random_empty": 2,
+   "rule_sound": true
   },
   "positive_shape": {
    "hosts": 66,
@@ -15118,6 +15131,76 @@
     },
     "hosts": 18
    }
+  },
+  "empty_answer": {
+   "kinds": {
+    "deleted": {
+     "empty": 2,
+     "names": 2
+    },
+    "live": {
+     "empty": 0,
+     "names": 3
+    },
+    "random": {
+     "empty": 2,
+     "names": 2
+    }
+   },
+   "measured_at": "2026-12-28T02:31:36Z",
+   "rows": [
+    {
+     "addresses": 1,
+     "empty": false,
+     "kind": "live",
+     "name": "dq33tynpwunh.cloudfront.net",
+     "status": "NOERROR"
+    },
+    {
+     "addresses": 4,
+     "empty": false,
+     "kind": "live",
+     "name": "d2bpbxj073a3ev.cloudfront.net",
+     "status": "NOERROR"
+    },
+    {
+     "addresses": 4,
+     "empty": false,
+     "kind": "live",
+     "name": "d279wn0r5doaz5.cloudfront.net",
+     "status": "NOERROR"
+    },
+    {
+     "addresses": 0,
+     "empty": true,
+     "kind": "deleted",
+     "name": "d305ixpfhtjku9.cloudfront.net",
+     "status": "NOERROR"
+    },
+    {
+     "addresses": 0,
+     "empty": true,
+     "kind": "deleted",
+     "name": "d18ab3jea8g7s5.cloudfront.net",
+     "status": "NOERROR"
+    },
+    {
+     "addresses": 0,
+     "empty": true,
+     "kind": "random",
+     "name": "dangle-empty-ca978112ca.cloudfront.net",
+     "status": "NOERROR"
+    },
+    {
+     "addresses": 0,
+     "empty": true,
+     "kind": "random",
+     "name": "dangle-empty-3e23e81600.cloudfront.net",
+     "status": "NOERROR"
+    }
+   ],
+   "rule_sound": true,
+   "seconds": 0.2
   },
   "console": {
    "measured_at": "2026-12-28T02:29:10Z",

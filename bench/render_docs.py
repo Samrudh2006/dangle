@@ -127,6 +127,16 @@ def _field_cnames():
     return (built.get("figures") or built).get("field_cnames") or {}
 
 
+def _empty_answer():
+    """Whether an empty NOERROR answer means the name is absent, measured."""
+    path = os.path.join(HERE, "metrics.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        built = json.load(fh) or {}
+    return (built.get("figures") or built).get("empty_answer") or {}
+
+
 def _positive_shape():
     """How many labelled positives carry a CNAME, and how many of each shape confirmed."""
     path = os.path.join(HERE, "metrics.json")
@@ -741,6 +751,10 @@ name registered at the provider's own zone, which is not the shape of a dangling
 subdomain that points into such a name. """ + str(_table_on_undecidable().get("host_zone_in_table") or 0) + """ of the """ + str(_table_on_undecidable().get("hosts") or 0) + """ have their own zone in the
 fingerprint table already, so this is the labelled corpus's shape, not a gap in the table.
 <code>bench/table_on_undecidable.py</code> re-takes it.</p>
+<p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME
+target that answers NOERROR with no address is treated as a dead record. Of """ + str(_empty_answer().get("live_names") or 0) + """ distribution names behind hosts that serve a real
+site, """ + str(_empty_answer().get("live_with_an_address") or 0) + """ answer with an address; """ + str(_empty_answer().get("deleted_names") or 0) + """ deleted distributions and """ + str(_empty_answer().get("random_names") or 0) + """ names nobody registered answer with
+none. <code>bench/empty_answer.py</code> re-takes it and fails loudly if a live name ever comes back empty.</p>
 <p><strong>Those labels are two shapes.</strong> """ + str(_positive_shape().get("with_a_cname") or 0) + """ of the """ + str(_positive_shape().get("hosts") or 0) + """ carry a CNAME and """ + str(_positive_shape().get("no_cname") or 0) + """ resolve
 at the provider's own zone with none. The channel confirms """ + str(_positive_shape().get("no_cname_confirmed") or 0) + """ of the second shape and """ + str(_positive_shape().get("with_a_cname_confirmed") or 0) + """ of the first, so the no-CNAME
 group is not a handicap - it is where most of the confirmations are. <code>bench/positive_shape.py</code> re-takes

@@ -33,6 +33,7 @@ SOURCES = [
     ("discover_draw2", "bench/data/discover-draw2.json"),
     ("table_on_undecidable", "bench/data/table-on-undecidable.json"),
     ("positive_shape", "bench/data/positive-shape.json"),
+    ("empty_answer", "bench/data/empty-answer-signal.json"),
     ("console", "bench/data/console-inputs.json"),
     ("control_experiment", "bench/data/control-experiment.json"),
     ("discover_cost", "bench/data/discover-cost.json"),
@@ -130,6 +131,16 @@ def figures(data: dict) -> dict:
             "with_a_cname": data["field_cnames"]["hosts_with_a_cname"],
         },
         "draw_agreement": _draw_agreement(disc, data["discover_draw2"]),
+        "empty_answer": {
+            "live_names": (data["empty_answer"].get("kinds") or {}).get("live", {}).get("names"),
+            "live_with_an_address": ((data["empty_answer"].get("kinds") or {}).get("live", {}).get("names", 0)
+                                     - (data["empty_answer"].get("kinds") or {}).get("live", {}).get("empty", 0)),
+            "deleted_names": (data["empty_answer"].get("kinds") or {}).get("deleted", {}).get("names"),
+            "deleted_empty": (data["empty_answer"].get("kinds") or {}).get("deleted", {}).get("empty"),
+            "random_names": (data["empty_answer"].get("kinds") or {}).get("random", {}).get("names"),
+            "random_empty": (data["empty_answer"].get("kinds") or {}).get("random", {}).get("empty"),
+            "rule_sound": data["empty_answer"].get("rule_sound"),
+        },
         "positive_shape": {
             "hosts": data["positive_shape"].get("hosts"),
             "with_a_cname": (data["positive_shape"].get("with_a_cname") or {}).get("hosts"),

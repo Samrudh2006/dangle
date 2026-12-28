@@ -69,6 +69,10 @@ name registered at the provider's own zone, which is not the shape of a dangling
 subdomain that points into such a name. 28 of the 29 have their own zone in the
 fingerprint table already, so this is the labelled corpus's shape, not a gap in the table.
 <code>bench/table_on_undecidable.py</code> re-takes it.</p>
+<p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME
+target that answers NOERROR with no address is treated as a dead record. Of 3 distribution names behind hosts that serve a real
+site, 3 answer with an address; 2 deleted distributions and 2 names nobody registered answer with
+none. <code>bench/empty_answer.py</code> re-takes it and fails loudly if a live name ever comes back empty.</p>
 <p><strong>Those labels are two shapes.</strong> 18 of the 66 carry a CNAME and 48 resolve
 at the provider's own zone with none. The channel confirms 20 of the second shape and 4 of the first, so the no-CNAME
 group is not a handicap - it is where most of the confirmations are. <code>bench/positive_shape.py</code> re-takes
