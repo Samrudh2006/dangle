@@ -90,6 +90,12 @@ def main(argv=None):
         except (OSError, ValueError):
             merged = {}
     for block in blocks:
+        old = merged.get(block["domain"])
+        # Keep the larger enumeration for a domain. A re-run that found fewer names - which
+        # happens whenever one certificate source refuses - would otherwise shrink the
+        # record and move the rate, which is the same overwrite in a subtler form.
+        if old and old.get("hosts", 0) > block.get("hosts", 0):
+            continue
         merged[block["domain"]] = block
     blocks = [merged[name] for name in sorted(merged)]
     total_hosts = sum(b["hosts"] for b in blocks)

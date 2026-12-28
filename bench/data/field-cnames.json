@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T01:28:59Z",
+ "measured_at": "2026-12-28T01:31:06Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -187,49 +187,8 @@
   "heroku",
   "shopify"
  ],
- "examples": [
-  {
-   "host": "b.ssl.shopify.com",
-   "targets": [
-    "shops.myshopify.com"
-   ],
-   "provider": "shopify",
-   "answered": true
-  },
-  {
-   "host": "c.ssl.shopify.com",
-   "targets": [
-    "shops.myshopify.com"
-   ],
-   "provider": "shopify",
-   "answered": true
-  },
-  {
-   "host": "d.ssl.shopify.com",
-   "targets": [
-    "shops.myshopify.com"
-   ],
-   "provider": "shopify",
-   "answered": true
-  },
-  {
-   "host": "e.ssl.shopify.com",
-   "targets": [
-    "shops.myshopify.com"
-   ],
-   "provider": "shopify",
-   "answered": true
-  },
-  {
-   "host": "f.ssl.shopify.com",
-   "targets": [
-    "shops.myshopify.com"
-   ],
-   "provider": "shopify",
-   "answered": true
-  }
- ],
- "seconds": 39.0,
+ "examples": [],
+ "seconds": 45.3,
  "scan": {
   "hosts": 18,
   "verdicts": {

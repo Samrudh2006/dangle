@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T01:29:56Z",
+ "built_at": "2026-12-28T01:32:26Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,7 +41,7 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "a1939948e3333a964f453985b2ddbcd5e559e208df66b8a2ea366c1a44c1ece8"
+   "sha256": "20cfbdc4e5bf5216150850c990345103c4a1fa4af5c997d1cb076190bc9da39a"
   },
   "source_availability": {
    "path": "bench/data/source-availability.json",
@@ -12862,7 +12862,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T01:28:59Z",
+   "measured_at": "2026-12-28T01:31:06Z",
    "domains": [
     {
      "domain": "adobe.com",
@@ -13050,49 +13050,8 @@
     "heroku",
     "shopify"
    ],
-   "examples": [
-    {
-     "host": "b.ssl.shopify.com",
-     "targets": [
-      "shops.myshopify.com"
-     ],
-     "provider": "shopify",
-     "answered": true
-    },
-    {
-     "host": "c.ssl.shopify.com",
-     "targets": [
-      "shops.myshopify.com"
-     ],
-     "provider": "shopify",
-     "answered": true
-    },
-    {
-     "host": "d.ssl.shopify.com",
-     "targets": [
-      "shops.myshopify.com"
-     ],
-     "provider": "shopify",
-     "answered": true
-    },
-    {
-     "host": "e.ssl.shopify.com",
-     "targets": [
-      "shops.myshopify.com"
-     ],
-     "provider": "shopify",
-     "answered": true
-    },
-    {
-     "host": "f.ssl.shopify.com",
-     "targets": [
-      "shops.myshopify.com"
-     ],
-     "provider": "shopify",
-     "answered": true
-    }
-   ],
-   "seconds": 39.0,
+   "examples": [],
+   "seconds": 45.3,
    "scan": {
     "hosts": 18,
     "verdicts": {
