@@ -271,3 +271,23 @@ provider, so this is one observation and not a finding."
 observation, where the scan would put it to two resolvers first. Bringing the second
 opinion inside the command is the next piece of this decision, not a part of it that is
 done.
+
+## D-13 - A chain that names two providers is attributed to the first one (open, not observed)
+
+`match_provider` walks a chain's CNAME targets in order and returns the first provider
+entry that matches. For a chain that runs example.com -> acme.herokuapp.com ->
+acme.github.io, the name that has to be claimable is the last one, so the provider label
+would name the wrong provider. The verdict logic around it is unchanged - the terminal
+name is what the DNS verdict is drawn from - but the `provider` field a reader sees would
+be the forwarding provider rather than the one holding the missing name.
+
+**Measured on 2026-12-28:** `bench/chain_providers.py` followed the first 30 claimed and
+dead chains in the record live, and **none of them names more than one provider**. So the
+shape is a real gap in the attribution and not an observed defect: nothing in the record
+today is labelled with the wrong provider.
+
+**Why it is not changed here.** The shared-CDN rule below it (five providers moved behind
+CloudFront, Fastly and ELB, and were being attributed to the CDN) exists because "first
+match" was already adjusted once for a measured problem. Changing the order without a
+measured case would be the same mistake in the other direction. If `chain_providers.py`
+ever reports a chain with two providers, that host is the case to fix it on.

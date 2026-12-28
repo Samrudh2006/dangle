@@ -1,0 +1,8 @@
+{
+ "measured_at": "2026-12-28T08:42:27Z",
+ "sampled": 30,
+ "chains_with_more_than_one_provider": 0,
+ "rows": [],
+ "seconds": 3.9,
+ "rule": "the first N claimed or dead rows in the record's own order, each chain followed live"
+}
