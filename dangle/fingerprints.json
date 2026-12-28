@@ -896,15 +896,11 @@
      "Just a moment..."
     ]
    },
-   "claimable": true,
-   "claim_note": "bot challenge on the probe; unverifiable",
+   "claimable": false,
+   "claim_note": "Zendesk states that a subdomain is a unique account identifier and that two accounts cannot hold the same name, and directs a customer whose subdomain was used for an expired trial or a cancelled account to Zendesk support rather than to self-service. A name there is therefore held by the provider, not free for a stranger to claim, which agrees with the community list",
    "reference": "https://support.zendesk.com/",
    "probe_status": 403,
-   "claim_disputed": {
-    "list_status": "not vulnerable",
-    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
-    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
-   }
+   "claim_reference": "https://support.zendesk.com/hc/en-us/articles/4408823340186-Can-I-get-my-old-subdomain-back"
   },
   {
    "id": "agilecrm",

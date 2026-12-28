@@ -1,15 +1,15 @@
 {
   "cites_the_list": 1,
   "counts": {
-    "agree": 44,
+    "agree": 45,
     "not_on_the_list": 14,
-    "table_claims_claimable_list_says_no": 7,
+    "table_claims_claimable_list_says_no": 6,
     "table_refuses_list_says_yes": 1
   },
   "entries": 66,
   "list_rows": 76,
   "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
-  "measured_at": "2026-12-28T03:52:37Z",
+  "measured_at": "2026-12-28T03:53:31Z",
   "rows": [
     {
       "agreement": "agree",
@@ -461,9 +461,9 @@
       ]
     },
     {
-      "agreement": "table_claims_claimable_list_says_no",
+      "agreement": "agree",
       "cites_the_list": false,
-      "claimable": true,
+      "claimable": false,
       "id": "zendesk",
       "list_provider": "Zendesk",
       "list_status": "not vulnerable",
