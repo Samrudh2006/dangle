@@ -64,8 +64,14 @@ jobs:
           if ! timeout 420 docker run --rm -v "$PWD:/src:ro" termux/termux-docker:x86_64 bash -lc '
             set -e
             echo "step: mirror"
-            sed -i "s#https://termux.librehat.com/apt#https://packages.termux.dev/apt#g" "$PREFIX/etc/apt/sources.list"
-            grep -q packages.termux.dev "$PREFIX/etc/apt/sources.list"
+            # Rewriting the mirror was not enough. On 2026-12-28 the bounded attempts finally
+            # printed the reason apt gave: it was fetching from mirrors.sustech.edu.cn, not from
+            # the mirror the sed wrote, and that mirror was mid-sync ("File has unexpected size
+            # (599431 != 598251). Mirror sync in progress?"). So the sources are replaced
+            # outright rather than edited - one file, one mirror, no leftovers in sources.list.d.
+            printf "deb https://packages.termux.dev/apt/termux-main stable main\n" > "$PREFIX/etc/apt/sources.list"
+            rm -f "$PREFIX"/etc/apt/sources.list.d/*.list 2>/dev/null || true
+            cat "$PREFIX/etc/apt/sources.list"
             # Each attempt is bounded inside the container, not only by the job clock. On
             # 2026-12-28 the markers showed "step: apt attempt 1" and then fifteen minutes of
             # nothing: pkg update hung, the job clock killed the job, and one stuck mirror
