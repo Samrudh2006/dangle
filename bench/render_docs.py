@@ -475,10 +475,11 @@ def readme(results):
                          "which is %d claimed by a live resource, %d dead records pointing at nothing, %d "
                          "refused as unverifiable, and %d dangling. That last one is a real finding on a live "
                          "company domain - the record points at a name in a provider zone that has no wildcard "
-                         "and answers that one name with no address, verified against a second public "
-                         "resolver. Its host is withheld from this repository until its owner has been told, "
-                         "and no claim was attempted; `bench/data/field-cnames.json` carries the verdict, the "
-                         "count and the reason the name is not there."
+                         "and answers that one name with no address. It was put to two public resolvers "
+                         "over HTTPS, google and cloudflare, and both answered the same way, which is the "
+                         "evidence `bench/data/finding-verification.json` holds - the statuses, the counts "
+                         "and a hash of the host, never the name. Its host is withheld from this repository "
+                         "until its owner has been told, and no claim was attempted."
                          % (fc["scan_scanned"], fc.get("scan_claimed") or 0, fc.get("scan_dead") or 0,
                             fc.get("scan_unverifiable") or 0, fc.get("scan_dangling") or 0))
             lines.append("")

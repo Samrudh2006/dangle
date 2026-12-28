@@ -1,0 +1,64 @@
+{
+ "measured_at": "2026-12-28T03:00:03Z",
+ "resolvers": [
+  "cloudflare",
+  "google"
+ ],
+ "findings": [
+  {
+   "host_hash": "732de0db62479331",
+   "host_label": "withheld-until-the-owner-is-told",
+   "asked_at": "2026-12-28T03:00:03Z",
+   "resolvers": {
+    "google": {
+     "host_a_status": 0,
+     "host_a_answers": 1,
+     "host_cname_status": 0,
+     "host_cname_answers": 1,
+     "target_a_status": 0,
+     "target_a_answers": 0,
+     "control_statuses": [
+      3,
+      3
+     ],
+     "host_points_at_target": true,
+     "target_is_empty": true,
+     "controls_are_absent": true
+    },
+    "cloudflare": {
+     "host_a_status": 0,
+     "host_a_answers": 1,
+     "host_cname_status": 0,
+     "host_cname_answers": 1,
+     "target_a_status": 0,
+     "target_a_answers": 0,
+     "control_statuses": [
+      3,
+      3
+     ],
+     "host_points_at_target": true,
+     "target_is_empty": true,
+     "controls_are_absent": true
+    }
+   },
+   "chain": {
+    "target_hash": "5eef29c39d2a129c",
+    "hops": [
+     {
+      "is_host": true,
+      "has_target": true,
+      "status": "CNAME",
+      "addresses": 0
+     },
+     {
+      "is_host": false,
+      "has_target": false,
+      "status": "NOERROR",
+      "addresses": 0
+     }
+    ]
+   },
+   "verdict": "dangling_confirmed"
+  }
+ ]
+}

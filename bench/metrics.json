@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T02:58:46Z",
+ "built_at": "2026-12-28T03:00:18Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -58,6 +58,10 @@
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
    "sha256": "2a5d3787249b65eb234cfbfcc4621c9493d627c39c4b9f210aee2ae77e295171"
+  },
+  "finding_verification": {
+   "path": "bench/data/finding-verification.json",
+   "sha256": "0f7f39752821267bbf5a98ca174f817a18a721ed1f18b51aacc9ceac0dd6f035"
   },
   "source_availability": {
    "path": "bench/data/source-availability.json",
@@ -119,6 +123,11 @@
    "scan_unverifiable": 16,
    "scan_dangling": 1,
    "scan_findings": 1
+  },
+  "finding_verification": {
+   "findings": 1,
+   "confirmed": 1,
+   "resolvers": 2
   },
   "draw_agreement": {
    "providers_first": 66,
@@ -16356,6 +16365,70 @@
      }
     ]
    }
+  },
+  "finding_verification": {
+   "measured_at": "2026-12-28T03:00:03Z",
+   "resolvers": [
+    "cloudflare",
+    "google"
+   ],
+   "findings": [
+    {
+     "host_hash": "732de0db62479331",
+     "host_label": "withheld-until-the-owner-is-told",
+     "asked_at": "2026-12-28T03:00:03Z",
+     "resolvers": {
+      "google": {
+       "host_a_status": 0,
+       "host_a_answers": 1,
+       "host_cname_status": 0,
+       "host_cname_answers": 1,
+       "target_a_status": 0,
+       "target_a_answers": 0,
+       "control_statuses": [
+        3,
+        3
+       ],
+       "host_points_at_target": true,
+       "target_is_empty": true,
+       "controls_are_absent": true
+      },
+      "cloudflare": {
+       "host_a_status": 0,
+       "host_a_answers": 1,
+       "host_cname_status": 0,
+       "host_cname_answers": 1,
+       "target_a_status": 0,
+       "target_a_answers": 0,
+       "control_statuses": [
+        3,
+        3
+       ],
+       "host_points_at_target": true,
+       "target_is_empty": true,
+       "controls_are_absent": true
+      }
+     },
+     "chain": {
+      "target_hash": "5eef29c39d2a129c",
+      "hops": [
+       {
+        "is_host": true,
+        "has_target": true,
+        "status": "CNAME",
+        "addresses": 0
+       },
+       {
+        "is_host": false,
+        "has_target": false,
+        "status": "NOERROR",
+        "addresses": 0
+       }
+      ]
+     },
+     "verdict": "dangling_confirmed"
+    }
+   ]
   },
   "source_availability": {
    "measured_at": "2026-12-27T18:30:31Z",

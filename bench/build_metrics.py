@@ -39,6 +39,7 @@ SOURCES = [
     ("discover_cost", "bench/data/discover-cost.json"),
     ("scan_run", "bench/data/scan-run.json"),
     ("field_cnames", "bench/data/field-cnames.json"),
+    ("finding_verification", "bench/data/finding-verification.json"),
     ("source_availability", "bench/data/source-availability.json"),
     ("fingerprint_drift", "bench/data/fingerprint-drift.json"),
     ("refusal_census", "bench/data/refusal-census.json"),
@@ -137,6 +138,12 @@ def figures(data: dict) -> dict:
             "scan_unverifiable": ((data["field_cnames"].get("scan") or {}).get("verdicts") or {}).get("unverifiable"),
             "scan_dangling": ((data["field_cnames"].get("scan") or {}).get("verdicts") or {}).get("dangling"),
             "scan_findings": len((data["field_cnames"].get("scan") or {}).get("findings") or []),
+        },
+        "finding_verification": {
+            "findings": len(data["finding_verification"].get("findings") or []),
+            "confirmed": len([f for f in data["finding_verification"].get("findings") or []
+                              if f.get("verdict") == "dangling_confirmed"]),
+            "resolvers": len(data["finding_verification"].get("resolvers") or []),
         },
         "draw_agreement": _draw_agreement(disc, data["discover_draw2"]),
         "empty_answer": {
