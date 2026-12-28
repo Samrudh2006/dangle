@@ -307,3 +307,21 @@ states it from that file rather than from memory.
 
 If a future lane finds the held host already published elsewhere, that is a different fact -
 it comes back with the evidence rather than being decided inside the lane.
+
+## D-15 - Fingerprint markers are matched exactly as the provider served them
+
+Body markers are compared byte for byte, so "No such app" does not match "no such app". Measured
+2026-12-29 by asking the matcher directly: the exact string is a hit, the lowercased body is a miss.
+
+That is deliberate. A marker exists to recognise one provider's unregistered-name page among
+every other page on the web, and case-insensitive matching widens it to every page that says the
+same words in any casing - including help pages and error aggregators that quote it. The failure
+mode of exact matching is the safe one: if a provider changes its capitalisation, the fingerprint
+stops matching, the host becomes undecided rather than a finding, and the nightly verify reports
+drift the next morning because it compares the same markers. A missed decision that is visible
+beats a wrong finding that is not.
+
+The cost is stated so nobody rediscovers it as a surprise: a provider that only changes casing
+turns its hosts from decided to undecided until somebody re-captures the entry. `tests/
+test_marker_case.py` pins the behaviour so a future change to it is a decision rather than an
+accident.
