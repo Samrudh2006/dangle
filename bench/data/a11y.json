@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T23:32:38Z",
+ "measured_at": "2026-12-28T23:46:26Z",
  "method": "read the served HTML: one h1, no skipped heading levels, a main landmark, a name on every form control, and a focus ring that is not removed",
  "pages": [
   {
