@@ -112,7 +112,14 @@ def main(argv=None):
         print("no hosts enumerated for any domain (%s); %s left unchanged"
               % (", ".join(b["domain"] for b in blocks), os.path.basename(args.out)))
         return 1
-    if args.scan:
+    previous_scan = {}
+    if os.path.exists(args.out):
+        try:
+            with open(args.out, encoding="utf-8") as fh:
+                previous_scan = json.load(fh).get("scan") or {}
+        except (OSError, ValueError):
+            previous_scan = {}
+    if args.scan and candidates:
         scanned = engine.scan(candidates, fpdb, concurrency=args.workers, timeout=10.0, discover=True)
         doc["scan"] = {
             "hosts": len(scanned),
@@ -122,6 +129,11 @@ def main(argv=None):
                           "decided_by": r.get("decided_by")}
                          for r in scanned if r["verdict"] == engine.FINDING],
         }
+    elif args.scan:
+        # A scan with nothing to scan is not a result. Keeping the previous block is the
+        # same rule the totals get above, one level down.
+        doc["scan"] = previous_scan
+        print("no candidates this run; the previous scan block is kept")
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1)
         fh.write("\n")
