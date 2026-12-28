@@ -392,6 +392,32 @@ def _exit_code(doc: dict, fail_on: str) -> int:
     return 0
 
 
+def _seconds(text: str) -> float:
+    """A timeout has to be a positive number of seconds.
+
+    A negative one was accepted and every host came back unresolved, which reads as
+    a measurement of the hosts rather than a typo in the flag.
+    """
+    value = float(text)
+    if value <= 0:
+        raise argparse.ArgumentTypeError("a timeout has to be more than zero seconds")
+    return value
+
+
+def _workers(text: str) -> int:
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError("concurrency is a number of hosts checked at once, so at least 1")
+    return value
+
+
+def _count(text: str) -> int:
+    value = int(text)
+    if value < 0:
+        raise argparse.ArgumentTypeError("a limit cannot be negative; 0 means every host")
+    return value
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="dangle",
@@ -407,8 +433,8 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--out", help="also write the report to this file")
         p.add_argument("--print-report", action="store_true", help="print the report as well as writing it")
         p.add_argument("--fingerprints", help="use this fingerprint file instead of the packaged one")
-        p.add_argument("--timeout", type=float, default=10.0, help="per-request timeout in seconds (default 10)")
-        p.add_argument("--concurrency", type=int, default=8, help="hosts checked in parallel (default 8)")
+        p.add_argument("--timeout", type=_seconds, default=10.0, help="per-request timeout in seconds (default 10)")
+        p.add_argument("--concurrency", type=_workers, default=8, help="hosts checked in parallel (default 8)")
         p.add_argument("--no-http", action="store_true", help="DNS only; do not send any HTTP request")
         p.add_argument("--discover", dest="discover", action="store_true", default=True,
                        help="on by default: for a host the fingerprint table did not confirm, measure the "
@@ -431,8 +457,8 @@ def build_parser() -> argparse.ArgumentParser:
     scan_p.add_argument("--hosts", nargs="*", help="extra hostnames to check")
     scan_p.add_argument("--sources", nargs="*", default=["certspotter", "crt.sh"],
                         choices=["certspotter", "crt.sh"], help="certificate transparency sources")
-    scan_p.add_argument("--enumerate-timeout", type=float, default=60.0)
-    scan_p.add_argument("--limit", type=int, help="stop after this many hosts (for a quick look)")
+    scan_p.add_argument("--enumerate-timeout", type=_seconds, default=60.0)
+    scan_p.add_argument("--limit", type=_count, help="stop after this many hosts (for a quick look); 0 means every host")
     common(scan_p)
     scan_p.set_defaults(func=_scan)
 
@@ -446,7 +472,7 @@ def build_parser() -> argparse.ArgumentParser:
     explain_p = sub.add_parser("explain", help="one host, full evidence, JSON")
     explain_p.add_argument("host")
     explain_p.add_argument("--fingerprints")
-    explain_p.add_argument("--timeout", type=float, default=10.0)
+    explain_p.add_argument("--timeout", type=_seconds, default=10.0)
     explain_p.add_argument("--no-http", action="store_true")
     explain_p.add_argument("--discover", dest="discover", action="store_true", default=True,
                            help="on by default: also measure the provider's unregistered-name page")
@@ -463,8 +489,8 @@ def build_parser() -> argparse.ArgumentParser:
     fp_p.add_argument("--only", nargs="*", help="verify only these entry ids")
     fp_p.add_argument("--json", action="store_true")
     fp_p.add_argument("--fingerprints")
-    fp_p.add_argument("--timeout", type=float, default=12.0)
-    fp_p.add_argument("--concurrency", type=int, default=8)
+    fp_p.add_argument("--timeout", type=_seconds, default=12.0)
+    fp_p.add_argument("--concurrency", type=_workers, default=8)
     fp_p.set_defaults(func=_fingerprints)
     return parser
 

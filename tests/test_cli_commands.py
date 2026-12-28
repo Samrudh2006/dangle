@@ -161,6 +161,27 @@ class LimitTests(unittest.TestCase):
         self.assertNotIn("--limit stopped", out.getvalue())
 
 
+class NumericFlagTests(unittest.TestCase):
+    """A number that cannot mean anything is refused, not silently reinterpreted."""
+
+    def _code(self, argv):
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit) as ctx:
+                cli.main(argv)
+        return ctx.exception.code
+
+    def test_a_negative_timeout_is_refused(self):
+        # It was accepted, and every host then came back unresolved - a typo
+        # reported as a measurement of the hosts.
+        self.assertEqual(self._code(["check", "blog.example.com", "--timeout", "-1"]), 2)
+
+    def test_zero_concurrency_is_refused(self):
+        self.assertEqual(self._code(["check", "blog.example.com", "--concurrency", "0"]), 2)
+
+    def test_a_negative_limit_is_refused(self):
+        self.assertEqual(self._code(["scan", "--hosts", "blog.example.com", "--limit", "-3"]), 2)
+
+
 class ProgressTests(unittest.TestCase):
     """A long run says how far it has got instead of looking hung."""
 
