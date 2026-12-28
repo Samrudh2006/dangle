@@ -158,15 +158,11 @@
      "Why am I seeing this?"
     ]
    },
-   "claimable": true,
-   "claim_note": "a new Firebase project can take the site id",
+   "claimable": false,
+   "claim_note": "Google's documentation states that project IDs are unique and permanent and that a fully deleted project's ID cannot be reused, so a name in the project-ID form (*.web.app, *.firebaseapp.com) is a dead record rather than a takeover; this agrees with the community list, which marks the provider not vulnerable. A custom hosting site name was not tested and may behave differently",
    "reference": "https://firebase.google.com/docs/hosting/custom-domain",
    "probe_status": 404,
-   "claim_disputed": {
-    "list_status": "not vulnerable",
-    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
-    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
-   }
+   "claim_reference": "https://docs.cloud.google.com/resource-manager/docs/delete-restore-projects"
   },
   {
    "id": "surge",
