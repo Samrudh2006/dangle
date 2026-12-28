@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T03:41:23Z",
+ "built_at": "2026-12-28T03:52:48Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,7 +41,7 @@
   },
   "claim_sources": {
    "path": "bench/data/claim-sources.json",
-   "sha256": "e0c4f6d6d3a23880f55bf1643954e229274d77a620dfd34e9d1f6f98d3b54ec7"
+   "sha256": "81255f0fddc8328cdb33bb66f76ae4b78c7b3c673ca25832c00ed8d9b383836c"
   },
   "console": {
    "path": "bench/data/console-inputs.json",
@@ -150,10 +150,10 @@
   "claim_sources": {
    "entries": 66,
    "list_rows": 76,
-   "agree": 42,
+   "agree": 44,
    "table_claims_claimable_list_says_no": 7,
-   "table_refuses_list_says_yes": 2,
-   "not_on_the_list": 15,
+   "table_refuses_list_says_yes": 1,
+   "not_on_the_list": 14,
    "cites_the_list": 1
   },
   "empty_answer": {
@@ -15275,15 +15275,15 @@
   "claim_sources": {
    "cites_the_list": 1,
    "counts": {
-    "agree": 42,
-    "not_on_the_list": 15,
+    "agree": 44,
+    "not_on_the_list": 14,
     "table_claims_claimable_list_says_no": 7,
-    "table_refuses_list_says_yes": 2
+    "table_refuses_list_says_yes": 1
    },
    "entries": 66,
    "list_rows": 76,
    "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
-   "measured_at": "2026-12-28T03:41:10Z",
+   "measured_at": "2026-12-28T03:52:37Z",
    "rows": [
     {
      "agreement": "agree",
@@ -15324,7 +15324,7 @@
      "cites_the_list": false,
      "claimable": true,
      "id": "aws-s3-website",
-     "list_provider": "AWS/S3",
+     "list_provider": "AWS/Elastic Beanstalk",
      "list_status": "vulnerable",
      "suffixes": []
     },
@@ -15562,7 +15562,7 @@
      "cites_the_list": false,
      "claimable": true,
      "id": "freshdesk",
-     "list_provider": "Desk",
+     "list_provider": "Freshdesk",
      "list_status": "not vulnerable",
      "suffixes": [
       "freshdesk.com"
@@ -15739,7 +15739,7 @@
      "cites_the_list": false,
      "claimable": true,
      "id": "zendesk",
-     "list_provider": "Desk",
+     "list_provider": "Zendesk",
      "list_status": "not vulnerable",
      "suffixes": [
       "zendesk.com"
@@ -15790,34 +15790,34 @@
      ]
     },
     {
-     "agreement": "not_on_the_list",
+     "agreement": "agree",
      "cites_the_list": false,
      "claimable": true,
      "id": "azure-app-service",
-     "list_provider": null,
-     "list_status": null,
+     "list_provider": "Microsoft Azure",
+     "list_status": "vulnerable",
      "suffixes": [
       "azurewebsites.net"
      ]
     },
     {
-     "agreement": "not_on_the_list",
+     "agreement": "agree",
      "cites_the_list": false,
      "claimable": true,
      "id": "azure-cloudapp",
-     "list_provider": null,
-     "list_status": null,
+     "list_provider": "Microsoft Azure",
+     "list_status": "vulnerable",
      "suffixes": [
       "cloudapp.azure.com"
      ]
     },
     {
-     "agreement": "not_on_the_list",
+     "agreement": "agree",
      "cites_the_list": false,
      "claimable": true,
      "id": "azure-traffic-manager",
-     "list_provider": null,
-     "list_status": null,
+     "list_provider": "Microsoft Azure",
+     "list_status": "vulnerable",
      "suffixes": [
       "trafficmanager.net"
      ]
@@ -15857,23 +15857,23 @@
      ]
     },
     {
-     "agreement": "agree",
+     "agreement": "not_on_the_list",
      "cites_the_list": false,
      "claimable": true,
      "id": "digitalocean-spaces",
-     "list_provider": "Digital Ocean",
-     "list_status": "vulnerable",
+     "list_provider": null,
+     "list_status": null,
      "suffixes": [
       "digitaloceanspaces.com"
      ]
     },
     {
-     "agreement": "agree",
+     "agreement": "not_on_the_list",
      "cites_the_list": false,
      "claimable": true,
      "id": "digitalocean-app",
-     "list_provider": "Digital Ocean",
-     "list_status": "vulnerable",
+     "list_provider": null,
+     "list_status": null,
      "suffixes": [
       "ondigitalocean.app"
      ]
@@ -15934,12 +15934,12 @@
      ]
     },
     {
-     "agreement": "table_refuses_list_says_yes",
+     "agreement": "agree",
      "cites_the_list": false,
      "claimable": false,
      "id": "short-io",
-     "list_provider": "Short.io",
-     "list_status": "vulnerable",
+     "list_provider": "Fly.io",
+     "list_status": "not vulnerable",
      "suffixes": [
       "short.io"
      ]

@@ -49,6 +49,10 @@ def _norm(text):
     return re.sub(r"[^a-z0-9]", "", (text or "").lower())
 
 
+def _tokens(text):
+    return {_norm(part) for part in re.split(r"[^A-Za-z0-9]+", text or "") if _norm(part)}
+
+
 def compare(entries, listed):
     by_suffix = {r["suffix"]: r for r in listed if r["suffix"]}
     rows = []
@@ -58,12 +62,15 @@ def compare(entries, listed):
         if hit is None:
             # Most rows in the list name the provider but leave the suffix column blank, so a
             # suffix-only match reports half the table as unknown. Fall back to the provider
-            # name, which is how a reader would pair them.
-            names = [_norm(entry.get("id")), _norm(entry.get("service"))]
-            hit = next((r for r in listed
-                        if _norm(r["provider"]) and any(_norm(r["provider"]) in n
-                                                        or n in _norm(r["provider"])
-                                                        for n in names if n)), None)
+            # name - but by equality, never by substring: a substring match paired "freshdesk"
+            # and "zendesk" with the list's "Desk" row, which is a different provider, and
+            # reported two disagreements that did not exist (2026-12-28).
+            # Word-level equality on both sides: "github-pages" pairs with the list's
+            # "Github", "aws-s3" with "AWS/S3". A prefix or suffix test is not enough - it
+            # paired "zendesk" with the list's "Desk", a different product, and invented a
+            # disagreement (2026-12-28).
+            mine = _tokens(entry.get("id")) | _tokens(entry.get("service"))
+            hit = next((r for r in listed if _tokens(r["provider"]) & mine), None)
         claimable = bool(entry.get("claimable"))
         row = {"id": entry["id"], "claimable": claimable, "suffixes": suffixes,
                "list_status": (hit or {}).get("status"), "list_provider": (hit or {}).get("provider"),
