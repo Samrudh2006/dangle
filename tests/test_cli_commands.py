@@ -12,6 +12,7 @@ from __future__ import annotations
 import io
 import json
 import os
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -153,10 +154,13 @@ class ExitCodeTests(unittest.TestCase):
 class InterruptTests(unittest.TestCase):
     """Ctrl-C is a stop, not a crash."""
 
+    @unittest.skipIf(sys.platform == "win32",
+                     "Windows has no SIGINT to deliver to a child process: Popen.send_signal(SIGINT) "
+                     "raises there, so the behaviour cannot be observed this way and the test would "
+                     "report a Windows defect that does not exist")
     def test_ctrl_c_says_it_stopped_and_exits_130(self):
         import signal
         import subprocess
-        import sys
         import time
         code = ("import sys\n"
                 "from dangle import cli, engine\n"
