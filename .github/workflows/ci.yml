@@ -66,11 +66,19 @@ jobs:
             echo "step: mirror"
             sed -i "s#https://termux.librehat.com/apt#https://packages.termux.dev/apt#g" "$PREFIX/etc/apt/sources.list"
             grep -q packages.termux.dev "$PREFIX/etc/apt/sources.list"
+            ok=0
             for attempt in 1 2 3; do
               echo "step: apt attempt $attempt"
-              pkg update -y >/dev/null 2>&1 && pkg install -y python && break
+              if pkg update -y >/tmp/apt.log 2>&1 && pkg install -y python >>/tmp/apt.log 2>&1; then
+                ok=1; break
+              fi
               echo "apt attempt $attempt failed; retrying"; sleep 10
             done
+            if [ "$ok" != 1 ]; then
+              echo "::error::pkg install python failed three times; the log is above"
+              tail -40 /tmp/apt.log
+              exit 1
+            fi
             python --version
             echo "step: install"
             mkdir -p "$HOME/build" && cp -r /src/. "$HOME/build"
