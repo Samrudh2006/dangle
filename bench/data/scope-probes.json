@@ -1,0 +1,60 @@
+{
+ "measured_at": "2026-12-28T18:03:47Z",
+ "engine_commit": "4fe3dfd",
+ "note": "the chain requirement, measured. The apex answers with addresses and no CNAME and is never considered; the same provider behind a CNAME that ends at an unclaimed name is a finding. Read together they say what the method cannot see.",
+ "probes": [
+  {
+   "host": "s3.amazonaws.com",
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
+   "decided_by": "fingerprint",
+   "hops": 1,
+   "cname_hops": 0,
+   "first_hop_status": "NOERROR",
+   "addresses": 8,
+   "target": "s3.amazonaws.com",
+   "purpose": "the provider's own apex: addresses and no CNAME in the answer"
+  },
+  {
+   "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: NoSuchBucket",
+   "decided_by": "fingerprint",
+   "hops": 3,
+   "cname_hops": 2,
+   "first_hop_status": "CNAME",
+   "addresses": 8,
+   "target": "s3-w.us-east-1.amazonaws.com",
+   "purpose": "the same provider behind a CNAME that ends at a bucket nobody owns"
+  },
+  {
+   "host": "dangle-nfott6n9oi1u.herokuapp.com",
+   "verdict": "dangling",
+   "reason": "provider says the resource does not exist: No such app",
+   "decided_by": "fingerprint",
+   "hops": 2,
+   "cname_hops": 1,
+   "first_hop_status": "CNAME",
+   "addresses": 4,
+   "target": "va04.ingress.herokuapp.com",
+   "purpose": "a provider whose DNS answers any name; the console, which decides on DNS alone, calls this unverifiable, and the provider's own HTTP reply decides it here"
+  },
+  {
+   "host": "example.com",
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
+   "decided_by": "fingerprint",
+   "hops": 1,
+   "cname_hops": 0,
+   "first_hop_status": "NOERROR",
+   "addresses": 4,
+   "target": "example.com",
+   "purpose": "a name with no chain into a provider at all"
+  }
+ ],
+ "address_only_is_invisible": true,
+ "same_provider_behind_a_cname_is_a_finding": true,
+ "apex_verdict": "not_a_candidate",
+ "apex_reason": "no_cname_into_a_takeover_prone_provider",
+ "apex_addresses": 8
+}

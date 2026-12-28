@@ -57,6 +57,42 @@ def request_ceiling() -> int:
     return 1 + 2 + 2 + discover.CONTROL_NAMES
 
 
+def scope_claims():
+    """The page's chain-requirement bullet, against the record it cites.
+
+    The sentence says the apex answers with addresses and no CNAME, that the tool calls it
+    not_a_candidate for a named reason, and that the same provider behind a CNAME is a finding.
+    Each of those is a field in bench/data/scope-probes.json, so a probe that starts answering
+    differently fails here instead of leaving the page describing a tool that no longer exists.
+    """
+    import json
+    rel = "docs/index.html"
+    path = os.path.join(ROOT, rel)
+    record = os.path.join(ROOT, "bench", "data", "scope-probes.json")
+    if not os.path.exists(path) or not os.path.exists(record):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    if "bench/data/scope-probes.json" not in text:
+        return []
+    with open(record, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    problems = []
+    if not doc.get("address_only_is_invisible"):
+        problems.append("%s says an address-only host is invisible; the record no longer shows it"
+                        % rel)
+    if not doc.get("same_provider_behind_a_cname_is_a_finding"):
+        problems.append("%s says the same provider behind a CNAME is a finding; the record shows "
+                        "otherwise" % rel)
+    reason = doc.get("apex_reason")
+    if reason and reason not in text:
+        problems.append("%s does not name the reason the record gives (%s)" % (rel, reason))
+    verdict = doc.get("apex_verdict")
+    if verdict and ("<span class=\"mono\">%s</span>" % verdict) not in text:
+        problems.append("%s does not state the apex verdict the record gives (%s)" % (rel, verdict))
+    return problems
+
+
 def main() -> int:
     ceiling = request_ceiling()
     hops = http.MAX_REDIRECTS
@@ -106,6 +142,8 @@ def main() -> int:
         if not refused and says_refused:
             problems.append("%s says the certificate-transparency control was refused, and the record it "
                             "cites says it was answered" % rel)
+
+    problems.extend(scope_claims())
 
     for line in problems:
         print("FAIL: %s" % line, file=sys.stderr)
