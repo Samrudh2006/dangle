@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T04:42:45Z",
+ "measured_at": "2026-12-28T04:44:21Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -220,56 +220,43 @@
  ],
  "examples": [
   {
-   "host": "advertising.adobe.com",
+   "host": "calculators.huntington.com",
    "targets": [
-    "www.tubemogul.com",
-    "h2.shared.global.fastly.net"
+    "lf-huntington.tools.leadfusion.com",
+    "cgw1.leadfusion.com",
+    "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
    ],
-   "provider": "fastly",
+   "provider": "elb",
    "answered": true
   },
   {
-   "host": "cdn.batch-nfr.test.ajo.adobe.com",
+   "host": "educators.huntington.com",
    "targets": [
-    "d3vllthnk89u8j.cloudfront.net"
+    "educators.tools.leadfusion.com",
+    "cgw1.leadfusion.com",
+    "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
    ],
-   "provider": "cloudfront",
+   "provider": "elb",
    "answered": true
   },
   {
-   "host": "cdn.cip.test.ajo.adobe.com",
+   "host": "image.email.huntington.com",
    "targets": [
-    "d1pbexzi341wbq.cloudfront.net"
-   ],
-   "provider": "cloudfront",
-   "answered": true
-  },
-  {
-   "host": "cdn.etihadpoc.test.ajo.adobe.com",
-   "targets": [
-    "d3hitw9qpzka28.cloudfront.net"
-   ],
-   "provider": "cloudfront",
-   "answered": true
-  },
-  {
-   "host": "cdn.notifications.campaign.adobe.com",
-   "targets": [
-    "cdn.notifications.campaign.adobe.com.cname.cjm.adobe.com",
-    "d2y2i5kudqvzk4.cloudfront.net"
+    "tl1r3-n7fjc0pg8xyjsk5hx4pf10.image-sap.sfmc-content.com",
+    "d33rfzh3b1oeyz.cloudfront.net"
    ],
    "provider": "cloudfront",
    "answered": true
   }
  ],
- "seconds": 23.4,
+ "seconds": 27.8,
  "scan": {
-  "hosts": 126,
+  "hosts": 138,
   "verdicts": {
-   "claimed": 66,
-   "not_a_candidate": 24,
+   "claimed": 74,
+   "not_a_candidate": 27,
    "unverifiable": 12,
-   "dead_cname": 23,
+   "dead_cname": 24,
    "dangling": 1
   },
   "rows": [
@@ -690,6 +677,14 @@
     "verdict": "claimed"
    },
    {
+    "host": "n.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "o.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "olscore.adobe.com",
     "verdict": "claimed"
    },
@@ -710,6 +705,10 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "p.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "pay.adobe.com",
     "verdict": "dead_cname"
    },
@@ -726,11 +725,19 @@
     "verdict": "unverifiable"
    },
    {
+    "host": "q.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "qa-api.docs.salesforce.com",
     "verdict": "dead_cname"
    },
    {
     "host": "qa5.developer.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "r.ssl.shopify.com",
     "verdict": "claimed"
    },
    {
@@ -746,8 +753,32 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "s.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "salescollateral.adobe.com",
+    "verdict": "dead_cname"
+   },
+   {
+    "host": "sendnow.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "shell-cdn.marketing-stage.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "shell-cdn.marketing.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "staging.admin.salesforce.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "staging.apps.enterprise.adobe.com",
+    "verdict": "claimed"
    },
    {
     "host": "staging.bloom.salesforce.com",
@@ -759,6 +790,10 @@
    },
    {
     "host": "success.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "t.messages.adobe.com",
     "verdict": "claimed"
    },
    {
@@ -786,20 +821,8 @@
    }
   ],
   "candidates": 185,
-  "unscanned": 59,
+  "unscanned": 47,
   "queue": [
-   "n.ssl.shopify.com",
-   "o.ssl.shopify.com",
-   "p.ssl.shopify.com",
-   "q.ssl.shopify.com",
-   "r.ssl.shopify.com",
-   "s.ssl.shopify.com",
-   "salescollateral.adobe.com",
-   "sendnow.adobe.com",
-   "shell-cdn.marketing-stage.adobe.com",
-   "shell-cdn.marketing.adobe.com",
-   "staging.apps.enterprise.adobe.com",
-   "t.messages.adobe.com",
    "theblog.adobe.com",
    "update.translate.adobe.com",
    "viewerbuilder.adobe.com",
