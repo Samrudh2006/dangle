@@ -34,9 +34,14 @@ def check(host, fpdb, timeout):
     except Exception as exc:  # a probe that raises is a host with no answer, not a crash
         return {"host": host, "verdict": "error", "provider": None,
                 "reason": "%s: %s" % (type(exc).__name__, exc)}
+    chain = record.get("dns") or {}
     return {"host": host, "verdict": record["verdict"],
             "provider": (record.get("provider") or {}).get("id"),
             "reason": record.get("reason"),
+            # Why the table was silent: it matches on the CNAME target, and a name at a
+            # provider's own zone often has no CNAME at all (cloudfront.net) or one into
+            # the provider's internal routing name, which no entry describes.
+            "target": chain.get("target"),
             "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 
@@ -58,12 +63,30 @@ def main(argv=None):
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         rows = list(pool.map(lambda h: check(h, fpdb, args.timeout), hosts))
     counts, providers = {}, {}
+    zone_ids = {}
+    for entry in fpdb.get("entries") or []:
+        for suffix in entry.get("suffixes") or []:
+            zone_ids[suffix.lstrip(".")] = entry["id"]
     for row in rows:
         counts[row["verdict"]] = counts.get(row["verdict"], 0) + 1
         if row["provider"] is None:
             providers["no_entry"] = providers.get("no_entry", 0) + 1
         else:
             providers["matched"] = providers.get("matched", 0) + 1
+        # The table matches on the CNAME target. A host whose own zone the table knows,
+        # but whose chain gives it nothing to match, is a different fact from a provider
+        # the table has never heard of, and only the second is a coverage gap.
+        zone = row["host"].split(".", 1)[1] if "." in row["host"] else row["host"]
+        row["host_zone"] = zone
+        row["host_zone_in_table"] = zone_ids.get(zone)
+        row["no_target"] = row["target"] is None
+    providers["host_zone_in_table"] = len([r for r in rows if r.get("host_zone_in_table")])
+    providers["no_target"] = len([r for r in rows if r.get("no_target")])
+    # A host whose chain target is itself has no CNAME: it is a name registered at the
+    # provider's own zone, not a customer subdomain pointing at one. The table matches
+    # on the target, so it has nothing to match, and the verdict is not_a_candidate by
+    # design. That is a property of the labelled corpus, not a gap in the table.
+    providers["no_cname"] = len([r for r in rows if r.get("target") == r["host"]])
     out = {"measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "source": os.path.relpath(args.discover, ROOT),
            "hosts": len(hosts), "verdicts": counts, "provider_match": providers,

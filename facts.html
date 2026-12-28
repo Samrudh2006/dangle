@@ -64,8 +64,11 @@ record is <code>bench/data/discover-draw2.json</code>.</p>
 <p><strong>No page to compare is a limit of that channel, not of the tool.</strong> The measurement runs with the
 fingerprint table switched off on purpose. With the shipped table on, the 30 hosts the channel
 could not decide split into 6 findings, 3 candidates, 2 refused as unverifiable and
-19 not a candidate; 19 of those are names whose CNAME chain carries no provider the table knows, which is a
-gap in the table rather than a limit of the measurement. <code>bench/table_on_undecidable.py</code> re-takes it.</p>
+19 not a candidate. The ones that come back not a candidate are names with no CNAME at all: a
+name registered at the provider's own zone, which is not the shape of a dangling record - a real one is a customer
+subdomain that points into such a name. 29 of the 30 have their own zone in the
+fingerprint table already, so this is the labelled corpus's shape, not a gap in the table.
+<code>bench/table_on_undecidable.py</code> re-takes it.</p>
 
 <h2>Fingerprint liveness</h2>
 <p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the

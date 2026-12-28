@@ -130,7 +130,8 @@ def figures(data: dict) -> dict:
             "candidates": (data["table_on_undecidable"].get("verdicts") or {}).get("candidate"),
             "unverifiable": (data["table_on_undecidable"].get("verdicts") or {}).get("unverifiable"),
             "not_a_candidate": (data["table_on_undecidable"].get("verdicts") or {}).get("not_a_candidate"),
-            "no_table_entry": (data["table_on_undecidable"].get("provider_match") or {}).get("no_entry"),
+            "no_cname": (data["table_on_undecidable"].get("provider_match") or {}).get("no_cname"),
+            "host_zone_in_table": (data["table_on_undecidable"].get("provider_match") or {}).get("host_zone_in_table"),
         },
         "measured_channel": {
             "positives": disc["positives"]["hosts"],

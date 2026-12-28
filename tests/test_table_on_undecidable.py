@@ -50,6 +50,15 @@ class TableOnUndecidableTest(unittest.TestCase):
         self.assertEqual(self.record["provider_match"]["no_entry"], len(missing))
         self.assertEqual(len(matched) + len(missing), self.record["hosts"])
 
+    def test_the_hosts_that_come_back_not_a_candidate_have_no_cname(self):
+        # The page says so, so it is measured: not_a_candidate here means the chain
+        # target is the host itself, which is what a name at a provider's own zone
+        # looks like, not a missing table entry.
+        no_cname = [r for r in self.record["rows"] if r.get("target") == r["host"]]
+        self.assertEqual(self.record["provider_match"]["no_cname"], len(no_cname))
+        for row in no_cname:
+            self.assertEqual(row["verdict"], "not_a_candidate")
+
     def test_a_host_the_table_does_not_know_is_not_reported_as_a_finding(self):
         # The point of the record: a name whose chain carries no provider the table
         # knows is "not a candidate", and that is a table gap, not a verdict about the

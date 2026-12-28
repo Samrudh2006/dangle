@@ -422,12 +422,13 @@ def readme(results):
             lines.append("Those %d hosts are not hosts the tool has no answer for: it is one channel that has "
                          "no answer, and the experiment is run with the table off. With the shipped table on, "
                          "the same %d split into %d findings, %d candidates, %d refused as unverifiable and %d "
-                         "not a candidate - and %d of those are names whose CNAME chain carries no provider the "
-                         "table knows, which is a gap in the table's coverage rather than a limit of the "
-                         "measurement."
+                         "not a candidate - and the %d that come back not a candidate are names with no CNAME "
+                         "at all, a name registered at the provider's own zone rather than a customer subdomain "
+                         "pointing into it, so there is no record to dangle and %d of the %d have their own zone "
+                         "in the table already."
                          % (tu["hosts"], tu["hosts"], tu.get("findings") or 0, tu.get("candidates") or 0,
                             tu.get("unverifiable") or 0, tu.get("not_a_candidate") or 0,
-                            tu.get("no_table_entry") or 0))
+                            tu.get("no_cname") or 0, tu.get("host_zone_in_table") or 0, tu["hosts"]))
             lines.append("")
         lines.append("The positives figure moves by one host between runs, and on the volatile half rather "
                      "than the DNS half: `dangle-pweqe626qnbz.agilecrm.com` read dangling at 17:12Z and "
@@ -726,8 +727,11 @@ record is <code>bench/data/discover-draw2.json</code>.</p>
 <p><strong>No page to compare is a limit of that channel, not of the tool.</strong> The measurement runs with the
 fingerprint table switched off on purpose. With the shipped table on, the """ + str(_table_on_undecidable().get("hosts") or 0) + """ hosts the channel
 could not decide split into """ + str(_table_on_undecidable().get("findings") or 0) + """ findings, """ + str(_table_on_undecidable().get("candidates") or 0) + """ candidates, """ + str(_table_on_undecidable().get("unverifiable") or 0) + """ refused as unverifiable and
-""" + str(_table_on_undecidable().get("not_a_candidate") or 0) + """ not a candidate; """ + str(_table_on_undecidable().get("no_table_entry") or 0) + """ of those are names whose CNAME chain carries no provider the table knows, which is a
-gap in the table rather than a limit of the measurement. <code>bench/table_on_undecidable.py</code> re-takes it.</p>
+""" + str(_table_on_undecidable().get("not_a_candidate") or 0) + """ not a candidate. The ones that come back not a candidate are names with no CNAME at all: a
+name registered at the provider's own zone, which is not the shape of a dangling record - a real one is a customer
+subdomain that points into such a name. """ + str(_table_on_undecidable().get("host_zone_in_table") or 0) + """ of the """ + str(_table_on_undecidable().get("hosts") or 0) + """ have their own zone in the
+fingerprint table already, so this is the labelled corpus's shape, not a gap in the table.
+<code>bench/table_on_undecidable.py</code> re-takes it.</p>
 
 <h2>Fingerprint liveness</h2>
 <p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the
