@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T05:07:26Z",
+ "measured_at": "2026-12-28T05:10:55Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -171,9 +171,9 @@
   },
   {
    "domain": "rakuten.co.jp",
-   "hosts": 914,
-   "hosts_with_a_cname": 330,
-   "hosts_into_a_provider": 151,
+   "hosts": 1121,
+   "hosts_with_a_cname": 480,
+   "hosts_into_a_provider": 166,
    "providers": [
     "cloudfront",
     "elb",
@@ -182,13 +182,13 @@
    "sources": [
     {
      "source": "certspotter",
-     "ok": false,
+     "ok": true,
      "status": null,
      "error": "http_429",
-     "count": 0,
-     "seconds": 12.6,
-     "unique": 0,
-     "shared": 0
+     "count": 339,
+     "seconds": 15.0,
+     "unique": 207,
+     "shared": 132
     },
     {
      "source": "crt.sh",
@@ -196,9 +196,9 @@
      "status": 200,
      "error": null,
      "count": 914,
-     "seconds": 29.0,
-     "unique": 914,
-     "shared": 0
+     "seconds": 7.3,
+     "unique": 782,
+     "shared": 132
     }
    ]
   },
@@ -370,10 +370,10 @@
    ]
   }
  ],
- "hosts": 7337,
- "hosts_with_a_cname": 1956,
- "hosts_into_a_provider": 420,
- "per_thousand": 57.2,
+ "hosts": 7544,
+ "hosts_with_a_cname": 2106,
+ "hosts_into_a_provider": 435,
+ "per_thousand": 57.7,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -434,14 +434,14 @@
    "answered": true
   }
  ],
- "seconds": 49.0,
+ "seconds": 13.6,
  "scan": {
-  "hosts": 299,
+  "hosts": 359,
   "verdicts": {
-   "claimed": 195,
+   "claimed": 253,
    "not_a_candidate": 51,
    "unverifiable": 19,
-   "dead_cname": 33,
+   "dead_cname": 35,
    "dangling": 1
   },
   "rows": [
@@ -498,6 +498,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "admintool.pointonline.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "adsales.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -546,6 +550,10 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "api-ichiba-gateway.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "api.accounts.id.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -562,6 +570,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "api.checkout.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "api.dev.nytimes.com",
     "verdict": "unverifiable"
    },
@@ -570,11 +582,63 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "api.gate-system.smart-stadium.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "api.map.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "api.nft.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "api.notifier.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "api.oubo.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "api.plaza.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "api.point-g.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "api.ranking.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "api.rms.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "api.toolbar.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "api.trailhead.salesforce.com",
     "verdict": "claimed"
    },
    {
+    "host": "api.travel.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "api.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "app.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "app.websearch.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
@@ -583,6 +647,14 @@
    },
    {
     "host": "appexchangejp.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "arcade.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "ask.step.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
@@ -606,6 +678,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "award.rms.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "awc.adobe.com",
     "verdict": "dead_cname"
    },
@@ -622,7 +698,27 @@
     "verdict": "claimed"
    },
    {
+    "host": "b2cerp.collabo.rakuten.co.jp",
+    "verdict": "dead_cname"
+   },
+   {
+    "host": "ba.afl.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "backoffice.brandavenue.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "backoffice.rbs.golf.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "bangsinsurance.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "beauty.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
@@ -631,6 +727,10 @@
    },
    {
     "host": "bestsellers.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "bet.keiba.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
@@ -670,6 +770,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "bookmark.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "brand.washingtonpost.com",
     "verdict": "claimed"
    },
@@ -683,6 +787,10 @@
    },
    {
     "host": "brands.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "business.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
@@ -702,7 +810,15 @@
     "verdict": "claimed"
    },
    {
+    "host": "cabinet.rms.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "calculators.huntington.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "calendar.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
@@ -762,11 +878,23 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "cdn1.video-platform.cms.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "cgen-stage.adobe.com",
     "verdict": "claimed"
    },
    {
     "host": "cgen.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "chat.ichiba.faq.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "checkout.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
@@ -790,6 +918,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "client.lgns.gl.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "cloudtoken-update.atlassian.com",
     "verdict": "not_a_candidate"
    },
@@ -800,6 +932,10 @@
    {
     "host": "cms.edex.adobe.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "cms.rms.rakuten.co.jp",
+    "verdict": "claimed"
    },
    {
     "host": "coldfusion.adobe.com",
@@ -816,6 +952,10 @@
    {
     "host": "connect.docs.salesforce.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "contents.dl.rakuten.co.jp",
+    "verdict": "claimed"
    },
    {
     "host": "contentserver.adobe.com",
@@ -854,6 +994,14 @@
     "verdict": "claimed"
    },
    {
+    "host": "coupon.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "coupon.rms.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "cpfs-cdn.atlassian.com",
     "verdict": "dead_cname"
    },
@@ -882,7 +1030,23 @@
     "verdict": "claimed"
    },
    {
+    "host": "daigaku.rms.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "dashboard.books.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "data.affiliate.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "data.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "datatool.rms.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
@@ -903,6 +1067,14 @@
    },
    {
     "host": "dev.blogs.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "dining.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "dm.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
@@ -942,6 +1114,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "dynamic.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "e.ssl.shopify.com",
     "verdict": "claimed"
    },
@@ -952,6 +1128,10 @@
    {
     "host": "ebook.stage.adobe.com",
     "verdict": "unverifiable"
+   },
+   {
+    "host": "ecappfrm.rakuten.co.jp",
+    "verdict": "claimed"
    },
    {
     "host": "eclipse.adobe.com",
@@ -974,6 +1154,14 @@
     "verdict": "claimed"
    },
    {
+    "host": "edy.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "entry.rms.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "es.m.yelp.com",
     "verdict": "claimed"
    },
@@ -983,6 +1171,10 @@
    },
    {
     "host": "et.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "event.gora.golf.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
@@ -1010,6 +1202,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "form.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "formscentral.adobe.com",
     "verdict": "dead_cname"
    },
@@ -1026,11 +1222,55 @@
     "verdict": "claimed"
    },
    {
+    "host": "g01.mt.afl.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "g01.pt.afl.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "genuine.adobe.com",
     "verdict": "claimed"
    },
    {
+    "host": "getpoint.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
     "host": "groove.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "group.travel.rakuten.co.jp",
+    "verdict": "dead_cname"
+   },
+   {
+    "host": "grp01.ashiato.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "grp01.xd.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "grp06.ias.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "grp08.ias.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "grp10.ias.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "grp13.ias.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "grp301.api.ias.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
@@ -1649,68 +1889,13 @@
     "decided_by": "fingerprint"
    }
   ],
-  "candidates": 440,
-  "unscanned": 141,
   "queue": [
-   "api.checkout.rakuten.co.jp",
-   "api.map.rakuten.co.jp",
-   "api.notifier.rakuten.co.jp",
-   "api.oubo.rakuten.co.jp",
-   "api.plaza.rakuten.co.jp",
-   "api.point-g.rakuten.co.jp",
-   "api.ranking.rakuten.co.jp",
-   "api.rms.rakuten.co.jp",
-   "api.toolbar.rakuten.co.jp",
-   "api.travel.rakuten.co.jp",
-   "app.rakuten.co.jp",
-   "app.websearch.rakuten.co.jp",
-   "arcade.rakuten.co.jp",
-   "ask.step.rakuten.co.jp",
-   "award.rms.rakuten.co.jp",
-   "b2cerp.collabo.rakuten.co.jp",
-   "ba.afl.rakuten.co.jp",
-   "backoffice.rbs.golf.rakuten.co.jp",
-   "beauty.rakuten.co.jp",
-   "bet.keiba.rakuten.co.jp",
-   "bookmark.rakuten.co.jp",
-   "business.rakuten.co.jp",
-   "cabinet.rms.rakuten.co.jp",
-   "calendar.rakuten.co.jp",
-   "chat.ichiba.faq.rakuten.co.jp",
-   "checkout.rakuten.co.jp",
-   "client.lgns.gl.rakuten.co.jp",
-   "cms.rms.rakuten.co.jp",
-   "contents.dl.rakuten.co.jp",
-   "coupon.rakuten.co.jp",
-   "coupon.rms.rakuten.co.jp",
-   "daigaku.rms.rakuten.co.jp",
-   "dashboard.books.rakuten.co.jp",
-   "data.affiliate.rakuten.co.jp",
-   "datatool.rms.rakuten.co.jp",
-   "dining.rakuten.co.jp",
-   "dm.rakuten.co.jp",
-   "dynamic.rakuten.co.jp",
-   "ecappfrm.rakuten.co.jp",
-   "edy.rakuten.co.jp",
-   "entry.rms.rakuten.co.jp",
-   "event.gora.golf.rakuten.co.jp",
-   "form.rakuten.co.jp",
-   "g01.mt.afl.rakuten.co.jp",
-   "g01.pt.afl.rakuten.co.jp",
-   "getpoint.rakuten.co.jp",
-   "group.travel.rakuten.co.jp",
-   "grp01.ashiato.rakuten.co.jp",
-   "grp01.xd.rakuten.co.jp",
-   "grp06.ias.rakuten.co.jp",
-   "grp08.ias.rakuten.co.jp",
-   "grp10.ias.rakuten.co.jp",
-   "grp13.ias.rakuten.co.jp",
-   "grp301.api.ias.rakuten.co.jp",
    "hbb.afl.rakuten.co.jp",
    "help.rakuten.co.jp",
    "help.rms.rakuten.co.jp",
    "history.id.rakuten.co.jp",
    "ichiba-bs.rms.rakuten.co.jp",
+   "img.nft.rakuten.co.jp",
    "inquiry.rms.rakuten.co.jp",
    "item.rms.rakuten.co.jp",
    "keiba.rakuten.co.jp",
@@ -1744,12 +1929,14 @@
    "my.keiba.rakuten.co.jp",
    "my.plaza.rakuten.co.jp",
    "my.rakuten.co.jp",
+   "navi-web-gateway.rakuten.co.jp",
    "navi.rms.rakuten.co.jp",
    "order.rms.rakuten.co.jp",
    "oubo.rakuten.co.jp",
    "partner.afl.rakuten.co.jp",
    "pay.rakuten.co.jp",
    "payment.rakuten.co.jp",
+   "performance.api-ichiba-gateway.rakuten.co.jp",
    "pg.rakuten.co.jp",
    "plaza.rakuten.co.jp",
    "point-g.rakuten.co.jp",
@@ -1757,6 +1944,8 @@
    "point.widget.rakuten.co.jp",
    "pointcard.rakuten.co.jp",
    "pointgift.rakuten.co.jp",
+   "posa.step.rakuten.co.jp",
+   "prerelease.fashion-app-gateway.rakuten.co.jp",
    "pt.afl.rakuten.co.jp",
    "pzd.rakuten.co.jp",
    "r-connect.travel.rakuten.co.jp",
@@ -1766,6 +1955,7 @@
    "rbs.golf.rakuten.co.jp",
    "rc.api.rms.rakuten.co.jp",
    "rd.rakuten.co.jp",
+   "rdc-api-catalog-gateway-api.rakuten.co.jp",
    "realestate.rakuten.co.jp",
    "recipe.rakuten.co.jp",
    "register.notifier.rakuten.co.jp",
@@ -1774,9 +1964,11 @@
    "rmail.rms.rakuten.co.jp",
    "rsad-my-ec.collabo.rakuten.co.jp",
    "score.rakuten.co.jp",
+   "secure.rat.rakuten.co.jp",
    "shop.notifier.rms.rakuten.co.jp",
    "socialnews.rakuten.co.jp",
    "soko.rms.rakuten.co.jp",
+   "static.business.one.rakuten.co.jp",
    "static.dining.rakuten.co.jp",
    "static.event.notifier.rakuten.co.jp",
    "stg-m.rt.rakuten.co.jp",
@@ -1784,16 +1976,20 @@
    "stg.cardentry.rakuten.co.jp",
    "stg.lgns.rakuten.co.jp",
    "stockbenefit.corp.rakuten.co.jp",
+   "support.accounts.id.rakuten.co.jp",
    "test-rpms.point.gl.rakuten.co.jp",
    "thumbnail.image.rakuten.co.jp",
    "toolbar.rakuten.co.jp",
    "top.rms.rakuten.co.jp",
    "travel.faq.rakuten.co.jp",
    "vsim.api.mobile.rakuten.co.jp",
+   "web-gateway.rakuten.co.jp",
    "websearch.rakuten.co.jp",
    "webservice.rms.rakuten.co.jp",
    "xml.affiliate.rakuten.co.jp"
   ],
+  "candidates": 456,
+  "unscanned": 97,
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",
