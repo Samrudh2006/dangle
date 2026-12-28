@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T10:43:45Z",
+ "measured_at": "2026-12-28T11:05:12Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -317,6 +317,36 @@
     }
    ],
    "enumerated": 59
+  },
+  {
+   "domain": "edpsciences.org",
+   "hosts": 74,
+   "hosts_with_a_cname": 67,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 74,
+     "seconds": 1.2,
+     "unique": 74,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0,
+     "seconds": 13.4,
+     "unique": 0,
+     "shared": 0
+    }
+   ],
+   "enumerated": 74
   },
   {
    "domain": "erepublik.com",
@@ -1436,10 +1466,10 @@
    ]
   }
  ],
- "hosts": 11479,
- "hosts_with_a_cname": 2636,
+ "hosts": 11553,
+ "hosts_with_a_cname": 2703,
  "hosts_into_a_provider": 632,
- "per_thousand": 55.1,
+ "per_thousand": 54.7,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -1496,7 +1526,7 @@
   }
  ],
  "enumerated_empty": [],
- "seconds": 44.1,
+ "seconds": 14.7,
  "scan": {
   "hosts": 654,
   "verdicts": {
