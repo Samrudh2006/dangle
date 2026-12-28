@@ -364,7 +364,12 @@ def _emit(doc: dict, args) -> bool:
             return False
         if not args.quiet:
             print("wrote %s" % args.out, file=sys.stderr)
-        if args.format == "json" and not args.print_report:
+        # The same rule for every format: --out writes the report instead of printing
+        # it, and --print-report asks for both. It used to depend on the format - text
+        # and csv printed as well, json did not - which made "--out also writes" true
+        # for two formats and false for the third, and left the help describing the
+        # behaviour of the two.
+        if not args.print_report:
             return True
     if args.format == "json":
         print(report.render_json(doc))
@@ -430,7 +435,8 @@ def build_parser() -> argparse.ArgumentParser:
     def common(p):
         p.add_argument("--json", action="store_true", help="print the JSON report instead of text")
         p.add_argument("--format", choices=["text", "json", "csv"], default="text", help="report format")
-        p.add_argument("--out", help="also write the report to this file")
+        p.add_argument("--out", help="write the report to this file instead of printing it; "
+                                     "--print-report prints it as well")
         p.add_argument("--print-report", action="store_true", help="print the report as well as writing it")
         p.add_argument("--fingerprints", help="use this fingerprint file instead of the packaged one")
         p.add_argument("--timeout", type=_seconds, default=10.0, help="per-request timeout in seconds (default 10)")

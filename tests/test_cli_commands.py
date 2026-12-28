@@ -240,6 +240,25 @@ class FileAndStdinTests(unittest.TestCase):
         self.assertIn("cannot write %s" % missing, err)
         self.assertNotIn("cannot read", err)
 
+    def test_out_writes_instead_of_printing_for_every_format(self):
+        # It depended on the format before: text and csv printed as well, json did not.
+        for fmt in ("text", "csv", "json"):
+            path = os.path.join(tempfile.mkdtemp(), "report.out")
+            code, out, err = self.run_cli(["check", "blog.example.com", "--out", path,
+                                           "--format", fmt, "--quiet"])
+            self.assertEqual(code, 0, err)
+            self.assertEqual(out.strip(), "", fmt)
+            self.assertGreater(os.path.getsize(path), 0, fmt)
+
+    def test_print_report_asks_for_both(self):
+        for fmt in ("text", "json"):
+            path = os.path.join(tempfile.mkdtemp(), "report.out")
+            code, out, err = self.run_cli(["check", "blog.example.com", "--out", path,
+                                           "--format", fmt, "--print-report", "--quiet"])
+            self.assertEqual(code, 0, err)
+            self.assertGreater(len(out.strip()), 0, fmt)
+            self.assertGreater(os.path.getsize(path), 0, fmt)
+
     def test_a_report_that_can_be_written_is_written(self):
         path = os.path.join(tempfile.mkdtemp(), "report.json")
         code, out, err = self.run_cli(["check", "blog.example.com", "--out", path, "--format", "json", "--quiet"])
