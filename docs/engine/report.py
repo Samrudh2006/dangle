@@ -140,8 +140,22 @@ def render_text(doc: dict, show_candidates: bool = False) -> str:
     out.append("SUMMARY  %d hosts checked: %d dangling, %d candidate, %d unverifiable, %d dead, %d clean, %d unresolved"
                % (s["hosts_checked"], s["findings"], s["candidates"], s["unverifiable"],
                   s["dead_cnames"], s["claimed"] + s["not_a_candidate"], s["unresolved"]))
-    if not findings:
-        out.append("No dangling records found. A clean run is the normal result.")
+    if not findings and not s["findings"]:
+        # "A clean run" is only true if every host was decided. A run whose hosts
+        # went unresolved says nothing about them, and saying otherwise is the
+        # sentence a reader would quote back as a pass.
+        if s["unresolved"]:
+            out.append("No dangling records found, but %d of %d host%s could not be resolved, so this run "
+                       "says nothing about %s."
+                       % (s["unresolved"], s["hosts_checked"],
+                          "" if s["hosts_checked"] == 1 else "s",
+                          "it" if s["unresolved"] == 1 else "them"))
+        elif s["unverifiable"]:
+            out.append("No dangling records found, and %d host%s could not be decided either way; the rest "
+                       "of the run is clean, which is the normal result."
+                       % (s["unverifiable"], "" if s["unverifiable"] == 1 else "s"))
+        else:
+            out.append("No dangling records found. A clean run is the normal result.")
     if doc.get("sources"):
         for src in doc["sources"]:
             if src.get("ok") is False:

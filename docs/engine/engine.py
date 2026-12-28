@@ -33,12 +33,22 @@ UNRESOLVED = "unresolved"
 VERDICT_ORDER = [FINDING, CANDIDATE, UNVERIFIABLE, DEAD, CLAIMED, NOT_A_CANDIDATE, UNRESOLVED]
 
 
+def _checked(doc, where: str) -> dict:
+    """A fingerprint file with no entries decides nothing, and a run that decides
+    nothing still prints "no dangling records found" - which is the one output
+    this tool must never produce by accident. So the shape is checked, not
+    assumed."""
+    if not isinstance(doc, dict) or not isinstance(doc.get("entries"), list) or not doc["entries"]:
+        raise ValueError("%s has no fingerprint entries: a database is {\"entries\": [...]}" % where)
+    return doc
+
+
 def load_fingerprints(path: str | None = None) -> dict:
     if path:
         with open(path, "r", encoding="utf-8") as fh:
-            return json.load(fh)
+            return _checked(json.load(fh), path)
     with resources.files("dangle").joinpath("fingerprints.json").open("r", encoding="utf-8") as fh:
-        return json.load(fh)
+        return _checked(json.load(fh), "fingerprints.json")
 
 
 def _first_match(value: str, fpdb: dict, skip_shared: bool = False) -> dict | None:

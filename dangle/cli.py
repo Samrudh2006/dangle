@@ -363,7 +363,20 @@ def main(argv=None) -> int:
     _stdout_utf8()
     parser = build_parser()
     args = parser.parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except (FileNotFoundError, IsADirectoryError, PermissionError, NotADirectoryError) as exc:
+        # A mistyped path is the user's typo, not a crash: a stack trace tells them
+        # nothing they can act on and reads as the tool breaking under them.
+        print("cannot read %s: %s" % (exc.filename or "that file", exc.strerror or exc),
+              file=sys.stderr)
+        return 2
+    except ValueError as exc:
+        # A fingerprint file that is not JSON lands here; so does a malformed one.
+        if args.fingerprints and getattr(args, "fingerprints", None):
+            print("cannot use %s: %s" % (args.fingerprints, exc), file=sys.stderr)
+            return 2
+        raise
 
 
 if __name__ == "__main__":
