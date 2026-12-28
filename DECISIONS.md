@@ -170,3 +170,31 @@ having one of its own.
 **The cost.** A record now says more than "what happened last time", which is
 also a claim about when it was last fully measured: the page states the date of
 each record it cites, and `check_page_claims.py` fails a page that does not.
+
+## D-9 - A refused page is not always a refused question
+
+The measured channel decides a host by comparing the page the provider serves for a name
+nobody registered with the page it serves for this one. When the provider serves the same
+page for every name, that comparison cannot decide anything, and the host is reported
+unverifiable on purpose rather than guessed at.
+
+That refusal is about the page, and the page is not the only evidence. For a provider whose
+distribution name resolves only while the resource exists, DNS already answers the
+question: a live name has an address and a deleted one has none. Measured on 2026-12-28
+(`bench/data/empty-answer-signal.json`): three distribution names behind hosts that serve a
+site all answered with an address, two deleted distributions and two names nobody
+registered answered with none.
+
+**The rule.** A provider may declare that the target's own address decides, and only after
+that declaration is measured for that provider. It is not a general rule, because it is
+false for S3, whose endpoint resolves for every bucket name whether or not the bucket
+exists. The test that decides whether it applies to a provider is the one in
+`bench/empty_answer.py`: live names must answer with an address and absent names must not.
+
+**Why it is written down rather than implemented in a hurry.** Twelve of the sixteen
+unverifiable hosts in the field candidate scan are CloudFront-fronted and refused by the
+page test. If the rule holds for CloudFront they become decidable, which is a real coverage
+gain - and if it is applied to a provider it does not hold for, it turns a live resource
+into a finding, which is the failure this tool exists to avoid. So it ships as a decision
+with its evidence, and the next change to the engine that uses it has to carry the
+per-provider measurement with it.
