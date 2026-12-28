@@ -181,15 +181,23 @@ def render_text(doc: dict, show_candidates: bool = False) -> str:
 def render_csv(doc: dict) -> str:
     buf = io.StringIO()
     writer = csv.writer(buf)
+    # cname_target is the target of the last CNAME hop, and it is empty when there is no CNAME.
+    # It used to hold the end of the chain, which for a name with no CNAME is the name itself:
+    # every clean host came out of the CSV looking like a CNAME pointing at itself, which is a
+    # defect the engine reports separately. The end of the chain keeps its own column.
     writer.writerow(["host", "verdict", "provider", "service", "reason", "cname_target",
-                     "http_status", "body_sha256", "checked_at"])
+                     "chain_target", "http_status", "body_sha256", "checked_at"])
     for r in doc["results"]:
         p = r.get("provider") or {}
         chain = r.get("dns") or {}
         h = r.get("http") or {}
+        last_cname = ""
+        for hop in (chain.get("hops") or []):
+            if hop.get("status") == "CNAME" and hop.get("target"):
+                last_cname = hop["target"]
         writer.writerow([r["host"], r["verdict"], p.get("id", ""), p.get("service", ""), r.get("reason", ""),
-                         chain.get("target", ""), h.get("status", ""), h.get("body_sha256", ""),
-                         r.get("checked_at", "")])
+                         last_cname, chain.get("target", ""), h.get("status", ""),
+                         h.get("body_sha256", ""), r.get("checked_at", "")])
     return buf.getvalue()
 
 
