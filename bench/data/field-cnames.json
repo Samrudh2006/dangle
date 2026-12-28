@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T08:25:39Z",
+ "measured_at": "2026-12-28T08:34:04Z",
  "domains": [
   {
    "domain": "aacrjournals.org",
@@ -162,6 +162,37 @@
      "seconds": 20.0,
      "unique": 0,
      "shared": 1
+    }
+   ]
+  },
+  {
+   "domain": "cwi.re",
+   "hosts": 18,
+   "hosts_with_a_cname": 1,
+   "hosts_into_a_provider": 1,
+   "providers": [
+    "cloudfront"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 7,
+     "seconds": 0.3,
+     "unique": 0,
+     "shared": 7
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 18,
+     "seconds": 45.3,
+     "unique": 11,
+     "shared": 7
     }
    ]
   },
@@ -803,9 +834,9 @@
    ]
   }
  ],
- "hosts": 10844,
- "hosts_with_a_cname": 2575,
- "hosts_into_a_provider": 627,
+ "hosts": 10862,
+ "hosts_with_a_cname": 2576,
+ "hosts_into_a_provider": 628,
  "per_thousand": 57.8,
  "providers": [
   "azure-cloudapp",
@@ -829,22 +860,22 @@
  ],
  "examples": [
   {
-   "host": "content.aacrjournals.org",
+   "host": "playable.cwi.re",
    "targets": [
-    "domains.feathr.co",
-    "aa2368c4e426e4fe2a9108563e25551f-1249307439.us-east-1.elb.amazonaws.com"
+    "2c3b89bb61ad50734523e52bf4fbb5c9.leadfamly.com",
+    "d352rjkyw2nwr7.cloudfront.net"
    ],
-   "provider": "elb",
+   "provider": "cloudfront",
    "answered": true
   }
  ],
- "seconds": 4.6,
+ "seconds": 45.8,
  "scan": {
-  "hosts": 649,
+  "hosts": 650,
   "verdicts": {
    "claimed": 377,
    "dead_cname": 63,
-   "not_a_candidate": 177,
+   "not_a_candidate": 178,
    "unverifiable": 31,
    "dangling": 1
   },
@@ -2590,6 +2621,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "playable.cwi.re",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "plaza.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -3464,7 +3499,7 @@
    "confirmed": 1,
    "downgraded": 1
   },
-  "candidates": 649,
+  "candidates": 650,
   "unscanned": 0,
   "redacted": [
    {

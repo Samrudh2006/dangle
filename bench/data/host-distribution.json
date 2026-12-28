@@ -1,7 +1,7 @@
 {
- "companies": 25,
- "hosts": 10844,
- "hosts_into_a_provider": 627,
+ "companies": 26,
+ "hosts": 10862,
+ "hosts_into_a_provider": 628,
  "hosts_median": 180,
  "hosts_quartile_1": 16,
  "hosts_quartile_3": 443,
@@ -12,8 +12,8 @@
  "hosts_max": 2540,
  "companies_with_no_cname": 5,
  "companies_with_no_candidate": 5,
- "top3_share_of_hosts": 46.2,
- "top3_share_of_candidates": 26.2,
+ "top3_share_of_hosts": 46.1,
+ "top3_share_of_candidates": 26.1,
  "top3": [
   {
    "domain": "adobe.com",
