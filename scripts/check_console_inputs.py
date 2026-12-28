@@ -114,15 +114,37 @@ def main() -> int:
         shot = row.get("screenshot")
         if not shot or not os.path.exists(os.path.join(ROOT, shot)):
             problems.append("screenshot missing for %s: %s" % (row.get("host"), shot))
+    # The page claims a pasted URL, a port and a trailing dot are read as the name inside them. That
+    # claim was measured on 2026-12-29 and nothing held it; a normalization that silently changes the
+    # question would otherwise look exactly like one that works.
+    normalizations = record.get("normalizations") or []
+    if not normalizations:
+        problems.append("the record does not show what the page does with an input that is not a "
+                        "bare hostname; re-run bench/console_inputs.py")
+    for row in normalizations:
+        if not row.get("as_expected"):
+            problems.append("%r was read as %r, and the record says it should be read as another name"
+                            % (row.get("typed"), row.get("asked_about")))
+        if not row.get("note_present"):
+            problems.append("%r: the page's command does not say %r, so a reader cannot see what was "
+                            "dropped" % (row.get("typed"), row.get("expected_note")))
+        if row.get("asked_about") and row["asked_about"] not in (row.get("page_command") or ""):
+            problems.append("%r: the command shown does not name the host that was asked about (%s)"
+                            % (row.get("typed"), row["asked_about"]))
+        if row.get("page_errors"):
+            problems.append("%r threw or logged %d error(s): %s"
+                            % (row.get("typed"), len(row["page_errors"]),
+                               row["page_errors"][0].get("text")))
     if problems:
         for problem in problems:
             print("FAIL " + problem)
         return 1
     if len(distinct) < 3 and record.get("verdict_note"):
         print("     %d distinct verdicts: %s" % (len(distinct), record["verdict_note"]))
-    print("%d inputs, %d distinct verdicts (%s), console %s, %d screenshots, %d page errors"
+    print("%d inputs, %d distinct verdicts (%s), console %s, %d screenshots, %d page errors; "
+          "%d inputs normalized as the page says"
           % (len(inputs), len(distinct), ", ".join(sorted(distinct)), console_sha[:12],
-             len(inputs), sum(len(r.get("page_errors") or []) for r in inputs)))
+             len(inputs), sum(len(r.get("page_errors") or []) for r in inputs), len(normalizations)))
     return 0
 
 

@@ -265,6 +265,43 @@ def run_refusal(browser, text, ready_timeout=180):
             "page_errors": summarise_errors(browser.events)}
 
 
+# Inputs the page says it normalizes - a pasted URL, a port, a trailing dot, a name in its own
+# script. The page claims each of these works, and until 2026-12-29 nothing recorded that it did.
+NORMALIZATION_INPUTS = [
+    ("https://blog.example.com/path?q=1", "dropped the scheme", "blog.example.com"),
+    ("blog.example.com:8443", "dropped the port", "blog.example.com"),
+    ("  example.org.  ", "dropped the trailing dot", "example.org"),
+]
+
+
+def run_normalization(browser, text, expected_host, ready_timeout=180, run_timeout=120):
+    """Type something that is not a bare hostname and record how the page read it.
+
+    The command the page prints beside the result is the record: it says both which name was asked
+    and what was dropped on the way, which is the difference between normalizing an input and
+    silently answering a different question.
+    """
+    browser.events = []
+    browser.goto(browser.url)
+    wait_for(browser, "document.getElementById('status').textContent.indexOf('engine ready') >= 0",
+             ready_timeout, "the engine to load")
+    browser.evaluate("(function(){var el=document.getElementById('host');"
+                     "el.value=%s; el.dispatchEvent(new Event('input',{bubbles:true}));})()"
+                     % json.dumps(text))
+    browser.evaluate("document.getElementById('run').click()")
+    wait_for(browser, "document.getElementById('status').textContent.indexOf('lookup finished') >= 0",
+             run_timeout, "the console to finish " + repr(text))
+    command = (browser.evaluate("document.getElementById('cmd').textContent") or "").strip()
+    output = (browser.evaluate("(document.querySelector('pre')||{}).textContent") or "")
+    host = ""
+    for line in output.splitlines():
+        if line.strip().startswith("host "):
+            host = line.split(None, 1)[1].strip()
+            break
+    return {"typed": text, "page_command": command, "asked_about": host,
+            "as_expected": host == expected_host, "page_errors": summarise_errors(browser.events)}
+
+
 def summarise_errors(events) -> list:
     """What the page threw or logged as an error while it was being driven."""
     out = []
@@ -321,6 +358,7 @@ def main(argv=None):
     browser = Browser()
     browser.url = args.url
     rows = []
+    normalizations = []
     engine_check = {"all_match": None}
     try:
         for index, host in enumerate(hosts, start=1):
@@ -335,6 +373,14 @@ def main(argv=None):
             row["agrees_on_dns_only"] = (row["verdict"] == row["cli_no_http"].get("verdict"))
             rows.append(row)
             print("  %-44s %-14s %s" % (host, row["verdict"], row["zone"]), flush=True)
+        for text, expected_note, expected_host in NORMALIZATION_INPUTS:
+            row = run_normalization(browser, text, expected_host)
+            row["expected_note"] = expected_note
+            row["note_present"] = expected_note in row["page_command"]
+            normalizations.append(row)
+            print("  read %-30r as %-24s %s" % (text, row["asked_about"],
+                                                "ok" if row["as_expected"] else "MISMATCH"),
+                  flush=True)
         for text, expected in REFUSAL_INPUTS:
             row = run_refusal(browser, text)
             row["expected"] = expected
@@ -376,6 +422,7 @@ def main(argv=None):
                   "and the screenshot; a refusal is driven the same way and reads the status line instead of "
                   "the verdict, because a refused input never gets a verdict",
         "inputs": rows,
+        "normalizations": normalizations,
         "cli_agreement": {
             "inputs": len(rows),
             "agree_on_dns_only": sum(1 for r in rows if r["agrees_on_dns_only"]),
