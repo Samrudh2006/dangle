@@ -5,6 +5,16 @@ from dangle import cli
 
 
 class CommandSurfaceTests(unittest.TestCase):
+    def test_probe_reads_a_file_of_provider_names(self):
+        """check and scan read --from-file; probe did not, so a list could only be probed one
+        command line at a time - measured 2026-12-29 comparing the four commands' options."""
+        from dangle import cli
+        parser = cli.build_parser()
+        args = parser.parse_args(["probe", "--from-file", "/tmp/providers.txt"])
+        self.assertEqual(args.from_file, ["/tmp/providers.txt"])
+        args = parser.parse_args(["probe", "herokuapp.com"])
+        self.assertEqual(args.hosts, ["herokuapp.com"])
+
     def test_explain_accepts_the_json_flag_every_other_command_takes(self):
         """check, scan and probe take --json; explain printed JSON but refused the flag.
 

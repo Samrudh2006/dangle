@@ -333,13 +333,16 @@ def _probe(args) -> int:
     # The same check the other commands make. Without it, `dangle probe "hello world"`
     # asked the resolver about a string that was never a hostname and reported the
     # answer as a clean result.
-    hosts, skipped = _valid_hosts_split(_dedupe([_typed_host(h, args.quiet) for h in args.hosts]))
+    gathered = [_typed_host(h, args.quiet) for h in (args.hosts or [])]
+    for path in getattr(args, "from_file", None) or []:
+        gathered.extend(_read_hosts(path))
+    hosts, skipped = _valid_hosts_split(_dedupe(gathered))
     if skipped and not args.quiet:
         for host, problem in skipped:
             print("skipping %r: %s" % (host, problem), file=sys.stderr)
     if not hosts:
-        print("no valid hostnames given; pass a provider name, like acme.herokuapp.com",
-              file=sys.stderr)
+        print("no valid hostnames given; pass a provider name, like acme.herokuapp.com, "
+              "or --from-file with one per line", file=sys.stderr)
         return 2
     results = []
     for host in hosts:
@@ -550,7 +553,12 @@ def build_parser() -> argparse.ArgumentParser:
     probe_p = sub.add_parser("probe", help="ask a provider what it says about a name, without a CNAME",
                              description="Ask the provider directly about a name in its own zone, with no CNAME "
                                          "needed: the question dangle's second observation asks, on its own.")
-    probe_p.add_argument("hosts", nargs="+", help="provider hostnames, e.g. acme.herokuapp.com")
+    probe_p.add_argument("hosts", nargs="*", help="provider hostnames, e.g. acme.herokuapp.com")
+    # check and scan both read a file of hosts; probe did not, so a list of provider names could
+    # only be probed one command line at a time - measured 2026-12-29 comparing the four commands'
+    # options. hosts is nargs="*" so a file alone is a complete invocation.
+    probe_p.add_argument("--from-file", action="append",
+                         help="file of provider hostnames, one per line (repeatable)")
     common(probe_p)
     probe_p.set_defaults(func=_probe)
 
