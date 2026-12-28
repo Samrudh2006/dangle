@@ -1,7 +1,8 @@
 {
- "measured_at": "2026-12-28T15:52:23Z",
+ "measured_at": "2026-12-28T15:57:39Z",
  "not_measured": {
   "providers": [
+   "None",
    "azure-cloudapp",
    "elasticbeanstalk",
    "fastly",
@@ -19,11 +20,12 @@
  "hosts": 85,
  "by_provider": {
   "zendesk": 23,
-  "fastly": 6,
+  "fastly": 5,
   "azure-cloudapp": 51,
   "elasticbeanstalk": 2,
   "unbounce": 2,
-  "firebase": 1
+  "firebase": 1,
+  "None": 1
  },
  "disagrees_with_the_scan": [
   {
@@ -59,14 +61,14 @@
   {
    "host": "www.messaging-sub.api.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "claimed"
+   "rewalk_verdict": "not_a_candidate"
   }
  ],
  "address_signal_covers": [
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 82,
+ "with_an_address": 81,
  "rows": [
   {
    "host": "agencywise.booking.com",
@@ -1078,14 +1080,14 @@
   },
   {
    "host": "www.messaging-sub.api.dev.nytimes.com",
-   "provider": "fastly",
-   "class": "nxdomain",
-   "target": "nytimes.map.fastly.net",
-   "target_status": "NOERROR",
-   "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "provider": null,
+   "class": null,
+   "target": "www.messaging-sub.api.dev.nytimes.com",
+   "target_status": "NXDOMAIN",
+   "target_addresses": 0,
+   "page_status": null,
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
    "address_would_decide": false
   }
  ]
