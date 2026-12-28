@@ -54,6 +54,9 @@ def main() -> int:
     out = {
         "corpus_size": len(corpus_order()),
         "walked": len(order),
+        # The record's own company count, which is not the same number: companies added for
+        # their own reasons are in the record and not in the corpus.
+        "companies_in_record": len(by_domain),
         "remaining": max(0, len(corpus_order()) - len(order)),
         "refused": refused,
         "window": n,

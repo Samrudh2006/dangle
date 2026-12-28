@@ -75,6 +75,11 @@ class HostDistributionTest(unittest.TestCase):
         walked = [d for d in order if d in by_domain or d in refused]
         self.assertEqual(yield_rec["walked"], len(walked))
         self.assertEqual(yield_rec["corpus_size"], len(order))
+        # The record's company count and the corpus walk are different numbers, and the
+        # sentence that says how many companies are not corpus entries needs both.
+        self.assertEqual(yield_rec["companies_in_record"], len(by_domain))
+        self.assertEqual(yield_rec["companies_in_record"] - yield_rec["walked"],
+                         len(by_domain) - len(walked))
         n = yield_rec["window"]
         self.assertEqual(yield_rec["first_window"]["hosts"],
                          sum((by_domain.get(d) or {}).get("hosts") or 0 for d in walked[:n]))

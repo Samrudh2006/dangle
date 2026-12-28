@@ -238,7 +238,7 @@ def _walk_yield_sentence() -> str:
     if not rec or not rec.get("walked"):
         return ""
     first, last, n = rec["first_window"], rec["last_window"], rec["window"]
-    elsewhere = rec["walked"] - (rec["corpus_size"] - rec["remaining"])
+    elsewhere = (rec.get("companies_in_record") or 0) - rec["walked"]
     return ("<p><strong>What walking the corpus in rank order is buying.</strong> %d of the %d "
             "corpus domains are in this record, %d are still to walk, and the yield falls off the "
             "way rank order says it should: the first %d companies walked contributed %d hostnames "

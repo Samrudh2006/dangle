@@ -1,6 +1,7 @@
 {
  "corpus_size": 200,
  "walked": 19,
+ "companies_in_record": 34,
  "remaining": 181,
  "refused": [
   "ngrok-free.dev"
