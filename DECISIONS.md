@@ -351,6 +351,23 @@ Before this, the hop read as the end of the chain, so a host whose chain was fla
 never saw. The hop now records `CNAME_NOT_SERVED` with the owner it observed and the chain continues
 from there, so the verdict is about the provider's answer.
 
-Not measured: how often the three resolvers this tool asks actually flatten. The fix removes a way
-for the tool to be confidently wrong; it does not claim a rate.
+Measured 2026-12-29 (bench/flattened_scan.py, record bench/data/flattened-scan.json, commit
+f739678), over the 217 rows whose verdict is not_a_candidate - the rows a flattened chain could have
+hidden in. Two resolvers are asked, not three: cloudflare and google are the whole list.
+
+  cloudflare  checked 217, asked 217, flattened 0 (0.0%), CNAME served 215, NXDOMAIN 2, unmeasured 0
+  google      checked 217, asked 217, flattened 0 (0.0%), CNAME served 213, NXDOMAIN 4, unmeasured 0
+
+A zero is worth nothing without a positive control, so the same run asks five hosts the corpus
+already knows have a CNAME, for addresses as well as for the CNAME. On both resolvers three of the
+five answered with addresses owned by the target name - the exact signal the detector reads. The
+zero therefore says "both resolvers served the CNAME on every host that could be asked", not "the
+detector never fires". check_flattened_scan.py enforces that pairing: a zero with a control that
+never saw the signal is a red guard, and so is a bucket set that does not add up to the hosts
+checked.
+
+So the defect this closes is not one the corpus is currently full of; it is one that would have
+been invisible if it had happened, and the record now says by how much it did not happen. One host
+answered NXDOMAIN on google in one pass and served in another: DNS is live and the passes are not
+the same instant.
 

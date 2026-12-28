@@ -1,0 +1,81 @@
+{
+ "measured_at": "2026-12-28T21:28:07Z",
+ "engine_commit": "f739678",
+ "question": "does a resolver answer a CNAME query with the final name's addresses and serve no CNAME record, on a host whose verdict is not_a_candidate",
+ "verdict_measured": "not_a_candidate",
+ "hosts": 217,
+ "resolvers": [
+  "cloudflare",
+  "google"
+ ],
+ "per_resolver": {
+  "cloudflare": {
+   "checked": 217,
+   "served": 215,
+   "flattened": 0,
+   "nxdomain": 2,
+   "nothing": 0,
+   "no_cname_plain_addresses": 0,
+   "unmeasured": 0,
+   "unmeasured_hosts": []
+  },
+  "google": {
+   "checked": 217,
+   "served": 213,
+   "flattened": 0,
+   "nxdomain": 4,
+   "nothing": 0,
+   "no_cname_plain_addresses": 0,
+   "unmeasured": 0,
+   "unmeasured_hosts": []
+  }
+ },
+ "flattened": [],
+ "control": {
+  "cloudflare": {
+   "hosts": 5,
+   "cname_served": 5,
+   "a_owner_is_the_target": 3,
+   "examples": [
+    {
+     "host": "24x7-test.app.rakuten.co.jp",
+     "target": "rakuten.map.fastly.net",
+     "a_owners": [
+      "rakuten.map.fastly.net"
+     ]
+    },
+    {
+     "host": "352789.notify.yelp.com",
+     "target": "m.sni.global.fastly.net",
+     "a_owners": [
+      "m.sni.global.fastly.net"
+     ]
+    }
+   ]
+  },
+  "google": {
+   "hosts": 5,
+   "cname_served": 4,
+   "a_owner_is_the_target": 3,
+   "examples": [
+    {
+     "host": "24x7-test.app.rakuten.co.jp",
+     "target": "rakuten.map.fastly.net",
+     "a_owners": [
+      "rakuten.map.fastly.net"
+     ]
+    },
+    {
+     "host": "352789.notify.yelp.com",
+     "target": "m.sni.global.fastly.net",
+     "a_owners": [
+      "m.sni.global.fastly.net"
+     ]
+    }
+   ]
+  }
+ },
+ "flattened_count": 0,
+ "rule": "a hop whose address answer is owned by another name, with no CNAME served, is CNAME_NOT_SERVED (D-17)",
+ "note": "unmeasured is a host nobody could ask about, counted separately; the denominator for each rate is checked minus unmeasured"
+}
