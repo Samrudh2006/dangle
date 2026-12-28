@@ -228,7 +228,36 @@ def _distribution_paragraph():
                rec["top3_share_of_hosts"], rec["hosts"], rec["top3_share_of_candidates"],
                rec["hosts_into_a_provider"], rec["companies_with_no_cname"],
                rec["companies_under_10_hosts"])
-            + _ten_plus_sentence(rec) + _truncation_note(rec) + _refused_note(rec))
+            + _ten_plus_sentence(rec) + _truncation_note(rec) + _refused_note(rec)
+            + _walk_yield_sentence())
+
+
+def _walk_yield_sentence() -> str:
+    """What the walk down the corpus is buying, measured in rank order."""
+    rec = _record("walk-yield.json")
+    if not rec or not rec.get("walked"):
+        return ""
+    first, last, n = rec["first_window"], rec["last_window"], rec["window"]
+    elsewhere = rec["walked"] - (rec["corpus_size"] - rec["remaining"])
+    return ("<p><strong>What walking the corpus in rank order is buying.</strong> %d of the %d "
+            "corpus domains are in this record, %d are still to walk, and the yield falls off the "
+            "way rank order says it should: the first %d companies walked contributed %d hostnames "
+            "and %d candidates, the last %d contributed %d and %d. The walk is worth continuing for "
+            "the corpus rather than for the next few companies, and that is measured here rather "
+            "than assumed. %d of the record's companies are not corpus entries at all - they were "
+            "added for reasons of their own - so the corpus walk and the record's company count are "
+            "two different numbers and both are stated.</p>"
+            % (rec["corpus_size"] - rec["remaining"], rec["corpus_size"], rec["remaining"],
+               n, first["hosts"], first["hosts_into_a_provider"], n,
+               last["hosts"], last["hosts_into_a_provider"], elsewhere))
+
+
+def _record(name: str) -> dict:
+    path = os.path.join(HERE, "data", name)
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh) or {}
 
 
 def _refused_note(rec: dict) -> str:

@@ -62,6 +62,25 @@ class HostDistributionTest(unittest.TestCase):
         self.assertEqual(self.dist["companies"], len(blocks))
         self.assertGreater(self.dist["companies"], sub["companies"])
 
+    def test_the_walk_yield_is_taken_in_rank_order_from_the_corpus(self):
+        # The record's blocks are stored sorted by domain, so walk order has to come from
+        # the corpus, not from the record. A yield computed from record order would be a
+        # number about alphabetical order.
+        yield_rec = load("walk-yield.json")
+        corpus = load("corpus.json")
+        order = [d if isinstance(d, str) else d.get("domain")
+                 for d in (corpus["domains"] if isinstance(corpus, dict) else corpus)]
+        by_domain = {b["domain"]: b for b in self.field["domains"] if isinstance(b, dict)}
+        refused = {a["domain"] for a in self.field.get("attempted") or []}
+        walked = [d for d in order if d in by_domain or d in refused]
+        self.assertEqual(yield_rec["walked"], len(walked))
+        self.assertEqual(yield_rec["corpus_size"], len(order))
+        n = yield_rec["window"]
+        self.assertEqual(yield_rec["first_window"]["hosts"],
+                         sum((by_domain.get(d) or {}).get("hosts") or 0 for d in walked[:n]))
+        self.assertEqual(yield_rec["last_window"]["hosts"],
+                         sum((by_domain.get(d) or {}).get("hosts") or 0 for d in walked[-n:]))
+
     def test_a_capped_enumeration_is_carried_as_a_floor(self):
         # A domain whose enumeration was capped reports the slice it kept. That slice is a
         # floor, and the record says so where the total is read rather than only inside the

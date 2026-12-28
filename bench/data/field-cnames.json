@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T09:04:26Z",
+ "measured_at": "2026-12-28T09:08:57Z",
  "domains": [
   {
    "domain": "aacrjournals.org",
@@ -131,6 +131,36 @@
      "shared": 14
     }
    ]
+  },
+  {
+   "domain": "bioone.org",
+   "hosts": 2,
+   "hosts_with_a_cname": 1,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 2,
+     "seconds": 0.5,
+     "unique": 0,
+     "shared": 2
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 2,
+     "seconds": 14.2,
+     "unique": 0,
+     "shared": 2
+    }
+   ],
+   "enumerated": 2
   },
   {
    "domain": "booking.com",
@@ -540,6 +570,66 @@
    ]
   },
   {
+   "domain": "keyx0.net",
+   "hosts": 2,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 0.3,
+     "unique": 0,
+     "shared": 1
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 2,
+     "seconds": 22.1,
+     "unique": 1,
+     "shared": 1
+    }
+   ],
+   "enumerated": 2
+  },
+  {
+   "domain": "koselarab.plus",
+   "hosts": 1,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 0.3,
+     "unique": 0,
+     "shared": 1
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 33.0,
+     "unique": 0,
+     "shared": 1
+    }
+   ],
+   "enumerated": 1
+  },
+  {
    "domain": "mediapost.com",
    "hosts": 6,
    "hosts_with_a_cname": 2,
@@ -822,6 +912,36 @@
    ]
   },
   {
+   "domain": "tokomyy.com",
+   "hosts": 1,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 0.2,
+     "unique": 0,
+     "shared": 1
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 33.9,
+     "unique": 0,
+     "shared": 1
+    }
+   ],
+   "enumerated": 1
+  },
+  {
    "domain": "washingtonpost.com",
    "hosts": 424,
    "hosts_with_a_cname": 77,
@@ -956,8 +1076,8 @@
    ]
   }
  ],
- "hosts": 10931,
- "hosts_with_a_cname": 2596,
+ "hosts": 10937,
+ "hosts_with_a_cname": 2597,
  "hosts_into_a_provider": 632,
  "per_thousand": 57.8,
  "providers": [
@@ -999,7 +1119,7 @@
    "why": "every certificate source refused: certspotter http_403, crt.sh http_502"
   }
  ],
- "seconds": 27.3,
+ "seconds": 89.3,
  "scan": {
   "hosts": 654,
   "verdicts": {

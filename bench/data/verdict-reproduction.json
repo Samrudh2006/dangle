@@ -1,9 +1,9 @@
 {
- "measured_at": "2026-12-28T09:05:34Z",
- "record_measured_at": "2026-12-28T09:04:26Z",
+ "measured_at": "2026-12-28T09:11:25Z",
+ "record_measured_at": "2026-12-28T09:08:57Z",
  "sampled": 20,
- "agreed": 14,
- "disagreed": 6,
+ "agreed": 13,
+ "disagreed": 7,
  "per_verdict": 5,
  "verdicts_sampled": [
   "claimed",
@@ -13,9 +13,9 @@
  ],
  "seconds": 60.4,
  "disagreement_classes": {
+  "a_resource_answers_now": 1,
   "provider_answers_every_name": 4,
-  "the_network_did_not_answer": 1,
-  "the_record_no_longer_has_a_cname": 1
+  "the_network_did_not_answer": 2
  },
  "rule": "the first N hosts of each decided verdict in the record's own order; dangling is never sampled because the record holds a withheld host there",
  "rows": [
@@ -38,10 +38,10 @@
   {
    "host": "abra.api.dev.nytimes.com",
    "recorded": "claimed",
-   "now": "not_a_candidate",
+   "now": "unverifiable",
    "agrees": false,
-   "why": "no_cname_into_a_takeover_prone_provider",
-   "class": "the_record_no_longer_has_a_cname"
+   "why": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+   "class": "the_network_did_not_answer"
   },
   {
    "host": "acc-learn-cdn.adobe.com",
@@ -150,10 +150,10 @@
   {
    "host": "api.dev.nytimes.com",
    "recorded": "unverifiable",
-   "now": "unverifiable",
-   "agrees": true,
-   "why": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
-   "class": null
+   "now": "claimed",
+   "agrees": false,
+   "why": "the provider resolved the name, so the resource exists",
+   "class": "a_resource_answers_now"
   },
   {
    "host": "bookingmecm.itspublic.booking.com",
