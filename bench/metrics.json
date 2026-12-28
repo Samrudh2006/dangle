@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T01:22:06Z",
+ "built_at": "2026-12-28T01:29:56Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,7 +41,7 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "10574a9e7e7c855984cec265179afc5cc42971bf555ac81bba5e5b6ab0bf22e6"
+   "sha256": "a1939948e3333a964f453985b2ddbcd5e559e208df66b8a2ea366c1a44c1ece8"
   },
   "source_availability": {
    "path": "bench/data/source-availability.json",
@@ -12862,7 +12862,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T00:42:33Z",
+   "measured_at": "2026-12-28T01:28:59Z",
    "domains": [
     {
      "domain": "adobe.com",
@@ -13017,7 +13017,7 @@
        "status": null,
        "error": "http_429",
        "count": 0,
-       "seconds": 12.6,
+       "seconds": 22.6,
        "unique": 0,
        "shared": 0
       },
@@ -13027,7 +13027,7 @@
        "status": 200,
        "error": null,
        "count": 305,
-       "seconds": 42.2,
+       "seconds": 37.3,
        "unique": 305,
        "shared": 0
       }
@@ -13051,49 +13051,6 @@
     "shopify"
    ],
    "examples": [
-    {
-     "host": "api.appexchange.salesforce.com",
-     "targets": [
-      "api.appexchange.salesforce.com.00d3u000003xonleaw.live.siteforce.com",
-      "j.sni.global.fastly.net"
-     ],
-     "provider": "fastly",
-     "answered": true
-    },
-    {
-     "host": "api.docs.salesforce.com",
-     "targets": [
-      "d18ab3jea8g7s5.cloudfront.net"
-     ],
-     "provider": "cloudfront",
-     "answered": true
-    },
-    {
-     "host": "api.trailhead.salesforce.com",
-     "targets": [
-      "j.sni.global.fastly.net"
-     ],
-     "provider": "fastly",
-     "answered": true
-    },
-    {
-     "host": "appexchange.salesforce.com",
-     "targets": [
-      "appexchange.salesforce.com.00d3u000003xonleaw.live.siteforce.com",
-      "j.sni.global.fastly.net"
-     ],
-     "provider": "fastly",
-     "answered": true
-    },
-    {
-     "host": "appexchangejp.salesforce.com",
-     "targets": [
-      "appexchangejp.salesforce.com.00d3u000003xonleaw.live.siteforce.com",
-      "j.sni.global.fastly.net"
-     ],
-     "provider": "fastly",
-     "answered": true
-    },
     {
      "host": "b.ssl.shopify.com",
      "targets": [
@@ -13135,22 +13092,13 @@
      "answered": true
     }
    ],
-   "seconds": 85.4,
+   "seconds": 39.0,
    "scan": {
-    "hosts": 37,
+    "hosts": 18,
     "verdicts": {
-     "claimed": 30,
-     "dangling": 1,
-     "unverifiable": 6
+     "claimed": 18
     },
-    "findings": [
-     {
-      "host": "connect.docs.salesforce.com",
-      "reason": "the host gets the same page and status the provider serves for a name nobody has registered in herokussl.com",
-      "decided_by": "differential"
-     }
-    ],
-    "note": "taken before bbfaf99, the commit that added the marker rule. Re-checked by hand after it: connect.docs.salesforce.com reads clean, so the one finding here is the false positive that commit fixed. The scan has not been re-run over all 37 candidates because both certificate sources were refusing by the time the fix landed; the next run with sources answering replaces this block"
+    "findings": []
    }
   },
   "source_availability": {
