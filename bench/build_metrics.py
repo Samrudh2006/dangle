@@ -87,6 +87,7 @@ def figures(data: dict) -> dict:
             "undecided": wildcard,
         },
         "field_cnames": {
+            "domains": len(data["field_cnames"].get("domains") or []),
             "hosts": data["field_cnames"]["hosts"],
             "into_a_provider": data["field_cnames"]["hosts_into_a_provider"],
             "per_thousand": data["field_cnames"]["per_thousand"],

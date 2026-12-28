@@ -40,7 +40,9 @@ def cname_of(host, fpdb, timeout):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--domain", default="huntington.com")
+    ap.add_argument("--domain", action="append", default=[],
+                    help="repeatable; each domain is enumerated and measured, and the record "
+                         "keeps every one plus the totals across them")
     ap.add_argument("--limit", type=int, default=0, help="0 means every enumerated name")
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--timeout", type=float, default=6.0)
@@ -48,22 +50,37 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     started = time.time()
-    found = enum_mod.enumerate_domain(args.domain, ("certspotter", "crt.sh"), timeout=45.0)
-    hosts = found["hosts"][:args.limit] if args.limit else found["hosts"]
     fpdb = engine.load_fingerprints()
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        rows = list(pool.map(lambda h: cname_of(h, fpdb, args.timeout), hosts))
-    into_provider = [r for r in rows if r["provider"]]
+    domains = args.domain or ["huntington.com"]
+    blocks, total_hosts, total_into, examples = [], 0, 0, []
+    for domain in domains:
+        found = enum_mod.enumerate_domain(domain, ("certspotter", "crt.sh"), timeout=45.0)
+        hosts = found["hosts"][:args.limit] if args.limit else found["hosts"]
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            rows = list(pool.map(lambda h: cname_of(h, fpdb, args.timeout), hosts))
+        into_provider = [r for r in rows if r["provider"]]
+        total_hosts += len(rows)
+        total_into += len(into_provider)
+        examples.extend(into_provider[:5])
+        blocks.append({
+            "domain": domain,
+            "hosts": len(rows),
+            "hosts_with_a_cname": sum(1 for r in rows if r["targets"]),
+            "hosts_into_a_provider": len(into_provider),
+            "providers": sorted({r["provider"] for r in into_provider}),
+            "sources": found["sources"],
+        })
+        print("  %-20s %5d hosts, %3d into a provider" % (domain, len(rows), len(into_provider)),
+              flush=True)
     doc = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "domain": args.domain,
-        "hosts": len(rows),
-        "hosts_with_a_cname": sum(1 for r in rows if r["targets"]),
-        "hosts_into_a_provider": len(into_provider),
-        "per_thousand": round(1000.0 * len(into_provider) / max(1, len(rows)), 1),
-        "providers": sorted({r["provider"] for r in into_provider}),
-        "examples": into_provider[:10],
-        "sources": found["sources"],
+        "domains": blocks,
+        "hosts": total_hosts,
+        "hosts_with_a_cname": sum(b["hosts_with_a_cname"] for b in blocks),
+        "hosts_into_a_provider": total_into,
+        "per_thousand": round(1000.0 * total_into / max(1, total_hosts), 1),
+        "providers": sorted({p for b in blocks for p in b["providers"]}),
+        "examples": examples[:10],
         "seconds": round(time.time() - started, 1),
     }
     with open(args.out, "w", encoding="utf-8") as fh:

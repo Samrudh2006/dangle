@@ -390,10 +390,11 @@ def readme(results):
         fc = _field_cnames()
         if fc.get("hosts"):
             lines.append("A corpus with candidates in it is buildable rather than hypothetical: of the %d real "
-                         "hosts enumerated under one company, %d point into a takeover-prone provider (%s per "
-                         "thousand), which is %d in %d. That is the number that decides how large such a corpus "
-                         "would have to be." % (fc["hosts"], fc["into_a_provider"], fc["per_thousand"],
-                                                fc["into_a_provider"], fc["hosts"]))
+                         "hosts enumerated under %d companies, %d point into a takeover-prone provider (%s per "
+                         "thousand). At that rate a hundred candidates costs about %d hosts, which is one or two "
+                         "companies rather than a survey." % (
+                             fc["hosts"], fc.get("domains") or 1, fc["into_a_provider"], fc["per_thousand"],
+                             int(100 * 1000 / max(fc["per_thousand"], 0.1))))
             lines.append("")
         if mc.get("field_with_provider_cname") == 0:
             lines.append("And none of the %d carries a CNAME into a takeover-prone provider, so the differential "
