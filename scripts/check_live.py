@@ -60,6 +60,16 @@ def targets():
     return out
 
 
+def head_bytes(rel):
+    """The bytes HEAD holds for a path, or None when git cannot answer."""
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "show", "HEAD:%s" % rel],
+                             capture_output=True)
+        return out.stdout if out.returncode == 0 else None
+    except Exception:
+        return None
+
+
 def superseded():
     """True when a newer commit is on the branch, so this checkout's page will never be served.
 
@@ -96,7 +106,16 @@ def compare():
             unverified.append("%s could not be fetched (%s)" % (url, type(exc).__name__))
             continue
         if (served.encode() if binary else served) != (committed if binary else committed):
-            problems.append("%s differs from %s" % (url, os.path.relpath(path, ROOT)))
+            rel = os.path.relpath(path, ROOT)
+            # A page that is edited but not committed is not a deployment failure: the
+            # deployment is serving HEAD, which is the question this guard asks. Only a
+            # difference that survives committing is a problem.
+            in_head = head_bytes(rel)
+            if in_head is not None and served.encode() == in_head:
+                unverified.append("%s serves what HEAD holds; this checkout has uncommitted "
+                                  "changes to %s" % (url, rel))
+                continue
+            problems.append("%s differs from %s" % (url, rel))
     return problems, unverified
 
 

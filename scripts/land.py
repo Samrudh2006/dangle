@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Land a change: guards first, then commit, then push - in that order, and never chained.
+
+On 2026-12-28 a commit was pushed with check_all red because the command line read
+`check_all > file; echo $?; grep FAIL file | head; git add -A && git commit && git push`:
+the grep exited 0, so the commit ran, and the guard's own output naming the failure scrolled
+past. The repository's docstring warns about the `&&` chain; the warning did not stop it,
+so the order lives in a script now.
+
+    python3 scripts/land.py --message-file /tmp/msg.txt
+
+It runs scripts/check_worktree_matches_index.py, then scripts/check_all.py, and only if
+both exit 0 does it stage, commit and push. A failure leaves the tree exactly as it was -
+staged files are not touched, because staging happens after the guards pass.
+"""
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def run(cmd, **kwargs):
+    return subprocess.run(cmd, cwd=ROOT, **kwargs)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--message-file", required=True,
+                    help="file holding the commit message, so prose never goes through a shell")
+    ap.add_argument("--dry-run", action="store_true", help="run the guards and stop")
+    args = ap.parse_args(argv)
+
+    for guard in ("scripts/check_worktree_matches_index.py", "scripts/check_all.py"):
+        result = run([sys.executable, guard])
+        if result.returncode != 0:
+            print("\n%s failed (exit %d): nothing staged, nothing committed, nothing pushed."
+                  % (guard, result.returncode), file=sys.stderr)
+            return 1
+    if args.dry_run:
+        print("guards green; --dry-run, so nothing was committed")
+        return 0
+
+    with open(args.message_file, encoding="utf-8") as fh:
+        message = fh.read().strip()
+    if not message:
+        print("the message file is empty", file=sys.stderr)
+        return 1
+
+    run(["git", "add", "-A"], check=True)
+    run(["git", "-c", "user.name=Venkata Satya Samrudh Dwivedula",
+         "-c", "user.email=samrudhdwivedula12@gmail.com",
+         "commit", "-q", "-F", args.message_file], check=True)
+    push = run(["git", "push", "-q", "origin", "main"])
+    if push.returncode != 0:
+        print("the commit exists but the push failed; do not re-commit, re-run the push",
+              file=sys.stderr)
+        return 1
+    sha = run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    state = run(["git", "status", "-sb"], capture_output=True, text=True).stdout.strip().splitlines()
+    print("landed %s; %s" % (sha, state[0] if state else "status unknown"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
