@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T06:05:31Z",
+ "measured_at": "2026-12-28T06:32:03Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -229,6 +229,37 @@
      "seconds": 15.2,
      "unique": 476,
      "shared": 255
+    }
+   ]
+  },
+  {
+   "domain": "igvita.com",
+   "hosts": 4,
+   "hosts_with_a_cname": 1,
+   "hosts_into_a_provider": 1,
+   "providers": [
+    "tumblr"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 3,
+     "seconds": 0.3,
+     "unique": 0,
+     "shared": 3
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 4,
+     "seconds": 23.4,
+     "unique": 1,
+     "shared": 3
     }
    ]
   },
@@ -562,10 +593,10 @@
    ]
   }
  ],
- "hosts": 10750,
- "hosts_with_a_cname": 2557,
- "hosts_into_a_provider": 617,
- "per_thousand": 57.4,
+ "hosts": 10754,
+ "hosts_with_a_cname": 2558,
+ "hosts_into_a_provider": 618,
+ "per_thousand": 57.5,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -581,57 +612,26 @@
   "netlify",
   "readme",
   "shopify",
+  "tumblr",
   "vercel",
   "wpengine",
   "zendesk"
  ],
  "examples": [
   {
-   "host": "allinclusivehilton.expedia.com",
+   "host": "quotes.igvita.com",
    "targets": [
-    "d3au6wm9veeh52.cloudfront.net"
+    "domains.tumblr.com"
    ],
-   "provider": "cloudfront",
-   "answered": true
-  },
-  {
-   "host": "api-ext-shadow.fspdecaf.expedia.com",
-   "targets": [
-    "fsp-ko-exter-2ynij83wpyhm-2015685429.us-west-2.elb.amazonaws.com"
-   ],
-   "provider": "elb",
-   "answered": true
-  },
-  {
-   "host": "australia.expedia.com",
-   "targets": [
-    "d1ej086qtowrzx.cloudfront.net"
-   ],
-   "provider": "cloudfront",
-   "answered": true
-  },
-  {
-   "host": "cgs-tt-service-dev.us-west-2.test.lodgingshared.expedia.com",
-   "targets": [
-    "cgs-tt-service-t-j126gdgub3j-d1a-1447034720.us-west-2.elb.amazonaws.com"
-   ],
-   "provider": "elb",
-   "answered": true
-  },
-  {
-   "host": "cgs-tt-service-int.us-west-2.test.lodgingshared.expedia.com",
-   "targets": [
-    "cgs-tt-service-t-alw8s3dps3p-d1a-639234433.us-west-2.elb.amazonaws.com"
-   ],
-   "provider": "elb",
+   "provider": "tumblr",
    "answered": true
   }
  ],
- "seconds": 25.4,
+ "seconds": 23.6,
  "scan": {
-  "hosts": 639,
+  "hosts": 640,
   "verdicts": {
-   "claimed": 372,
+   "claimed": 373,
    "dead_cname": 63,
    "not_a_candidate": 172,
    "unverifiable": 31,
@@ -2471,6 +2471,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "quotes.igvita.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "r-connect.travel.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -3202,7 +3206,18 @@
     "decided_by": "fingerprint"
    }
   ],
-  "candidates": 639,
+  "queue": [],
+  "second_opinion": {
+   "checked": 0,
+   "confirmed": 0,
+   "downgraded": []
+  },
+  "second_opinion_totals": {
+   "checked": 2,
+   "confirmed": 1,
+   "downgraded": 1
+  },
+  "candidates": 640,
   "unscanned": 0,
   "redacted": [
    {
@@ -3215,17 +3230,6 @@
     "held": "privately, reported to the owner of this repository",
     "re_scan_note": "A later scan re-discovers this host from certificate transparency and writes its real name again. Any run that scans a domain containing it must redact it again before committing; tests/test_field_scan_record.py fails if it is missed."
    }
-  ],
-  "second_opinion": {
-   "checked": 0,
-   "confirmed": 0,
-   "downgraded": []
-  },
-  "queue": [],
-  "second_opinion_totals": {
-   "checked": 2,
-   "confirmed": 1,
-   "downgraded": 1
-  }
+  ]
  }
 }
