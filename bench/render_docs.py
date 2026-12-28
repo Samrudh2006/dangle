@@ -242,6 +242,27 @@ def _undecided_paragraph():
     else:
         address_clause = ("%d of the %d targets answer with an address today and the rest do not "
                           "resolve at all," % (with_addr, hosts))
+    # Why each group is open, per provider, taken from the class the re-walk recorded for every
+    # host. Without this the paragraph says a host is undecided and leaves a reader to guess
+    # whether the tool could not measure it or the provider would not answer - and those are
+    # different facts about the tool.
+    held_open = {
+        "blocked": "the provider answered this tool's request with a bot challenge, so there was no page to compare",
+        "nxdomain": "the CNAME target no longer resolves, and with no measured address rule for that provider the record will not call it dead",
+        "confirming": "the provider resolved the name, so the resource behind it exists",
+    }
+    by_class = {}
+    for row in rec.get("rows") or []:
+        cls, prov = row.get("class"), row.get("provider")
+        if cls in held_open and prov:
+            by_class.setdefault(cls, {})
+            by_class[cls][prov] = by_class[cls].get(prov, 0) + 1
+    if by_class:
+        order = sorted(by_class, key=lambda c: -sum(by_class[c].values()))
+        bits = ["%s: %s" % (", ".join(labels.get(prov, prov) for prov in
+                                     sorted(by_class[cls], key=lambda p: -by_class[cls][p])),
+                            held_open[cls]) for cls in order]
+        sentence += (". What holds them open is not the same thing: " + "; ".join(bits))
     sentence += (". Nobody has watched a deleted resource's name go at any of the providers named here, and "
                  "closing that needs a credential this project has no route to, so they stay unverifiable "
                  "rather than being decided by a rule taken somewhere else. %s "
