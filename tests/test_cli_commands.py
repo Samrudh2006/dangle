@@ -29,8 +29,14 @@ def fake_check_host(host, fpdb, **kw):
     return dict(CLEAN, host=host)
 
 
-def fake_scan(hosts, fpdb, **kw):
-    return [dict(CLEAN, host=h) for h in hosts]
+def fake_scan(hosts, fpdb, progress=None, **kw):
+    results = []
+    for host in hosts:
+        record = dict(CLEAN, host=host)
+        if progress:
+            progress(record)
+        results.append(record)
+    return results
 
 
 class EveryCommandRuns(unittest.TestCase):
@@ -125,6 +131,32 @@ class LimitTests(unittest.TestCase):
             with redirect_stdout(out), redirect_stderr(err):
                 cli.main(["scan", "example.com", "--limit", "5", "--quiet"])
         self.assertNotIn("--limit stopped", out.getvalue())
+
+
+class ProgressTests(unittest.TestCase):
+    """A long run says how far it has got instead of looking hung."""
+
+    def _run(self, count, *extra):
+        names = "\n".join("h%d.example.com" % i for i in range(count))
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(engine, "scan", fake_scan), mock.patch("sys.stdin", io.StringIO(names)):
+            with redirect_stdout(out), redirect_stderr(err):
+                cli.main(["check", "--from-file", "-"] + list(extra))
+        return out.getvalue(), err.getvalue()
+
+    def test_a_long_run_reports_how_far_it_has_got(self):
+        out, err = self._run(250)
+        self.assertIn("checked 100 of 250", err)
+        self.assertIn("checked 200 of 250", err)
+        self.assertNotIn("checked 100 of", out)   # stdout stays a report
+
+    def test_a_short_run_says_nothing_extra(self):
+        _, err = self._run(5)
+        self.assertEqual(err, "")
+
+    def test_quiet_stays_quiet(self):
+        _, err = self._run(250, "--quiet")
+        self.assertEqual(err, "")
 
 
 class FileAndStdinTests(unittest.TestCase):

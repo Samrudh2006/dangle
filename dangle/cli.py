@@ -16,6 +16,9 @@ import time
 
 from . import __version__, engine, enumerate as enum_mod, report
 
+PROGRESS_AFTER = 100     # a list shorter than this finishes before a line would help
+PROGRESS_EVERY = 100
+
 
 def _stdout_utf8() -> None:
     """Make output safe on a Windows console with a legacy code page."""
@@ -137,6 +140,28 @@ def _valid_hosts(hosts, quiet=False) -> list:
     return good
 
 
+def _progress_printer(args, total: int):
+    """A run long enough to look hung says how far it has got.
+
+    A thousand-host file printed nothing at all until it finished, which reads as a
+    hang. The line goes to stderr, only when the list is long enough to matter, and
+    never under --quiet, so a script's stdout is untouched.
+    """
+    if args.quiet or total <= PROGRESS_AFTER:
+        if not args.verbose:
+            return None
+    seen = {"n": 0}
+
+    def progress(record):
+        seen["n"] += 1
+        if args.verbose:
+            print("  %-50s %s" % (record["host"], record["verdict"]), file=sys.stderr)
+        elif seen["n"] % PROGRESS_EVERY == 0 and seen["n"] < total:
+            print("  checked %d of %d" % (seen["n"], total), file=sys.stderr)
+
+    return progress
+
+
 def _typed_host(text: str, quiet: bool = False) -> str:
     """Normalise one host given on the command line, saying so when it changed."""
     host, notes = normalize_host(text)
@@ -191,12 +216,9 @@ def _scan(args) -> int:
         print("no hosts to check: give a domain, --from-file or a host", file=sys.stderr)
         return 2
 
-    def progress(record):
-        if args.verbose:
-            print("  %-50s %s" % (record["host"], record["verdict"]), file=sys.stderr)
-
     results = engine.scan(hosts, fpdb, concurrency=args.concurrency, timeout=args.timeout,
-                          do_http=not args.no_http, progress=progress, discover=args.discover)
+                          do_http=not args.no_http, progress=_progress_printer(args, len(hosts)),
+                          discover=args.discover)
     doc = report.to_document(results, {
         "started_at": started_at,
         "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -228,8 +250,7 @@ def _check(args) -> int:
         return 2
     results = engine.scan(hosts, fpdb, concurrency=args.concurrency, timeout=args.timeout,
                           do_http=not args.no_http, discover=args.discover,
-                          progress=(lambda r: print("  %-50s %s" % (r["host"], r["verdict"]), file=sys.stderr))
-                          if args.verbose else None)
+                          progress=_progress_printer(args, len(hosts)))
     doc = report.to_document(results, {
         "started_at": started_at,
         "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
