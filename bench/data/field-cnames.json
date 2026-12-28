@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T16:12:55Z",
+ "measured_at": "2026-12-28T16:33:02Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -347,6 +347,37 @@
    ],
    "enumerated": 8,
    "at": "2026-12-28T16:12:55Z"
+  },
+  {
+   "domain": "blitzcasino.net",
+   "hosts": 3,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 0.2,
+     "unique": 0,
+     "shared": 1
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 3,
+     "seconds": 34.7,
+     "unique": 2,
+     "shared": 1
+    }
+   ],
+   "enumerated": 3,
+   "at": "2026-12-28T16:33:02Z"
   },
   {
    "domain": "booking.com",
@@ -2064,6 +2095,37 @@
    "enumerated": 1
   },
   {
+   "domain": "tolweb.org",
+   "hosts": 23,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 23,
+     "seconds": 0.5,
+     "unique": 0,
+     "shared": 23
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 23,
+     "seconds": 25.6,
+     "unique": 0,
+     "shared": 23
+    }
+   ],
+   "enumerated": 23,
+   "at": "2026-12-28T16:32:27Z"
+  },
+  {
    "domain": "ufz.de",
    "hosts": 391,
    "hosts_with_a_cname": 9,
@@ -2381,10 +2443,10 @@
    "enumerated": 6
   }
  ],
- "hosts": 13783,
+ "hosts": 13809,
  "hosts_with_a_cname": 3400,
  "hosts_into_a_provider": 788,
- "per_thousand": 57.2,
+ "per_thousand": 57.1,
  "providers": [
   "azure-app-service",
   "azure-cloudapp",
@@ -2462,7 +2524,7 @@
    ]
   }
  ],
- "seconds": 65.5,
+ "seconds": 60.9,
  "scan": {
   "hosts": 810,
   "verdicts": {

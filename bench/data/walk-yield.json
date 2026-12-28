@@ -1,16 +1,16 @@
 {
  "pace": {
-  "companies": 11,
+  "companies": 13,
   "from": "2026-12-28T14:49:18Z",
-  "to": "2026-12-28T16:12:55Z",
-  "minutes": 83.6,
-  "per_hour": 7.9,
-  "projected_hours": 17.2
+  "to": "2026-12-28T16:33:02Z",
+  "minutes": 103.7,
+  "per_hour": 7.5,
+  "projected_hours": 17.8
  },
  "corpus_size": 200,
- "walked": 64,
- "companies_in_record": 76,
- "remaining": 136,
+ "walked": 66,
+ "companies_in_record": 78,
+ "remaining": 134,
  "refused": [
   "amzndns.com",
   "boerse.de",
@@ -25,8 +25,8 @@
  },
  "last_window": {
   "companies": 10,
-  "hosts": 1092,
-  "hosts_into_a_provider": 25
+  "hosts": 1050,
+  "hosts_into_a_provider": 21
  },
  "rule": "walked domains in Tranco rank order, taken from bench/data/corpus.json; the first and last windows are the first and last N walked companies in that order"
 }

@@ -1,17 +1,17 @@
 {
- "companies": 76,
- "hosts": 13783,
+ "companies": 78,
+ "hosts": 13809,
  "hosts_into_a_provider": 788,
- "hosts_median": 13,
+ "hosts_median": 15,
  "hosts_quartile_1": 5,
- "hosts_quartile_3": 116,
+ "hosts_quartile_3": 112,
  "hosts_decile_1": 1,
  "hosts_decile_9": 443,
- "companies_under_10_hosts": 29,
+ "companies_under_10_hosts": 30,
  "hosts_min": 0,
  "hosts_max": 2540,
- "companies_with_no_cname": 22,
- "companies_with_no_candidate": 43,
+ "companies_with_no_cname": 24,
+ "companies_with_no_candidate": 45,
  "top3_share_of_hosts": 36.3,
  "top3_share_of_candidates": 20.8,
  "top3": [
@@ -32,10 +32,10 @@
   }
  ],
  "ten_plus": {
-  "companies": 47,
-  "hosts": 13686,
+  "companies": 48,
+  "hosts": 13709,
   "hosts_into_a_provider": 777,
-  "per_thousand": 56.8
+  "per_thousand": 56.7
  },
  "truncated_domains": [],
  "attempted": [
@@ -66,8 +66,8 @@
  "leave_one_out": {
   "domain": "rakuten.co.jp",
   "candidates": 166,
-  "per_thousand_without": 49.1,
-  "per_thousand": 57.2,
+  "per_thousand_without": 49.0,
+  "per_thousand": 57.1,
   "points": 8.1
  },
  "single_source": {
