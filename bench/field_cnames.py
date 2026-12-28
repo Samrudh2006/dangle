@@ -405,6 +405,15 @@ def main(argv=None):
         if opinion["downgraded"]:
             print("downgraded %d dangling verdict(s) a public resolver did not confirm"
                   % len(opinion["downgraded"]))
+        # A cumulative tally, because the last pass alone forgets: a downgraded row is no longer
+        # dangling, so the next pass never sees it again and a reader would be told that nothing
+        # was ever downgraded.
+        prev = (previous_scan.get("second_opinion_totals") or {})
+        doc["scan"]["second_opinion_totals"] = {
+            "checked": (prev.get("checked") or 0) + opinion["checked"],
+            "confirmed": (prev.get("confirmed") or 0) + opinion["confirmed"],
+            "downgraded": (prev.get("downgraded") or 0) + len(opinion["downgraded"]),
+        }
         doc["scan"], rewritten = redact_known_findings(doc["scan"], known)
         # A finding that survived the second opinion is somebody else's dangling record and its
         # name must not reach the repository until its hash is in the verification record. Refuse

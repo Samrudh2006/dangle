@@ -158,8 +158,11 @@ def _field_scan():
     verdicts = scan.get("verdicts") or {}
     blocks = doc.get("domains") or []
     top = max(blocks, key=lambda b: (b.get("hosts_into_a_provider") or 0) / max(1, b.get("hosts") or 1)) if blocks else {}
+    totals = scan.get("second_opinion_totals") or {}
     return {"hosts": doc.get("hosts"), "into": doc.get("hosts_into_a_provider"),
             "rate": doc.get("per_thousand"),
+            "opinions_checked": totals.get("checked"), "opinions_confirmed": totals.get("confirmed"),
+            "opinions_downgraded": totals.get("downgraded"),
             "top_domain": top.get("domain"), "top_hosts": top.get("hosts"),
             "top_into": top.get("hosts_into_a_provider"),
             "found": scan.get("candidates"),
@@ -885,6 +888,13 @@ slightly different set of names; a coverage number taken from the last run alone
 what has been decided, and one taken from a run that was wide and never kept would overcount it.
 """ + (str(_field_scan().get("unscanned") or 0) + """ names are still queued, which D-10 keeps so a
 wide hour is not lost. """ if _field_scan().get("unscanned") else "") + """<code>bench/field_cnames.py</code> re-takes it.</p>
+<p><strong>A dangling verdict is not a finding until a public resolver agrees.</strong> The scan
+decides by its own resolver chain and one page fetch, and that is one opinion. Every dangling verdict
+it produces is asked again of Google and Cloudflare before the record is written: of """ + str(_field_scan().get("opinions_checked") or 0) + """ such verdicts, """ + str(_field_scan().get("opinions_confirmed") or 0) + """ """ + ("was" if (_field_scan().get("opinions_confirmed") or 0) == 1 else "were") + """ confirmed and """ + str(_field_scan().get("opinions_downgraded") or 0) + """ """ + ("was" if (_field_scan().get("opinions_downgraded") or 0) == 1 else "were") + """ downgraded to
+undecidable because the two resolvers found what the scan's own resolver had missed. A confirmed one
+is recorded as a hash of its host and a label, never the name, until its owner has been told;
+<code>bench/verify_finding.py</code> re-takes the confirmation and refuses to record one that does not
+hold.</p>
 <p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME
 target that answers NOERROR with no address is treated as a dead record. Of """ + str(_empty_answer().get("live_names") or 0) + """ distribution names behind hosts that serve a real
 site, """ + str(_empty_answer().get("live_with_an_address") or 0) + """ answer with an address; """ + str(_empty_answer().get("deleted_names") or 0) + """ deleted distributions and """ + str(_empty_answer().get("random_names") or 0) + """ names nobody registered answer with

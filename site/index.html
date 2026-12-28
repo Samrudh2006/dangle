@@ -94,6 +94,13 @@ slightly different set of names; a coverage number taken from the last run alone
 what has been decided, and one taken from a run that was wide and never kept would overcount it.
 38 names are still queued, which D-10 keeps so a
 wide hour is not lost. <code>bench/field_cnames.py</code> re-takes it.</p>
+<p><strong>A dangling verdict is not a finding until a public resolver agrees.</strong> The scan
+decides by its own resolver chain and one page fetch, and that is one opinion. Every dangling verdict
+it produces is asked again of Google and Cloudflare before the record is written: of 2 such verdicts, 1 was confirmed and 1 was downgraded to
+undecidable because the two resolvers found what the scan's own resolver had missed. A confirmed one
+is recorded as a hash of its host and a label, never the name, until its owner has been told;
+<code>bench/verify_finding.py</code> re-takes the confirmation and refuses to record one that does not
+hold.</p>
 <p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME
 target that answers NOERROR with no address is treated as a dead record. Of 3 distribution names behind hosts that serve a real
 site, 3 answer with an address; 2 deleted distributions and 2 names nobody registered answer with

@@ -3109,6 +3109,11 @@
     "held": "privately, reported to the owner of this repository",
     "re_scan_note": "A later scan re-discovers this host from certificate transparency and writes its real name again. Any run that scans a domain containing it must redact it again before committing; tests/test_field_scan_record.py fails if it is missed."
    }
-  ]
+  ],
+  "second_opinion_totals": {
+   "checked": 2,
+   "confirmed": 1,
+   "downgraded": 1
+  }
  }
 }
