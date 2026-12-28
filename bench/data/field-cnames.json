@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T05:03:21Z",
+ "measured_at": "2026-12-28T05:05:35Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -346,6 +346,14 @@
    "answered": true
   },
   {
+   "host": "admin.testopia.yelp.com",
+   "targets": [
+    "yelpcdn.map.fastly.net"
+   ],
+   "provider": "fastly",
+   "answered": true
+  },
+  {
    "host": "admin.yelp.com",
    "targets": [
     "yelpcdn.map.fastly.net"
@@ -354,15 +362,7 @@
    "answered": true
   },
   {
-   "host": "aura.yelp.com",
-   "targets": [
-    "m.sni.global.fastly.net"
-   ],
-   "provider": "fastly",
-   "answered": true
-  },
-  {
-   "host": "biz.stageg.yelp.com",
+   "host": "api.yelp.com",
    "targets": [
     "yelpcdn.map.fastly.net"
    ],
@@ -370,12 +370,12 @@
    "answered": true
   }
  ],
- "seconds": 14.0,
+ "seconds": 34.5,
  "scan": {
-  "hosts": 275,
+  "hosts": 288,
   "verdicts": {
-   "claimed": 173,
-   "not_a_candidate": 49,
+   "claimed": 185,
+   "not_a_candidate": 50,
    "unverifiable": 19,
    "dead_cname": 33,
    "dangling": 1
@@ -1014,6 +1014,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "knowledge.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "kraken-event-processor.auth.dev.nytimes.com",
     "verdict": "unverifiable"
    },
@@ -1066,6 +1070,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "m.testopia.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "m.yelp.com",
     "verdict": "claimed"
    },
@@ -1095,6 +1103,10 @@
    },
    {
     "host": "mgmt-prequal.auth-staging.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "mobile.yelp.com",
     "verdict": "claimed"
    },
    {
@@ -1150,6 +1162,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "partner-api.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "partners.nytimes.com",
     "verdict": "claimed"
    },
@@ -1194,6 +1210,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "proze.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "publicnotices.washingtonpost.com",
     "verdict": "claimed"
    },
@@ -1232,6 +1252,10 @@
    {
     "host": "research.adobe.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "restaurants.yelp.com",
+    "verdict": "claimed"
    },
    {
     "host": "s.ssl.shopify.com",
@@ -1286,6 +1310,10 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "simulator-partner-api.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "sli.washingtonpost.com",
     "verdict": "not_a_candidate"
    },
@@ -1315,6 +1343,10 @@
    },
    {
     "host": "static.px.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "static.seatme.yelp.com",
     "verdict": "claimed"
    },
    {
@@ -1374,6 +1406,14 @@
     "verdict": "claimed"
    },
    {
+    "host": "testbusiness.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "testopia.yelp.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "theblog.adobe.com",
     "verdict": "claimed"
    },
@@ -1395,6 +1435,10 @@
    },
    {
     "host": "trailblazer.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "trendingmachine.yelp.com",
     "verdict": "claimed"
    },
    {
@@ -1434,11 +1478,19 @@
     "verdict": "unverifiable"
    },
    {
+    "host": "www.business.yelp.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "www.capi.dev.nytimes.com",
     "verdict": "claimed"
    },
    {
     "host": "www.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "www.edge-fl.yelp.com",
     "verdict": "claimed"
    },
    {
@@ -1489,23 +1541,9 @@
     "decided_by": "fingerprint"
    }
   ],
-  "candidates": 275,
+  "candidates": 288,
   "unscanned": 0,
-  "queue": [
-   "knowledge.yelp.com",
-   "m.testopia.yelp.com",
-   "mobile.yelp.com",
-   "partner-api.yelp.com",
-   "proze.yelp.com",
-   "restaurants.yelp.com",
-   "simulator-partner-api.yelp.com",
-   "static.seatme.yelp.com",
-   "testbusiness.yelp.com",
-   "testopia.yelp.com",
-   "trendingmachine.yelp.com",
-   "www.business.yelp.com",
-   "www.edge-fl.yelp.com"
-  ],
+  "queue": [],
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",

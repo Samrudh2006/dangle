@@ -156,7 +156,12 @@ def _field_scan():
         doc = json.load(fh) or {}
     scan = doc.get("scan") or {}
     verdicts = scan.get("verdicts") or {}
+    blocks = doc.get("domains") or []
+    top = max(blocks, key=lambda b: (b.get("hosts_into_a_provider") or 0) / max(1, b.get("hosts") or 1)) if blocks else {}
     return {"hosts": doc.get("hosts"), "into": doc.get("hosts_into_a_provider"),
+            "rate": doc.get("per_thousand"),
+            "top_domain": top.get("domain"), "top_hosts": top.get("hosts"),
+            "top_into": top.get("hosts_into_a_provider"),
             "found": scan.get("candidates"),
             "domains": len(doc.get("domains") or []),
             "candidates": scan.get("candidates"), "decided": len(scan.get("rows") or []),
@@ -869,7 +874,10 @@ table and that list disagree about. <code>bench/claim_sources.py</code> re-takes
 """ + _undecided_paragraph() + """
 <p><strong>How much of the field corpus has actually been decided.</strong> Of """ + str(_field_scan().get("hosts") or 0) + """ hostnames enumerated
 from certificate transparency across """ + str(_field_scan().get("domains") or 0) + """ domains, """ + str(_field_scan().get("into") or 0) + """ point into a
-provider that has a fingerprint here - that is the rate for a single run. Across every enumeration
+provider that has a fingerprint here - that is the rate for a single run, over these companies and
+not over the web. The rate is a property of the domains chosen as much as of the web:
+""" + str(_field_scan().get("top_domain") or "") + """ sends """ + str(_field_scan().get("top_into") or 0) + """ of its """ + str(_field_scan().get("top_hosts") or 0) + """ enumerated hostnames into a
+provider, while the corpus as a whole is """ + str(_field_scan().get("rate") or 0) + """ per thousand. Across every enumeration
 this record has kept, """ + str(_field_scan().get("found") or 0) + """ candidate names have been found and """ + str(_field_scan().get("decided") or 0) + """ decided: """ + str(_field_scan().get("claimed") or 0) + """ claimed,
 """ + str(_field_scan().get("dead") or 0) + """ dead, """ + str(_field_scan().get("not_a_candidate") or 0) + """ not a candidate, """ + str(_field_scan().get("unverifiable") or 0) + """ undecidable and """ + str(_field_scan().get("withheld") or 0) + """ withheld until
 its owner is told. The union is larger than any one run's count because each enumeration returns a
