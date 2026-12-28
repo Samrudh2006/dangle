@@ -1,9 +1,9 @@
 {
- "measured_at": "2026-12-28T07:51:12Z",
+ "measured_at": "2026-12-28T07:56:29Z",
  "record_measured_at": "2026-12-28T07:43:53Z",
  "sampled": 20,
- "agreed": 13,
- "disagreed": 7,
+ "agreed": 14,
+ "disagreed": 6,
  "per_verdict": 5,
  "verdicts_sampled": [
   "claimed",
@@ -11,7 +11,12 @@
   "not_a_candidate",
   "unverifiable"
  ],
- "seconds": 60.3,
+ "seconds": 60.4,
+ "disagreement_classes": {
+  "other": 1,
+  "provider_answers_every_name": 4,
+  "the_network_did_not_answer": 1
+ },
  "rule": "the first N hosts of each decided verdict in the record's own order; dangling is never sampled because the record holds a withheld host there",
  "rows": [
   {
@@ -19,140 +24,160 @@
    "recorded": "claimed",
    "now": "claimed",
    "agrees": true,
-   "why": "the provider resolved the name, so the resource exists"
+   "why": "the provider resolved the name, so the resource exists",
+   "class": null
   },
   {
    "host": "352789.notify.yelp.com",
    "recorded": "claimed",
    "now": "claimed",
    "agrees": true,
-   "why": "the provider resolved the name, so the resource exists"
+   "why": "the provider resolved the name, so the resource exists",
+   "class": null
   },
   {
    "host": "abra.api.dev.nytimes.com",
    "recorded": "claimed",
-   "now": "unverifiable",
-   "agrees": false,
-   "why": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>"
+   "now": "claimed",
+   "agrees": true,
+   "why": "the provider resolved the name, so the resource exists",
+   "class": null
   },
   {
    "host": "acc-learn-cdn.adobe.com",
    "recorded": "claimed",
    "now": "claimed",
    "agrees": true,
-   "why": "the provider resolved the name, so the resource exists"
+   "why": "the provider resolved the name, so the resource exists",
+   "class": null
   },
   {
    "host": "accounts.id.rakuten.co.jp",
    "recorded": "claimed",
    "now": "claimed",
    "agrees": true,
-   "why": "the provider resolved the name, so the resource exists"
+   "why": "the provider resolved the name, so the resource exists",
+   "class": null
   },
   {
    "host": "65543.bac-event-notification-service.us-west-2.int.expedia.com",
    "recorded": "dead_cname",
    "now": "dead_cname",
    "agrees": true,
-   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name"
+   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name",
+   "class": null
   },
   {
    "host": "adaptive-alerting-int.test.monitoring.expedia.com",
    "recorded": "dead_cname",
    "now": "dead_cname",
    "agrees": true,
-   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name"
+   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name",
+   "class": null
   },
   {
    "host": "adaptive-alerting-test.test.monitoring.expedia.com",
    "recorded": "dead_cname",
    "now": "dead_cname",
    "agrees": true,
-   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name"
+   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name",
+   "class": null
   },
   {
    "host": "adaptive-alerting.prod.monitoring.expedia.com",
    "recorded": "dead_cname",
    "now": "dead_cname",
    "agrees": true,
-   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name"
+   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name",
+   "class": null
   },
   {
    "host": "agc.adobe.com",
    "recorded": "dead_cname",
    "now": "dead_cname",
    "agrees": true,
-   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name"
+   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name",
+   "class": null
   },
   {
    "host": "acrobatplus.adobe.com",
    "recorded": "not_a_candidate",
    "now": "unverifiable",
    "agrees": false,
-   "why": "provider answers every name with a wildcard; the resource state cannot be read"
+   "why": "provider answers every name with a wildcard; the resource state cannot be read",
+   "class": "provider_answers_every_name"
   },
   {
    "host": "activate.stage.adobe.com",
    "recorded": "not_a_candidate",
    "now": "unverifiable",
    "agrees": false,
-   "why": "no_http_answer: URLError: <urlopen error timed out>"
+   "why": "no_http_answer: URLError: <urlopen error timed out>",
+   "class": "the_network_did_not_answer"
   },
   {
    "host": "admin.booking.com",
    "recorded": "not_a_candidate",
    "now": "unverifiable",
    "agrees": false,
-   "why": "provider answers every name with a wildcard; the resource state cannot be read"
+   "why": "provider answers every name with a wildcard; the resource state cannot be read",
+   "class": "provider_answers_every_name"
   },
   {
    "host": "affiliates.booking.com",
    "recorded": "not_a_candidate",
    "now": "unverifiable",
    "agrees": false,
-   "why": "provider answers every name with a wildcard; the resource state cannot be read"
+   "why": "provider answers every name with a wildcard; the resource state cannot be read",
+   "class": "provider_answers_every_name"
   },
   {
    "host": "allinclusivehilton.expedia.com",
    "recorded": "not_a_candidate",
    "now": "unverifiable",
    "agrees": false,
-   "why": "provider answers every name with a wildcard; the resource state cannot be read"
+   "why": "provider answers every name with a wildcard; the resource state cannot be read",
+   "class": "provider_answers_every_name"
   },
   {
    "host": "agencywise.booking.com",
    "recorded": "unverifiable",
    "now": "unverifiable",
    "agrees": true,
-   "why": "provider answered with a bot challenge; nothing can be concluded"
+   "why": "provider answered with a bot challenge; nothing can be concluded",
+   "class": null
   },
   {
    "host": "api.dev.nytimes.com",
    "recorded": "unverifiable",
-   "now": "unverifiable",
-   "agrees": true,
-   "why": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>"
+   "now": "not_a_candidate",
+   "agrees": false,
+   "why": "no_cname_into_a_takeover_prone_provider",
+   "class": "other"
   },
   {
-   "host": "withheld-pending-owner",
+   "host": "bookingmecm.itspublic.booking.com",
    "recorded": "unverifiable",
-   "now": "dangling",
-   "agrees": false,
-   "why": "the re-check reached a finding; the name is in the private file, not here"
+   "now": "unverifiable",
+   "agrees": true,
+   "why": "the CNAME target does not exist, but nobody has measured whether a deleted resource's name goes back to that state at this provider, so this is one observation and not a finding",
+   "class": null
   },
   {
    "host": "chainssupport.booking.com",
    "recorded": "unverifiable",
    "now": "unverifiable",
    "agrees": true,
-   "why": "provider answered with a bot challenge; nothing can be concluded"
+   "why": "provider answered with a bot challenge; nothing can be concluded",
+   "class": null
   },
   {
    "host": "cs-internal.booking.com",
    "recorded": "unverifiable",
    "now": "unverifiable",
    "agrees": true,
-   "why": "provider answered with a bot challenge; nothing can be concluded"
+   "why": "provider answered with a bot challenge; nothing can be concluded",
+   "class": null
   }
  ]
 }

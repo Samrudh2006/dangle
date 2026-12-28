@@ -45,6 +45,25 @@ def sample(rows, per_verdict: int):
     return picked
 
 
+def _disagreement_class(why: str) -> str:
+    """What kind of change produced a different verdict.
+
+    The classes are the ones the record's page already names as volatile, plus the one
+    that is a disagreement between two parts of the tool rather than a change in the
+    world. Counting them is what makes the record useful for the second kind.
+    """
+    text = (why or "").lower()
+    if "cname_target_missing" in text or "does not exist" in text or "nxdomain" in text:
+        return "target_does_not_exist"
+    if "wildcard" in text:
+        return "provider_answers_every_name"
+    if "name or service not known" in text or "timed out" in text or "urlopen error" in text:
+        return "the_network_did_not_answer"
+    if "bot challenge" in text or "403" in text:
+        return "provider_refused_the_request"
+    return "other"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--per-verdict", type=int, default=5)
@@ -76,7 +95,8 @@ def main() -> int:
         same = now == want["verdict"]
         agree += 1 if same else 0
         row = {"host": want["host"], "recorded": want["verdict"], "now": now,
-               "agrees": same, "why": got.get("reason")}
+               "agrees": same, "why": got.get("reason"),
+               "class": None if same else _disagreement_class(got.get("reason"))}
         if now == "dangling" and not same:
             # A host the record does not call a finding, re-checked into one. Publishing
             # that is disclosing a finding whose owner has not been told, so the public
@@ -94,6 +114,8 @@ def main() -> int:
         "per_verdict": args.per_verdict,
         "verdicts_sampled": list(SAMPLED),
         "seconds": round(time.time() - started, 1),
+        "disagreement_classes": {cls: sum(1 for r in rows if r.get("class") == cls)
+                                 for cls in sorted({r["class"] for r in rows if r.get("class")})},
         "rule": "the first N hosts of each decided verdict in the record's own order; "
                 "dangling is never sampled because the record holds a withheld host there",
         "rows": rows,

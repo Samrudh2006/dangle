@@ -199,7 +199,12 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
     # through to an HTTP fetch that failed with a DNS error, so five real company hosts read
     # "unverifiable, check by hand" when the useful answer is "the record points at nothing".
     # Treated exactly like NXDOMAIN, because that is what it is.
-    if target_status == "NOERROR" and not target_addresses:
+    # An empty answer is a measured state for the providers the project probed (their
+    # zone answers a name nobody registered with nothing at all), so it stays a finding
+    # when the rest of the evidence agrees. NXDOMAIN is not the same claim and is kept
+    # apart below: see D-12.
+    empty_answer = target_status == "NOERROR" and not target_addresses
+    if empty_answer:
         target_status = "NXDOMAIN"
     # Case 1: the CNAME target itself does not exist.
     if target_status == "NXDOMAIN":
@@ -209,9 +214,23 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
         if not provider.get("claimable"):
             record["verdict"] = DEAD
             record["reason"] = "cname_target_missing_but_a_stranger_cannot_claim_that_name"
-        elif provider["class"] in ("nxdomain", "confirming"):
+        elif provider["class"] in ("nxdomain", "confirming") and empty_answer:
             record["verdict"] = FINDING
             record["reason"] = "cname_target_missing_and_name_is_claimable"
+        elif provider["class"] in ("nxdomain", "confirming"):
+            # Not a finding. What is measured here is that this name does not exist and
+            # that names nobody registered in the same zone do not exist either. What is
+            # NOT measured is the step a finding needs: that a resource which was deleted
+            # returns its name to that state, at this provider, so somebody else can take
+            # it. Calling that a finding asserts an answer nobody took, on a live company
+            # host - measured on 2026-12-28, when `dangle check` called a Booking.com
+            # subdomain claimable while the project's own two-resolver verification
+            # refused to confirm it. The honest sentence is the one below, and the
+            # decision to keep the NXDOMAIN question open is D-12.
+            record["verdict"] = UNVERIFIABLE
+            record["reason"] = ("the CNAME target does not exist, but nobody has measured whether a deleted "
+                                "resource's name goes back to that state at this provider, so this is one "
+                                "observation and not a finding")
         else:
             record["verdict"] = CANDIDATE
             record["reason"] = "cname_target_missing_at_a_provider_whose_names_are_not_plainly_claimable"

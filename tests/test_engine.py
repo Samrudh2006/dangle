@@ -111,11 +111,16 @@ class EngineTests(unittest.TestCase):
                                http={"status": 403, "body": "<title>Just a moment...</title>"})
         self.assertEqual(record["verdict"], engine.UNVERIFIABLE)
 
-    def test_a_missing_cname_target_at_a_claimable_provider_is_a_finding(self):
+    def test_a_missing_cname_target_at_a_claimable_provider_is_not_a_finding(self):
+        # It was one until D-12: what is measured is that the name does not exist, and
+        # that names nobody registered in the zone do not either. What is not measured
+        # is that a deleted resource's name returns to that state at this provider, which
+        # is the step a finding needs. The project's own two-resolver verification
+        # refused to confirm exactly this shape, so the tool no longer asserts it.
         record = self.run_host([cname("app.example.com", "acme-app.azurewebsites.net"),
                                 terminal("acme-app.azurewebsites.net", "NXDOMAIN")], target_status="NXDOMAIN")
-        self.assertEqual(record["verdict"], engine.FINDING)
-        self.assertEqual(record["reason"], "cname_target_missing_and_name_is_claimable")
+        self.assertEqual(record["verdict"], engine.UNVERIFIABLE)
+        self.assertIn("one observation and not a finding", record["reason"])
 
     def test_a_missing_cname_target_at_cloudfront_is_not_claimable(self):
         record = self.run_host([cname("cdn.example.com", "d111111abcdef8.cloudfront.net"),

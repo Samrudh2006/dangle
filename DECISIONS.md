@@ -241,3 +241,33 @@ three failed apt attempts, exit 127 - the container's package manager, not the c
 same job passed on the commits either side of it. The workflow already retries apt three
 times, so a transient failure costs one job rather than a re-push, and the log says which
 kind of failure it was. Reading the log is what separates the two.
+
+## D-12 - A finding is only what the verification step would confirm
+
+The tool has two places that decide a host is dangling: `dangle check`, which runs the
+chain and the provider's answer, and `bench/verify_finding.py`, which re-asks two public
+resolvers and confirms or refuses. On 2026-12-28 they disagreed about one host on a live
+company domain: the CLI called it a finding, the verification refused to confirm it, and
+the field record kept it undecidable. Two parts of one tool, two answers, about the same
+host.
+
+The CLI was wrong. It reached `cname_target_missing_and_name_is_claimable` from one
+observation - the CNAME target answers NXDOMAIN - and asserted that the name is
+claimable. What that observation measures is that the name does not exist, and that names
+nobody registered in the same zone do not exist either. What it does not measure is the
+step a finding needs: that a resource which was deleted returns its name to that state at
+that provider, so somebody else can take it. Nobody has measured that for the provider in
+question, and the tool must not encode an answer it did not take.
+
+**The rule.** A finding is what the verification step would confirm. An empty answer
+(NoError with no address) stays a finding where the provider's zone was measured to
+answer unregistered names that way, because that state was measured. A target that
+answers NXDOMAIN does not, and is reported as unverifiable with the reason saying so:
+"nobody has measured whether a deleted resource's name goes back to that state at this
+provider, so this is one observation and not a finding."
+
+**What is still open.** The confirmation step lives in the scan, not yet inside
+`dangle check`: a plain check reports the empty-answer class as a finding from one
+observation, where the scan would put it to two resolvers first. Bringing the second
+opinion inside the command is the next piece of this decision, not a part of it that is
+done.
