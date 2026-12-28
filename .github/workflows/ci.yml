@@ -61,7 +61,7 @@ jobs:
           # minutes with no word about which step stalled. A wall clock on the container names
           # the failure - the container did not finish - instead of leaving it to be guessed
           # from a cancelled job.
-          if ! timeout 420 docker run --rm -v "$PWD:/src:ro" termux/termux-docker:x86_64 bash -lc '
+          if ! timeout 480 docker run --rm -v "$PWD:/src:ro" termux/termux-docker:x86_64 bash -lc '
             set -e
             echo "step: mirror"
             # Rewriting the mirror was not enough. On 2026-12-28 the bounded attempts finally
@@ -94,20 +94,18 @@ jobs:
               done
               wait $pid
             }
-            # Measured on a run that worked (c76abc3): update plus install took 85 seconds, so
-            # the bounds are 60 for the index and 120 for the install - generous against the
-            # working case, tight against the fifteen-minute stall.
+            # One attempt, generous bounds. Measured 2026-12-28: killing a pkg install at 120
+            # seconds leaves its dpkg child holding the frontend lock, so the retry fails with
+            # "Unable to acquire the dpkg frontend lock" - a retry that makes the second attempt
+            # worse than useless. The healthy case took 85 seconds for update plus install, so
+            # the bounds are 90 for the index and 300 for the install: long enough for a slow
+            # runner, short enough that a hung mirror fails inside the container clock.
             : >"$HOME/apt.log"
-            ok=0
-            for attempt in 1 2; do
-              echo "step: apt attempt $attempt"
-              if bounded 60 pkg update -y && bounded 120 pkg install -y python; then
-                ok=1; break
-              fi
-              echo "apt attempt $attempt failed; retrying"; sleep 10
-            done
-            if [ "$ok" != 1 ]; then
-              echo "::error::pkg install python failed on both attempts; the log is above"
+            rm -f "$PREFIX"/var/lib/dpkg/lock "$PREFIX"/var/lib/dpkg/lock-frontend 2>/dev/null || true
+            if bounded 90 pkg update -y && bounded 300 pkg install -y python; then
+              echo "step: apt done"
+            else
+              echo "::error::apt failed in the termux container; the log is above"
               tail -40 "$HOME/apt.log"
               exit 1
             fi
@@ -122,7 +120,7 @@ jobs:
             dangle fingerprints --verify --only github-pages
             echo "step: done"
           '; then
-            echo "::error::the termux container did not finish within 420s, or a step inside it failed"
+            echo "::error::the termux container did not finish within 480s, or a step inside it failed"
             exit 1
           fi
 
