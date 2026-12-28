@@ -1,0 +1,137 @@
+{
+ "measured_at": "2026-12-28T04:11:22Z",
+ "what": "each host the field scan could not decide, re-walked: where its CNAME lands, whether that target answered with an address, and whether the address signal measured in bench/data/empty-answer-signal.json covers that provider",
+ "hosts": 10,
+ "by_provider": {
+  "elb": 7,
+  "fastly": 1,
+  "elasticbeanstalk": 2
+ },
+ "address_signal_covers": [
+  "cloudfront"
+ ],
+ "address_would_decide": 0,
+ "with_an_address": 10,
+ "rows": [
+  {
+   "host": "activate.stage.adobe.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "conditional-activation-alb-1939803881.us-east-1.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 3,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "api.dev.nytimes.com",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
+   "target_status": "NOERROR",
+   "target_addresses": 4,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
+   "address_would_decide": false
+  },
+  {
+   "host": "awsl-stage.adobe.com",
+   "provider": "elasticbeanstalk",
+   "class": "nxdomain",
+   "target": "awsl-stage.elasticbeanstalk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno 111] Connection refused>",
+   "address_would_decide": false
+  },
+  {
+   "host": "awsl.adobe.com",
+   "provider": "elasticbeanstalk",
+   "class": "nxdomain",
+   "target": "awsl.elasticbeanstalk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno 111] Connection refused>",
+   "address_would_decide": false
+  },
+  {
+   "host": "bestsellers.dev.nytimes.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "bestsellers-ext-dev-1-550535980.us-east-1.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "cooking-admin.em.nytimes.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "internal-np-cooking-admin-prd-1178846425.us-east-1.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 4,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "cooking-admin.stg.nytimes.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "internal-np-cooking-admin-stg-1782283326.us-east-1.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 4,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "ebook.stage.adobe.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "ebooka-elbeb-swvozxiykpnl-105506246.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "hlrcv.adobe.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "hb-eol-prod-614640871.us-east-1.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "jss.corp.salesforce.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "atlas-9cad99a5c1c747ab8993cf3b4b-1187150000.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 3,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno 111] Connection refused>",
+   "address_would_decide": false
+  }
+ ]
+}
