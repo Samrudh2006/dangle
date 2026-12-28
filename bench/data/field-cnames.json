@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T04:44:21Z",
+ "measured_at": "2026-12-28T04:45:55Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -220,43 +220,31 @@
  ],
  "examples": [
   {
-   "host": "calculators.huntington.com",
+   "host": "cdn1-origin.hubspot.com",
    "targets": [
-    "lf-huntington.tools.leadfusion.com",
-    "cgw1.leadfusion.com",
-    "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
+    "d8fk70yj6xfhx.cloudfront.net"
    ],
-   "provider": "elb",
+   "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "educators.huntington.com",
+   "host": "integrate.hubspot.com",
    "targets": [
-    "educators.tools.leadfusion.com",
-    "cgw1.leadfusion.com",
-    "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
-   ],
-   "provider": "elb",
-   "answered": true
-  },
-  {
-   "host": "image.email.huntington.com",
-   "targets": [
-    "tl1r3-n7fjc0pg8xyjsk5hx4pf10.image-sap.sfmc-content.com",
-    "d33rfzh3b1oeyz.cloudfront.net"
+    "mjmao93648.lithium.com",
+    "dvvl5y4hsgybk.cloudfront.net"
    ],
    "provider": "cloudfront",
    "answered": true
   }
  ],
- "seconds": 27.8,
+ "seconds": 17.6,
  "scan": {
-  "hosts": 138,
+  "hosts": 143,
   "verdicts": {
-   "claimed": 74,
+   "claimed": 76,
    "not_a_candidate": 27,
    "unverifiable": 12,
-   "dead_cname": 24,
+   "dead_cname": 27,
    "dangling": 1
   },
   "rows": [
@@ -801,6 +789,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "theblog.adobe.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "trailblazer.salesforce.com",
     "verdict": "claimed"
    },
@@ -809,8 +801,24 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "update.translate.adobe.com",
+    "verdict": "dead_cname"
+   },
+   {
+    "host": "viewerbuilder.adobe.com",
+    "verdict": "dead_cname"
+   },
+   {
     "host": "withheld-until-the-owner-is-told",
     "verdict": "dangling"
+   },
+   {
+    "host": "www.makethecut.adobe.com",
+    "verdict": "dead_cname"
+   },
+   {
+    "host": "yt-ols.adobe.com",
+    "verdict": "claimed"
    }
   ],
   "findings": [
@@ -821,14 +829,8 @@
    }
   ],
   "candidates": 185,
-  "unscanned": 47,
-  "queue": [
-   "theblog.adobe.com",
-   "update.translate.adobe.com",
-   "viewerbuilder.adobe.com",
-   "www.makethecut.adobe.com",
-   "yt-ols.adobe.com"
-  ],
+  "unscanned": 42,
+  "queue": [],
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",
