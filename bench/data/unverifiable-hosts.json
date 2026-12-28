@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T05:21:29Z",
+ "measured_at": "2026-12-28T05:24:18Z",
  "not_measured": {
   "providers": [
    "None",
@@ -16,20 +16,20 @@
   "why_it_matters": "every target in this record answers with an address today, which is a fact about the target and not a verdict on the name: at a provider whose name-release rule is unmeasured, an address cannot be read as 'live'. Applying the CloudFront rule here would be the same defect as the generic Apache not-found page withdrawn from the Unbounce entry - a claim carried by a signal that does not mean what the claim needs it to mean"
  },
  "what": "each host the field scan could not decide, re-walked: where its CNAME lands, whether that target answered with an address, and whether the address signal measured in bench/data/empty-answer-signal.json covers that provider",
- "hosts": 21,
+ "hosts": 26,
  "by_provider": {
-  "elb": 11,
-  "fastly": 4,
+  "elb": 16,
+  "None": 3,
   "elasticbeanstalk": 2,
   "zendesk": 1,
-  "None": 2,
+  "fastly": 3,
   "firebase": 1
  },
  "disagrees_with_the_scan": [
   {
    "host": "api.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "claimed"
+   "rewalk_verdict": "not_a_candidate"
   },
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
@@ -46,7 +46,7 @@
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 19,
+ "with_an_address": 23,
  "rows": [
   {
    "host": "activate.stage.adobe.com",
@@ -62,14 +62,14 @@
   },
   {
    "host": "api.dev.nytimes.com",
-   "provider": "fastly",
-   "class": "nxdomain",
-   "target": "nytimes.map.fastly.net",
+   "provider": null,
+   "class": null,
+   "target": "api.dev.nytimes.com",
    "target_status": "NOERROR",
-   "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "target_addresses": 0,
+   "page_status": null,
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
    "address_would_decide": false
   },
   {
@@ -262,6 +262,66 @@
    "page_status": null,
    "verdict": "unverifiable",
    "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "realtime-dev.global-selling.mercadolibre.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "realtime-adopter-notprod-alb-1628174220.us-east-1.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 3,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'realtime-dev.global-selling.mercadolibre.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "realtime-dev.sellers.mercadolibre.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "realtime-adopter-notprod-alb-1628174220.us-east-1.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 3,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'realtime-dev.sellers.mercadolibre.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "realtime-prod.sellers.mercadolibre.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "realtime-adopter-prod-alb-814624141.us-east-1.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 3,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'realtime-prod.sellers.mercadolibre.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sdl-agent.mercadolibre.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "sdl-elastic-agent-pubhttp-alb-212177816.us-east-1.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "ucs.orion-prd.mercadolibre.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "slave-2-orion-alb-1721994217.us-east-1.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 3,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'ucs.orion-prd.mercadolibre.com'. (_ssl.c:1009)>",
    "address_would_decide": false
   },
   {

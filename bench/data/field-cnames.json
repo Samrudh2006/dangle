@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T05:19:05Z",
+ "measured_at": "2026-12-28T05:22:30Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -166,8 +166,8 @@
   },
   {
    "domain": "mercadolibre.com",
-   "hosts": 110,
-   "hosts_with_a_cname": 37,
+   "hosts": 112,
+   "hosts_with_a_cname": 38,
    "hosts_into_a_provider": 27,
    "providers": [
     "cloudfront",
@@ -176,13 +176,13 @@
    "sources": [
     {
      "source": "certspotter",
-     "ok": false,
-     "status": null,
-     "error": "http_429",
-     "count": 0,
-     "seconds": 12.6,
-     "unique": 0,
-     "shared": 0
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 37,
+     "seconds": 0.6,
+     "unique": 2,
+     "shared": 35
     },
     {
      "source": "crt.sh",
@@ -190,9 +190,9 @@
      "status": 200,
      "error": null,
      "count": 110,
-     "seconds": 33.0,
-     "unique": 110,
-     "shared": 0
+     "seconds": 12.1,
+     "unique": 75,
+     "shared": 35
     }
    ]
   },
@@ -331,6 +331,35 @@
    ]
   },
   {
+   "domain": "target.com",
+   "hosts": 0,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0,
+     "seconds": 12.6,
+     "unique": 0,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0,
+     "seconds": 13.5,
+     "unique": 0,
+     "shared": 0
+    }
+   ]
+  },
+  {
    "domain": "washingtonpost.com",
    "hosts": 424,
    "hosts_with_a_cname": 77,
@@ -433,8 +462,8 @@
    ]
   }
  ],
- "hosts": 8097,
- "hosts_with_a_cname": 2194,
+ "hosts": 8099,
+ "hosts_with_a_cname": 2195,
  "hosts_into_a_provider": 463,
  "per_thousand": 57.2,
  "providers": [
@@ -498,14 +527,14 @@
    "answered": true
   }
  ],
- "seconds": 33.8,
+ "seconds": 13.5,
  "scan": {
-  "hosts": 470,
+  "hosts": 485,
   "verdicts": {
-   "claimed": 352,
-   "not_a_candidate": 60,
-   "unverifiable": 21,
-   "dead_cname": 36,
+   "claimed": 353,
+   "not_a_candidate": 66,
+   "unverifiable": 26,
+   "dead_cname": 39,
    "dangling": 1
   },
   "rows": [
@@ -1766,6 +1795,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "op-scim.mercadolibre.com",
+    "verdict": "dead_cname"
+   },
+   {
     "host": "opensource.adobe.com",
     "verdict": "claimed"
    },
@@ -1866,6 +1899,10 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "pppi-stg.mercadolibre.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "preprod-advertising.adobe.com",
     "verdict": "claimed"
    },
@@ -1884,6 +1921,10 @@
    {
     "host": "privatebank.qainvestmentsecuredlending.huntington.com",
     "verdict": "unverifiable"
+   },
+   {
+    "host": "prodeng.mercadolibre.com",
+    "verdict": "dead_cname"
    },
    {
     "host": "product-downloads.atlassian.com",
@@ -1974,6 +2015,22 @@
     "verdict": "claimed"
    },
    {
+    "host": "realtime-dev.global-selling.mercadolibre.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "realtime-dev.sellers.mercadolibre.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "realtime-prod.global-selling.mercadolibre.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "realtime-prod.sellers.mercadolibre.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "recipe.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -2046,6 +2103,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "sdl-agent.mercadolibre.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "seatme.yelp.com",
     "verdict": "claimed"
    },
@@ -2056,6 +2117,10 @@
    {
     "host": "select.nytimes.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "sellers.mercadolibre.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "sendnow.adobe.com",
@@ -2218,6 +2283,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "test-vendedores.mercadolibre.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "test.developer.salesforce.com",
     "verdict": "claimed"
    },
@@ -2266,6 +2335,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "training.mercadolibre.com",
+    "verdict": "dead_cname"
+   },
+   {
     "host": "travel.faq.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -2286,12 +2359,28 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "ucs.orion-prd.mercadolibre.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "universidad.mercadolibre.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "update.atlassian.com",
     "verdict": "not_a_candidate"
    },
    {
     "host": "update.translate.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "ux.mercadolibre.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "vendedores.mercadolibre.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "vendorsupport.flipkart.com",
@@ -2397,25 +2486,9 @@
     "decided_by": "fingerprint"
    }
   ],
-  "queue": [
-   "op-scim.mercadolibre.com",
-   "pppi-stg.mercadolibre.com",
-   "prodeng.mercadolibre.com",
-   "realtime-dev.global-selling.mercadolibre.com",
-   "realtime-dev.sellers.mercadolibre.com",
-   "realtime-prod.global-selling.mercadolibre.com",
-   "realtime-prod.sellers.mercadolibre.com",
-   "sdl-agent.mercadolibre.com",
-   "sellers.mercadolibre.com",
-   "test-vendedores.mercadolibre.com",
-   "training.mercadolibre.com",
-   "ucs.orion-prd.mercadolibre.com",
-   "universidad.mercadolibre.com",
-   "ux.mercadolibre.com",
-   "vendedores.mercadolibre.com"
-  ],
+  "queue": [],
   "candidates": 485,
-  "unscanned": 15,
+  "unscanned": 0,
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",
