@@ -288,10 +288,35 @@ def _self_test_exempt() -> dict:
 
 
 def _break(page: str, figure: str) -> str:
-    """Append a digit to the first place that figure is written in the markup."""
-    at = page.find(">" + figure)
-    insert = at + 1 + len(figure) if at != -1 else page.find(figure) + len(figure)
-    return page[:insert] + "9" + page[insert:]
+    """Append a digit to the first place that figure is written as visible text.
+
+    The first version looked for ">" + figure, which only works when the number starts a tag's
+    content. A number written mid-sentence - which is where the measurements that drifted lived -
+    has no tag boundary there, so the break landed on a different occurrence and the self-test
+    reported a guard that could not see what it was never shown. Text spans are found here by
+    skipping every tag and the contents of script and style, which is the same text the guards read.
+    """
+    pattern = re.compile(r"(?<![\w.])" + re.escape(figure) + r"(?![\w])")
+    hidden = [(m.start(), m.end()) for m in
+              re.finditer(r"<(script|style)\b.*?</\1\s*>", page, flags=re.S | re.I)]
+    spans = []
+    last = 0
+    for match in re.finditer(r"<[^>]*>", page):
+        spans.append((last, match.start()))
+        last = match.end()
+    spans.append((last, len(page)))
+    for start, end in spans:
+        if any(start < hide_end and end > hide_start for hide_start, hide_end in hidden):
+            continue
+        match = pattern.search(page, start, end)
+        if match:
+            return page[:match.end()] + "9" + page[match.end():]
+    # Not visible text: fall back to the first occurrence anywhere, so the caller still gets a
+    # broken page rather than an unchanged one it would read as a pass.
+    match = pattern.search(page)
+    if not match:
+        return page
+    return page[:match.end()] + "9" + page[match.end():]
 
 
 def self_test() -> int:

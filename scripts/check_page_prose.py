@@ -51,6 +51,10 @@ CLAIMS = [
      "{total} together",
      "the same 66 hosts re-checked three days later, when the chains had moved",
      {"total": ("sum", "by_table", "by_measurement")}),
+    (WITH_TABLE, [("when", ["measured_at"])],
+     "On the same 66 hosts re-checked on {when}, three days after they were generated",
+     "the date of the re-check; a date is a claim about when a measurement was taken",
+     {"when": ("date", "when")}),
 ]
 
 
@@ -103,11 +107,14 @@ def main(argv=None) -> int:
                 missing = True
         if missing:
             continue
-        for name, (op, left, right) in derived.items():
-            if op != "sum":
+        for name, derivation in derived.items():
+            op, left = derivation[0], derivation[1]
+            if op == "sum":
+                values[name] = values[left] + values[derivation[2]]
+            elif op == "date":
+                values[name] = str(values[left])[:10]
+            else:
                 problems.append("%s: unknown derivation %r" % (record, op))
-                continue
-            values[name] = values[left] + values[right]
         sentence = template.format(**values)
         checked += 1
         if sentence not in text:
