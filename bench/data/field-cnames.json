@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T08:34:04Z",
+ "measured_at": "2026-12-28T08:43:20Z",
  "domains": [
   {
    "domain": "aacrjournals.org",
@@ -447,6 +447,35 @@
    ]
   },
   {
+   "domain": "mediapost.com",
+   "hosts": 6,
+   "hosts_with_a_cname": 2,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 6,
+     "seconds": 0.3,
+     "unique": 6,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0,
+     "seconds": 13.4,
+     "unique": 0,
+     "shared": 0
+    }
+   ]
+  },
+  {
    "domain": "mercadolibre.com",
    "hosts": 112,
    "hosts_with_a_cname": 38,
@@ -834,8 +863,8 @@
    ]
   }
  ],
- "hosts": 10862,
- "hosts_with_a_cname": 2576,
+ "hosts": 10868,
+ "hosts_with_a_cname": 2578,
  "hosts_into_a_provider": 628,
  "per_thousand": 57.8,
  "providers": [
@@ -869,7 +898,7 @@
    "answered": true
   }
  ],
- "seconds": 45.8,
+ "seconds": 13.6,
  "scan": {
   "hosts": 650,
   "verdicts": {
