@@ -542,14 +542,10 @@
     ]
    },
    "claimable": true,
-   "claim_note": "Freshdesk's own page invites claiming the name",
+   "claim_note": "the page Freshdesk serves for a name nobody holds says so itself - 'We couldn't find ... You can claim it now at https://www.freshworks.com/freshdesk/signup' - and the community list's own open issue #71 still reports Freshdesk vulnerable, so the table keeps claimable",
    "reference": "https://support.freshdesk.com/",
    "probe_status": 404,
-   "claim_disputed": {
-    "list_status": "not vulnerable",
-    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
-    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
-   }
+   "claim_reference": "https://github.com/EdOverflow/can-i-take-over-xyz/issues/71"
   },
   {
    "id": "readme",
