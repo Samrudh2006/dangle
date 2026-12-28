@@ -75,9 +75,20 @@ FIGURES = [
      ["cli_agreement", "agree_on_dns_only", "cli_agreement", "inputs"], "ratio",
      "the browser console against dangle check --no-http on the same evidence"),
     ("Labelled positives", RESULTS, ["sensitivity", "labelled_positives"], "value",
-     "one random unregistered label per fingerprint entry, every one a real dangling target"),
+     "one random unregistered label per fingerprint entry, every one a real dangling target",
+     "Labelled dangling targets"),
     ("Noise hosts checked", RESULTS, ["quietness", "hosts"], "value",
      "real subdomains of corpus companies, checked by hand, none a dangling record"),
+    ("Dangling targets found", RESULTS,
+     ["sensitivity", "tools", {"where": {"tool": "dangle"}, "take": "reported"}], "value",
+     "confirmed dangling by dangle on the 66 labelled targets; a further 13 came back as candidates "
+     "needing a human", "Dangling targets found"),
+    ("Real subdomains flagged", RESULTS,
+     ["quietness", "tools", {"where": {"tool": "dangle"}, "take": "flagged"}], "value",
+     "of the real company subdomains, how many dangle called a finding - none, each verified by hand",
+     "Real subdomains flagged"),
+    ("Fingerprint entries live", VERIFY, ["summary", "entries"], "value",
+     "the provider entries re-probed against their live providers", "Fingerprint entries live"),
     ("Tests in the suite", RUNNER, ["tests"], "value",
      "collected and run by scripts/check_all.py, which writes this record after a green run"),
     ("Guards in the runner", RUNNER, ["guards"], "value",
@@ -86,10 +97,21 @@ FIGURES = [
 
 
 def resolve(doc, keys):
-    """Follow a key path. A pair of paths (a, b) is read as two lookups, not one long path."""
+    """Follow a key path. A pair of paths (a, b) is read as two lookups, not one long path.
+
+    A path element written as {"where": {...}, "take": "field"} picks the one row of a list whose
+    fields match. The baseline records hold one row per tool, and picking by tool name is the
+    difference between reading dangle's number and reading whichever row happens to be first.
+    """
     value = doc
     for key in keys:
-        if isinstance(value, list) and isinstance(key, int):
+        if isinstance(key, dict) and "where" in key:
+            rows = [row for row in value
+                    if all(row.get(k) == v for k, v in key["where"].items())]
+            if len(rows) != 1:
+                raise KeyError("where %r matched %d rows" % (key["where"], len(rows)))
+            value = rows[0][key["take"]]
+        elif isinstance(value, list) and isinstance(key, int):
             value = value[key]
         elif isinstance(value, dict) and key in value:
             value = value[key]
@@ -139,13 +161,15 @@ def computed(value):
 def build():
     cache = {}
     figures = []
-    for name, rel, keys, op, note in FIGURES:
+    for entry in FIGURES:
+        name, rel, keys, op, note = entry[:5]
+        hub_name = entry[5] if len(entry) > 5 else None
         path = os.path.join(ROOT, rel)
         if rel not in cache:
             with open(path, encoding="utf-8") as fh:
                 cache[rel] = json.load(fh)
         value = figure_value(cache[rel], keys, op)
-        figures.append({
+        figure = {
             "name": name,
             "value": format_value(value),
             "file": rel,
@@ -153,7 +177,12 @@ def build():
             "computed": computed(value),
             "note": note,
             "derivable": True,
-        })
+        }
+        if hub_name:
+            # The label the hub cites this figure by, when it differs from the name used here.
+            # Written down rather than guessed: a wrong mapping is worse than a missing one.
+            figure["hub_name"] = hub_name
+        figures.append(figure)
     return {
         "_comment": "Every figure this tool publishes, with the file it lives in and the key inside "
                     "it. A citation reads this file at HEAD; a commit is provenance, not the gate. "
