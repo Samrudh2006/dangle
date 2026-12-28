@@ -157,6 +157,7 @@ def _field_scan():
     scan = doc.get("scan") or {}
     verdicts = scan.get("verdicts") or {}
     return {"hosts": doc.get("hosts"), "into": doc.get("hosts_into_a_provider"),
+            "found": scan.get("candidates"),
             "domains": len(doc.get("domains") or []),
             "candidates": scan.get("candidates"), "decided": len(scan.get("rows") or []),
             "unscanned": scan.get("unscanned"),
@@ -185,9 +186,14 @@ def _undecided_paragraph():
     rec = _unverifiable()
     hosts = rec.get("hosts") or 0
     counts = rec.get("by_provider") or {}
-    names = [("elb", "ELB load balancers"), ("elasticbeanstalk", "Elastic Beanstalk environments"),
-             ("fastly", "Fastly"), ("cloudfront", "CloudFront")]
-    parts = [(counts.get(key) or 0, label) for key, label in names if counts.get(key)]
+    labels = {"elb": "ELB load balancers", "elasticbeanstalk": "Elastic Beanstalk environments",
+              "fastly": "Fastly", "cloudfront": "CloudFront", "firebase": "Firebase"}
+    # Every provider the record holds is named, including ones added after this sentence was
+    # written: a provider that falls through the list reads as "no longer points at anything",
+    # which would be a false statement about a host that points somewhere perfectly well.
+    parts = sorted(((counts.get(key) or 0, labels.get(key, key))
+                    for key in counts if key not in ("None", None) and counts.get(key)),
+                   key=lambda pair: -pair[0])
     unknown = counts.get("None") or 0
     if not parts and not unknown:
         return ("<p><strong>Which providers have a measured name-release rule, and which do not.</strong> "
@@ -856,11 +862,14 @@ table and that list disagree about. <code>bench/claim_sources.py</code> re-takes
 """ + _undecided_paragraph() + """
 <p><strong>How much of the field corpus has actually been decided.</strong> Of """ + str(_field_scan().get("hosts") or 0) + """ hostnames enumerated
 from certificate transparency across """ + str(_field_scan().get("domains") or 0) + """ domains, """ + str(_field_scan().get("into") or 0) + """ point into a
-provider that has a fingerprint here, and """ + str(_field_scan().get("decided") or 0) + """ of those """ + str(_field_scan().get("candidates") or 0) + """ have been decided: """ + str(_field_scan().get("claimed") or 0) + """ claimed,
+provider that has a fingerprint here - that is the rate for a single run. Across every enumeration
+this record has kept, """ + str(_field_scan().get("found") or 0) + """ candidate names have been found and """ + str(_field_scan().get("decided") or 0) + """ decided: """ + str(_field_scan().get("claimed") or 0) + """ claimed,
 """ + str(_field_scan().get("dead") or 0) + """ dead, """ + str(_field_scan().get("not_a_candidate") or 0) + """ not a candidate, """ + str(_field_scan().get("unverifiable") or 0) + """ undecidable and """ + str(_field_scan().get("withheld") or 0) + """ withheld until
-its owner is told. The """ + str(_field_scan().get("unscanned") or 0) + """ left are names an earlier enumeration found and the record did not keep,
-which is the defect D-10 fixes going forward; they are counted here rather than left out, because a
-coverage number that silently excludes them is not one. <code>bench/field_cnames.py</code> re-takes it.</p>
+its owner is told. The union is larger than any one run's count because each enumeration returns a
+slightly different set of names; a coverage number taken from the last run alone would undercount
+what has been decided, and one taken from a run that was wide and never kept would overcount it.
+""" + (str(_field_scan().get("unscanned") or 0) + """ names are still queued, which D-10 keeps so a
+wide hour is not lost. """ if _field_scan().get("unscanned") else "") + """<code>bench/field_cnames.py</code> re-takes it.</p>
 <p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME
 target that answers NOERROR with no address is treated as a dead record. Of """ + str(_empty_answer().get("live_names") or 0) + """ distribution names behind hosts that serve a real
 site, """ + str(_empty_answer().get("live_with_an_address") or 0) + """ answer with an address; """ + str(_empty_answer().get("deleted_names") or 0) + """ deleted distributions and """ + str(_empty_answer().get("random_names") or 0) + """ names nobody registered answer with

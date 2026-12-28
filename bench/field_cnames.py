@@ -315,8 +315,13 @@ def main(argv=None):
         # scan block merges every domain's rows, so the denominator is the candidates every
         # domain found. Reporting the last run's count made 85 rows sit under a denominator
         # of 75, which reads as more scanned than exists.
-        doc["scan"]["candidates"] = total_into
-        doc["scan"]["unscanned"] = max(0, total_into - len(doc["scan"].get("rows") or []))
+        # The denominator is the union of candidate names this record has ever seen, not one
+        # run's count. Each enumeration returns a slightly different set, so rows accumulate
+        # across runs and a single run's count undercounts them: measured 2026-12-28, three
+        # nytimes.com runs took the record to 203 decided while the block said 185 candidates,
+        # which reads as more scanned than exists. Names still queued are the rest.
+        doc["scan"]["candidates"] = len(doc["scan"].get("rows") or []) + len(doc["scan"].get("queue") or [])
+        doc["scan"]["unscanned"] = len(doc["scan"].get("queue") or [])
         # What has not been scanned yet, by name, so the next run can reach it even when its
         # enumeration is thinner than the one that found these.
         doc["scan"]["queue"] = scan_queue(previous_scan, candidates,

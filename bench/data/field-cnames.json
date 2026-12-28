@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T04:45:55Z",
+ "measured_at": "2026-12-28T04:48:57Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -220,30 +220,53 @@
  ],
  "examples": [
   {
-   "host": "cdn1-origin.hubspot.com",
+   "host": "adhoc.dev.nytimes.com",
    "targets": [
-    "d8fk70yj6xfhx.cloudfront.net"
+    "nytimes.map.fastly.net"
    ],
-   "provider": "cloudfront",
+   "provider": "fastly",
    "answered": true
   },
   {
-   "host": "integrate.hubspot.com",
+   "host": "api.dev.nytimes.com",
    "targets": [
-    "mjmao93648.lithium.com",
-    "dvvl5y4hsgybk.cloudfront.net"
+    "nytimes.map.fastly.net"
    ],
-   "provider": "cloudfront",
+   "provider": "fastly",
+   "answered": true
+  },
+  {
+   "host": "asterix.sbx.nytimes.com",
+   "targets": [
+    "nytimes.map.fastly.net"
+   ],
+   "provider": "fastly",
+   "answered": true
+  },
+  {
+   "host": "bestsellers.dev.nytimes.com",
+   "targets": [
+    "bestsellers-ext-dev-1-550535980.us-east-1.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "bestsellers.nytimes.com",
+   "targets": [
+    "nytimes.map.fastly.net"
+   ],
+   "provider": "fastly",
    "answered": true
   }
  ],
- "seconds": 17.6,
+ "seconds": 24.5,
  "scan": {
-  "hosts": 143,
+  "hosts": 203,
   "verdicts": {
-   "claimed": 76,
-   "not_a_candidate": 27,
-   "unverifiable": 12,
+   "claimed": 129,
+   "not_a_candidate": 28,
+   "unverifiable": 18,
    "dead_cname": 27,
    "dangling": 1
   },
@@ -493,11 +516,31 @@
     "verdict": "claimed"
    },
    {
+    "host": "cooking.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "createpdf.adobe.com",
     "verdict": "not_a_candidate"
    },
    {
+    "host": "customerchat.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "customerchat.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "customerchat.stg.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "d.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "delivery.nytimes.com",
     "verdict": "claimed"
    },
    {
@@ -513,6 +556,10 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "dev.blogs.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "docs.developer.salesforce.com",
     "verdict": "claimed"
    },
@@ -523,6 +570,10 @@
    {
     "host": "drmtest2.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "dts.podtrac.nytimes.com",
+    "verdict": "claimed"
    },
    {
     "host": "e.ssl.shopify.com",
@@ -557,6 +608,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "et.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "exchange.adobe.com",
     "verdict": "claimed"
    },
@@ -565,7 +620,15 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "ezmyaccount.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "f.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "fabrik.dev.nytimes.com",
     "verdict": "claimed"
    },
    {
@@ -575,6 +638,10 @@
    {
     "host": "formscentral.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "freelancers.nytimes.com",
+    "verdict": "claimed"
    },
    {
     "host": "g.ssl.shopify.com",
@@ -593,6 +660,14 @@
     "verdict": "claimed"
    },
    {
+    "host": "hdqa.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "help.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "hl2rcv.adobe.com",
     "verdict": "claimed"
    },
@@ -605,7 +680,15 @@
     "verdict": "claimed"
    },
    {
+    "host": "homedelivery.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "i.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "ihtreader.nytimes.com",
     "verdict": "claimed"
    },
    {
@@ -621,6 +704,10 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "iris.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "j.ssl.shopify.com",
     "verdict": "claimed"
    },
@@ -631,6 +718,14 @@
    {
     "host": "k.ssl.shopify.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "kraken-event-processor.auth.dev.nytimes.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "kuler-api.adobe.com",
@@ -649,6 +744,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "links.e1.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "m.messages.adobe.com",
     "verdict": "claimed"
    },
@@ -661,7 +760,43 @@
     "verdict": "claimed"
    },
    {
+    "host": "messaging-audience-api.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "messaging-custom-newsletters.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "messaging-custom-newsletters.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "messaging-custom-newsletters.stg.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "mgmt-prequal.auth-staging.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "mrh2.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "myaccount-sbx.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "myaccount.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "myaccount.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "myaccount.stg.nytimes.com",
     "verdict": "claimed"
    },
    {
@@ -697,8 +832,20 @@
     "verdict": "claimed"
    },
    {
+    "host": "partners.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "pay.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "payflow.sbx.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "pcm.nytimes.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "preprod-advertising.adobe.com",
@@ -713,6 +860,10 @@
     "verdict": "unverifiable"
    },
    {
+    "host": "projects.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "q.ssl.shopify.com",
     "verdict": "claimed"
    },
@@ -725,12 +876,20 @@
     "verdict": "claimed"
    },
    {
+    "host": "query.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "r.ssl.shopify.com",
     "verdict": "claimed"
    },
    {
     "host": "readerscert.adobe.com",
     "verdict": "unverifiable"
+   },
+   {
+    "host": "realestateads.nytimes.com",
+    "verdict": "claimed"
    },
    {
     "host": "res.messages.adobe.com",
@@ -747,6 +906,30 @@
    {
     "host": "salescollateral.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "samizdat-graphql-sbx.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "samizdat-graphql-test.stg.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "samizdat-graphql.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "samizdat-graphql.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "samizdat-graphql.stg.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "select.nytimes.com",
+    "verdict": "claimed"
    },
    {
     "host": "sendnow.adobe.com",
@@ -777,7 +960,27 @@
     "verdict": "claimed"
    },
    {
+    "host": "stg.blogs.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "store.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "store.stg.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "storyseo-share-badge.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "success.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "surveycustomer.dev.nytimes.com",
     "verdict": "claimed"
    },
    {
@@ -790,6 +993,22 @@
    },
    {
     "host": "theblog.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "tiles.nytimes.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "timesjourneys.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "timesjourneysstudents.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "timesreader.nytimes.com",
     "verdict": "claimed"
    },
    {
@@ -813,8 +1032,52 @@
     "verdict": "dangling"
    },
    {
+    "host": "www.a.et.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "www.asterix.sbx.nytimes.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "www.capi.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "www.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "www.homedelivery.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "www.makethecut.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "www.messaging-custom-newsletters.dev.nytimes.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "www.messaging-sub.api.dev.nytimes.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "www.myaccount-sbx.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "www.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "www.stg.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "www.story-portrait-api.dev.nytimes.com",
+    "verdict": "claimed"
    },
    {
     "host": "yt-ols.adobe.com",
@@ -828,8 +1091,8 @@
     "decided_by": "fingerprint"
    }
   ],
-  "candidates": 185,
-  "unscanned": 42,
+  "candidates": 203,
+  "unscanned": 0,
   "queue": [],
   "redacted": [
    {
