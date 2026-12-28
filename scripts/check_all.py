@@ -60,9 +60,13 @@ def _supports(path: str, flag: str) -> bool:
 def guards() -> list:
     """Every check script, plus every renderer that can verify without writing."""
     found = [(p, []) for p in _python_files("check_*.py") if not p.endswith("check_all.py")]
-    for path in _python_files("render_*.py"):
-        if _supports(path, "--check"):
-            found.append((path, ["--check"]))
+    # A renderer or a builder that can verify without writing is a check. Both patterns are here so
+    # a builder added tomorrow is run locally the day it is added, instead of the runner quietly
+    # covering one fewer thing than CI does.
+    for pattern in ("render_*.py", "build_*.py"):
+        for path in _python_files(pattern):
+            if _supports(path, "--check"):
+                found.append((path, ["--check"]))
     return found
 
 

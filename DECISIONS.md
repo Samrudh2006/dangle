@@ -325,3 +325,18 @@ The cost is stated so nobody rediscovers it as a surprise: a provider that only 
 turns its hosts from decided to undecided until somebody re-captures the entry. `tests/
 test_marker_case.py` pins the behaviour so a future change to it is a decision rather than an
 accident.
+
+## D-16 - CI parity is a guard, and its declarations are three, not zero
+
+Measured 2026-12-29: the workflow runs 6 checks; the runner ran 1 of them itself and covered 2 more
+through a guard (a new CLI smoke that runs `dangle check example.com --no-http` and refuses a bad
+hostname with exit 2), leaving 3 that CI runs and a green local run never did: the two live
+fingerprint re-probes and the nightly record the job writes for its summary. Those three are
+declared in `scripts/check_all.json` with their reasons, so the block is not the empty one this
+note first expected. A declaration without a reason counts as unproven and fails.
+
+Cost: the parity guard reads the workflows as text, so a check CI starts running in a shell form the
+patterns do not recognise (a make target, a nested script) is unaccounted only if the pattern set
+catches nothing; a command CI runs through another tool is invisible until a pattern names it. The
+floor moves with the count (16 for 18 guards) so a guard dropped from the repository is caught.
+
