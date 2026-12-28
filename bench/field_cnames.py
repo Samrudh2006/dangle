@@ -101,13 +101,23 @@ def _rescan(args):
         wanted = {r["host"] for r in rows if r.get("provider") == args.rescan_provider}
         hosts = [h for h in hosts if h in wanted]
         print("re-deciding %d host(s) at %s" % (len(hosts), args.rescan_provider))
+    if args.max_scan and len(hosts) > args.max_scan:
+        # A rule change re-decides 852 hosts, which is longer than one command may run. The merge
+        # keeps what earlier batches decided, so the block can be finished across runs instead of
+        # being killed with nothing written.
+        already = {row["host"] for row in scan.get("rows") or [] if row.get("rescanned_at_rule")}
+        todo = [h for h in hosts if h not in already][:args.max_scan]
+        print("rescanning %d of %d host(s); %d already re-decided"
+              % (len(todo), len(hosts), len(already)), flush=True)
+        hosts = todo
     fpdb = engine.load_fingerprints()
     fresh = engine.scan(hosts, fpdb, concurrency=args.workers, timeout=10.0, discover=True)
     block = {
         "hosts": len(fresh),
         "verdicts": {v: sum(1 for r in fresh if r["verdict"] == v)
                      for v in sorted({r["verdict"] for r in fresh})},
-        "rows": [{"host": r["host"], "verdict": r["verdict"]} for r in fresh],
+        "rows": [{"host": r["host"], "verdict": r["verdict"], "rescanned_at_rule": True}
+                 for r in fresh],
         "findings": [{"host": r["host"], "reason": r.get("reason"), "decided_by": r.get("decided_by")}
                      for r in fresh if r["verdict"] == engine.FINDING],
     }

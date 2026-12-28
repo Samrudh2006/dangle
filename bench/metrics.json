@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T18:55:02Z",
+ "built_at": "2026-12-28T19:00:26Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
