@@ -161,7 +161,12 @@
    "claimable": true,
    "claim_note": "a new Firebase project can take the site id",
    "reference": "https://firebase.google.com/docs/hosting/custom-domain",
-   "probe_status": 404
+   "probe_status": 404,
+   "claim_disputed": {
+    "list_status": "not vulnerable",
+    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
+    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
+   }
   },
   {
    "id": "surge",
@@ -290,7 +295,12 @@
    "claimable": true,
    "claim_note": "the install name can be created on another account",
    "reference": "https://wpengine.com/support/domains/",
-   "probe_status": 404
+   "probe_status": 404,
+   "claim_disputed": {
+    "list_status": "not vulnerable",
+    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
+    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
+   }
   },
   {
    "id": "railway",
@@ -435,7 +445,12 @@
    "claimable": true,
    "claim_note": "the site slug is free to register",
    "reference": "https://support.squarespace.com/",
-   "probe_status": 404
+   "probe_status": 404,
+   "claim_disputed": {
+    "list_status": "not vulnerable",
+    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
+    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
+   }
   },
   {
    "id": "ngrok",
@@ -543,7 +558,12 @@
    "claimable": true,
    "claim_note": "Freshdesk's own page invites claiming the name",
    "reference": "https://support.freshdesk.com/",
-   "probe_status": 404
+   "probe_status": 404,
+   "claim_disputed": {
+    "list_status": "not vulnerable",
+    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
+    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
+   }
   },
   {
    "id": "readme",
@@ -758,7 +778,12 @@
    "claimable": true,
    "claim_note": "generic server not-found body",
    "reference": "https://help.unbounce.com/",
-   "probe_status": 404
+   "probe_status": 404,
+   "claim_disputed": {
+    "list_status": "not vulnerable",
+    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
+    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
+   }
   },
   {
    "id": "smugmug",
@@ -878,7 +903,12 @@
    "claimable": true,
    "claim_note": "bot challenge on the probe; unverifiable",
    "reference": "https://support.zendesk.com/",
-   "probe_status": 403
+   "probe_status": 403,
+   "claim_disputed": {
+    "list_status": "not vulnerable",
+    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
+    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
+   }
   },
   {
    "id": "agilecrm",
@@ -1120,7 +1150,12 @@
    "claimable": true,
    "claim_note": "app names are globally unique and free to take",
    "reference": "https://fly.io/docs/apps/",
-   "probe_status": null
+   "probe_status": null,
+   "claim_disputed": {
+    "list_status": "not vulnerable",
+    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
+    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
+   }
   },
   {
    "id": "discourse",
@@ -1291,7 +1326,12 @@
    "claimable": true,
    "claim_note": "the page subdomain is free to create",
    "reference": "https://help.instapage.com/",
-   "probe_status": null
+   "probe_status": null,
+   "claim_disputed": {
+    "list_status": "not vulnerable",
+    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
+    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
+   }
   },
   {
    "id": "worksites",

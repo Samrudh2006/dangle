@@ -78,6 +78,10 @@ def _discovery_lines(record: dict) -> list:
         out.append("               control      %s (%s) status %s, same page as unregistered: %s"
                    % (entry.get("name"), entry.get("kind"), entry.get("status"),
                       "yes" if entry.get("same_as_unregistered") else "no"))
+    disputed = (record.get("provider") or {}).get("claim_disputed")
+    if disputed:
+        out.append("    disputed   the community list marks this provider %s, so whether a stranger "
+                   "can claim the name is open: %s" % (disputed.get("list_status"), disputed.get("list")))
     if measured.get("zone_answer") and not measured.get("zone"):
         # Why there is no page to compare, in words a reader can act on: a zone that
         # answers NXDOMAIN is refusing, a zone that answers with no address is saying
