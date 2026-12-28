@@ -57,6 +57,38 @@ def request_ceiling() -> int:
     return 1 + 2 + 2 + discover.CONTROL_NAMES
 
 
+def rescan_delta_claims():
+    """Every host the delta record names has to be named on the page, with the same counts.
+
+    The paragraph exists so a reader can tell a rule change from the internet moving under a
+    record. A page that names three of the eleven, or the old counts, is worse than one that names
+    none: it looks complete.
+    """
+    import json
+    record = os.path.join(ROOT, "bench", "data", "rescan-delta.json")
+    page_path = os.path.join(ROOT, "docs", "facts.html")
+    if not os.path.exists(record) or not os.path.exists(page_path):
+        return []
+    with open(record, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    with open(page_path, encoding="utf-8") as fh:
+        page = fh.read()
+    problems = []
+    for change in doc.get("changed") or []:
+        if change["host"] not in page:
+            problems.append("docs/facts.html does not name %s, which the delta record says changed "
+                            "from %s to %s" % (change["host"], change["before"], change["after"]))
+    counts = (doc.get("counts") or {})
+    for key in ("claimed", "not_a_candidate", "unverifiable"):
+        before = (counts.get("before") or {}).get(key)
+        after = (counts.get("after") or {}).get(key)
+        if before is None or after is None:
+            continue
+        if ("%s became %s" % (before, after)) not in page:
+            problems.append("docs/facts.html does not say %s became %s for %s" % (before, after, key))
+    return problems
+
+
 def scope_claims():
     """The page's chain-requirement bullet, against the record it cites.
 
@@ -144,6 +176,7 @@ def main() -> int:
                             "cites says it was answered" % rel)
 
     problems.extend(scope_claims())
+    problems.extend(rescan_delta_claims())
 
     for line in problems:
         print("FAIL: %s" % line, file=sys.stderr)

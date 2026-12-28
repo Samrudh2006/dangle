@@ -147,6 +147,43 @@ def _empty_answer():
     return (built.get("figures") or built).get("empty_answer") or {}
 
 
+def _rescan_delta() -> str:
+    """The sentence naming what moved when the candidate block was re-decided, and why.
+
+    A count that changes is not a story. Three hosts changed because the apex-target rule now says
+    a CNAME into a provider's own zone root is not a name inside it; eight changed because their
+    DNS or the provider's reply moved since the record was drawn. Naming them separates a rule
+    working from the internet moving under a record.
+    """
+    path = os.path.join(HERE, "data", "rescan-delta.json")
+    if not os.path.exists(path):
+        return ""
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh) or {}
+    changed = doc.get("changed") or []
+    if not changed:
+        return ""
+    by_rule = [c for c in changed if c.get("changed_by") == "the apex-target rule"]
+    by_world = [c for c in changed if c.get("changed_by") != "the apex-target rule"]
+    before = (doc.get("counts") or {}).get("before") or {}
+    after = (doc.get("counts") or {}).get("after") or {}
+
+    def listing(items):
+        return "; ".join("%s (%s to %s, target %s)" % (c["host"], c["before"], c["after"],
+                                                       c.get("target") or "none")
+                         for c in items)
+
+    return ("""<p><strong>What moved when the candidate block was re-decided, and why.</strong>
+The re-scan of """ + str(doc.get("measured_at") or "")[:10] + """ drew every verdict again: claimed
+""" + str(before.get("claimed")) + """ became """ + str(after.get("claimed")) + """, not a candidate """ + str(before.get("not_a_candidate")) + """ became """ + str(after.get("not_a_candidate")) + """,
+undecidable """ + str(before.get("unverifiable")) + """ became """ + str(after.get("unverifiable")) + """, over the same """ + str((doc.get("hosts") or {}).get("after") or 0) + """ hosts.
+""" + str(len(by_rule)) + """ changed because of the rule - each pointed at a provider's own zone root:
+""" + listing(by_rule) + """. """ + str(len(by_world)) + """ changed because the internet moved under the record, not
+because of the rule, and are named here so the two cannot be confused: """ + listing(by_world) + """.
+<code>bench/rescan_delta.py</code> re-takes this against the record at """ + str(doc.get("before_ref") or "") + """.</p>
+""")
+
+
 def _field_scan():
     """How much of the field candidate set has actually been decided."""
     path = os.path.join(HERE, "data", "field-cnames.json")
@@ -1326,7 +1363,7 @@ slightly different set of names; a coverage number taken from the last run alone
 what has been decided, and one taken from a run that was wide and never kept would overcount it.
 """ + (str(_field_scan().get("unscanned") or 0) + """ names are still queued, which D-10 keeps so a
 wide hour is not lost. """ if _field_scan().get("unscanned") else "") + """<code>bench/field_cnames.py</code> re-takes it.</p>
-""" + _distribution_paragraph() + """
+""" + _distribution_paragraph() + _rescan_delta() + """
 <p><strong>A dangling verdict is not a finding until a public resolver agrees.</strong> The scan
 decides by its own resolver chain and one page fetch, and that is one opinion. Every dangling verdict
 it produces is asked again of Google and Cloudflare before the record is written: of """ + str(_field_scan().get("opinions_checked") or 0) + """ such verdicts, """ + str(_field_scan().get("opinions_confirmed") or 0) + """ """ + ("was" if (_field_scan().get("opinions_confirmed") or 0) == 1 else "were") + """ confirmed and """ + str(_field_scan().get("opinions_downgraded") or 0) + """ """ + ("was" if (_field_scan().get("opinions_downgraded") or 0) == 1 else "were") + """ downgraded to

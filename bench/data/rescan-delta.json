@@ -1,0 +1,107 @@
+{
+ "measured_at": "2026-12-28T19:27:37Z",
+ "before_ref": "6be7206",
+ "counts": {
+  "before": {
+   "claimed": 490,
+   "dead_cname": 69,
+   "not_a_candidate": 207,
+   "unverifiable": 85,
+   "dangling": 1
+  },
+  "after": {
+   "claimed": 481,
+   "dead_cname": 69,
+   "not_a_candidate": 217,
+   "unverifiable": 84,
+   "dangling": 1
+  }
+ },
+ "hosts": {
+  "before": 852,
+  "after": 852
+ },
+ "changed": [
+  {
+   "host": "campaigns.uniplaces.com",
+   "before": "claimed",
+   "after": "not_a_candidate",
+   "target": "unbouncepages.com",
+   "changed_by": "the apex-target rule"
+  },
+  {
+   "host": "ckraken-event-processor.auth.dev.nytimes.com",
+   "before": "claimed",
+   "after": "not_a_candidate",
+   "target": "ckraken-event-processor.auth.dev.nytimes.com",
+   "changed_by": "the internet moved under the record"
+  },
+  {
+   "host": "ckraken-lire-ui-bff.auth.dev.nytimes.com",
+   "before": "claimed",
+   "after": "not_a_candidate",
+   "target": "ckraken-lire-ui-bff.auth.dev.nytimes.com",
+   "changed_by": "the internet moved under the record"
+  },
+  {
+   "host": "cooking-preview.dev.nytimes.com",
+   "before": "claimed",
+   "after": "unverifiable",
+   "target": "nytimes.map.fastly.net",
+   "changed_by": "the internet moved under the record"
+  },
+  {
+   "host": "find.uniplaces.com",
+   "before": "unverifiable",
+   "after": "not_a_candidate",
+   "target": "unbouncepages.com",
+   "changed_by": "the apex-target rule"
+  },
+  {
+   "host": "maker-showroom.rakuten.co.jp",
+   "before": "claimed",
+   "after": "not_a_candidate",
+   "target": "e107448.a.akamaiedge.net",
+   "changed_by": "the internet moved under the record"
+  },
+  {
+   "host": "room.uniplaces.com",
+   "before": "claimed",
+   "after": "not_a_candidate",
+   "target": "unbouncepages.com",
+   "changed_by": "the apex-target rule"
+  },
+  {
+   "host": "static.business.one.rakuten.co.jp",
+   "before": "claimed",
+   "after": "not_a_candidate",
+   "target": "e107448.a.akamaiedge.net",
+   "changed_by": "the internet moved under the record"
+  },
+  {
+   "host": "www.a.et.dev.nytimes.com",
+   "before": "claimed",
+   "after": "not_a_candidate",
+   "target": "www.a.et.dev.nytimes.com",
+   "changed_by": "the internet moved under the record"
+  },
+  {
+   "host": "www.messaging-custom-newsletters.dev.nytimes.com",
+   "before": "unverifiable",
+   "after": "not_a_candidate",
+   "target": "www.messaging-custom-newsletters.dev.nytimes.com",
+   "changed_by": "the internet moved under the record"
+  },
+  {
+   "host": "www.story-portrait-api.dev.nytimes.com",
+   "before": "claimed",
+   "after": "not_a_candidate",
+   "target": "www.story-portrait-api.dev.nytimes.com",
+   "changed_by": "the internet moved under the record"
+  }
+ ],
+ "by_rule": 3,
+ "by_the_world": 8,
+ "rule": "re-decided 2026-12-28T19:14:32Z under the apex-target rule (a CNAME target equal to a provider's suffix is the provider's own zone root): 851 of 852 rows",
+ "note": "the apex-target rule says a CNAME target equal to a provider's suffix is the provider's own zone root, not a name inside it. A host whose target is not an apex changed for another reason: its DNS or the provider's reply moved between the two draws, and that is the record being kept honestly rather than a rule."
+}
