@@ -222,3 +222,22 @@ already in and the queue is built from rows that exist.
 never stored, and the queue starts from the next enumeration that is wide enough to produce
 them. The record still says 88 of 182, which is the truth. What changes is that the number
 can no longer get stuck this way.
+
+## D-11 - A red job is read before it is believed
+
+CI runs the suite on ubuntu, macos, windows and a Termux userland, and it also runs the CLI
+for real on each ("The CLI answers on this platform"). Those last steps are the ones that
+catch what the unit suite cannot: on 2026-12-28 a refactor deleted a helper and every
+`dangle check <host>` raised NameError while 190 unit tests stayed green - the CLI step
+failed on all seven jobs, and the commit was reported as landed before anyone read it.
+
+**The rule.** A landing is not reported until its own run is read, per job. "Guards pass" is
+a statement about the repository; it is not a statement about CI, and the two disagreed for
+two commits.
+
+**A red job is not automatically a defect.** The Termux job failed on aec1208 with
+`termux-exec.postinst: Failed to get android_build_version_sdk value from 'getprop'` and
+three failed apt attempts, exit 127 - the container's package manager, not the code. The
+same job passed on the commits either side of it. The workflow already retries apt three
+times, so a transient failure costs one job rather than a re-push, and the log says which
+kind of failure it was. Reading the log is what separates the two.
