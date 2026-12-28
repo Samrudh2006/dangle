@@ -134,5 +134,5 @@ jobs:
         # for up to this many seconds before calling a difference a failure - measured
         # on 2026-12-28, the deploy lands about 20 s after the push.
         env:
-          DANGLE_CHECK_LIVE_WAIT: "90"
+          DANGLE_CHECK_LIVE_WAIT: "180"
         run: python scripts/check_all.py

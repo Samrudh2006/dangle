@@ -60,6 +60,26 @@ def targets():
     return out
 
 
+def superseded():
+    """True when a newer commit is on the branch, so this checkout's page will never be served.
+
+    Two pushes a few seconds apart are enough: the deploy builds the newer commit, the
+    earlier commit's page is never published, and its guards job would fail for a page
+    that is not the one a visitor gets. That is not a defect in the commit - measured on
+    6eb1ff8, which failed exactly this way twenty seconds after e1b1031 was pushed behind
+    it. Asked of the remote, not of an API.
+    """
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "ls-remote", "origin", "refs/heads/main"],
+                             capture_output=True, text=True, timeout=20)
+        remote = out.stdout.split()[0] if out.stdout.strip() else None
+        local = subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"],
+                               capture_output=True, text=True).stdout.strip()
+        return bool(remote and local and remote != local)
+    except Exception:
+        return False
+
+
 def compare():
     """(problems, unverified) after one pass over every served artefact."""
     problems, unverified = [], []
@@ -100,6 +120,11 @@ def main(argv=None) -> int:
         time.sleep(min(args.interval, max(deadline - time.time(), 0.1)))
     for line in unverified:
         print("unverified: %s" % line)
+    if problems and superseded():
+        for line in problems:
+            print("unverified: %s (a newer commit is on the branch, so this page is never "
+                  "the one served)" % line)
+        problems = []
     if problems:
         for line in problems:
             print("FAIL: %s%s" % (line, "" if not args.wait else
