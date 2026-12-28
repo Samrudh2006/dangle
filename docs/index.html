@@ -162,7 +162,7 @@ section.stats{display:flex;flex-wrap:wrap}
       <div class="card"><h3>What a finding carries</h3>
         <p>The CNAME chain hop by hop with the resolver that answered, the HTTP status and a hash of the body, the fingerprint that matched and the exact string in the response, and the reason the provider's name is claimable. <span class="mono">dangle explain</span> prints all of it as JSON.</p></div>
       <div class="card"><h3>What it refuses to call a finding</h3>
-        <p>A host behind a WAF that answers for everything, a record nobody can claim, and a candidate whose provider response did not confirm the name is free. Those are reported as candidates needing a human, with the evidence attached, not as takeovers.</p></div>
+        <p>A host behind a WAF that answers for everything, a record nobody can claim, a candidate whose provider response did not confirm the name is free, and a record whose missing target a second public resolver did not confirm. Those are reported as candidates or undecided, with the evidence attached, never as takeovers. The second opinion is not a promise: where only one resolver can be asked - in a browser tab, for instance - the verdict says single source rather than claiming a finding.</p></div>
     </div>
   </div></section>
 
@@ -222,7 +222,7 @@ section.stats{display:flex;flex-wrap:wrap}
       <li><div><h3>Measured against subzy, subjack and nuclei</h3><p>on the same 66 labelled positives this tool confirms 37, subzy 17, subjack 11 and nuclei 8, each at the settings written down beside it.</p></div><div class="proof">37 &middot; 17 &middot; 11 &middot; 8 of 66</div></li>
       <li><div><h3>False positives, named</h3><p>none of 388 real company subdomains came back as a finding, and the two hosts subzy flagged are printed on this page so the method can be checked rather than believed.</p></div><div class="proof">0 of 388</div></li>
       <li class="beat"><p>And the zero that proves less than it looks.</p></li>
-      <li><div><h3>What it refuses to call a finding</h3><p>a host behind a WAF that answers for everything, a record nobody can claim, and the six providers where no HTTP reply can decide it are reported as undecided, never as takeovers.</p></div><div class="proof">6 providers undecided</div></li>
+      <li><div><h3>What it refuses to call a finding</h3><p>a host behind a WAF that answers for everything, a record nobody can claim, a missing target a second resolver did not confirm, and the six providers where no HTTP reply can decide it are reported as undecided, never as takeovers.</p></div><div class="proof">6 providers undecided</div></li>
     </ol>
   </div></section>
 
