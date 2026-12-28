@@ -281,6 +281,18 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
                                 "name inside the zone to claim" % chain.get("target"))
             record["evidence"]["zone_root"] = True
             return record
+        # A name that is not there has no CNAME, so the old sentence was true and useless: a
+        # reader cannot tell "checked, and not a takeover risk" from "there is nothing here".
+        # Measured 2026-12-29 with a stranger's console: not-a-real-host.invalid answered
+        # NXDOMAIN at its own name and still read as a check that had been made.
+        first = hops[0] if hops else {}
+        if (first.get("status") == "NXDOMAIN"
+                and _norm_name(first.get("name")) == _norm_name(record["host"])):
+            record["verdict"] = NOT_A_CANDIDATE
+            record["reason"] = "host_does_not_exist"
+            record["evidence"]["dns_note"] = ("the resolver answered NXDOMAIN for %s itself, so there "
+                                              "is no record to follow" % record["host"])
+            return record
         record["verdict"] = NOT_A_CANDIDATE
         record["reason"] = "no_cname_into_a_takeover_prone_provider"
         return record
