@@ -83,6 +83,8 @@ The positives figure moves by one host between runs, and on the volatile half ra
 
 The field row splits the same way: 380 of those 388 hosts got no page to compare, and of the 8 the channel could decide it flagged 0.
 
+A corpus with candidates in it is buildable rather than hypothetical: of the 1065 real hosts enumerated under one company, 8 point into a takeover-prone provider (7.5 per thousand), which is 8 in 1065. That is the number that decides how large such a corpus would have to be.
+
 And none of the 388 carries a CNAME into a takeover-prone provider, so the differential channel had nothing to decide there at all: the zero says the corpus holds no candidates, which is a weaker claim than precision and is the one the record supports.
 
 The second row is the one that matters for noise: every host in the field corpus is a real subdomain of a real company and none of them is a dangling record, so every confirmation there would be a false positive. The record is `bench/data/discover.json`, run on 2026-12-28, one row per host with the zone it measured, the status of the unregistered-name page and the decision it reached; the certificate-transparency control was refused (certspotter: certspotter_403), so every decision above rests on the unregistered-name page, its noise and the error-status rule alone.

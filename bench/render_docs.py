@@ -117,6 +117,16 @@ def _timing():
     return (built.get("figures") or built).get("discovery_timing") or {}
 
 
+def _field_cnames():
+    """How often a real company host points into a takeover-prone provider, from the record."""
+    path = os.path.join(HERE, "metrics.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        built = json.load(fh) or {}
+    return (built.get("figures") or built).get("field_cnames") or {}
+
+
 def _measured_channel():
     """The measured-channel figures, read from the built metrics so check_page guards them."""
     path = os.path.join(HERE, "metrics.json")
@@ -376,6 +386,14 @@ def readme(results):
                          "of the %d the channel could decide it flagged %d."
                          % (mc["field_hosts"] - mc["field_decidable"], mc["field_hosts"],
                             mc["field_decidable"], mc["field_hosts_confirmed"]))
+            lines.append("")
+        fc = _field_cnames()
+        if fc.get("hosts"):
+            lines.append("A corpus with candidates in it is buildable rather than hypothetical: of the %d real "
+                         "hosts enumerated under one company, %d point into a takeover-prone provider (%s per "
+                         "thousand), which is %d in %d. That is the number that decides how large such a corpus "
+                         "would have to be." % (fc["hosts"], fc["into_a_provider"], fc["per_thousand"],
+                                                fc["into_a_provider"], fc["hosts"]))
             lines.append("")
         if mc.get("field_with_provider_cname") == 0:
             lines.append("And none of the %d carries a CNAME into a takeover-prone provider, so the differential "

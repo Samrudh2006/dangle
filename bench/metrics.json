@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T00:32:16Z",
+ "built_at": "2026-12-28T00:33:08Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -38,6 +38,10 @@
   "scan_run": {
    "path": "bench/data/scan-run.json",
    "sha256": "347abd3ff3145c41c967e6540d8e52aaeec4fa177714f35b2b45ef3ae3d4398c"
+  },
+  "field_cnames": {
+   "path": "bench/data/field-cnames.json",
+   "sha256": "d6d4d31b4fe9fcc40becadcfc3421740a01922f6823f6b46dc2c9963eaecc81d"
   },
   "source_availability": {
    "path": "bench/data/source-availability.json",
@@ -80,6 +84,12 @@
    "matched": 66,
    "drifted": 0,
    "undecided": 6
+  },
+  "field_cnames": {
+   "hosts": 1065,
+   "into_a_provider": 8,
+   "per_thousand": 7.5,
+   "with_a_cname": 316
   },
   "measured_channel": {
    "positives": 66,
@@ -10864,6 +10874,114 @@
      "decided_by": "fingerprint"
     }
    ]
+  },
+  "field_cnames": {
+   "measured_at": "2026-12-28T00:33:01Z",
+   "domain": "huntington.com",
+   "hosts": 1065,
+   "hosts_with_a_cname": 316,
+   "hosts_into_a_provider": 8,
+   "per_thousand": 7.5,
+   "providers": [
+    "azure-cloudapp",
+    "cloudfront",
+    "elb"
+   ],
+   "examples": [
+    {
+     "host": "api.lending.huntington.com",
+     "targets": [
+      "d67qniweg0nd1.cloudfront.net"
+     ],
+     "provider": "cloudfront",
+     "answered": true
+    },
+    {
+     "host": "calculators.huntington.com",
+     "targets": [
+      "lf-huntington.tools.leadfusion.com",
+      "cgw1.leadfusion.com",
+      "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
+     ],
+     "provider": "elb",
+     "answered": true
+    },
+    {
+     "host": "educators.huntington.com",
+     "targets": [
+      "educators.tools.leadfusion.com",
+      "cgw1.leadfusion.com",
+      "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
+     ],
+     "provider": "elb",
+     "answered": true
+    },
+    {
+     "host": "hnbcmg.huntington.com",
+     "targets": [
+      "hnbcmg.eastus2.cloudapp.azure.com"
+     ],
+     "provider": "azure-cloudapp",
+     "answered": true
+    },
+    {
+     "host": "hnbcmgqa.huntington.com",
+     "targets": [
+      "hnbcmgqa.eastus2.cloudapp.azure.com"
+     ],
+     "provider": "azure-cloudapp",
+     "answered": true
+    },
+    {
+     "host": "image.email.huntington.com",
+     "targets": [
+      "tl1r3-n7fjc0pg8xyjsk5hx4pf10.image-sap.sfmc-content.com",
+      "d33rfzh3b1oeyz.cloudfront.net"
+     ],
+     "provider": "cloudfront",
+     "answered": true
+    },
+    {
+     "host": "privatebank.investmentsecuredlending.huntington.com",
+     "targets": [
+      "core-extco-1xxxs6a6v8o4z-185679490.us-east-1.elb.amazonaws.com"
+     ],
+     "provider": "elb",
+     "answered": true
+    },
+    {
+     "host": "privatebank.qainvestmentsecuredlending.huntington.com",
+     "targets": [
+      "hnbank.uat5.supernovacompanies.com",
+      "core-extco-ng0k2x8w4y9z-1717080249.us-east-1.elb.amazonaws.com"
+     ],
+     "provider": "elb",
+     "answered": true
+    }
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 648,
+     "seconds": 5.6,
+     "unique": 334,
+     "shared": 314
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 731,
+     "seconds": 10.7,
+     "unique": 417,
+     "shared": 314
+    }
+   ],
+   "seconds": 19.6
   },
   "source_availability": {
    "measured_at": "2026-12-27T18:30:31Z",

@@ -1,0 +1,108 @@
+{
+ "measured_at": "2026-12-28T00:33:01Z",
+ "domain": "huntington.com",
+ "hosts": 1065,
+ "hosts_with_a_cname": 316,
+ "hosts_into_a_provider": 8,
+ "per_thousand": 7.5,
+ "providers": [
+  "azure-cloudapp",
+  "cloudfront",
+  "elb"
+ ],
+ "examples": [
+  {
+   "host": "api.lending.huntington.com",
+   "targets": [
+    "d67qniweg0nd1.cloudfront.net"
+   ],
+   "provider": "cloudfront",
+   "answered": true
+  },
+  {
+   "host": "calculators.huntington.com",
+   "targets": [
+    "lf-huntington.tools.leadfusion.com",
+    "cgw1.leadfusion.com",
+    "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "educators.huntington.com",
+   "targets": [
+    "educators.tools.leadfusion.com",
+    "cgw1.leadfusion.com",
+    "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "hnbcmg.huntington.com",
+   "targets": [
+    "hnbcmg.eastus2.cloudapp.azure.com"
+   ],
+   "provider": "azure-cloudapp",
+   "answered": true
+  },
+  {
+   "host": "hnbcmgqa.huntington.com",
+   "targets": [
+    "hnbcmgqa.eastus2.cloudapp.azure.com"
+   ],
+   "provider": "azure-cloudapp",
+   "answered": true
+  },
+  {
+   "host": "image.email.huntington.com",
+   "targets": [
+    "tl1r3-n7fjc0pg8xyjsk5hx4pf10.image-sap.sfmc-content.com",
+    "d33rfzh3b1oeyz.cloudfront.net"
+   ],
+   "provider": "cloudfront",
+   "answered": true
+  },
+  {
+   "host": "privatebank.investmentsecuredlending.huntington.com",
+   "targets": [
+    "core-extco-1xxxs6a6v8o4z-185679490.us-east-1.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "privatebank.qainvestmentsecuredlending.huntington.com",
+   "targets": [
+    "hnbank.uat5.supernovacompanies.com",
+    "core-extco-ng0k2x8w4y9z-1717080249.us-east-1.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
+  }
+ ],
+ "sources": [
+  {
+   "source": "certspotter",
+   "ok": true,
+   "status": 200,
+   "error": null,
+   "count": 648,
+   "seconds": 5.6,
+   "unique": 334,
+   "shared": 314
+  },
+  {
+   "source": "crt.sh",
+   "ok": true,
+   "status": 200,
+   "error": null,
+   "count": 731,
+   "seconds": 10.7,
+   "unique": 417,
+   "shared": 314
+  }
+ ],
+ "seconds": 19.6
+}

@@ -34,6 +34,7 @@ SOURCES = [
     ("control_experiment", "bench/data/control-experiment.json"),
     ("discover_cost", "bench/data/discover-cost.json"),
     ("scan_run", "bench/data/scan-run.json"),
+    ("field_cnames", "bench/data/field-cnames.json"),
     ("source_availability", "bench/data/source-availability.json"),
     ("fingerprint_drift", "bench/data/fingerprint-drift.json"),
     ("refusal_census", "bench/data/refusal-census.json"),
@@ -84,6 +85,12 @@ def figures(data: dict) -> dict:
             "matched": live["matched"],
             "drifted": live["drifted"],
             "undecided": wildcard,
+        },
+        "field_cnames": {
+            "hosts": data["field_cnames"]["hosts"],
+            "into_a_provider": data["field_cnames"]["hosts_into_a_provider"],
+            "per_thousand": data["field_cnames"]["per_thousand"],
+            "with_a_cname": data["field_cnames"]["hosts_with_a_cname"],
         },
         "measured_channel": {
             "positives": disc["positives"]["hosts"],
