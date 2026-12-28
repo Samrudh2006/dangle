@@ -59,6 +59,29 @@ class ThinRunTest(unittest.TestCase):
         self.assertEqual(after["examples"], self.before["examples"])
         self.assertEqual(after["domains"], self.before["domains"])
 
+    def test_a_partial_scan_asks_about_hosts_it_has_not_asked_about(self):
+        # Two runs with a small --max-scan used to re-scan the same candidates and never
+        # reach the rest, so a domain's coverage never grew past the first slice.
+        stub_hosts = ["a.example.com", "b.example.com", "c.example.com"]
+        asked = []
+
+        def fake_scan(hosts, fpdb, concurrency=8, timeout=10.0, discover=False):
+            asked.extend(hosts)
+            return [{"host": h, "verdict": "claimed", "reason": "test", "decided_by": "test"}
+                    for h in hosts]
+
+        stub = {"hosts": stub_hosts, "sources": [{"source": "crt.sh", "ok": True, "count": 3}]}
+
+        def fake_cname(host, fpdb, timeout):
+            return {"host": host, "targets": ["x.fastly.net"], "provider": "fastly", "answered": True}
+
+        with mock.patch.object(field_cnames.enum_mod, "enumerate_domain", return_value=stub), \
+                mock.patch.object(field_cnames, "cname_of", side_effect=fake_cname), \
+                mock.patch.object(field_cnames.engine, "scan", side_effect=fake_scan):
+            field_cnames.main(["--domain", "example.com", "--out", self.out, "--scan", "--max-scan", "2"])
+            field_cnames.main(["--domain", "example.com", "--out", self.out, "--scan", "--max-scan", "2"])
+        self.assertEqual(asked, stub_hosts)
+
     def test_a_run_that_did_measure_moves_the_timestamp(self):
         self.run_with(["one.example.com"])
         with open(self.out, encoding="utf-8") as fh:

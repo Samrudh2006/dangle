@@ -192,7 +192,12 @@ def main(argv=None):
         return 1
     previous_scan = previous_doc.get("scan") or {}
     if args.scan and candidates:
-        todo = candidates[:args.max_scan] if args.max_scan else candidates
+        # A partial scan has to move forward. Taking the first N candidates every time
+        # re-scanned the same N and never reached the rest: measured on 2026-12-28, two
+        # runs with --max-scan 40 and 20 left the record at the same 40 of 73.
+        already = {row.get("host") for row in (previous_scan.get("rows") or [])}
+        fresh_candidates = [c for c in candidates if c not in already]
+        todo = fresh_candidates[:args.max_scan] if args.max_scan else fresh_candidates
         scanned = engine.scan(todo, fpdb, concurrency=args.workers, timeout=10.0, discover=True)
         doc["scan"] = {
             "hosts": len(scanned),
