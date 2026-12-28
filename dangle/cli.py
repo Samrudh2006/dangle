@@ -231,6 +231,22 @@ def _dedupe(seq) -> list:
     return out
 
 
+def _refused_domains(asked, sources):
+    """[(domain, reason)] for each domain whose every certificate source refused.
+
+    A domain is only in this list when it had sources and none of them answered. An empty list
+    means every domain either answered or was never asked, and the caller says "no names" only then.
+    """
+    out = []
+    for domain in asked:
+        rows = [row for row in sources if row.get("domain") == domain]
+        if rows and not any(row.get("ok") for row in rows):
+            out.append((domain, ", ".join(
+                "%s %s" % (row.get("source"), row.get("error") or "status %s" % row.get("status"))
+                for row in rows)))
+    return out
+
+
 def _scan(args) -> int:
     started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     t0 = time.time()
@@ -246,6 +262,15 @@ def _scan(args) -> int:
             total = sum(1 for s in found["sources"] if s["ok"])
             print("enumerated %d hosts for %s from %d source(s)" % (len(found["hosts"]), domain, total),
                   file=sys.stderr)
+            # A source that did not answer is the difference between "this domain has no subdomains"
+            # and "one of the two places we ask did not answer", and the count alone cannot say
+            # which. The JSON document always carried it; the line a person reads did not.
+            for source in found["sources"]:
+                if not source.get("ok"):
+                    print("  note: %s did not answer for %s (%s), so this count is from the other "
+                          "source only" % (source.get("source"), domain,
+                                           source.get("error") or "status %s" % source.get("status")),
+                          file=sys.stderr)
     for path in args.from_file or []:
         inputs.append({"type": "file", "value": os.path.abspath(path)})
         hosts.extend(_read_hosts(path))
@@ -268,7 +293,19 @@ def _scan(args) -> int:
         # that was fine.
         asked = [i["value"] for i in inputs if i.get("type") == "domain"]
         if asked:
-            print("no hosts to check: the certificate sources returned no names for %s"
+            # Zero names is two different facts, and the record has kept them apart since
+            # 2026-12-28: a source that answered and found nothing measured a domain with no
+            # certificates, and a source that refused measured nothing at all. The scan's own line
+            # said "the sources returned no names" for both, which is a claim about the domain that
+            # a refusal never made.
+            undecided = _refused_domains(asked, sources)
+            if undecided:
+                print("could not enumerate %s: every certificate source refused (%s), so this run "
+                      "says nothing about the domain"
+                      % (", ".join(domain for domain, _ in undecided),
+                         "; ".join(reason for _, reason in undecided)), file=sys.stderr)
+                return 3
+            print("no hosts to check: the certificate sources answered and returned no names for %s"
                   % ", ".join(asked), file=sys.stderr)
         elif inputs:
             print("no hosts to check: %s produced no valid hostnames"

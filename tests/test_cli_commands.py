@@ -89,8 +89,25 @@ class EveryCommandRuns(unittest.TestCase):
             with redirect_stdout(out), redirect_stderr(err):
                 code = cli.main(["scan", "empty.example", "--quiet"])
         self.assertEqual(code, 2)
-        self.assertIn("the certificate sources returned no names for empty.example", err.getvalue())
+        self.assertIn("the certificate sources answered and returned no names for empty.example",
+                      err.getvalue())
         self.assertNotIn("give a domain", err.getvalue())
+
+    def test_every_source_refusing_is_undecided_and_says_which(self):
+        # Zero names is two facts. A refusal says nothing about the domain, and the run has to say
+        # so rather than report a domain with no certificates.
+        refused = {"hosts": [], "sources": [{"source": "crt.sh", "ok": False, "status": 429},
+                                           {"source": "certspotter", "ok": False,
+                                            "error": "timeout"}]}
+        with mock.patch.object(enum_mod, "enumerate_domain",
+                               lambda domain, sources, timeout=None: refused):
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                code = cli.main(["scan", "refused.example", "--quiet"])
+        self.assertEqual(code, 3)
+        self.assertIn("could not enumerate refused.example", err.getvalue())
+        self.assertIn("crt.sh status 429", err.getvalue())
+        self.assertIn("certspotter timeout", err.getvalue())
 
     def test_no_input_at_all_still_asks_for_one(self):
         out, err = io.StringIO(), io.StringIO()
