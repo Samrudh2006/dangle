@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T02:12:19Z",
+ "built_at": "2026-12-28T02:19:38Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -26,6 +26,10 @@
   "discover_draw2": {
    "path": "bench/data/discover-draw2.json",
    "sha256": "a9a706fe7f01bc9c536968cb06cd3691fd427299eadb290c2e89011ac44d5812"
+  },
+  "table_on_undecidable": {
+   "path": "bench/data/table-on-undecidable.json",
+   "sha256": "8f98ae34c947c572bc8aa41af2de82ba18560fe34d571fe8c5ea05ee889049ef"
   },
   "console": {
    "path": "bench/data/console-inputs.json",
@@ -109,6 +113,14 @@
    "differing_zones": [],
    "confirmed_first": 23,
    "confirmed_second": 23
+  },
+  "table_on_undecidable": {
+   "hosts": 30,
+   "findings": 6,
+   "candidates": 3,
+   "unverifiable": 2,
+   "not_a_candidate": 19,
+   "no_table_entry": 19
   },
   "measured_channel": {
    "positives": 66,
@@ -14026,6 +14038,234 @@
      "corpus": "positive"
     }
    ]
+  },
+  "table_on_undecidable": {
+   "hosts": 30,
+   "measured_at": "2026-12-28T02:19:14Z",
+   "provider_match": {
+    "matched": 11,
+    "no_entry": 19
+   },
+   "rows": [
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-1oikabfstq94.launchrock.com",
+     "provider": "launchrock",
+     "reason": "only a generic not-found page matched; a live site with a missing page looks the same",
+     "verdict": "candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-46d5hbdvpy6y.helpjuice.com",
+     "provider": "helpjuice",
+     "reason": "provider says the resource does not exist: We could not find what you're looking for",
+     "verdict": "dangling"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-4gvz4su4tk06.smugmug.com",
+     "provider": "smugmug",
+     "reason": "only a generic not-found page matched; a live site with a missing page looks the same",
+     "verdict": "candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-4je7vs5c6ekk.mashery.com",
+     "provider": "mashery",
+     "reason": "provider says the resource does not exist: Unrecognized domain",
+     "verdict": "dangling"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-4ukjfyn0fgvj.ghost.io",
+     "provider": "ghost",
+     "reason": "provider says the resource does not exist: Failed to resolve DNS path for this host",
+     "verdict": "dangling"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-5rd64j3j2ib2.elasticbeanstalk.com",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-5ul218oa7873.elb.amazonaws.com",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-74ue1q293hh6.trafficmanager.net",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-76bmj27psivb.tierranet.com",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-7bccd46s0bxn.cargocollective.com",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-9jyeptaabmrg.instapage.com",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-blouysit61z9.ondigitalocean.app",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:19:14Z",
+     "host": "dangle-bphypiwak0od.zohopublic.in",
+     "provider": "zoho-forms",
+     "reason": "no_http_answer: URLError: <urlopen error timed out>",
+     "verdict": "unverifiable"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-e6lbvcszlbdc.digitaloceanspaces.com",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-ep1i8gw0z2h5.short.io",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-fwgfxy0n87sk.simplebooklet.com",
+     "provider": "simplebooklet",
+     "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'dangle-fwgfxy0n87sk.simplebooklet.com'. (_ssl.c:1009)>",
+     "verdict": "unverifiable"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-gktjhh9fzka0.fastly.net",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-hnegiedefov8.jetbrains.space",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-i2ycjm5xybmg.pingdom.com",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
+     "provider": "aws-s3",
+     "reason": "provider says the resource does not exist: NoSuchBucket",
+     "verdict": "dangling"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-mg5lc8l1rlgq.trydiscourse.com",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-nrilg3utxw3d.brightcove.com",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-p5acjldyz0hm.fly.dev",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-rz30wu9uzgfp.animaapp.io",
+     "provider": "anima",
+     "reason": "generic not-found status; a live site with a missing page looks the same",
+     "verdict": "candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-txbs7hk75wf9.cloudapp.azure.com",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-ugid4borqot8.cloudfront.net",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-usp6ai1razoo.azurewebsites.net",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-wcq4w718qzuy.bitbucket.io",
+     "provider": "bitbucket",
+     "reason": "provider says the resource does not exist: Repository not found",
+     "verdict": "dangling"
+    },
+    {
+     "checked_at": "2026-12-28T02:18:58Z",
+     "host": "dangle-wfit0q7bab1t.worksites.net",
+     "provider": null,
+     "reason": "no_cname_into_a_takeover_prone_provider",
+     "verdict": "not_a_candidate"
+    },
+    {
+     "checked_at": "2026-12-28T02:19:06Z",
+     "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
+     "provider": "aws-s3-website",
+     "reason": "provider says the resource does not exist: NoSuchBucket",
+     "verdict": "dangling"
+    }
+   ],
+   "seconds": 16.2,
+   "source": "bench/data/discover.json",
+   "verdicts": {
+    "candidate": 3,
+    "dangling": 6,
+    "not_a_candidate": 19,
+    "unverifiable": 2
+   }
   },
   "console": {
    "measured_at": "2026-12-28T01:51:27Z",

@@ -81,6 +81,8 @@ The headline is out of 66 because 30 of those hosts get no page to compare and n
 
 That rate is one label per provider, so it could be a property of the names drawn rather than of the providers. A second run drew a fresh label for every one of the same providers and reached the same decision on 66 of 66 of them, confirming 23 against the first run's 23. The decision is a fact about the zone, not about the name: the 30 hosts that get no page to compare are structurally undecidable, not unlucky.
 
+Those 30 hosts are not hosts the tool has no answer for: it is one channel that has no answer, and the experiment is run with the table off. With the shipped table on, the same 30 split into 6 findings, 3 candidates, 2 refused as unverifiable and 19 not a candidate - and 19 of those are names whose CNAME chain carries no provider the table knows, which is a gap in the table's coverage rather than a limit of the measurement.
+
 The positives figure moves by one host between runs, and on the volatile half rather than the DNS half: `dangle-pweqe626qnbz.agilecrm.com` read dangling at 17:12Z and not_a_candidate at 21:29Z on 2026-12-27 because the page the provider serves for it stopped matching the page it serves for a name nobody registered. A run of this measurement is a reading of a moving provider, not a constant.
 
 The field row splits the same way: 380 of those 388 hosts got no page to compare, and of the 8 the channel could decide it flagged 0.

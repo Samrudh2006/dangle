@@ -31,6 +31,7 @@ SOURCES = [
     ("discover", "bench/data/discover.json"),
     ("discover_with_table", "bench/data/discover-with-table.json"),
     ("discover_draw2", "bench/data/discover-draw2.json"),
+    ("table_on_undecidable", "bench/data/table-on-undecidable.json"),
     ("console", "bench/data/console-inputs.json"),
     ("control_experiment", "bench/data/control-experiment.json"),
     ("discover_cost", "bench/data/discover-cost.json"),
@@ -123,6 +124,14 @@ def figures(data: dict) -> dict:
             "with_a_cname": data["field_cnames"]["hosts_with_a_cname"],
         },
         "draw_agreement": _draw_agreement(disc, data["discover_draw2"]),
+        "table_on_undecidable": {
+            "hosts": data["table_on_undecidable"].get("hosts"),
+            "findings": (data["table_on_undecidable"].get("verdicts") or {}).get("dangling"),
+            "candidates": (data["table_on_undecidable"].get("verdicts") or {}).get("candidate"),
+            "unverifiable": (data["table_on_undecidable"].get("verdicts") or {}).get("unverifiable"),
+            "not_a_candidate": (data["table_on_undecidable"].get("verdicts") or {}).get("not_a_candidate"),
+            "no_table_entry": (data["table_on_undecidable"].get("provider_match") or {}).get("no_entry"),
+        },
         "measured_channel": {
             "positives": disc["positives"]["hosts"],
             "positives_confirmed_without_a_table": disc["positives"]["confirmed"],

@@ -127,6 +127,16 @@ def _field_cnames():
     return (built.get("figures") or built).get("field_cnames") or {}
 
 
+def _table_on_undecidable():
+    """What the shipped table says about the hosts the measured channel could not decide."""
+    path = os.path.join(HERE, "metrics.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        built = json.load(fh) or {}
+    return (built.get("figures") or built).get("table_on_undecidable") or {}
+
+
 def _draw_agreement():
     """The two-draw comparison, read from the built metrics so check_page can guard it."""
     path = os.path.join(HERE, "metrics.json")
@@ -406,6 +416,18 @@ def readme(results):
                          % (draws["same_decision"], draws["shared"], draws.get("confirmed_second") or 0,
                             draws.get("confirmed_first") or 0,
                             (mc.get("positives") or 0) - (mc.get("positives_decidable") or 0)))
+            lines.append("")
+        tu = _table_on_undecidable()
+        if tu.get("hosts"):
+            lines.append("Those %d hosts are not hosts the tool has no answer for: it is one channel that has "
+                         "no answer, and the experiment is run with the table off. With the shipped table on, "
+                         "the same %d split into %d findings, %d candidates, %d refused as unverifiable and %d "
+                         "not a candidate - and %d of those are names whose CNAME chain carries no provider the "
+                         "table knows, which is a gap in the table's coverage rather than a limit of the "
+                         "measurement."
+                         % (tu["hosts"], tu["hosts"], tu.get("findings") or 0, tu.get("candidates") or 0,
+                            tu.get("unverifiable") or 0, tu.get("not_a_candidate") or 0,
+                            tu.get("no_table_entry") or 0))
             lines.append("")
         lines.append("The positives figure moves by one host between runs, and on the volatile half rather "
                      "than the DNS half: `dangle-pweqe626qnbz.agilecrm.com` read dangling at 17:12Z and "
@@ -701,6 +723,11 @@ them, confirming """ + str(_draw_agreement().get("confirmed_second") or 0) + """
 and """ + str(_draw_agreement().get("differ") or 0) + """ providers moved. The decision is a property of the provider zone, not of the name
 drawn, so the hosts that get no page to compare are structurally undecidable rather than unluckily sampled. The second
 record is <code>bench/data/discover-draw2.json</code>.</p>
+<p><strong>No page to compare is a limit of that channel, not of the tool.</strong> The measurement runs with the
+fingerprint table switched off on purpose. With the shipped table on, the """ + str(_table_on_undecidable().get("hosts") or 0) + """ hosts the channel
+could not decide split into """ + str(_table_on_undecidable().get("findings") or 0) + """ findings, """ + str(_table_on_undecidable().get("candidates") or 0) + """ candidates, """ + str(_table_on_undecidable().get("unverifiable") or 0) + """ refused as unverifiable and
+""" + str(_table_on_undecidable().get("not_a_candidate") or 0) + """ not a candidate; """ + str(_table_on_undecidable().get("no_table_entry") or 0) + """ of those are names whose CNAME chain carries no provider the table knows, which is a
+gap in the table rather than a limit of the measurement. <code>bench/table_on_undecidable.py</code> re-takes it.</p>
 
 <h2>Fingerprint liveness</h2>
 <p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the
