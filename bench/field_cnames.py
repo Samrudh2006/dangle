@@ -57,6 +57,26 @@ def merge_scans(previous, fresh):
     return {"hosts": len(rows), "verdicts": verdicts, "rows": rows, "findings": findings}
 
 
+def classify_empty_enumeration(domain: str, sources, at: str):
+    """A domain that produced no names: a measured zero, or nothing measured at all.
+
+    A source that answered and returned nothing measured a domain with no certificates; a source
+    that refused measured nothing. The first is a zero, the second is undecided, and writing one as
+    the other is a claim about the domain that the run never made - measured 2026-12-28, when
+    amzndns.com came back labelled "every certificate source refused:" with an empty list of
+    refusals. Returns ("empty" | "attempted", entry).
+    """
+    answered = [r for r in sources if r.get("ok")]
+    failed = [r for r in sources if not r.get("ok")]
+    if answered and not failed:
+        return "empty", {"domain": domain, "at": at, "sources": [r.get("source") for r in answered]}
+    why = ", ".join("%s %s" % (r.get("source"), r.get("error") or r.get("status") or "no answer")
+                    for r in failed)
+    return "attempted", {"domain": domain, "at": at,
+                         "why": ("every certificate source refused: " + why) if why
+                                else "no source answered"}
+
+
 def merge_attempts(previous, fresh):
     """One entry per domain the sources refused, the latest reason winning."""
     out = {a["domain"]: a for a in previous if isinstance(a, dict) and a.get("domain")}
@@ -431,18 +451,9 @@ def main(argv=None):
             # that refused measured nothing at all. The first is a zero, the second is
             # undecided - and a zero was being labelled a refusal until amzndns.com came back
             # with "every certificate source refused:" and an empty list of refusals.
-            answered = [r for r in found["sources"] if r.get("ok")]
-            failed = [r for r in found["sources"] if not r.get("ok")]
-            at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-            if answered and not failed:
-                empty.append({"domain": domain, "at": at,
-                              "sources": [r.get("source") for r in answered]})
-            else:
-                why = ", ".join("%s %s" % (r.get("source"), r.get("error") or r.get("status")
-                                           or "no answer") for r in failed)
-                attempts.append({"domain": domain, "at": at,
-                                 "why": ("every certificate source refused: " + why) if why
-                                        else "no source answered"})
+            kind, entry = classify_empty_enumeration(domain, found["sources"],
+                                                     time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+            (empty if kind == "empty" else attempts).append(entry)
         print("  %-20s %5d hosts, %3d into a provider" % (domain, len(rows), len(into_provider)),
               flush=True)
     previous = previous_doc.get("domains") or []
