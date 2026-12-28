@@ -1,19 +1,19 @@
 {
- "companies": 69,
- "hosts": 12764,
- "hosts_into_a_provider": 770,
- "hosts_median": 15,
+ "companies": 70,
+ "hosts": 13577,
+ "hosts_into_a_provider": 784,
+ "hosts_median": 16,
  "hosts_quartile_1": 4,
- "hosts_quartile_3": 112,
+ "hosts_quartile_3": 162,
  "hosts_decile_1": 1,
- "hosts_decile_9": 443,
+ "hosts_decile_9": 813,
  "companies_under_10_hosts": 27,
  "hosts_min": 0,
  "hosts_max": 2540,
  "companies_with_no_cname": 22,
  "companies_with_no_candidate": 39,
- "top3_share_of_hosts": 39.2,
- "top3_share_of_candidates": 21.3,
+ "top3_share_of_hosts": 36.9,
+ "top3_share_of_candidates": 20.9,
  "top3": [
   {
    "domain": "adobe.com",
@@ -32,10 +32,10 @@
   }
  ],
  "ten_plus": {
-  "companies": 42,
-  "hosts": 12683,
-  "hosts_into_a_provider": 761,
-  "per_thousand": 60.0
+  "companies": 43,
+  "hosts": 13496,
+  "hosts_into_a_provider": 775,
+  "per_thousand": 57.4
  },
  "truncated_domains": [],
  "attempted": [
@@ -60,13 +60,15 @@
    "at": "2026-12-28T09:04:26Z"
   }
  ],
- "enumerated_empty": [],
+ "enumerated_empty": [
+  "initqq.com"
+ ],
  "leave_one_out": {
   "domain": "rakuten.co.jp",
   "candidates": 166,
-  "per_thousand_without": 51.9,
-  "per_thousand": 60.3,
-  "points": 8.4
+  "per_thousand_without": 49.6,
+  "per_thousand": 57.7,
+  "points": 8.1
  },
  "single_source": {
   "companies": 31,

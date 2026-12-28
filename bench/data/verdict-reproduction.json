@@ -1,10 +1,10 @@
 {
- "measured_at": "2026-12-28T15:13:32Z",
- "record_measured_at": "2026-12-28T15:10:51Z",
+ "measured_at": "2026-12-28T15:32:48Z",
+ "record_measured_at": "2026-12-28T15:31:03Z",
  "verdicts_drawn": {
   "oldest": "2026-12-28T12:46:49Z",
-  "newest": "2026-12-28T12:47:27Z",
-  "unstamped": 27
+  "newest": "2026-12-28T15:31:23Z",
+  "unstamped": 26
  },
  "sampled": 32,
  "agreed": 23,
@@ -16,7 +16,7 @@
   "not_a_candidate",
   "unverifiable"
  ],
- "seconds": 60.9,
+ "seconds": 60.8,
  "disagreement_classes": {
   "provider_answers_every_name": 6,
   "the_network_did_not_answer": 2,
@@ -43,10 +43,10 @@
   {
    "host": "abra.api.dev.nytimes.com",
    "recorded": "claimed",
-   "now": "claimed",
-   "agrees": true,
-   "why": "the provider resolved the name, so the resource exists",
-   "class": null
+   "now": "not_a_candidate",
+   "agrees": false,
+   "why": "no_cname_into_a_takeover_prone_provider",
+   "class": "the_record_no_longer_has_a_cname"
   },
   {
    "host": "acc-learn-cdn.adobe.com",
@@ -209,7 +209,7 @@
    "class": "the_network_did_not_answer"
   },
   {
-   "host": "api.booking.com",
+   "host": "api-pmg-bdd-approval-intern.eu.acxiom.com",
    "recorded": "not_a_candidate",
    "now": "unverifiable",
    "agrees": false,
@@ -227,10 +227,10 @@
   {
    "host": "api.dev.nytimes.com",
    "recorded": "unverifiable",
-   "now": "not_a_candidate",
-   "agrees": false,
-   "why": "no_cname_into_a_takeover_prone_provider",
-   "class": "the_record_no_longer_has_a_cname"
+   "now": "unverifiable",
+   "agrees": true,
+   "why": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+   "class": null
   },
   {
    "host": "backupsfcrnd2we5.bu.testclusters.dev.m-files.com",

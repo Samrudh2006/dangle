@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T15:10:51Z",
+ "measured_at": "2026-12-28T15:31:03Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -121,6 +121,41 @@
     }
    ],
    "enumerated": 20
+  },
+  {
+   "domain": "acxiom.com",
+   "hosts": 813,
+   "hosts_with_a_cname": 301,
+   "hosts_into_a_provider": 14,
+   "providers": [
+    "cloudfront",
+    "elb",
+    "unbounce"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 418,
+     "seconds": 7.7,
+     "unique": 228,
+     "shared": 190
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 585,
+     "seconds": 10.4,
+     "unique": 395,
+     "shared": 190
+    }
+   ],
+   "enumerated": 813,
+   "at": "2026-12-28T15:30:41Z"
   },
   {
    "domain": "adobe.com",
@@ -2155,10 +2190,10 @@
    "enumerated": 6
   }
  ],
- "hosts": 12764,
- "hosts_with_a_cname": 3059,
- "hosts_into_a_provider": 770,
- "per_thousand": 60.3,
+ "hosts": 13577,
+ "hosts_with_a_cname": 3360,
+ "hosts_into_a_provider": 784,
+ "per_thousand": 57.7,
  "providers": [
   "azure-app-service",
   "azure-cloudapp",
@@ -2186,57 +2221,41 @@
  ],
  "examples": [
   {
-   "host": "campaigns.uniplaces.com",
+   "host": "api-pmg-bdd-approval-intern.eu.acxiom.com",
    "targets": [
-    "unbouncepages.com"
-   ],
-   "provider": "unbounce",
-   "answered": true
-  },
-  {
-   "host": "find.uniplaces.com",
-   "targets": [
-    "unbouncepages.com"
-   ],
-   "provider": "unbounce",
-   "answered": true
-  },
-  {
-   "host": "partnerships.uniplaces.com",
-   "targets": [
-    "6de348d4903240ed9ead8b5104605653.unbouncepages.com"
-   ],
-   "provider": "unbounce",
-   "answered": true
-  },
-  {
-   "host": "room.uniplaces.com",
-   "targets": [
-    "unbouncepages.com"
-   ],
-   "provider": "unbounce",
-   "answered": true
-  },
-  {
-   "host": "cdn.export.playablefactory.app",
-   "targets": [
-    "d1t9xdn8tgx8zd.cloudfront.net"
+    "d14h8ppukven3f.cloudfront.net"
    ],
    "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "cdn.playablefactory.app",
+   "host": "api-pmg-bdd-web-intern.eu.acxiom.com",
    "targets": [
-    "d1zyemcopc5d66.cloudfront.net"
+    "d9yd26yvd38a4.cloudfront.net"
    ],
    "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "playables-cdn.playablefactory.app",
+   "host": "assets.acxiom.com",
    "targets": [
-    "djul827evpxxn.cloudfront.net"
+    "d362mu52odh1fd.cloudfront.net"
+   ],
+   "provider": "cloudfront",
+   "answered": true
+  },
+  {
+   "host": "cipix.acxiom.com",
+   "targets": [
+    "thorelb-1025987290.eu-west-1.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "eu-interactive-dev-intern.acxiom.com",
+   "targets": [
+    "dug5y6tchcrl4.cloudfront.net"
    ],
    "provider": "cloudfront",
    "answered": true
@@ -2266,14 +2285,23 @@
    "why": "every certificate source refused: certspotter http_403, crt.sh http_502"
   }
  ],
- "enumerated_empty": [],
- "seconds": 57.8,
+ "enumerated_empty": [
+  {
+   "domain": "initqq.com",
+   "at": "2026-12-28T15:31:03Z",
+   "sources": [
+    "certspotter",
+    "crt.sh"
+   ]
+  }
+ ],
+ "seconds": 40.8,
  "scan": {
-  "hosts": 792,
+  "hosts": 806,
   "verdicts": {
-   "claimed": 458,
-   "dead_cname": 63,
-   "not_a_candidate": 185,
+   "claimed": 460,
+   "dead_cname": 68,
+   "not_a_candidate": 192,
    "unverifiable": 85,
    "dangling": 1
   },
@@ -2462,6 +2490,16 @@
     "at": "2026-12-28T12:46:49Z"
    },
    {
+    "host": "api-pmg-bdd-approval-intern.eu.acxiom.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T15:31:23Z"
+   },
+   {
+    "host": "api-pmg-bdd-web-intern.eu.acxiom.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T15:31:23Z"
+   },
+   {
     "host": "api.accounts.id.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -2602,6 +2640,11 @@
    {
     "host": "ask.step.rakuten.co.jp",
     "verdict": "claimed"
+   },
+   {
+    "host": "assets.acxiom.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T15:31:23Z"
    },
    {
     "host": "asterix.sbx.nytimes.com",
@@ -3086,6 +3129,11 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "cipix.acxiom.com",
+    "verdict": "dead_cname",
+    "at": "2026-12-28T15:31:23Z"
+   },
+   {
     "host": "ckraken-event-processor.auth.dev.nytimes.com",
     "verdict": "claimed"
    },
@@ -3490,6 +3538,21 @@
     "verdict": "claimed"
    },
    {
+    "host": "eu-interactive-dev-intern.acxiom.com",
+    "verdict": "dead_cname",
+    "at": "2026-12-28T15:31:23Z"
+   },
+   {
+    "host": "eu-interactive-prod-intern.acxiom.com",
+    "verdict": "dead_cname",
+    "at": "2026-12-28T15:31:23Z"
+   },
+   {
+    "host": "eu-interactive-qa-intern.acxiom.com",
+    "verdict": "dead_cname",
+    "at": "2026-12-28T15:31:23Z"
+   },
+   {
     "host": "event.gora.golf.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -3757,6 +3820,11 @@
     "verdict": "claimed"
    },
    {
+    "host": "hub.acxiom.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T15:31:23Z"
+   },
+   {
     "host": "i.ssl.shopify.com",
     "verdict": "claimed"
    },
@@ -3869,6 +3937,11 @@
     "verdict": "claimed"
    },
    {
+    "host": "jss.acxiom.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T15:31:23Z"
+   },
+   {
     "host": "jss.corp.salesforce.com",
     "verdict": "not_a_candidate"
    },
@@ -3975,6 +4048,11 @@
    {
     "host": "log01.lgns.rakuten.co.jp",
     "verdict": "claimed"
+   },
+   {
+    "host": "looker.acxiom.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T15:31:23Z"
    },
    {
     "host": "lps-landing-pages.us-west-2.prod.expedia.com",
@@ -4944,6 +5022,11 @@
     "at": "2026-12-28T12:47:54Z"
    },
    {
+    "host": "sfsh.acxiom.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T15:31:23Z"
+   },
+   {
     "host": "shell-cdn.marketing-stage.adobe.com",
     "verdict": "not_a_candidate"
    },
@@ -5008,6 +5091,11 @@
     "verdict": "claimed"
    },
    {
+    "host": "stagingwp-us-qa.acxiom.com",
+    "verdict": "dead_cname",
+    "at": "2026-12-28T15:31:23Z"
+   },
+   {
     "host": "static.business.one.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -5054,6 +5142,11 @@
    {
     "host": "stats.washingtonpost.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "stg-assets.acxiom.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T15:31:23Z"
    },
    {
     "host": "stg-m.rt.rakuten.co.jp",
@@ -5488,6 +5581,11 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "wpadmin-sharedmarketingcontent.acxiom.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T15:31:23Z"
+   },
+   {
     "host": "wpdev.m-files.com",
     "verdict": "claimed",
     "at": "2026-12-28T12:47:54Z"
@@ -5586,25 +5684,16 @@
   ],
   "queue": [],
   "second_opinion": {
-   "checked": 2,
+   "checked": 0,
    "confirmed": 0,
-   "downgraded": [
-    {
-     "host": "find.uniplaces.com",
-     "why": "two public resolvers were asked and did not agree: not_confirmed"
-    },
-    {
-     "host": "partnerships.uniplaces.com",
-     "why": "two public resolvers were asked and did not agree: not_confirmed"
-    }
-   ]
+   "downgraded": []
   },
   "second_opinion_totals": {
    "checked": 4,
    "confirmed": 1,
    "downgraded": 3
   },
-  "candidates": 792,
+  "candidates": 806,
   "unscanned": 0,
   "redacted": [
    {
