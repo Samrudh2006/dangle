@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T04:37:54Z",
+ "measured_at": "2026-12-28T04:42:45Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -220,52 +220,54 @@
  ],
  "examples": [
   {
-   "host": "acc-learn-cdn.adobe.com",
+   "host": "advertising.adobe.com",
    "targets": [
-    "prospective.shared.global.fastly.net"
+    "www.tubemogul.com",
+    "h2.shared.global.fastly.net"
    ],
    "provider": "fastly",
    "answered": true
   },
   {
-   "host": "acrobatplus.adobe.com",
+   "host": "cdn.batch-nfr.test.ajo.adobe.com",
    "targets": [
-    "d1prs87en1l8ks.cloudfront.net"
+    "d3vllthnk89u8j.cloudfront.net"
    ],
    "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "activate.adobe.com",
+   "host": "cdn.cip.test.ajo.adobe.com",
    "targets": [
-    "conditional-activation-prod-alb-83635191.us-east-1.elb.amazonaws.com"
+    "d1pbexzi341wbq.cloudfront.net"
    ],
-   "provider": "elb",
+   "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "activate.stage.adobe.com",
+   "host": "cdn.etihadpoc.test.ajo.adobe.com",
    "targets": [
-    "conditional-activation-alb-1939803881.us-east-1.elb.amazonaws.com"
+    "d3hitw9qpzka28.cloudfront.net"
    ],
-   "provider": "elb",
+   "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "agc.adobe.com",
+   "host": "cdn.notifications.campaign.adobe.com",
    "targets": [
-    "agsflipproduction-lb-1574182685.us-west-1.elb.amazonaws.com"
+    "cdn.notifications.campaign.adobe.com.cname.cjm.adobe.com",
+    "d2y2i5kudqvzk4.cloudfront.net"
    ],
-   "provider": "elb",
+   "provider": "cloudfront",
    "answered": true
   }
  ],
- "seconds": 63.9,
+ "seconds": 23.4,
  "scan": {
-  "hosts": 116,
+  "hosts": 126,
   "verdicts": {
-   "claimed": 64,
-   "not_a_candidate": 16,
+   "claimed": 66,
+   "not_a_candidate": 24,
    "unverifiable": 12,
    "dead_cname": 23,
    "dangling": 1
@@ -293,6 +295,10 @@
    },
    {
     "host": "adhoc.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "advertising.adobe.com",
     "verdict": "claimed"
    },
    {
@@ -356,10 +362,6 @@
     "verdict": "dead_cname"
    },
    {
-    "host": "withheld-until-the-owner-is-told",
-    "verdict": "dangling"
-   },
-   {
     "host": "awsl-stage.adobe.com",
     "verdict": "unverifiable"
    },
@@ -413,6 +415,34 @@
    },
    {
     "host": "cdn-stg-ffc.oobesaas.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "cdn.batch-nfr.test.ajo.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "cdn.cip.test.ajo.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "cdn.etihadpoc.test.ajo.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "cdn.notifications.campaign.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "cdn.santandertesting.test.ajo.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "cdn.santandertestingamerica.test.ajo.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "cdn.stage.nfr.test.ajo.adobe.com",
     "verdict": "not_a_candidate"
    },
    {
@@ -672,12 +702,20 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "orchestration.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "origin-www.echosign.adobe.com",
     "verdict": "dead_cname"
    },
    {
     "host": "pay.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "preprod-advertising.adobe.com",
+    "verdict": "claimed"
    },
    {
     "host": "privatebank.investmentsecuredlending.huntington.com",
@@ -734,6 +772,10 @@
    {
     "host": "trustacademy.salesforce.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "withheld-until-the-owner-is-told",
+    "verdict": "dangling"
    }
   ],
   "findings": [
@@ -744,7 +786,7 @@
    }
   ],
   "candidates": 185,
-  "unscanned": 69,
+  "unscanned": 59,
   "queue": [
    "n.ssl.shopify.com",
    "o.ssl.shopify.com",
