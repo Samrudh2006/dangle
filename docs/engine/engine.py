@@ -55,6 +55,20 @@ def _first_match(value: str, fpdb: dict, skip_shared: bool = False) -> dict | No
     return None
 
 
+def _entry_for(provider, fpdb):
+    """The table entry a verdict names, or None.
+
+    The provider dict carried on a record holds the fields a verdict needs, not the whole
+    entry, and the fields that change how a refusal is read live in the table.
+    """
+    if not provider or not fpdb:
+        return None
+    for entry in fpdb.get("entries") or []:
+        if entry.get("id") == provider.get("id"):
+            return entry
+    return None
+
+
 def _marker_missing(provider, measured, fpdb=None):
     """The provider string its unclaimed page must contain, when the page did not contain it.
 
@@ -304,6 +318,23 @@ def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.
                             "than a missing resource" % _marker_missing(record.get("provider"), measured, fpdb))
         record["verdict"] = NOT_A_CANDIDATE
         return record
+    if (record["verdict"] == UNVERIFIABLE
+            and measured["decision"] in (discover_mod.WILDCARD, discover_mod.NO_PAGE)):
+        # The page cannot decide this provider, but for some providers DNS can. A provider
+        # declares `address_decides` only after the property has been measured for it: a
+        # distribution name resolves while the distribution exists and answers with no
+        # address once it is deleted (bench/data/empty-answer-signal.json). Where that holds,
+        # an address on the target is the resource existing, which is not a candidate. The
+        # empty case is already a dead record, decided earlier in this function.
+        entry = _entry_for(record.get("provider"), fpdb) or {}
+        addresses = [a for a in (chain.get("addresses") or []) if a]
+        if entry.get("address_decides") and addresses:
+            record["verdict"] = NOT_A_CANDIDATE
+            record["decided_by"] = "address_on_the_target"
+            record["reason"] = ("the provider's name resolves with %d address(es), and this provider's "
+                                "names resolve only while the resource exists, so the record points at "
+                                "something that is there" % len(addresses))
+            return record
     if measured["decision"] == discover_mod.MATCH:
         record["verdict"] = FINDING
         record["decided_by"] = "differential"

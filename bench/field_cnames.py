@@ -66,6 +66,43 @@ def merge_blocks(previous, fresh):
                                 better=lambda new, old: new.get("hosts", 0) > old.get("hosts", 0))
 
 
+def _rescan(args):
+    """Re-check the hosts the record already holds, without asking a certificate source.
+
+    A rule change can alter how a host the record already measured is decided. Asking the
+    certificate sources again to rediscover the same names costs a throttled request and
+    changes nothing, so this re-asks the tool about the hosts already recorded and merges
+    the new verdicts in, keeping every row.
+    """
+    with open(args.out, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    scan = doc.get("scan") or {}
+    hosts = [row["host"] for row in scan.get("rows") or []
+             if row["host"] != "withheld-until-the-owner-is-told"]
+    fpdb = engine.load_fingerprints()
+    fresh = engine.scan(hosts, fpdb, concurrency=args.workers, timeout=10.0, discover=True)
+    block = {
+        "hosts": len(fresh),
+        "verdicts": {v: sum(1 for r in fresh if r["verdict"] == v)
+                     for v in sorted({r["verdict"] for r in fresh})},
+        "rows": [{"host": r["host"], "verdict": r["verdict"]} for r in fresh],
+        "findings": [{"host": r["host"], "reason": r.get("reason"), "decided_by": r.get("decided_by")}
+                     for r in fresh if r["verdict"] == engine.FINDING],
+    }
+    merged = merge_scans(scan, block)
+    merged["candidates"] = scan.get("candidates")
+    merged["unscanned"] = scan.get("unscanned")
+    if scan.get("redacted"):
+        merged["redacted"] = scan["redacted"]
+    doc["scan"] = merged
+    with open(args.out, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, indent=1)
+        fh.write("\n")
+    print(json.dumps({"rechecked": len(fresh), "verdicts": block["verdicts"],
+                      "findings": len(block["findings"])}, indent=1))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--domain", action="append", default=[],
@@ -75,6 +112,9 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--timeout", type=float, default=6.0)
     ap.add_argument("--out", default=os.path.join(ROOT, "bench", "data", "field-cnames.json"))
+    ap.add_argument("--rescan", action="store_true",
+                    help="re-check the hosts already in the scan block instead of enumerating; "
+                         "used when a rule change alters how those hosts are decided")
     ap.add_argument("--max-scan", type=int, default=0,
                     help="scan at most this many candidates in one run; 0 scans them all. A "
                          "domain with a hundred candidates cannot be scanned inside one "
@@ -86,6 +126,8 @@ def main(argv=None):
 
     started = time.time()
     previous_doc = {}
+    if args.rescan:
+        return _rescan(args)
     if os.path.exists(args.out):
         try:
             with open(args.out, encoding="utf-8") as fh:

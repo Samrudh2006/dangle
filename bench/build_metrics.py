@@ -137,6 +137,8 @@ def figures(data: dict) -> dict:
             "scan_dead": ((data["field_cnames"].get("scan") or {}).get("verdicts") or {}).get("dead_cname"),
             "scan_unverifiable": ((data["field_cnames"].get("scan") or {}).get("verdicts") or {}).get("unverifiable"),
             "scan_dangling": ((data["field_cnames"].get("scan") or {}).get("verdicts") or {}).get("dangling"),
+            "scan_not_a_candidate": ((data["field_cnames"].get("scan") or {}).get("verdicts") or {})
+            .get("not_a_candidate"),
             "scan_findings": len((data["field_cnames"].get("scan") or {}).get("findings") or []),
         },
         "finding_verification": {

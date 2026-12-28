@@ -116,6 +116,13 @@ class DecisionTests(Clean):
         result = measure(Provider(unowned_status=200))
         self.assertEqual(result["decision"], discover.NOT_AN_ERROR_PAGE)
 
+    def test_a_provider_failing_with_500_is_not_a_missing_resource(self):
+        # Measured 2026-12-28: a Fastly-fronted host read dangling on one run and claimed on
+        # the next because the zone answered 500 for every name in between.
+        result = measure(Provider(unowned_status=500))
+        self.assertEqual(result["decision"], discover.SERVER_ERROR)
+        self.assertIn("failing", result["reason"])
+
     def test_an_unstable_unregistered_page_is_refused(self):
         provider = Provider()
         original = provider.fetch

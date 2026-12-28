@@ -92,6 +92,7 @@ UNSTABLE = "unowned_page_unstable"
 NOT_AN_ERROR_PAGE = "unregistered_name_answered_with_success"
 NO_PAGE = "no_unowned_page_measured"
 NO_HOST = "host_did_not_answer"
+SERVER_ERROR = "unowned_page_was_a_server_error"
 
 DECISIONS = [MATCH, DIFFERENT, WILDCARD, UNSTABLE, NOT_AN_ERROR_PAGE, NO_PAGE, NO_HOST]
 
@@ -426,6 +427,17 @@ def measure(host: str, target: str, timeout: float = 10.0, fetch=None, resolve=N
         out["reason"] = ("the provider answers a name nobody registered with status %s, which is "
                          "what a provider that serves every name alike looks like, not what a "
                          "missing resource looks like" % unowned_status)
+        return out
+    if unowned_status >= 500:
+        # A 5xx for a name nobody registered is the provider failing, not the resource being
+        # missing, and a host that also answers 5xx must not be matched to it. Measured
+        # 2026-12-28: a Fastly-fronted host read dangling on one run and claimed on the next
+        # because the zone answered 500 for everything in between, which is a false positive
+        # produced by an outage.
+        out["decision"] = SERVER_ERROR
+        out["reason"] = ("the provider answers a name nobody registered with status %d, which is "
+                         "the provider failing rather than the resource being missing"
+                         % unowned_status)
         return out
     if profile["control"]["refused"]:
         out["decision"] = WILDCARD

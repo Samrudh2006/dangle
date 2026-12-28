@@ -265,10 +265,10 @@
   "hosts": 59,
   "verdicts": {
    "claimed": 24,
-   "unverifiable": 16,
+   "not_a_candidate": 12,
+   "unverifiable": 5,
    "dead_cname": 17,
-   "dangling": 1,
-   "not_a_candidate": 1
+   "dangling": 1
   },
   "rows": [
    {
@@ -277,7 +277,7 @@
    },
    {
     "host": "acrobatplus.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "activate.adobe.com",
@@ -340,10 +340,6 @@
     "verdict": "dead_cname"
    },
    {
-    "host": "withheld-until-the-owner-is-told",
-    "verdict": "dangling"
-   },
-   {
     "host": "awsl-stage.adobe.com",
     "verdict": "unverifiable"
    },
@@ -361,15 +357,15 @@
    },
    {
     "host": "cdn-ffc.oobesaas.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "cdn-qe-ffc.oobesaas.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "cdn-stg-ffc.oobesaas.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "cgen-stage.adobe.com",
@@ -381,7 +377,7 @@
    },
    {
     "host": "cms.edex.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "coldfusion.adobe.com",
@@ -389,7 +385,7 @@
    },
    {
     "host": "community.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "connect.docs.salesforce.com",
@@ -413,7 +409,7 @@
    },
    {
     "host": "createpdf.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "demo.adobe.com",
@@ -453,15 +449,15 @@
    },
    {
     "host": "edex.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "edexchange.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "edu.adobe.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "exchange.adobe.com",
@@ -481,7 +477,7 @@
    },
    {
     "host": "staging.admin.salesforce.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate"
    },
    {
     "host": "staging.bloom.salesforce.com",
@@ -506,6 +502,10 @@
    {
     "host": "trustacademy.salesforce.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "withheld-until-the-owner-is-told",
+    "verdict": "dangling"
    }
   ],
   "findings": [

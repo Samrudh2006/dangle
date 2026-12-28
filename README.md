@@ -79,7 +79,7 @@ That claim is measured with the table switched off - an empty fingerprint databa
 
 The headline is out of 66 because 29 of those hosts get no page to compare and no verdict either way. Among the 37 the channel could decide, it confirmed 24 - 64.9%.
 
-That rate is one label per provider, so it could be a property of the names drawn rather than of the providers. A second run drew a fresh label for every one of the same providers and reached the same decision on 64 of 66 of them, confirming 23 against the first run's 24. Where the two differ it is the provider, not the label: 2 of them served two different pages to two names nobody registered in the second run, which the tool refuses to decide on purpose.
+That rate is one label per provider, so it could be a property of the names drawn rather than of the providers. A second run drew a fresh label for every one of the same providers and reached the same decision on 65 of 66 of them, confirming 24 against the first run's 24. Where the two differ it is the provider, not the label: 0 of them served two different pages to two names nobody registered in the second run, which the tool refuses to decide on purpose.
 
 Those 29 hosts are not hosts the tool has no answer for: it is one channel that has no answer, and the experiment is run with the table off. With the shipped table on, the same 29 split into 5 findings, 3 candidates, 2 refused as unverifiable and 19 not a candidate - and the 19 that come back not a candidate are names with no CNAME at all, a name registered at the provider's own zone rather than a customer subdomain pointing into it, so there is no record to dangle and 28 of the 29 have their own zone in the table already.
 
@@ -89,7 +89,7 @@ The field row splits the same way: 380 of those 388 hosts got no page to compare
 
 A corpus with candidates in it is buildable rather than hypothetical: of the 5211 real hosts enumerated under 6 companies, 187 point into a takeover-prone provider (35.9 per thousand). At that rate a hundred candidates costs about 2785 hosts, which is one or two companies rather than a survey.
 
-The candidates have been through the tool, not only counted: 59 scanned so far, which is 24 claimed by a live resource, 17 dead records pointing at nothing, 16 refused as unverifiable, and 1 dangling. That last one is a real finding on a live company domain - the record points at a name in a provider zone that has no wildcard and answers that one name with no address. It was put to two public resolvers over HTTPS, google and cloudflare, and both answered the same way, which is the evidence `bench/data/finding-verification.json` holds - the statuses, the counts and a hash of the host, never the name. Its host is withheld from this repository until its owner has been told, and no claim was attempted.
+The candidates have been through the tool, not only counted: 59 scanned so far, which is 24 claimed by a live resource, 17 dead records pointing at nothing, 12 not a candidate because the provider's name resolves and only resolves while the resource exists, 5 refused as unverifiable, and 1 dangling. That last one is a real finding on a live company domain - the record points at a name in a provider zone that has no wildcard and answers that one name with no address. It was put to two public resolvers over HTTPS, google and cloudflare, and both answered the same way, which is the evidence `bench/data/finding-verification.json` holds - the statuses, the counts and a hash of the host, never the name. Its host is withheld from this repository until its owner has been told, and no claim was attempted.
 
 And none of the 388 carries a CNAME into a takeover-prone provider, so the differential channel had nothing to decide there at all: the zero says the corpus holds no candidates, which is a weaker claim than precision and is the one the record supports.
 
@@ -97,7 +97,7 @@ The second row is the one that matters for noise: every host in the field corpus
 
 Re-checked on the same 66 hosts on 2026-12-27, three days after they were generated: the fingerprint table confirms 5 of them and the measured channel 21, 26 together. The chains moved in those days (S3 now answers from s3-w.us-east-1.amazonaws.com, which no entry matches), which is the cost of a fixed list and the reason for a measurement.
 
-The channel refuses more than it confirms, and says why: 12 host differs from unowned page, 29 no unowned page measured, 1 unregistered name answered with success.
+The channel refuses more than it confirms, and says why: 10 host differs from unowned page, 29 no unowned page measured, 1 unowned page unstable, 1 unowned page was a server error, 1 unregistered name answered with success.
 
 ## One run of the command the page tells you to run
 

@@ -1,12 +1,13 @@
 {
   "hosts": 66,
-  "measured_at": "2026-12-28T02:28:35Z",
+  "measured_at": "2026-12-28T03:19:31Z",
   "no_cname": {
     "confirmed": 20,
     "decisions": {
-      "host_differs_from_unowned_page": 8,
+      "host_differs_from_unowned_page": 7,
       "host_matches_unowned_page": 20,
       "no_unowned_page_measured": 19,
+      "unowned_page_unstable": 1,
       "unregistered_name_answered_with_success": 1
     },
     "hosts": 48
@@ -28,21 +29,21 @@
           {
             "addresses": [],
             "answered": true,
-            "name": "dgt813az22wepn.us-east-1.elb.amazonaws.com",
+            "name": "dg9qsvb84lhqrt.us-east-1.elb.amazonaws.com",
             "status": "NXDOMAIN",
             "zone": "us-east-1.elb.amazonaws.com"
           },
           {
             "addresses": [],
             "answered": true,
-            "name": "dggl5o4v9lxt8e.elb.amazonaws.com",
+            "name": "dgsah74peshxpw.elb.amazonaws.com",
             "status": "NXDOMAIN",
             "zone": "elb.amazonaws.com"
           },
           {
             "addresses": [],
             "answered": true,
-            "name": "dg8hmikqvjtfmh.amazonaws.com",
+            "name": "dg1hlrf73aimnl.amazonaws.com",
             "status": "NXDOMAIN",
             "zone": "amazonaws.com"
           }
@@ -82,7 +83,7 @@
           {
             "addresses": [],
             "answered": true,
-            "name": "dgdjv30b2px30p.cloudfront.net",
+            "name": "dg70yvrn6kthau.cloudfront.net",
             "status": "NOERROR",
             "zone": "cloudfront.net"
           }
@@ -101,7 +102,7 @@
           {
             "addresses": [],
             "answered": true,
-            "name": "dgl17qjt2e6ccu.cloudfront.net",
+            "name": "dg9466g8oxem9e.cloudfront.net",
             "status": "NOERROR",
             "zone": "cloudfront.net"
           }
@@ -120,21 +121,21 @@
           {
             "addresses": [],
             "answered": true,
-            "name": "dgp6lml3wbp8p3.us-east-1.elb.amazonaws.com",
+            "name": "dgrg12nwso40hr.us-east-1.elb.amazonaws.com",
             "status": "NXDOMAIN",
             "zone": "us-east-1.elb.amazonaws.com"
           },
           {
             "addresses": [],
             "answered": true,
-            "name": "dg835kz7e3km6l.elb.amazonaws.com",
+            "name": "dgaeaxybqgy91s.elb.amazonaws.com",
             "status": "NXDOMAIN",
             "zone": "elb.amazonaws.com"
           },
           {
             "addresses": [],
             "answered": true,
-            "name": "dgelj6luea9ma9.amazonaws.com",
+            "name": "dgl3dod7mxn71n.amazonaws.com",
             "status": "NXDOMAIN",
             "zone": "amazonaws.com"
           }
@@ -153,14 +154,14 @@
           {
             "addresses": [],
             "answered": true,
-            "name": "dgk3kqhcrmhb7o.map.fastly.net",
+            "name": "dgf2i4jfobjzno.map.fastly.net",
             "status": "NXDOMAIN",
             "zone": "map.fastly.net"
           },
           {
             "addresses": [],
             "answered": true,
-            "name": "dggbli4mffvk79.fastly.net",
+            "name": "dgc637gsrxmf60.fastly.net",
             "status": "NXDOMAIN",
             "zone": "fastly.net"
           }
@@ -173,7 +174,7 @@
     {
       "has_cname": false,
       "host": "dangle-4zx892xhciva.tumblr.com",
-      "measured_decision": "host_differs_from_unowned_page",
+      "measured_decision": "unowned_page_unstable",
       "table_verdict": "not_a_candidate",
       "target": "dangle-4zx892xhciva.tumblr.com"
     },
@@ -251,7 +252,7 @@
               "169.148.146.107"
             ],
             "answered": true,
-            "name": "dg7ztsgaelysfj.zohopublic.in",
+            "name": "dg0ghqjs9rc6wq.zohopublic.in",
             "status": "NOERROR",
             "zone": "zohopublic.in"
           }
@@ -308,7 +309,7 @@
             ],
             "answered": true,
             "chosen_by": "the_target_is_the_zone",
-            "name": "dg411goaj8xhi4.simplebooklet.com",
+            "name": "dg1btvhi03p2xq.simplebooklet.com",
             "status": "NOERROR",
             "zone": "simplebooklet.com"
           }
@@ -362,14 +363,14 @@
           {
             "addresses": [],
             "answered": true,
-            "name": "dg068mj3nqxlmi.us-east-1.amazonaws.com",
+            "name": "dgvz5e6tg70hq3.us-east-1.amazonaws.com",
             "status": "NXDOMAIN",
             "zone": "us-east-1.amazonaws.com"
           },
           {
             "addresses": [],
             "answered": true,
-            "name": "dg2up1zebre53p.amazonaws.com",
+            "name": "dgs7ie94zprovb.amazonaws.com",
             "status": "NXDOMAIN",
             "zone": "amazonaws.com"
           }
@@ -440,7 +441,7 @@
       "host": "dangle-nfott6n9oi1u.herokuapp.com",
       "measured_decision": "host_matches_unowned_page",
       "table_verdict": "dangling",
-      "target": "ie01.ingress.herokuapp.com"
+      "target": "va02.ingress.herokuapp.com"
     },
     {
       "has_cname": true,
@@ -466,7 +467,7 @@
     {
       "has_cname": true,
       "host": "dangle-onnzr07hv3u9.readme.io",
-      "measured_decision": "host_differs_from_unowned_page",
+      "measured_decision": "unowned_page_was_a_server_error",
       "table_verdict": "candidate",
       "target": "cname.readmessl.com"
     },
@@ -514,7 +515,7 @@
           {
             "addresses": [],
             "answered": true,
-            "name": "dgirts0jxm2ele.cloudfront.net",
+            "name": "dgnnpgesgcosgn.cloudfront.net",
             "status": "NOERROR",
             "zone": "cloudfront.net"
           }
@@ -610,14 +611,14 @@
           {
             "addresses": [],
             "answered": true,
-            "name": "dgo8e5larerb00.us-east-1.amazonaws.com",
+            "name": "dgw8a71fc4orpk.us-east-1.amazonaws.com",
             "status": "NXDOMAIN",
             "zone": "us-east-1.amazonaws.com"
           },
           {
             "addresses": [],
             "answered": true,
-            "name": "dgdq6jpykej165.amazonaws.com",
+            "name": "dgqipe0d0k3if0.amazonaws.com",
             "status": "NXDOMAIN",
             "zone": "amazonaws.com"
           }
@@ -649,7 +650,7 @@
       "target": "dangle-zcc3wbexxrcn.unbouncepages.com"
     }
   ],
-  "seconds": 16.4,
+  "seconds": 25.4,
   "why_no_page": {
     "the walk got mixed answers": 2,
     "the zone answers a name nobody registered with NXDOMAIN": 5,
@@ -658,9 +659,10 @@
   "with_a_cname": {
     "confirmed": 4,
     "decisions": {
-      "host_differs_from_unowned_page": 4,
+      "host_differs_from_unowned_page": 3,
       "host_matches_unowned_page": 4,
-      "no_unowned_page_measured": 10
+      "no_unowned_page_measured": 10,
+      "unowned_page_was_a_server_error": 1
     },
     "hosts": 18
   }
