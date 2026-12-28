@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T12:08:22Z",
+ "built_at": "2026-12-28T12:49:22Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,7 +41,7 @@
   },
   "claim_sources": {
    "path": "bench/data/claim-sources.json",
-   "sha256": "a92e194874b6ac1cc71511b2592e620fe27c82a6b84303ada5d6e12eb27e1e4b"
+   "sha256": "5bcc06b43afa2bf64950ded0e9559c027bad801ecdbd2fdb6364aacd908986bf"
   },
   "console": {
    "path": "bench/data/console-inputs.json",
@@ -61,11 +61,11 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "10a7f0b7e5c131d03b0a82f336990d24d7b7a7b7bee087acda268d5ea9124d78"
+   "sha256": "d2741b6f31d385ba25abdb3d007225b6d0d5c2ed52ef27372ef4f8c5c9cb24cc"
   },
   "host_distribution": {
    "path": "bench/data/host-distribution.json",
-   "sha256": "f5ecf6b66b0e05a593657bd38b2a0191cf897292d621c80844b3d7b853728aab"
+   "sha256": "efc53bc633d61302c7d2e635caaa8bcdd808c87071c17a7100319ac390bfe690"
   },
   "finding_verification": {
    "path": "bench/data/finding-verification.json",
@@ -118,19 +118,19 @@
    "undecided": 6
   },
   "field_cnames": {
-   "domains": 53,
-   "hosts": 11813,
-   "into_a_provider": 645,
-   "per_thousand": 54.6,
-   "with_a_cname": 2771,
-   "scan_scanned": 667,
-   "scan_candidates": 667,
+   "domains": 55,
+   "hosts": 12130,
+   "into_a_provider": 760,
+   "per_thousand": 62.7,
+   "with_a_cname": 3024,
+   "scan_scanned": 782,
+   "scan_candidates": 782,
    "scan_unscanned": 0,
-   "scan_claimed": 389,
+   "scan_claimed": 453,
    "scan_dead": 63,
-   "scan_unverifiable": 33,
+   "scan_unverifiable": 83,
    "scan_dangling": 1,
-   "scan_not_a_candidate": 181,
+   "scan_not_a_candidate": 182,
    "scan_findings": 1
   },
   "finding_verification": {
@@ -15262,7 +15262,7 @@
    "entries": 66,
    "list_rows": 76,
    "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
-   "measured_at": "2026-12-28T12:06:32Z",
+   "measured_at": "2026-12-28T12:48:20Z",
    "open_disputes": 0,
    "rows": [
     {
@@ -16626,7 +16626,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T12:06:20Z",
+   "measured_at": "2026-12-28T12:46:35Z",
    "domains": [
     {
      "domain": "54ads.com",
@@ -17531,6 +17531,45 @@
      "enumerated": 1
     },
     {
+     "domain": "m-files.com",
+     "hosts": 316,
+     "hosts_with_a_cname": 253,
+     "hosts_into_a_provider": 115,
+     "providers": [
+      "azure-app-service",
+      "azure-cloudapp",
+      "azure-traffic-manager",
+      "cloudfront",
+      "fastly",
+      "firebase",
+      "github-pages",
+      "wpengine"
+     ],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 316,
+       "seconds": 15.0,
+       "unique": 315,
+       "shared": 1
+      },
+      {
+       "source": "crt.sh",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 1,
+       "seconds": 3.1,
+       "unique": 0,
+       "shared": 1
+      }
+     ],
+     "enumerated": 316
+    },
+    {
      "domain": "mediapost.com",
      "hosts": 6,
      "hosts_with_a_cname": 2,
@@ -17839,6 +17878,36 @@
       }
      ],
      "enumerated": 2
+    },
+    {
+     "domain": "rumble.network",
+     "hosts": 1,
+     "hosts_with_a_cname": 0,
+     "hosts_into_a_provider": 0,
+     "providers": [],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 1,
+       "seconds": 0.2,
+       "unique": 1,
+       "shared": 0
+      },
+      {
+       "source": "crt.sh",
+       "ok": false,
+       "status": null,
+       "error": "http_502",
+       "count": 0,
+       "seconds": 13.4,
+       "unique": 0,
+       "shared": 0
+      }
+     ],
+     "enumerated": 1
     },
     {
      "domain": "salesforce.com",
@@ -18283,12 +18352,14 @@
      "enumerated": 6
     }
    ],
-   "hosts": 11813,
-   "hosts_with_a_cname": 2771,
-   "hosts_into_a_provider": 645,
-   "per_thousand": 54.6,
+   "hosts": 12130,
+   "hosts_with_a_cname": 3024,
+   "hosts_into_a_provider": 760,
+   "per_thousand": 62.7,
    "providers": [
+    "azure-app-service",
     "azure-cloudapp",
+    "azure-traffic-manager",
     "cloudfront",
     "elasticbeanstalk",
     "elb",
@@ -18311,44 +18382,52 @@
    ],
    "examples": [
     {
-     "host": "data-quality.internal.intentsify.io",
+     "host": "admin.gsuite.m-files.com",
      "targets": [
-      "ai-internal-data-quality-dashboard.eba-jtvi7sw4.us-east-1.elasticbeanstalk.com"
+      "goomfiext.web.app"
      ],
-     "provider": "elasticbeanstalk",
+     "provider": "firebase",
      "answered": true
     },
     {
-     "host": "docs.intentsify.io",
+     "host": "admin.workspace.m-files.com",
      "targets": [
-      "intentsifyio-fea0fafb.readmessl.com"
+      "goomfiext.web.app"
      ],
-     "provider": "readme",
+     "provider": "firebase",
      "answered": true
     },
     {
-     "host": "orbit.internal.intentsify.io",
+     "host": "ahti-estimator.services.m-files.com",
      "targets": [
-      "ai-internal-orbit-dashboard.eba-ernspdnm.us-east-1.elasticbeanstalk.com"
+      "polite-forest-0e8086e03.7.azurestaticapps.net",
+      "azurestaticapps7.trafficmanager.net",
+      "msha-slice-7-wus2-1.msha-slice-7-wus2-1-ase.p.azurewebsites.net",
+      "waws-prod-mwh-43d85f22.sip.p.azurewebsites.windows.net"
      ],
-     "provider": "elasticbeanstalk",
+     "provider": "azure-traffic-manager",
      "answered": true
     },
     {
-     "host": "tracking.intentsify.io",
+     "host": "api-internal.eus2.integration.dev.m-files.com",
      "targets": [
-      "intentsify-production-lb-2132903992.us-west-1.elb.amazonaws.com"
+      "app-ipaas-dev-eus2-eea0.azurewebsites.net",
+      "app-ipaas-dev-eus2-eea0.privatelink.azurewebsites.net",
+      "waws-prod-bn1-287.sip.azurewebsites.windows.net",
+      "waws-prod-bn1-287-6547.eastus2.cloudapp.azure.com"
      ],
-     "provider": "elb",
+     "provider": "azure-app-service",
      "answered": true
     },
     {
-     "host": "videos.intentsify.io",
+     "host": "api-internal.sdc.integration.dev.m-files.com",
      "targets": [
-      "cert17.hippovideo.io",
-      "custom-lb-17-1011450666.us-east-1.elb.amazonaws.com"
+      "app-ipaas-dev-sdc-dfb9.azurewebsites.net",
+      "app-ipaas-dev-sdc-dfb9.privatelink.azurewebsites.net",
+      "waws-prod-sec-031.sip.azurewebsites.windows.net",
+      "waws-prod-sec-031-f936.swedencentral.cloudapp.azure.com"
      ],
-     "provider": "elb",
+     "provider": "azure-app-service",
      "answered": true
     }
    ],
@@ -18377,14 +18456,14 @@
     }
    ],
    "enumerated_empty": [],
-   "seconds": 79.4,
+   "seconds": 0.0,
    "scan": {
-    "hosts": 667,
+    "hosts": 782,
     "verdicts": {
-     "claimed": 389,
+     "claimed": 453,
      "dead_cname": 63,
-     "not_a_candidate": 181,
-     "unverifiable": 33,
+     "not_a_candidate": 182,
+     "unverifiable": 83,
      "dangling": 1
     },
     "rows": [
@@ -18449,12 +18528,22 @@
       "verdict": "not_a_candidate"
      },
      {
+      "host": "admin.gsuite.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
+     },
+     {
       "host": "admin.stageg.yelp.com",
       "verdict": "claimed"
      },
      {
       "host": "admin.testopia.yelp.com",
       "verdict": "claimed"
+     },
+     {
+      "host": "admin.workspace.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
      },
      {
       "host": "admin.yelp.com",
@@ -18497,6 +18586,11 @@
       "verdict": "unverifiable"
      },
      {
+      "host": "ahti-estimator.services.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
+     },
+     {
       "host": "allinclusivehilton.expedia.com",
       "verdict": "not_a_candidate"
      },
@@ -18537,6 +18631,26 @@
       "verdict": "claimed"
      },
      {
+      "host": "api-internal.eus2.integration.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
+     },
+     {
+      "host": "api-internal.sdc.integration.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
+     },
+     {
+      "host": "api-internal.sdc.integration.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
+     },
+     {
+      "host": "api-internal.sdc.integration.test.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
+     },
+     {
       "host": "api.accounts.id.rakuten.co.jp",
       "verdict": "claimed"
      },
@@ -18567,6 +18681,11 @@
      {
       "host": "api.docs.salesforce.com",
       "verdict": "dead_cname"
+     },
+     {
+      "host": "api.eus2.integration.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
      },
      {
       "host": "api.gate-system.smart-stadium.rakuten.co.jp",
@@ -18605,6 +18724,21 @@
       "verdict": "claimed"
      },
      {
+      "host": "api.sdc.integration.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
+     },
+     {
+      "host": "api.sdc.integration.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
+     },
+     {
+      "host": "api.sdc.integration.test.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
+     },
+     {
       "host": "api.toolbar.rakuten.co.jp",
       "verdict": "claimed"
      },
@@ -18633,6 +18767,11 @@
       "verdict": "claimed"
      },
      {
+      "host": "appcues.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
+     },
+     {
       "host": "appexchange.salesforce.com",
       "verdict": "claimed"
      },
@@ -18643,6 +18782,11 @@
      {
       "host": "arcade.rakuten.co.jp",
       "verdict": "claimed"
+     },
+     {
+      "host": "architect.prod.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
      },
      {
       "host": "ask.step.rakuten.co.jp",
@@ -18719,6 +18863,16 @@
      {
       "host": "backoffice.rbs.golf.rakuten.co.jp",
       "verdict": "claimed"
+     },
+     {
+      "host": "backupandrestore.testauth.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:46:49Z"
+     },
+     {
+      "host": "backupsfcrnd2we5.bu.testclusters.dev.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:46:49Z"
      },
      {
       "host": "bangsinsurance.yelp.com",
@@ -18827,6 +18981,96 @@
      {
       "host": "brands.yelp.com",
       "verdict": "claimed"
+     },
+     {
+      "host": "busfcaue3.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfccac3.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfccin1.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfccus1.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfceus1.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfcfrc6.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfcgewcn3.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfcje3.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfcne1.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfcnoe4.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfcnuae3.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfcsan5.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfcscus3.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfcsea3.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfcsn3.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfcswec1.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfcuks5.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "busfcwe5.buclusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
      },
      {
       "host": "business.rakuten.co.jp",
@@ -18981,6 +19225,11 @@
       "verdict": "unverifiable"
      },
      {
+      "host": "changelogs.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
       "host": "chat.booking.com",
       "verdict": "not_a_candidate"
      },
@@ -19025,6 +19274,11 @@
       "verdict": "claimed"
      },
      {
+      "host": "cloudstatus-internal.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
       "host": "cloudtoken-update.atlassian.com",
       "verdict": "not_a_candidate"
      },
@@ -19055,6 +19309,26 @@
      {
       "host": "connect.docs.salesforce.com",
       "verdict": "not_a_candidate"
+     },
+     {
+      "host": "console.eus2.integration.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "console.sdc.integration.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "console.sdc.integration.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "console.sdc.integration.test.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
      },
      {
       "host": "content.aacrjournals.org",
@@ -19198,6 +19472,21 @@
       "verdict": "claimed"
      },
      {
+      "host": "dependencytrack-api.testcloud.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "dependencytrack-facade.testcloud.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "dependencytrack.testcloud.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
       "host": "dev-api.docs.salesforce.com",
       "verdict": "dead_cname"
      },
@@ -19212,6 +19501,11 @@
      {
       "host": "dev.cgs.expedia.com",
       "verdict": "not_a_candidate"
+     },
+     {
+      "host": "developer.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
      },
      {
       "host": "dining.rakuten.co.jp",
@@ -19247,6 +19541,11 @@
       "verdict": "not_a_candidate"
      },
      {
+      "host": "download.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
       "host": "downloads-cdn.atlassian.com",
       "verdict": "not_a_candidate"
      },
@@ -19265,6 +19564,11 @@
      {
       "host": "drmtest2.adobe.com",
       "verdict": "dead_cname"
+     },
+     {
+      "host": "dsv.niveforms.dev.services.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
      },
      {
       "host": "dts.podtrac.nytimes.com",
@@ -19295,6 +19599,11 @@
       "verdict": "claimed"
      },
      {
+      "host": "ecpromfilesadmin.democloud.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
       "host": "edex.adobe.com",
       "verdict": "not_a_candidate"
      },
@@ -19313,6 +19622,16 @@
      {
       "host": "edy.rakuten.co.jp",
       "verdict": "claimed"
+     },
+     {
+      "host": "ekokous.samu.services.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "ekokoustest.samu.services.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
      },
      {
       "host": "entropy.helium.io",
@@ -19499,6 +19818,16 @@
       "verdict": "claimed"
      },
      {
+      "host": "grpcapiinternal.testcloud.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "gsnlink.m-files.com",
+      "verdict": "not_a_candidate",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
       "host": "h.ssl.shopify.com",
       "verdict": "claimed"
      },
@@ -19663,12 +19992,32 @@
       "verdict": "claimed"
      },
      {
+      "host": "isi.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "isidev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "isiqa.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
       "host": "item.rms.rakuten.co.jp",
       "verdict": "claimed"
      },
      {
       "host": "j.ssl.shopify.com",
       "verdict": "claimed"
+     },
+     {
+      "host": "jaaant.testauth.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
      },
      {
       "host": "jobs.mercadolibre.com",
@@ -19791,6 +20140,11 @@
       "verdict": "not_a_candidate"
      },
      {
+      "host": "m-files-mock-server-api.testcloud.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
       "host": "m.arcade.rakuten.co.jp",
       "verdict": "claimed"
      },
@@ -19859,6 +20213,11 @@
       "verdict": "claimed"
      },
      {
+      "host": "meet.services.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
       "host": "member.pointmail.rakuten.co.jp",
       "verdict": "claimed"
      },
@@ -19887,8 +20246,53 @@
       "verdict": "claimed"
      },
      {
+      "host": "mfiles-teams-app.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "mfiles-teams-bot.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "mfiles-teams-functionapp.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "mfiles-teams-msgi.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "mfilesdownloadservice.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "mfilesmanageui2.testcloud.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "mfilesunifi.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "mfrestore-authservice.cloudvault.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
       "host": "mfwd.gl.rakuten.co.jp",
       "verdict": "claimed"
+     },
+     {
+      "host": "mfweb-changelog.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:27Z"
      },
      {
       "host": "mgmt-prequal.auth-staging.adobe.com",
@@ -20003,6 +20407,11 @@
       "verdict": "unverifiable"
      },
      {
+      "host": "nunitsfc20261012.testclusters.dev.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
       "host": "o.ssl.shopify.com",
       "verdict": "claimed"
      },
@@ -20025,6 +20434,11 @@
      {
       "host": "opensource.adobe.com",
       "verdict": "claimed"
+     },
+     {
+      "host": "operations.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
      },
      {
       "host": "opex.prod.monitoring.expedia.com",
@@ -20544,6 +20958,136 @@
       "verdict": "not_a_candidate"
      },
      {
+      "host": "sfcautowe10.auto.testclusters.dev.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "sfcprod8aue6.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "sfcprod8ause6.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "sfcprod8brs5.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "sfcprod8cac6.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "sfcprod8cin1.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "sfcprod8cus6.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "sfcprod8ea5.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:27Z"
+     },
+     {
+      "host": "sfcprod8eus8.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8frc5.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8gewc8.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8je5.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8ne7.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8noe4.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8san6.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8scus8.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8sea9.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8swec2.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8swn5.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8uaen8.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8uks8.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8we12.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcprod8wus7.clusters.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcrndwe12.testclusters.dev.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcuiwe10.testclusters.dev.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "sfcuserstorywe11.testclusters.dev.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
       "host": "shell-cdn.marketing-stage.adobe.com",
       "verdict": "not_a_candidate"
      },
@@ -20616,12 +21160,32 @@
       "verdict": "claimed"
      },
      {
+      "host": "static.eus2.integration.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
       "host": "static.event.notifier.rakuten.co.jp",
       "verdict": "claimed"
      },
      {
       "host": "static.px.yelp.com",
       "verdict": "claimed"
+     },
+     {
+      "host": "static.sdc.integration.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "static.sdc.integration.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "static.sdc.integration.test.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
      },
      {
       "host": "static.seatme.yelp.com",
@@ -20680,6 +21244,21 @@
       "verdict": "claimed"
      },
      {
+      "host": "subman.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "submandev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "submanqa.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
       "host": "success.salesforce.com",
       "verdict": "claimed"
      },
@@ -20702,6 +21281,11 @@
      {
       "host": "surveycustomer.dev.nytimes.com",
       "verdict": "claimed"
+     },
+     {
+      "host": "svk-vfd.test.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
      },
      {
       "host": "t.admin.wayfair.com",
@@ -20828,6 +21412,11 @@
       "verdict": "claimed"
      },
      {
+      "host": "tools.services.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
       "host": "top.rms.rakuten.co.jp",
       "verdict": "claimed"
      },
@@ -20881,12 +21470,67 @@
       "verdict": "dead_cname"
      },
      {
+      "host": "tunnelserver.mdmvpntest.dev.m-files.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
       "host": "uat.partner.booking.com",
       "verdict": "not_a_candidate"
      },
      {
       "host": "ucs.orion-prd.mercadolibre.com",
       "verdict": "not_a_candidate"
+     },
+     {
+      "host": "ui-internal.eus2.integration.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "ui-internal.sdc.integration.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "ui-internal.sdc.integration.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "ui-internal.sdc.integration.test.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "ui.eus2.integration.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "ui.sdc.integration.dev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "ui.sdc.integration.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "ui.sdc.integration.test.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "uicontrols.testcloud.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
+      "host": "uix2docsinternal.testcloud.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
      },
      {
       "host": "universidad.mercadolibre.com",
@@ -20974,8 +21618,18 @@
       "verdict": "dangling"
      },
      {
+      "host": "wopiservice.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
+     },
+     {
       "host": "workfromhere.expedia.com",
       "verdict": "not_a_candidate"
+     },
+     {
+      "host": "wpdev.m-files.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T12:47:54Z"
      },
      {
       "host": "ww.expedia.com",
@@ -21080,7 +21734,7 @@
      "confirmed": 1,
      "downgraded": 1
     },
-    "candidates": 667,
+    "candidates": 782,
     "unscanned": 0,
     "redacted": [
      {
@@ -21097,21 +21751,21 @@
    }
   },
   "host_distribution": {
-   "companies": 53,
-   "hosts": 11813,
-   "hosts_into_a_provider": 645,
+   "companies": 55,
+   "hosts": 12130,
+   "hosts_into_a_provider": 760,
    "hosts_median": 16,
-   "hosts_quartile_1": 5,
-   "hosts_quartile_3": 180,
+   "hosts_quartile_1": 4,
+   "hosts_quartile_3": 305,
    "hosts_decile_1": 1,
    "hosts_decile_9": 927,
-   "companies_under_10_hosts": 21,
+   "companies_under_10_hosts": 22,
    "hosts_min": 0,
    "hosts_max": 2540,
-   "companies_with_no_cname": 15,
-   "companies_with_no_candidate": 27,
-   "top3_share_of_hosts": 42.4,
-   "top3_share_of_candidates": 25.4,
+   "companies_with_no_cname": 16,
+   "companies_with_no_candidate": 28,
+   "top3_share_of_hosts": 41.3,
+   "top3_share_of_candidates": 21.6,
    "top3": [
     {
      "domain": "adobe.com",
@@ -21130,10 +21784,10 @@
     }
    ],
    "ten_plus": {
-    "companies": 32,
-    "hosts": 11742,
-    "hosts_into_a_provider": 639,
-    "per_thousand": 54.4
+    "companies": 33,
+    "hosts": 12058,
+    "hosts_into_a_provider": 754,
+    "per_thousand": 62.5
    },
    "truncated_domains": [],
    "attempted": [
@@ -21160,8 +21814,8 @@
    ],
    "enumerated_empty": [],
    "single_source": {
-    "companies": 22,
-    "hosts": 6671
+    "companies": 23,
+    "hosts": 6672
    },
    "truncated_enumerated": 0,
    "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"

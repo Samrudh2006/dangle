@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T12:08:22Z",
+ "measured_at": "2026-12-28T12:48:15Z",
  "not_measured": {
   "providers": [
    "None",
@@ -16,18 +16,23 @@
   "why_it_matters": "every target in this record answers with an address today, which is a fact about the target and not a verdict on the name: at a provider whose name-release rule is unmeasured, an address cannot be read as 'live'. Applying the CloudFront rule here would be the same defect as the generic Apache not-found page withdrawn from the Unbounce entry - a claim carried by a signal that does not mean what the claim needs it to mean"
  },
  "what": "each host the field scan could not decide, re-walked: where its CNAME lands, whether that target answered with an address, and whether the address signal measured in bench/data/empty-answer-signal.json covers that provider",
- "hosts": 33,
+ "hosts": 83,
  "by_provider": {
   "zendesk": 23,
-  "None": 2,
-  "azure-cloudapp": 1,
+  "fastly": 3,
+  "azure-cloudapp": 51,
   "elasticbeanstalk": 2,
-  "fastly": 4,
+  "None": 3,
   "firebase": 1
  },
  "disagrees_with_the_scan": [
   {
    "host": "api.dev.nytimes.com",
+   "scan_verdict": "unverifiable",
+   "rewalk_verdict": "claimed"
+  },
+  {
+   "host": "kraken-event-processor.auth.dev.nytimes.com",
    "scan_verdict": "unverifiable",
    "rewalk_verdict": "not_a_candidate"
   },
@@ -37,16 +42,16 @@
    "rewalk_verdict": "not_a_candidate"
   },
   {
-   "host": "www.messaging-sub.api.dev.nytimes.com",
+   "host": "www.messaging-custom-newsletters.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "claimed"
+   "rewalk_verdict": "not_a_candidate"
   }
  ],
  "address_signal_covers": [
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 29,
+ "with_an_address": 77,
  "rows": [
   {
    "host": "agencywise.booking.com",
@@ -62,14 +67,26 @@
   },
   {
    "host": "api.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "api.dev.nytimes.com",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
+   "address_would_decide": false
+  },
+  {
+   "host": "backupsfcrnd2we5.bu.testclusters.dev.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "backupsfcrnd2we5.westeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
    "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'backupsfcrnd2we5.bu.testclusters.dev.m-files.com'. (_ssl.c:1009)>",
    "address_would_decide": false
   },
   {
@@ -82,6 +99,222 @@
    "page_status": null,
    "verdict": "unverifiable",
    "reason": "the CNAME target does not exist, but nobody has measured whether a deleted resource's name goes back to that state at this provider, so this is one observation and not a finding",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcaue3.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcaue3.australiaeast.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcaue3.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfccac3.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfccac3.canadacentral.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfccac3.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfccin1.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfccin1.centralindia.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfccin1.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfccus1.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfccus1.centralus.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfccus1.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfceus1.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfceus1.eastus.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfceus1.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcfrc6.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcfrc6.francecentral.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcfrc6.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcgewcn3.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcgewcn3.germanywestcentral.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcgewcn3.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcje3.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcje3.japaneast.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcje3.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcne1.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcne1.northeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcne1.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcnoe4.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcnoe4.norwayeast.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcnoe4.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcnuae3.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcnuae3.uaenorth.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcnuae3.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcsan5.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcsan5.southafricanorth.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcsan5.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcscus3.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcscus3.southcentralus.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcscus3.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcsea3.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcsea3.southeastasia.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcsea3.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcsn3.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcsn3.switzerlandnorth.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcsn3.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcswec1.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcswec1.swedencentral.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcswec1.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcuks5.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcuks5.uksouth.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcuks5.buclusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "busfcwe5.buclusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "busfcwe5.westeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcwe5.buclusters.m-files.com'. (_ssl.c:1009)>",
    "address_would_decide": false
   },
   {
@@ -154,6 +387,18 @@
    "page_status": null,
    "verdict": "unverifiable",
    "reason": "the CNAME target does not exist, but nobody has measured whether a deleted resource's name goes back to that state at this provider, so this is one observation and not a finding",
+   "address_would_decide": false
+  },
+  {
+   "host": "ecpromfilesadmin.democloud.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "ecpromfilesadmin.westeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
    "address_would_decide": false
   },
   {
@@ -230,14 +475,14 @@
   },
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
-   "provider": "fastly",
-   "class": "nxdomain",
-   "target": "nytimes.map.fastly.net",
-   "target_status": "NOERROR",
-   "target_addresses": 4,
+   "provider": null,
+   "class": null,
+   "target": "kraken-event-processor.auth.dev.nytimes.com",
+   "target_status": "NXDOMAIN",
+   "target_addresses": 0,
    "page_status": null,
-   "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
    "address_would_decide": false
   },
   {
@@ -253,6 +498,18 @@
    "address_would_decide": false
   },
   {
+   "host": "mfilesunifi.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "mfilesunifi.northeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
    "host": "noramchains.booking.com",
    "provider": "zendesk",
    "class": "blocked",
@@ -265,6 +522,18 @@
    "address_would_decide": false
   },
   {
+   "host": "nunitsfc20261012.testclusters.dev.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "nunitsfc20261012.westeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'nunitsfc20261012.testclusters.dev.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
    "host": "ondemandtaxi-support.booking.com",
    "provider": "zendesk",
    "class": "blocked",
@@ -274,6 +543,18 @@
    "page_status": 403,
    "verdict": "unverifiable",
    "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
+   "host": "operations.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "operationsaz01.westeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
    "address_would_decide": false
   },
   {
@@ -337,6 +618,318 @@
    "address_would_decide": false
   },
   {
+   "host": "sfcautowe10.auto.testclusters.dev.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcautowe10.westeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcautowe10.auto.testclusters.dev.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8aue6.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8aue6.australiaeast.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8aue6.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8ause6.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8ause6.australiasoutheast.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8ause6.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8brs5.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8brs5.brazilsouth.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8brs5.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8cac6.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8cac6.canadacentral.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8cac6.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8cin1.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8cin1.centralindia.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8cin1.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8cus6.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8cus6.centralus.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8cus6.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8ea5.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8ea5.eastasia.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8ea5.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8eus8.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8eus8.eastus.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8eus8.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8frc5.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8frc5.francecentral.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8frc5.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8gewc8.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8gewc8.germanywestcentral.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8gewc8.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8je5.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8je5.japaneast.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8je5.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8ne7.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8ne7.northeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8ne7.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8noe4.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8noe4.norwayeast.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8noe4.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8san6.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8san6.southafricanorth.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8san6.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8scus8.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8scus8.southcentralus.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8scus8.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8sea9.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8sea9.southeastasia.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8sea9.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8swec2.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8swec2.swedencentral.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8swec2.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8swn5.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8swn5.switzerlandnorth.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8swn5.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8uaen8.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8uaen8.uaenorth.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8uaen8.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8uks8.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8uks8.uksouth.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8uks8.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8we12.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8we12.westeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8we12.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcprod8wus7.clusters.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcprod8wus7.westus.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcprod8wus7.clusters.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcrndwe12.testclusters.dev.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcrndwe12.westeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcrndwe12.testclusters.dev.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcuiwe10.testclusters.dev.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcuiwe10.westeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcuiwe10.testclusters.dev.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "sfcuserstorywe11.testclusters.dev.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "sfcuserstorywe11.westeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'sfcuserstorywe11.testclusters.dev.m-files.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
    "host": "taxi-support.booking.com",
    "provider": "zendesk",
    "class": "blocked",
@@ -397,6 +990,18 @@
    "address_would_decide": false
   },
   {
+   "host": "tunnelserver.mdmvpntest.dev.m-files.com",
+   "provider": "azure-cloudapp",
+   "class": "nxdomain",
+   "target": "tunnelserver.westeurope.cloudapp.azure.com",
+   "target_status": "NOERROR",
+   "target_addresses": 1,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
    "host": "wfm.booking.com",
    "provider": "zendesk",
    "class": "blocked",
@@ -422,14 +1027,14 @@
   },
   {
    "host": "www.messaging-custom-newsletters.dev.nytimes.com",
-   "provider": "fastly",
-   "class": "nxdomain",
-   "target": "nytimes.map.fastly.net",
-   "target_status": "NOERROR",
-   "target_addresses": 4,
+   "provider": null,
+   "class": null,
+   "target": "www.messaging-custom-newsletters.dev.nytimes.com",
+   "target_status": "NXDOMAIN",
+   "target_addresses": 0,
    "page_status": null,
-   "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
    "address_would_decide": false
   },
   {
@@ -439,9 +1044,9 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
    "address_would_decide": false
   }
  ]

@@ -325,6 +325,9 @@ def main(argv=None):
     ap.add_argument("--unheld-out", default=None,
                     help="where a confirmed finding with no verification hash may be named, so it "
                          "can be verified and withheld; never inside the repository")
+    ap.add_argument("--queue-only", action="store_true",
+                    help="skip enumeration and scan the queue the record already carries; used "
+                         "when one company finds more candidates than a command can scan")
     ap.add_argument("--scan", action="store_true",
                     help="run the whole tool over the hosts that point into a provider, which is "
                          "the precision measurement this file exists to make possible")
@@ -341,7 +344,10 @@ def main(argv=None):
         except (OSError, ValueError):
             previous_doc = {}
     fpdb = engine.load_fingerprints()
-    domains = args.domain or ["huntington.com"]
+    # A company can find more candidates than one command can scan - m-files.com brought 115 on
+    # 2026-12-28 and the run scanned 15 of them. Working through that queue should not cost a
+    # fresh enumeration of a domain nobody asked about.
+    domains = [] if args.queue_only else (args.domain or ["huntington.com"])
     blocks, total_hosts, total_into, examples, candidates = [], 0, 0, [], []
     attempts, empty, measured_this_run = [], [], 0
     for domain in domains:

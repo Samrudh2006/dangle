@@ -1,19 +1,19 @@
 {
- "companies": 53,
- "hosts": 11813,
- "hosts_into_a_provider": 645,
+ "companies": 55,
+ "hosts": 12130,
+ "hosts_into_a_provider": 760,
  "hosts_median": 16,
- "hosts_quartile_1": 5,
- "hosts_quartile_3": 180,
+ "hosts_quartile_1": 4,
+ "hosts_quartile_3": 305,
  "hosts_decile_1": 1,
  "hosts_decile_9": 927,
- "companies_under_10_hosts": 21,
+ "companies_under_10_hosts": 22,
  "hosts_min": 0,
  "hosts_max": 2540,
- "companies_with_no_cname": 15,
- "companies_with_no_candidate": 27,
- "top3_share_of_hosts": 42.4,
- "top3_share_of_candidates": 25.4,
+ "companies_with_no_cname": 16,
+ "companies_with_no_candidate": 28,
+ "top3_share_of_hosts": 41.3,
+ "top3_share_of_candidates": 21.6,
  "top3": [
   {
    "domain": "adobe.com",
@@ -32,10 +32,10 @@
   }
  ],
  "ten_plus": {
-  "companies": 32,
-  "hosts": 11742,
-  "hosts_into_a_provider": 639,
-  "per_thousand": 54.4
+  "companies": 33,
+  "hosts": 12058,
+  "hosts_into_a_provider": 754,
+  "per_thousand": 62.5
  },
  "truncated_domains": [],
  "attempted": [
@@ -62,8 +62,8 @@
  ],
  "enumerated_empty": [],
  "single_source": {
-  "companies": 22,
-  "hosts": 6671
+  "companies": 23,
+  "hosts": 6672
  },
  "truncated_enumerated": 0,
  "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"

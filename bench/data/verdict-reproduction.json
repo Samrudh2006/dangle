@@ -1,14 +1,14 @@
 {
- "measured_at": "2026-12-28T12:07:32Z",
- "record_measured_at": "2026-12-28T12:06:20Z",
+ "measured_at": "2026-12-28T12:49:21Z",
+ "record_measured_at": "2026-12-28T12:46:35Z",
  "verdicts_drawn": {
-  "oldest": null,
-  "newest": null,
-  "unstamped": 32
+  "oldest": "2026-12-28T12:46:49Z",
+  "newest": "2026-12-28T12:47:27Z",
+  "unstamped": 27
  },
  "sampled": 32,
- "agreed": 23,
- "disagreed": 9,
+ "agreed": 22,
+ "disagreed": 10,
  "per_verdict": 8,
  "verdicts_sampled": [
   "claimed",
@@ -16,11 +16,11 @@
   "not_a_candidate",
   "unverifiable"
  ],
- "seconds": 60.9,
+ "seconds": 60.8,
  "disagreement_classes": {
   "provider_answers_every_name": 6,
   "the_network_did_not_answer": 2,
-  "the_record_no_longer_has_a_cname": 1
+  "the_record_no_longer_has_a_cname": 2
  },
  "rule": "the first N hosts of each decided verdict in the record's own order; dangling is never sampled because the record holds a withheld host there",
  "rows": [
@@ -43,10 +43,10 @@
   {
    "host": "abra.api.dev.nytimes.com",
    "recorded": "claimed",
-   "now": "claimed",
-   "agrees": true,
-   "why": "the provider resolved the name, so the resource exists",
-   "class": null
+   "now": "not_a_candidate",
+   "agrees": false,
+   "why": "no_cname_into_a_takeover_prone_provider",
+   "class": "the_record_no_longer_has_a_cname"
   },
   {
    "host": "acc-learn-cdn.adobe.com",
@@ -233,6 +233,14 @@
    "class": "the_record_no_longer_has_a_cname"
   },
   {
+   "host": "backupsfcrnd2we5.bu.testclusters.dev.m-files.com",
+   "recorded": "unverifiable",
+   "now": "unverifiable",
+   "agrees": true,
+   "why": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'backupsfcrnd2we5.bu.testclusters.dev.m-files.com'. (_ssl.c:1009)>",
+   "class": null
+  },
+  {
    "host": "bookingmecm.itspublic.booking.com",
    "recorded": "unverifiable",
    "now": "unverifiable",
@@ -241,43 +249,35 @@
    "class": null
   },
   {
-   "host": "chainssupport.booking.com",
+   "host": "busfcaue3.buclusters.m-files.com",
    "recorded": "unverifiable",
    "now": "unverifiable",
    "agrees": true,
-   "why": "provider answered with a bot challenge; nothing can be concluded",
+   "why": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfcaue3.buclusters.m-files.com'. (_ssl.c:1009)>",
    "class": null
   },
   {
-   "host": "cs-internal.booking.com",
+   "host": "busfccac3.buclusters.m-files.com",
    "recorded": "unverifiable",
    "now": "unverifiable",
    "agrees": true,
-   "why": "provider answered with a bot challenge; nothing can be concluded",
+   "why": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfccac3.buclusters.m-files.com'. (_ssl.c:1009)>",
    "class": null
   },
   {
-   "host": "cschangeteam.booking.com",
+   "host": "busfccin1.buclusters.m-files.com",
    "recorded": "unverifiable",
    "now": "unverifiable",
    "agrees": true,
-   "why": "provider answered with a bot challenge; nothing can be concluded",
+   "why": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfccin1.buclusters.m-files.com'. (_ssl.c:1009)>",
    "class": null
   },
   {
-   "host": "cseps-support.booking.com",
+   "host": "busfccus1.buclusters.m-files.com",
    "recorded": "unverifiable",
    "now": "unverifiable",
    "agrees": true,
-   "why": "provider answered with a bot challenge; nothing can be concluded",
-   "class": null
-  },
-  {
-   "host": "cslearning-support.booking.com",
-   "recorded": "unverifiable",
-   "now": "unverifiable",
-   "agrees": true,
-   "why": "provider answered with a bot challenge; nothing can be concluded",
+   "why": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'busfccus1.buclusters.m-files.com'. (_ssl.c:1009)>",
    "class": null
   }
  ]
