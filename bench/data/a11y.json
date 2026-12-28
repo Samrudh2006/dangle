@@ -1,0 +1,49 @@
+{
+ "measured_at": "2026-12-28T23:05:07Z",
+ "method": "read the served HTML: one h1, no skipped heading levels, a main landmark, a name on every form control, and a focus ring that is not removed",
+ "pages": [
+  {
+   "file": "docs/index.html",
+   "h1": 1,
+   "headings": 19,
+   "main": true,
+   "controls": 1,
+   "unnamed_controls": 0,
+   "focus_ring": true,
+   "stylesheets": [
+    "fonts/fonts.css",
+    "theme.css"
+   ]
+  },
+  {
+   "file": "docs/console.html",
+   "h1": 1,
+   "headings": 2,
+   "main": true,
+   "controls": 2,
+   "unnamed_controls": 0,
+   "focus_ring": true,
+   "stylesheets": []
+  },
+  {
+   "file": "docs/facts.html",
+   "h1": 1,
+   "headings": 6,
+   "main": true,
+   "controls": 0,
+   "unnamed_controls": 0,
+   "focus_ring": true,
+   "stylesheets": []
+  },
+  {
+   "file": "site/index.html",
+   "h1": 1,
+   "headings": 6,
+   "main": true,
+   "controls": 0,
+   "unnamed_controls": 0,
+   "focus_ring": true,
+   "stylesheets": []
+  }
+ ]
+}

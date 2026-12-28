@@ -1282,6 +1282,10 @@ def facts_html(results):
   --rule:#e3d3c0; --rule2:#cdb69c; --rust:#a8431f; --rust-dark:#8c2f14;
   --state-finding:#8c2f14; --state-clean:#3f6b4a; --state-undecided:#8a6417;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+/* The focus ring, outside the declaration block: put inside it, a browser drops the rule and
+   every declaration after it, which is what happened on 2026-12-29 when it was added in the wrong
+   place and only a string check said it was there. */
+:focus-visible { outline:2px solid var(--state-finding); outline-offset:2px }
 body { margin:0; background:var(--cream); color:var(--ink);
   font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
 main { max-width: 880px; margin: 0 auto; padding: 44px 22px 76px; }
