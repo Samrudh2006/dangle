@@ -116,12 +116,18 @@ def _rescan(args):
         "hosts": len(fresh),
         "verdicts": {v: sum(1 for r in fresh if r["verdict"] == v)
                      for v in sorted({r["verdict"] for r in fresh})},
-        "rows": [{"host": r["host"], "verdict": r["verdict"], "rescanned_at_rule": True}
-                 for r in fresh],
+        "rows": [_scan_row(r, {"rescanned_at_rule": True}) for r in fresh],
         "findings": [{"host": r["host"], "reason": r.get("reason"), "decided_by": r.get("decided_by")}
                      for r in fresh if r["verdict"] == engine.FINDING],
     }
     merged = merge_scans(scan, block)
+    # Which rule decided these rows, and when. A count whose rule is unstated cannot be compared
+    # with the count it replaced, and the apex-target rule of 6be7206 changed 11 of them.
+    merged["rule"] = ("re-decided %s under the apex-target rule (a CNAME target equal to a provider's "
+                      "suffix is the provider's own zone root): %d of %d rows"
+                      % (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                         sum(1 for r in merged.get("rows") or [] if r.get("rescanned_at_rule")),
+                         len(merged.get("rows") or [])))
     merged["candidates"] = scan.get("candidates")
     merged["unscanned"] = scan.get("unscanned")
     if scan.get("redacted"):
@@ -178,6 +184,26 @@ def withheld_hashes(path=None):
     return {f["host_hash"] for f in doc.get("findings") or [] if f.get("host_hash")}
 
 
+def _scan_row(result, extra=None):
+    """One row of the scan block: what was decided, on what target, at which provider.
+
+    The matched target is the thing a rule change turns on - the apex-target rule of 6be7206 was
+    found by hand because no row carried it - so every row carries it now, whether or not the row
+    was kept for another reason.
+    """
+    provider = result.get("provider")
+    target = None
+    if isinstance(provider, dict):
+        target = provider.get("matched_target")
+    if not target:
+        target = (result.get("dns") or {}).get("target")
+    row = {"host": result["host"], "verdict": result["verdict"], "target": target,
+           "provider": provider.get("id") if isinstance(provider, dict) else None}
+    if extra:
+        row.update(extra)
+    return row
+
+
 def redact_known_findings(block, hashes):
     """Rewrite any withheld host the scan has just re-discovered, and drop duplicates.
 
@@ -199,6 +225,9 @@ def redact_known_findings(block, hashes):
     for row in block.get("rows") or []:
         row = dict(row)
         row["host"] = label(row.get("host"))
+        # A row's target can be the withheld host itself when the record pointed at its own name.
+        if "target" in row:
+            row["target"] = label(row.get("target"))
         if row["host"] in seen:
             continue
         seen.add(row["host"])
@@ -502,8 +531,7 @@ def main(argv=None):
             # Every row carries when its verdict was drawn. Without it a re-take can only be
             # compared against the record's enumeration time, which is a different event: the
             # page said "1 minute apart" about a verdict drawn hours earlier.
-            "rows": [{"host": r["host"], "verdict": r["verdict"],
-                      "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            "rows": [_scan_row(r, {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
                      for r in scanned],
             "findings": [{"host": r["host"], "reason": r.get("reason"),
                           "decided_by": r.get("decided_by")}

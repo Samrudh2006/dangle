@@ -3271,3433 +3271,5696 @@
  "scan": {
   "hosts": 852,
   "verdicts": {
-   "claimed": 490,
+   "claimed": 481,
    "dead_cname": 69,
-   "not_a_candidate": 207,
-   "unverifiable": 85,
+   "not_a_candidate": 217,
+   "unverifiable": 84,
    "dangling": 1
   },
   "rows": [
    {
     "host": "24x7-test.app.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "352789.notify.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "m.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "65543.bac-event-notification-service.us-west-2.int.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "internal-i-r-bac-event-noti-f1kkzb8dh1o-818334678.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "abra.api.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "acc-learn-cdn.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "prospective.shared.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "accounts.id.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "acrobatplus.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1prs87en1l8ks.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "activate.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "conditional-activation-prod-alb-83635191.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "activate.stage.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "conditional-activation-alb-1939803881.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "ad.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "adaptive-alerting-int.test.monitoring.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "adaptive-alerting-int-nodes-elb-2091878533.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "adaptive-alerting-test.test.monitoring.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "adaptive-alerting-test-nodes-elb-528567084.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "adaptive-alerting.prod.monitoring.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "adaptive-alerting-nodes-elb-1139529630.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "adhoc.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "admin.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2tnkvy3u7j3cp.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "admin.gsuite.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "goomfiext.web.app",
+    "provider": "firebase",
+    "rescanned_at_rule": true
    },
    {
     "host": "admin.stageg.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "admin.testopia.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "admin.workspace.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "goomfiext.web.app",
+    "provider": "firebase",
+    "rescanned_at_rule": true
    },
    {
     "host": "admin.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "admintool.pointonline.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "adsales.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "advertising.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "h2.shared.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "af.adsales.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "affiliate.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "affiliates.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1of1hbywxxm65.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "afl.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "agc.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "agsflipproduction-lb-1574182685.us-west-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "agencywise.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "bookingcom-agencywise.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "ahti-estimator.services.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "azurestaticapps7.trafficmanager.net",
+    "provider": "azure-traffic-manager",
+    "rescanned_at_rule": true
    },
    {
     "host": "allinclusivehilton.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3au6wm9veeh52.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "ams-dev.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "accountmanagement-dev-1548734552.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "ams-qe.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "accountmanagement-qe-150985576.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "ams-qe2.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "accountmanagement-qe2-2036402246.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "ams-staging.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "accountmanagement-staging-1288171819.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "ams.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "accountmanagement-production-1275185504.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "answers.atlassian.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "alb-atlassian-p-0-801777870.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "api-cbt.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dbjfce6tekir0.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "api-ext-shadow.fspdecaf.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "fsp-ko-exter-2ynij83wpyhm-2015685429.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "api-ichiba-gateway.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api-internal.eus2.integration.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "app-ipaas-dev-eus2-eea0.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "api-internal.sdc.integration.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "app-ipaas-dev-sdc-dfb9.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "api-internal.sdc.integration.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "app-ipaas-prod-sdc-ed28.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "api-internal.sdc.integration.test.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "app-ipaas-test-sdc-c3cb.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "api-pmg-bdd-approval-intern.eu.acxiom.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "d14h8ppukven3f.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "api-pmg-bdd-web-intern.eu.acxiom.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "d9yd26yvd38a4.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "api-production.smartkarma.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:25:45Z"
+    "target": "sk-production-623796477.ap-southeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "api-staging.smartkarma.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:25:45Z"
+    "target": "sk-web-staging-288690416.ap-southeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.accounts.id.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.appexchange.salesforce.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "j.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dw351zbeu9t8w.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.books.step.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.calendar.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.checkout.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.dev.nytimes.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "api.dev.nytimes.com",
+    "provider": "not_in_the_table",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.docs.salesforce.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "d18ab3jea8g7s5.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.eus2.integration.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "app-ipaas-dev-eus2-eea0.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.gate-system.smart-stadium.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.map.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.nft.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.notifier.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.oubo.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.plaza.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.point-g.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.ranking.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.sdc.integration.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "app-ipaas-dev-sdc-dfb9.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.sdc.integration.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "app-ipaas-prod-sdc-ed28.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.sdc.integration.test.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "app-ipaas-test-sdc-c3cb.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.smartkarma.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:25:45Z"
+    "target": "sk-production-623796477.ap-southeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.toolbar.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.trailhead.salesforce.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "j.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.travel.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "csnzoo.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "api.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "app.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "app.websearch.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "appcues.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "j.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "appexchange.salesforce.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "j.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "appexchangejp.salesforce.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "j.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "arcade.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "architect.prod.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "m-files-architect-agent.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "ask.step.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "assets.acxiom.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "d362mu52odh1fd.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "asterix.sbx.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "atlaskit.atlassian.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2j81h0o7j5bnu.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "aura.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "m.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "australia.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1ej086qtowrzx.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "auth.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3dvmfw5xkjizd.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "auth.mychart.org",
     "verdict": "claimed",
-    "at": "2026-12-28T13:28:10Z"
+    "target": "epicproxy-et4084-epichosted-com.trafficmanager.net",
+    "provider": "azure-traffic-manager",
+    "rescanned_at_rule": true
    },
    {
     "host": "author.agc.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "agsflipproductionauthor-lb-2121131223.us-west-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "authoring.cgs.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "cgs-tt-service-p-160jzdh6qxz-d1a-2129277820.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "auto-api.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "award.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "awc.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "dea0ob3j4zhr2.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "awsl-stage.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "awsl-stage.elasticbeanstalk.com",
+    "provider": "elasticbeanstalk",
+    "rescanned_at_rule": true
    },
    {
     "host": "awsl.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "awsl.elasticbeanstalk.com",
+    "provider": "elasticbeanstalk",
+    "rescanned_at_rule": true
    },
    {
     "host": "b.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "b2cerp.collabo.rakuten.co.jp",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "prd-tw-asia-1575120253.ap-southeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "ba.afl.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "bac-event-notification-service.us-west-2.int.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "internal-i-r-bac-event-noti-f1kkzb8dh1o-818334678.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "backoffice.brandavenue.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "backoffice.rbs.golf.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "backupandrestore.testauth.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "mfbackupauthservice2.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "backupsfcrnd2we5.bu.testclusters.dev.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:46:49Z"
+    "target": "backupsfcrnd2we5.westeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "bangsinsurance.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "beauty.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "bestsellers.dev.nytimes.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "bestsellers-ext-dev-1-550535980.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "bestsellers.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "bet.keiba.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "biz-app.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "biz.stageg.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "biz.testopia.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "biz.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "blog.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dc0o4qt3ttfzn.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "blog.developer.atlassian.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "wp.wpenginepowered.com",
+    "provider": "wpengine",
+    "rescanned_at_rule": true
    },
    {
     "host": "blog.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3g1up4mwwrv96.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "blog.yelp.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3181brfnszweh.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "blogs.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "adobe-aem.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "blogs.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "bloom.salesforce.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "devforce.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "boat-admin.nikkan-gendai.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "boatrace-prod-public-alb-958219121.ap-northeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "boat-dev-admin.nikkan-gendai.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "boatrace-dev-public-alb-1104651095.ap-northeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "boat-dev.nikkan-gendai.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "boatrace-dev-public-alb-1104651095.ap-northeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "boat.nikkan-gendai.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "boatrace-prod-public-alb-958219121.ap-northeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "bookingmecm.itspublic.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "bookingmecm.westeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "bookitbutton.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1of1hbywxxm65.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "bookmark.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "bounce.send.smartkarma.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:25:45Z"
+    "target": "d36ii0tzkiz19l.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "brand.washingtonpost.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "c-b8a35827cf309a758661ef134b78e1d9.frontify.com",
+    "provider": "frontify",
+    "rescanned_at_rule": true
    },
    {
     "host": "brandcenter.sparrow.org",
     "verdict": "claimed",
-    "at": "2026-12-28T17:24:18Z"
+    "target": "bmiproxy-main-prod-tm.trafficmanager.net",
+    "provider": "azure-traffic-manager",
+    "rescanned_at_rule": true
    },
    {
     "host": "brands-old.yelp.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d65hoplhsbwsp.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "brands-staging.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "k8s-envoytri-envoytri-3ddd1eb053-264403445.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "brands.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "k8s-envoytri-envoytri-3ddd1eb053-264403445.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcaue3.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcaue3.australiaeast.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfccac3.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfccac3.canadacentral.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfccin1.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfccin1.centralindia.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfccus1.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfccus1.centralus.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfceus1.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfceus1.eastus.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcfrc6.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcfrc6.francecentral.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcgewcn3.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcgewcn3.germanywestcentral.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcje3.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcje3.japaneast.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcne1.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcne1.northeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcnoe4.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcnoe4.norwayeast.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcnuae3.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcnuae3.uaenorth.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcsan5.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcsan5.southafricanorth.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcscus3.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcscus3.southcentralus.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcsea3.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcsea3.southeastasia.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcsn3.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcsn3.switzerlandnorth.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcswec1.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcswec1.swedencentral.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcuks5.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcuks5.uksouth.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "busfcwe5.buclusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "busfcwe5.westeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "business.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "business.stageg.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "business.testopia.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "business.yelp.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d39mal7c871bmf.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "c.jsuol.com.br",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3a965827bqypm.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "c.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "cabinet.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "calculators.huntington.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "calendar.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "cameraeatsfirst.yelp.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2pbemme4e4tcf.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "campaigns.uniplaces.com",
-    "verdict": "claimed",
-    "at": "2026-12-28T15:10:52Z"
+    "verdict": "not_a_candidate",
+    "target": "unbouncepages.com",
+    "provider": null,
+    "rescanned_at_rule": true
    },
    {
     "host": "canada.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2wwh7f3eqeq9n.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "capi.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "careers.sparrow.org",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:24:18Z"
+    "target": "d1sdwat8uks9je.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "catalog.mobile.helium.io",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "kwrafzr2.up.railway.app",
+    "provider": "railway",
+    "rescanned_at_rule": true
    },
    {
     "host": "cbt.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2g9ak52q0ogkf.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn-career.ship.edu",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d245is9e8oimbu.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn-ffc.oobesaas.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1n897799gitxr.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn-qe-ffc.oobesaas.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2c9ej06qvzu4m.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn-stg-ffc.oobesaas.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d109ib1ylozo37.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn.atlassian.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d145e4fdyl6drh.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn.batch-nfr.test.ajo.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3vllthnk89u8j.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn.cip.test.ajo.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1pbexzi341wbq.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn.etihadpoc.test.ajo.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3hitw9qpzka28.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn.export.playablefactory.app",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T15:10:52Z"
+    "target": "d1t9xdn8tgx8zd.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn.jsuol.com.br",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d332k2h3zc6g8y.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn.notifications.campaign.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2y2i5kudqvzk4.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn.playablefactory.app",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T15:10:52Z"
+    "target": "d1zyemcopc5d66.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn.santandertesting.test.ajo.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1pbexzi341wbq.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn.santandertestingamerica.test.ajo.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d17x4ozggiutv8.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn.stage.nfr.test.ajo.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3vllthnk89u8j.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn1-origin.hubspot.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d8fk70yj6xfhx.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdn1.video-platform.cms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "cdnme.jsuol.com.br",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dfsve3vpjh9j1.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "central.mychart.org",
     "verdict": "claimed",
-    "at": "2026-12-28T13:28:10Z"
+    "target": "mychart-et4084-epichosted-com.trafficmanager.net",
+    "provider": "azure-traffic-manager",
+    "rescanned_at_rule": true
    },
    {
     "host": "cgen-stage.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "cgen-stage.elasticbeanstalk.com",
+    "provider": "elasticbeanstalk",
+    "rescanned_at_rule": true
    },
    {
     "host": "cgen.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "cgen.elasticbeanstalk.com",
+    "provider": "elasticbeanstalk",
+    "rescanned_at_rule": true
    },
    {
     "host": "cgs-tt-service-authoring.us-west-2.prod.lodgingshared.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "cgs-tt-service-p-160jzdh6qxz-d1a-2129277820.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "cgs-tt-service-dev.us-west-2.test.lodgingshared.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "cgs-tt-service-t-j126gdgub3j-d1a-1447034720.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "cgs-tt-service-int.us-west-2.test.lodgingshared.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "cgs-tt-service-t-alw8s3dps3p-d1a-639234433.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "cgs-tt-service-prod.us-west-2.prod.lodgingshared.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "cgs-tt-service-p-9hw2w10qlxo-d1a-1100006637.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "cgs-tt-service-test.us-west-2.test.lodgingshared.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "cgs-tt-service-t-mjiq36vgm7a-d1a-196361334.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "chainssupport.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "bookingchainssupport.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "changelogs.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "azurestaticapps3.trafficmanager.net",
+    "provider": "azure-traffic-manager",
+    "rescanned_at_rule": true
    },
    {
     "host": "chat.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d12jjt55272ww1.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "chat.ichiba.faq.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "chattest.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2g9ak52q0ogkf.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "checkout.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "chiefpizzaofficer.yelp.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3ha1ezds45748.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cipix.acxiom.com",
     "verdict": "dead_cname",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "thorelb-1025987290.eu-west-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "ckraken-event-processor.auth.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "not_a_candidate",
+    "target": "ckraken-event-processor.auth.dev.nytimes.com",
+    "provider": null,
+    "rescanned_at_rule": true
    },
    {
     "host": "ckraken-lire-ui-bff.auth.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "not_a_candidate",
+    "target": "ckraken-lire-ui-bff.auth.dev.nytimes.com",
+    "provider": null,
+    "rescanned_at_rule": true
    },
    {
     "host": "clicks.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1nqeyujnqheed.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "clicks.notify.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "m.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "clicks.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "m.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "client.lgns.gl.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "cloudstatus-internal.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "mfiles-cloudstatus-internal.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "cloudtoken-update.atlassian.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2mnwdc444ezhl.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cms-workflow-cf.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "cms.edex.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2pxo7wzavysii.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "cms.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "coldfusion.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "coldfusion-external-alb-1823636744.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "common-admin-cdn.atlassian.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "d34rbdqz6lp8xt.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "community.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1gbou0droxmtq.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "connect.docs.salesforce.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "tokyo-6026.herokussl.com",
+    "provider": "heroku",
+    "rescanned_at_rule": true
    },
    {
     "host": "console.eus2.integration.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "app-ipaas-dev-eus2-eea0.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "console.sdc.integration.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "app-ipaas-dev-sdc-dfb9.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "console.sdc.integration.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "app-ipaas-prod-sdc-ed28.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "console.sdc.integration.test.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "app-ipaas-test-sdc-c3cb.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "content.aacrjournals.org",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "aa2368c4e426e4fe2a9108563e25551f-1249307439.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "content.insider.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "smc-prod-eastus-ngx-cdp0.eastus.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "contents.dl.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "contentserver.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "readerscert-1367204953.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "contentviewer-stage.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "contentviewer-stage-2055728393.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "contentviewer.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "contentviewer-production-2067427352.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "conteudo.jsuol.com.br",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d387nziaigehmj.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "contributor.stock.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "m.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "cooking-admin.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "cooking-admin.em.nytimes.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "internal-np-cooking-admin-prd-1178846425.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "cooking-admin.stg.nytimes.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "internal-np-cooking-admin-stg-1782283326.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "cooking-preview.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "unverifiable",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "cooking.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "coupon.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "coupon.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "cpfs-cdn.atlassian.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "d2r5m50vzqhdrp.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "createpdf.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1vmx18gxxbc4m.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "crosswalker.washingtonpost.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "crosswalker.vercel.app",
+    "provider": "vercel",
+    "rescanned_at_rule": true
    },
    {
     "host": "cs-internal.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "bookingcom-cs.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "cschangeteam.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "bookingcsimplementationsnew.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "cseps-support.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "cseps.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "cslearning-support.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "cslearning.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "customer-service.transport.booking.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "df4an27f48ome.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "customerchat.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "customerchat.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "customerchat.stg.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "d.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "daigaku.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "dashboard.books.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "data-quality.internal.intentsify.io",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:06:22Z"
+    "target": "ai-internal-data-quality-dashboard.eba-jtvi7sw4.us-east-1.elasticbeanstalk.com",
+    "provider": "elasticbeanstalk",
+    "rescanned_at_rule": true
    },
    {
     "host": "data.affiliate.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "data.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "k8s-envoytri-envoytri-3ddd1eb053-264403445.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "datacloud.smartkarma.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:25:45Z"
+    "target": "sk-production-623796477.ap-southeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "datacloud1.smartkarma.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:25:45Z"
+    "target": "sk-production-623796477.ap-southeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "datatool.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "delivery.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "demo.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "adobe-aem.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "dependencytrack-api.testcloud.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "dtbackend-flg2fqf63bsls.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "dependencytrack-facade.testcloud.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "apimwebappk7o0ejbdme7yg9dtmdvhvgjahyosvpux9rj3vlub.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "dependencytrack.testcloud.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "dtfrontend-flg2fqf63bsls.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "dev-api.docs.salesforce.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "dahyu9wctv6jx.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "dev.apps.enterprise.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "faas-app-dev-elb-1722868038.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "dev.blogs.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "dev.cgs.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "cgs-tt-service-t-j126gdgub3j-d1a-1447034720.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "developer.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "m-files.github.io",
+    "provider": "github-pages",
+    "rescanned_at_rule": true
    },
    {
     "host": "dining.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "distribution-xml.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1dh3z5g06l1r.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "dm.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "dmr.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "dmrexpedia-2046590614.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "docs.developer.salesforce.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "devforce.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "docs.developer.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "ssl.readmessl.com",
+    "provider": "readme",
+    "rescanned_at_rule": true
    },
    {
     "host": "docs.intentsify.io",
     "verdict": "claimed",
-    "at": "2026-12-28T12:06:22Z"
+    "target": "intentsifyio-fea0fafb.readmessl.com",
+    "provider": "readme",
+    "rescanned_at_rule": true
    },
    {
     "host": "download.atlassian.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d145e4fdyl6drh.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "download.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "download-lb.northeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "downloads-cdn.atlassian.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d145e4fdyl6drh.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "downloads-origin.atlassian.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d145e4fdyl6drh.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "downloads.atlassian.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d145e4fdyl6drh.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "dpsapps.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "dpsc-store-con-elb-1lxck6v9mg26p-1391870705.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "dreamcatcher.smartkarma.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:25:45Z"
+    "target": "sk-production-623796477.ap-southeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "drmtest2.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "drmtest2-elb-1845205099.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "dsv.niveforms.dev.services.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "dsv-niveforms-dev-hzevewf4dch6fyfa.westeurope-01.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "dts.podtrac.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "dynamic.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "e.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "ebook.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "ebookapp-prod-elb-727745146.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "ebook.stage.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "ebooka-elbeb-swvozxiykpnl-105506246.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "ecappfrm.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "eclipse.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "adobe.github.io",
+    "provider": "github-pages",
+    "rescanned_at_rule": true
    },
    {
     "host": "ecpromfilesadmin.democloud.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "ecpromfilesadmin.westeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "edex.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2mj32tz7zi0gh.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "edexchange.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2mj32tz7zi0gh.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "edu.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "da3agkg1vlilg.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "educators.huntington.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "edy.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "ekokous.samu.services.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "samuekokousprod.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "ekokoustest.samu.services.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "samuekokoustest2.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "entropy.helium.io",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "mainnet-iot-alb-1423288866.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "entry.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "es.m.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "es.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "et.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "eu-interactive-dev-intern.acxiom.com",
     "verdict": "dead_cname",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "dug5y6tchcrl4.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "eu-interactive-prod-intern.acxiom.com",
     "verdict": "dead_cname",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "d13op5u5k5uhiq.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "eu-interactive-qa-intern.acxiom.com",
     "verdict": "dead_cname",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "d37th300c2qlwi.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "event.gora.golf.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "ewemobile.jenkins.test.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "internal-jenkins-mobile-master-117155226.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "exchange.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "adobeio.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "expediagreatbritain.prod.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "expedia-www-live-1007851028.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "exportpdf.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dv3mjiev659v2.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "ezmyaccount.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "f.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "fabrik.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "facebook.ols.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "cm-facebook-ols-elb-prod-1076773455.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "feeds.smartkarma.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:25:45Z"
+    "target": "sk-production-623796477.ap-southeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "finbase.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "booking-zen-6.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "find.uniplaces.com",
-    "verdict": "unverifiable",
-    "at": "2026-12-28T15:10:52Z"
+    "verdict": "not_a_candidate",
+    "target": "unbouncepages.com",
+    "provider": null,
+    "rescanned_at_rule": true
    },
    {
     "host": "findyourflorida.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3tm3o59uuxv1i.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "findyourfloridays.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3tm3o59uuxv1i.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "flights.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3g1up4mwwrv96.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "flow.crew.park.edu",
     "verdict": "dead_cname",
-    "at": "2026-12-28T17:22:30Z"
+    "target": "c82f45bf-park-albingress-565d-635057638.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "fooddeliverywebapp.mercadolibre.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "slave-2-orion-alb-1721994217.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "form.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "formscentral.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "dt92zwoiy5ou1.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "freelance.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "bookingfreelance.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "freelancejobs.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "bookingfreelancejobs.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "freelancers.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "fspapi-ext.tsdev.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "fsp-k-exter-4216bjiy709y-1482977506.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "fspapiint-ext.tslab.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "fsp-k-exter-6mhkxf0yiijz-897289089.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "fusion.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "k8s-envoytri-envoytri-3ddd1eb053-264403445.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "g.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "g01.mt.afl.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "g01.pt.afl.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "game.jysk.ee",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:20:52Z"
+    "target": "dp1f2qse75bbj.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "genuine.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "gocart-web-prod-ue1-alb-1461435473.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "getpoint.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "global-selling.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2g9ak52q0ogkf.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "globalguru.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "bookingcomhd.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "gpt-admin-tools-kumo-fnt.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "gpt-admin-tool-fnt-44irl-dykvhhf-537455834.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "gpt-admin-tools-kumo-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "gpt-admin-tool-maui-sx36b-tbv9ka-149144952.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "greatbritaincdn.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "d29w8ef2a8l3n3.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "groove.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "group.travel.rakuten.co.jp",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "trgrp-load-balancer-1776573897.ap-northeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "grp01.ashiato.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "grp01.xd.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "grp06.ias.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "grp08.ias.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "grp10.ias.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "grp13.ias.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "grp301.api.ias.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "grpcapiinternal.testcloud.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "azurestaticapps5.trafficmanager.net",
+    "provider": "azure-traffic-manager",
+    "rescanned_at_rule": true
    },
    {
     "host": "gsnlink.m-files.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "d23ujdu2bc4yaj.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "h.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "hatch.yelp.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2yh83x2i4o7qa.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "haystack-int.test.monitoring.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "a0b7687554378475ba0abaca7e34cbc6-502928616.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "haystack-prod-ecp.prod.monitoring.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "k8s-haystack-traefiks-8b70b01362-1427933764.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "haystack-prod-eg-dataplatform.prod.monitoring.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "haystack-prod-eg-dataplatform-nb-600065483.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "haystack-prod-hcom.prod.monitoring.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "haystack-prod-hcom-nodes-elb-70120498.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "haystack-prod-homeaway.prod.monitoring.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "haystack-prod-homeaway-nodes-elb-982355772.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "haystack.prod.monitoring.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "haystack-nodes-elb-1100124836.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "hbb.afl.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "hbrcv.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "hb-eol-prod-614640871.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "hdqa.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "help.business.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "booking-zen-1.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "help.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "thenewyorktimeshelpcenter.helpjuice.com",
+    "provider": "helpjuice",
+    "rescanned_at_rule": true
    },
    {
     "host": "help.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "help.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "helpcenter.washingtonpost.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "washposthelp.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "hero.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1of1hbywxxm65.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "history.id.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "hl2rcv.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "hb-eol-prod-614640871.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "hlrcv.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "hb-eol-prod-614640871.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "hnbcmgqa.huntington.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "hnbcmgqa.eastus2.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "homedelivery.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "hub.acxiom.com",
     "verdict": "claimed",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "22953241-8a0f-49cd-ba74-f1bbc19fad7c.unbouncepages.com",
+    "provider": "unbounce",
+    "rescanned_at_rule": true
    },
    {
     "host": "i.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "ichiba-bs.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "ideas.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dbjfce6tekir0.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "ihtreader.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "image.eg.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d33rfzh3b1oeyz.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "image.email.chacos.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:39:35Z"
+    "target": "d33rfzh3b1oeyz.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "image.email.huntington.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d33rfzh3b1oeyz.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "images.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "m.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "img.nft.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "dualstack.rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "inquiry.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "inside.adpushup.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "domains.tumblr.com",
+    "provider": "tumblr",
+    "rescanned_at_rule": true
    },
    {
     "host": "insights.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d11ljf66ie851p.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "insurance-booking-service.int.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "internal-insurance-book-i-2v52spxuric-703-151428269.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "int.cgs.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "cgs-tt-service-t-alw8s3dps3p-d1a-639234433.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "integrate.hubspot.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "dvvl5y4hsgybk.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "internal-api.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "internal-api-internal-tl-traffic-l-926d6b-528175421.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "intranet.bcentral.cl",
     "verdict": "claimed",
-    "at": "2026-12-28T16:53:04Z"
+    "target": "www.tm.nam.proxy-3.appproxy.trafficmanager.net",
+    "provider": "azure-traffic-manager",
+    "rescanned_at_rule": true
    },
    {
     "host": "iphone-xml-aws.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3ieick982x8tp.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "iphone-xml.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3ieick982x8tp.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "ips.stage.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "ips-nonprod-app-elb-202279586.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "iris.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "isi.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "isi.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "isidev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "isidev.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "isiqa.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "isiqa.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "item.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "j.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "jaaant.testauth.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "jaaant-testauth.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "jamf.sparrow.org",
     "verdict": "claimed",
-    "at": "2026-12-28T17:24:18Z"
+    "target": "atlas-7ebf578ea84046099062525258-369363622.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "jobs.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dbjfce6tekir0.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "jobs.washingtonpost.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "wpinf-rdr1-1228855995.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "jss.acxiom.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "dx1mtcuezw1xe.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "jss.corp.salesforce.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "atlas-9cad99a5c1c747ab8993cf3b4b-1187150000.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "jss.ship.edu",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "atlas-6da8bf4f97314c03b527462949-520143338.us-east-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "jss.wayfair.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "atlas-d504548c39674ce9a3bc5c2305-1651391177.us-east-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "k.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "keiba.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "knowledge.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "k8s-envoytri-envoytri-3ddd1eb053-264403445.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "kraken-event-processor.auth.dev.nytimes.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "kuji.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "kuler-api.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "fullprod-loadbalan-f27vccecci9u-19424028.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "kuler.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "fullprod-loadbalan-f27vccecci9u-19424028.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "l.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "layout.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "learning.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3le7siddneifd.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "learninghub-int.mercadolibre.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "slave-2-orion-alb-1721994217.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "legalsadv.washingtonpost.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "adportalwebserverlb-4-1022237479.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "lgns.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "lhstage.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2g9ak52q0ogkf.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "link.99u.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "k2.shared.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "link.engagement.atlassian.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "d2ypkt4dc74n0x.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "link.notifications.atlassian.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "d2ypkt4dc74n0x.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "link.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "link.sg.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1nqeyujnqheed.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "links.e1.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "lite.checkout.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "log.affiliate.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "log01.lgns.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "looker.acxiom.com",
     "verdict": "claimed",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "a5671b954185e465d99bdd77937ccab5-532957135.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "lps-landing-pages.us-west-2.prod.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "lps-landing-pages-prod-1418979334.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "m-files-mock-server-api.testcloud.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "m-files-cloud.github.io",
+    "provider": "github-pages",
+    "rescanned_at_rule": true
    },
    {
     "host": "m.arcade.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "m.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1of1hbywxxm65.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "m.messages.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "amc-mkt-prod1-t-adobe-ca-1222-667581824.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "m.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "m.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "m.stageg.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "m.testopia.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "m.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "m3.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "magazine.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "mainmenu.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "maker-showroom.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "not_a_candidate",
+    "target": "e107448.a.akamaiedge.net",
+    "provider": null,
+    "rescanned_at_rule": true
    },
    {
     "host": "manager.checkout.gl.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "manager.gora.golf.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "marketinghub.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "adobe-hlx.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "master.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "mcp-xai.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "m.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "meet.services.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "azurestaticappstm4.trafficmanager.net",
+    "provider": "azure-traffic-manager",
+    "rescanned_at_rule": true
    },
    {
     "host": "member.pointmail.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "menu.rbs.golf.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "message.my.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "messaging-audience-api.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "messaging-custom-newsletters.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "messaging-custom-newsletters.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "messaging-custom-newsletters.stg.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "mfiles-teams-app.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "mfiles-teams-app.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "mfiles-teams-bot.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "mfiles-teams-bot.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "mfiles-teams-functionapp.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "mfiles-teams-functionapp.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "mfiles-teams-msgi.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "mfiles-teams-msgi.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "mfilesdownloadservice.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "mfilesdownloadservice.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "mfilesmanageui2.testcloud.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "mfilesmanageui2.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "mfilesunifi.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "mfilesunifi.northeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "mfrestore-authservice.cloudvault.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "mfrestore-authservice.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "mfwd.gl.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "mfweb-changelog.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "m-files-cloud.github.io",
+    "provider": "github-pages",
+    "rescanned_at_rule": true
    },
    {
     "host": "mgmt-prequal.auth-staging.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rlb01adobe-pass-preq-stage-mgmt-1363704350.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "mi.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2pck2bzxkus81.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "mobile-apps.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3ieick982x8tp.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "mobile.api.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dw351zbeu9t8w.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "mobile.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "k8s-envoytri-envoytri-3ddd1eb053-264403445.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "money.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "monitor.research.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "mrh2.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "msg.websearch.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "mt.afl.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "mtwidget03.affiliate.ashiato.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "muse-dev.insider.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "e.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "muse.insider.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "e.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "music.rakuten.co.jp",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dm6ic5h7wrzbe.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "my.bookmark.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "my.calendar.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "my.keiba.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "my.plaza.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "my.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "myaccount-sbx.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "myaccount.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "myaccount.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "myaccount.stg.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "n.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "navi-web-gateway.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "navi.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "nginx.m-int-prd.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "master-orion-alb-internal-1125474155.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "noramchains.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "noramchainsbooking.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "nunitsfc20261012.testclusters.dev.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "nunitsfc20261012.westeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "o.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "oag.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d11ljf66ie851p.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "olscore.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "cm-ipn-ols-elb-prod-1532094938.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "ondemandtaxi-support.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "ondemandtaxi.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "op-scim.mercadolibre.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "op-scim-bridge-public-alb-891074958.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "opensource.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "adobeio.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "operations.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "operationsaz01.westeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "opex.prod.monitoring.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "vector-nodes-elb-1536642857.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "opex.test.monitoring.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "vector-nodes-elb-352269605.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "orate.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "orate-alb-1608494060.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "orbit.internal.intentsify.io",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:06:22Z"
+    "target": "ai-internal-orbit-dashboard.eba-ernspdnm.us-east-1.elasticbeanstalk.com",
+    "provider": "elasticbeanstalk",
+    "rescanned_at_rule": true
    },
    {
     "host": "orchestration.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2uh1bpiiv6oy2.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "order.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "origin-www.echosign.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "echosign-lb-684273866.us-west-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "oss-deploy.test.monitoring.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "oss-deploy-nodes-elb-2092353208.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "oubo.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "p.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "pacman-3ds-lab.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "pacman-3ds-lab-m7td1-cfa9lc6fc9z-909168921.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pacman-3ds-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "pacman-3ds-maui-nfak2-oourvuuivx-1807031133.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pacman-descriptor-lab.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "pacman-descrip-lab-ps8bp-orku6h8-1712182465.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pacman-descriptor-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "pacman-descrip-maui-2pe7w-l14ifp-328361257.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pacman-mid-lab.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "pacman-mid-lab-43fds-h1xszctvh5s-685148158.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pacman-mid-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "pacman-mid-maui-ghh9w-mhqfd14n9x-1779596705.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pacman-parameter-manager-lab.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "pacman-paramet-lab-mh5v1-8b7oq7h-349689139.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pacman-parameter-manager-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "pacman-paramet-maui-zlfhm-mi016n-76175621.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pacman-sonic-expedia-rules-lab.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "pacman-sonic-e-lab-s6sjo-9sxcvc2-1681938211.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pacman-sonic-expedia-rules-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "pacman-sonic-e-maui-huqwp-rtjuqm-540143557.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pacman-sonic-merchant-preferences-lab.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "pacman-sonic-m-lab-tiw12-3abmuy8-1118195615.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pacman-sonic-merchant-preferences-maui.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "pacman-sonic-m-maui-4msxw-ejnznt-1641859758.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "panic.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dc0o4qt3ttfzn.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "partner-api-preview.test.lodgingpartner.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "partner-api-pr-rlhrp-icatqrbpgct-1687879545.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "partner-api.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "partner.afl.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "partners.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "partners.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "www.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "partnerships.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dz3pnz35wk0y4.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "partnerships.uniplaces.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T15:10:52Z"
+    "target": "6de348d4903240ed9ead8b5104605653.unbouncepages.com",
+    "provider": "unbounce",
+    "rescanned_at_rule": true
    },
    {
     "host": "passport.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d11ljf66ie851p.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "pay-payment-notification-listener-maui-publi.us-west-2.test.payments.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "pay-payment-no-maui-to712-ato2v6-1916924936.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pay.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "pay-adobe-com-1345494127.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pay.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "payflow.sbx.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "payment.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "pcm.nytimes.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "nyt-adtech-dev.web.app",
+    "provider": "firebase",
+    "rescanned_at_rule": true
    },
    {
     "host": "performance.api-ichiba-gateway.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "pg.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "photos.ship.edu",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "domains.smugmug.com",
+    "provider": "smugmug",
+    "rescanned_at_rule": true
    },
    {
     "host": "platform.cert.heinemann.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:33:44Z"
+    "target": "dh2lp5v1dsdcl.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "platform.heinemann.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:33:44Z"
+    "target": "d2k3yqsidc7nyw.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "play.jysk.ee",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:20:52Z"
+    "target": "d11ukw7kjg6r69.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "playable.cwi.re",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d352rjkyw2nwr7.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "playables-cdn.playablefactory.app",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T15:10:52Z"
+    "target": "djul827evpxxn.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "plaza.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "point-g.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "point.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "point.widget.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "pointcard.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "pointgift.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "posa.step.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "postfun.washingtonpost.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "wp-postfun-prod-drupal-7279253.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "pppi-stg.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1qcjjtfipqe2l.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "prepare.ship.edu",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d36orotzhci019.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "preprod-advertising.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "h2.shared.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "prerelease.fashion-app-gateway.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "printedition.washingtonpost.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "prenly-alb-1774603670.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "privatebank.investmentsecuredlending.huntington.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "core-extco-1xxxs6a6v8o4z-185679490.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "privatebank.qainvestmentsecuredlending.huntington.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "core-extco-ng0k2x8w4y9z-1717080249.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "prod.cgs.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "cgs-tt-service-p-9hw2w10qlxo-d1a-1100006637.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "prodeng.mercadolibre.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "prodeng-prod-public-alb-tmp-1129379816.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "product-downloads.atlassian.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d145e4fdyl6drh.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "productions.booking.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "d.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "projects.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "proze.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "k8s-envoytri-envoytri-3ddd1eb053-264403445.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "prx.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "www.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "ps-services.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "bookingpsservices.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "pt.afl.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "publicnotices.washingtonpost.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "wapo-production.netlify.com",
+    "provider": "netlify",
+    "rescanned_at_rule": true
    },
    {
     "host": "pulse.api.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dw351zbeu9t8w.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "px.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "www.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "pzd.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "q.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "qa-api.docs.salesforce.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "d185ulp0dcze3f.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "qa5.developer.salesforce.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "devforce.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "query.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "quotes.igvita.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "domains.tumblr.com",
+    "provider": "tumblr",
+    "rescanned_at_rule": true
    },
    {
     "host": "r-connect.travel.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "r.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "r.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "rakoo.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "rakuma.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "rbs.golf.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "rc.api.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "rd.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "rdc-api-catalog-gateway-api.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "readerscert.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "readerscert-prod-151652001.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "realestate.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "realestateads.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "realtime-dev.global-selling.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "realtime-adopter-notprod-alb-1628174220.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "realtime-dev.sellers.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "realtime-adopter-notprod-alb-1628174220.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "realtime-prod.global-selling.mercadolibre.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "realtime-adopter-prod-alb-814624141.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "realtime-prod.sellers.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "realtime-adopter-prod-alb-814624141.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "recipe.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "register.notifier.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "relocatewith.booking.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "webodew1.wpengine.com",
+    "provider": "wpengine",
+    "rescanned_at_rule": true
    },
    {
     "host": "rental-cars.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3g1up4mwwrv96.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "res.messages.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "amc-mkt-prod1-t-adobe-ca-1222-667581824.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "research.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1xpgggtndud84.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "reserve.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "restaurants.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "k8s-envoytri-envoytri-3ddd1eb053-264403445.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "reviewsvc.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "p-r-reviews-web-di-875dyrmip3w-290569127.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "revistadigital.bcentral.cl",
     "verdict": "claimed",
-    "at": "2026-12-28T16:53:04Z"
+    "target": "www.tm.nam.proxy-3.appproxy.trafficmanager.net",
+    "provider": "azure-traffic-manager",
+    "rescanned_at_rule": true
    },
    {
     "host": "reward.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "risk.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "bookingrisk.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "rmail.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "room.uniplaces.com",
-    "verdict": "claimed",
-    "at": "2026-12-28T15:10:52Z"
+    "verdict": "not_a_candidate",
+    "target": "unbouncepages.com",
+    "provider": null,
+    "rescanned_at_rule": true
    },
    {
     "host": "rsad-my-ec.collabo.rakuten.co.jp",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "adplatsrsadmy-2006969159.ap-southeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "s.admin.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "t.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "s.partners.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "t.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "s.sg.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1nqeyujnqheed.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "s.ssl.shopify.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "s.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "t.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "s.yelp.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1al58a1zvrdzg.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "salescollateral.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "salesportal-adobe-day-lb-1683753719.us-west-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "samizdat-graphql-sbx.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "samizdat-graphql-test.stg.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "samizdat-graphql.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "samizdat-graphql.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "samizdat-graphql.stg.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "sample-v1.dev.webnp.heinemann.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:33:44Z"
+    "target": "webnp01-hc-dev-nginx-proxy-lb-787333371.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "sandbox.api.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "csnzoo.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "score.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "sdl-agent.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "sdl-elastic-agent-pubhttp-alb-212177816.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "seatme.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "k8s-envoytri-envoytri-3ddd1eb053-264403445.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "secure-admin.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dqtxe4jne1ww4.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "secure-distribution-xml.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1p2t9p26qop25.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "secure-iphone-xml.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3t2sqlgt1eq95.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "secure-supply-xml.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d6ltldqs90c9l.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "secure.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2pgys3db91n8r.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "secure.partners.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "www.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "secure.rat.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "security.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "bookingsecurity.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "select.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "sellers.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2g9ak52q0ogkf.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "sendnow.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dnvxmk8le3mee.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcautowe10.auto.testclusters.dev.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "sfcautowe10.westeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8aue6.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "sfcprod8aue6.australiaeast.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8ause6.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "sfcprod8ause6.australiasoutheast.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8brs5.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "sfcprod8brs5.brazilsouth.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8cac6.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "sfcprod8cac6.canadacentral.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8cin1.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "sfcprod8cin1.centralindia.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8cus6.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "sfcprod8cus6.centralus.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8ea5.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:27Z"
+    "target": "sfcprod8ea5.eastasia.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8eus8.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8eus8.eastus.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8frc5.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8frc5.francecentral.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8gewc8.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8gewc8.germanywestcentral.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8je5.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8je5.japaneast.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8ne7.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8ne7.northeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8noe4.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8noe4.norwayeast.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8san6.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8san6.southafricanorth.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8scus8.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8scus8.southcentralus.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8sea9.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8sea9.southeastasia.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8swec2.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8swec2.swedencentral.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8swn5.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8swn5.switzerlandnorth.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8uaen8.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8uaen8.uaenorth.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8uks8.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8uks8.uksouth.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8we12.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8we12.westeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcprod8wus7.clusters.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcprod8wus7.westus.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcrndwe12.testclusters.dev.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcrndwe12.westeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcuiwe10.testclusters.dev.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcuiwe10.westeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfcuserstorywe11.testclusters.dev.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "sfcuserstorywe11.westeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "sfsh.acxiom.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "d1p5iutdkaivdc.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "shell-cdn.marketing-stage.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2awkz7hov5tgs.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "shell-cdn.marketing.adobe.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d23nlyyzexrkok.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "shop.converse.co.jp",
     "verdict": "claimed",
-    "at": "2026-12-28T15:52:02Z"
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "shop.notifier.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "shortly.prod.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "shortly-python-p-9ca4-2440f70396-1814225257.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "silat-staging.smartkarma.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:26:24Z"
+    "target": "sk-web-staging-288690416.ap-southeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "simulator-partner-api.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "sistemacontactocentral.bcentral.cl",
     "verdict": "claimed",
-    "at": "2026-12-28T16:53:04Z"
+    "target": "sgcw-zpp.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "sli.washingtonpost.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2yqusx3wfkv84.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "smartscripts.smartkarma.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:26:24Z"
+    "target": "l9vrf312.up.railway.app",
+    "provider": "railway",
+    "rescanned_at_rule": true
    },
    {
     "host": "snreq.kofc.org",
     "verdict": "claimed",
-    "at": "2026-12-28T15:57:17Z"
+    "target": "apgv2-hec45-kfc-prod-02.eastus.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "socialnews.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "soko.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "sp.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "m.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "splunkewe.test.monitoring.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "splunkewe-search-cluster-alb-1229476074.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "sso.auth.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "csnzoo.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "stageg.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "staging.admin.salesforce.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1dq3wmmg8yer5.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "staging.apps.enterprise.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "faas-app-nonprod-alb-1850384744.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "staging.bloom.salesforce.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "devforce.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "staging.startups.salesforce.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "devforce.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "stagingwp-us-qa.acxiom.com",
     "verdict": "dead_cname",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "d33pj41hhytupl.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "static.business.one.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "not_a_candidate",
+    "target": "e107448.a.akamaiedge.net",
+    "provider": null,
+    "rescanned_at_rule": true
    },
    {
     "host": "static.dining.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "static.eus2.integration.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "app-ipaas-dev-eus2-eea0.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "static.event.notifier.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "static.px.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "static.sdc.integration.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "app-ipaas-dev-sdc-dfb9.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "static.sdc.integration.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "app-ipaas-prod-sdc-ed28.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "static.sdc.integration.test.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "app-ipaas-test-sdc-c3cb.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "static.seatme.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "k8s-envoytri-envoytri-3ddd1eb053-264403445.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "static.zalando.de",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2m66qkml0ffko.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "stats.washingtonpost.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "wpinf-rdr3-311158353.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "stg-assets.acxiom.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "d2nav2yt423cz4.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "stg-m.rt.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "stg-m2.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "stg.blogs.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "stg.cardentry.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "stg.lgns.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "stockbenefit.corp.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "store.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "store.stg.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "store.test.expedia.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "vault-test-1309009947.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "store.washingtonpost.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "washpostshop.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "storyseo-share-badge.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "subman.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "subman.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "submandev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "submandev.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "submanqa.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "submanqa.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "success.salesforce.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "j.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "suite.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1of1hbywxxm65.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "summerofsoccer.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d32wbyslae96yi.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "supply-xml.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dwvc7rwgav0mr.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "support.accounts.id.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "support.park.edu",
     "verdict": "claimed",
-    "at": "2026-12-28T17:22:30Z"
+    "target": "elb30.freshdesk.com",
+    "provider": "freshdesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "surveycustomer.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "svk-vfd.test.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "svk-vfd.westeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "t.admin.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "t.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "t.auth.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "t.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "t.messages.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "amc-mkt-prod1-t-adobe-ca-1222-667581824.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "t.partners.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "t.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "t.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "t.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "t.wms.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "t.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "tacotrailblazer.yelp.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d17qqtrxi5zdn1.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "taxi-support.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "ridewayz.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "taxi-webform.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "bcomwebform.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "taxi.sg.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3fufwizhc9vtk.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "taxisuppliers-support.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "taxisuppliers.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "terms.yelp.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1ulwcemht533f.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "test-ipublishportal.washingtonpost.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "adportalwebserverlb-4-1022237479.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "test-legalsadv.washingtonpost.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "adportalwebserverlb-4-1022237479.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "test-rpms.point.gl.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "test-vendedores.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dbjfce6tekir0.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "test.cgs.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "cgs-tt-service-t-mjiq36vgm7a-d1a-196361334.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "test.developer.salesforce.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "devforce.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "test.fpdms.heinemann.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:33:44Z"
+    "target": "hmn-odms-production-alb-1480942079.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "test.iplms.heinemann.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:33:44Z"
+    "target": "hmn-odms-production-alb-1480942079.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "test.partner.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2yu10a11xti0.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "testbusiness.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "testopia.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "theblog.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "k.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "thingstodo.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3g1up4mwwrv96.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "thumbnail.image.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "dualstack.rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "ticketedtransport-support.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "ticketedtransport.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "tiles.nytimes.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "douzbica5scu2.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "timesjourneys.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "timesjourneysstudents.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "timesreader.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "tm.jsuol.com.br",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "a865.dscb.akamai.net",
+    "provider": null,
+    "rescanned_at_rule": true
    },
    {
     "host": "toolbar.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "tools.services.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "azurestaticapps7.trafficmanager.net",
+    "provider": "azure-traffic-manager",
+    "rescanned_at_rule": true
    },
    {
     "host": "top.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "tracker.smartkarma.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:26:24Z"
+    "target": "zl9oet6g.up.railway.app",
+    "provider": "railway",
+    "rescanned_at_rule": true
    },
    {
     "host": "tracking.intentsify.io",
     "verdict": "claimed",
-    "at": "2026-12-28T12:06:22Z"
+    "target": "intentsify-production-lb-2132903992.us-west-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "trailblazer.salesforce.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "d.sni.global.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "training.mercadolibre.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "prodeng-prod-public-alb-tmp-1129379816.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "travel.faq.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "travelads-admin-tools-web.us-west-2.prod.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "p-r-travelads-admi-76t616gabh9-933221321.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "travelagents.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1of1hbywxxm65.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "travelcommunities.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "travelcommunities.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "trendingmachine.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "trends.yelp.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d130skdnowpo1z.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "trino.helium.io",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "k8s-internet-carrier-prod-alb-1837593342.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "trust.yelp.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1pvhukhknbjm4.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "trustacademy.salesforce.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "d305ixpfhtjku9.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "tst-auth.mychart.org",
     "verdict": "claimed",
-    "at": "2026-12-28T13:28:10Z"
+    "target": "epicproxy-np-et4084-epichosted-com.trafficmanager.net",
+    "provider": "azure-traffic-manager",
+    "rescanned_at_rule": true
    },
    {
     "host": "tunnelserver.mdmvpntest.dev.m-files.com",
     "verdict": "unverifiable",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "tunnelserver.westeurope.cloudapp.azure.com",
+    "provider": "azure-cloudapp",
+    "rescanned_at_rule": true
    },
    {
     "host": "uat.partner.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2w68fhlm6h1wx.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "ucs.orion-prd.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "slave-2-orion-alb-1721994217.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "ui-internal.eus2.integration.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "app-ipaas-dev-eus2-eea0.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "ui-internal.sdc.integration.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "app-ipaas-dev-sdc-dfb9.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "ui-internal.sdc.integration.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "app-ipaas-prod-sdc-ed28.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "ui-internal.sdc.integration.test.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "app-ipaas-test-sdc-c3cb.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "ui.eus2.integration.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "app-ipaas-dev-eus2-eea0.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "ui.sdc.integration.dev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "app-ipaas-dev-sdc-dfb9.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "ui.sdc.integration.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "app-ipaas-prod-sdc-ed28.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "ui.sdc.integration.test.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "app-ipaas-test-sdc-c3cb.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "uicontrols.testcloud.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "azurestaticapps5.trafficmanager.net",
+    "provider": "azure-traffic-manager",
+    "rescanned_at_rule": true
    },
    {
     "host": "uix2docsinternal.testcloud.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "azurestaticapps5.trafficmanager.net",
+    "provider": "azure-traffic-manager",
+    "rescanned_at_rule": true
    },
    {
     "host": "universidad.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "dbjfce6tekir0.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "update.atlassian.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3q6qk7hrsxb0a.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "update.translate.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "vpc-dld-lb-2138620248.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "updates-xml.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1dh3z5g06l1r.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "ux.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2cipzj8rczt36.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "vector.prod.monitoring.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "vector-nodes-elb-1536642857.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "vector.test.monitoring.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "vector-nodes-elb-352269605.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "vendedores.mercadolibre.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2g9ak52q0ogkf.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "vendorsupport.flipkart.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "bf09a1dfb836ba4fb1cc582a16fa4df9.freshdesk.com",
+    "provider": "freshdesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "videos.intentsify.io",
     "verdict": "claimed",
-    "at": "2026-12-28T12:06:22Z"
+    "target": "custom-lb-17-1011450666.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "videos.kofc.org",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T15:57:17Z"
+    "target": "d2rlrzk4rp8jro.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "viewerbuilder.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "dps-ab-prod-ue1-1259395987.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "visitors.booking.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "bookingcomlive-594513255.eu-central-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "visittampabay.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2ihk6w4qv6r32.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "vsim.api.mobile.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "w.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3g1up4mwwrv96.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "wam.wayfair.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "csnzoo.wayfair.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "web-delivery-v1.dev.webnp.heinemann.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:33:44Z"
+    "target": "webnp01-hc-dev-wd-ext-lb-764258874.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "web-delivery-v1.int.webnp.heinemann.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:33:44Z"
+    "target": "webnp01-ext-hc-int-wd-1125171488.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "web-gateway.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "websearch.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "webservice.rms.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "wfm.booking.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "bookingcsworkforce.zendesk.com",
+    "provider": "zendesk",
+    "rescanned_at_rule": true
    },
    {
     "host": "withheld-until-the-owner-is-told",
@@ -6706,175 +8969,275 @@
    {
     "host": "wopiservice.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "mfileswopi.azurewebsites.net",
+    "provider": "azure-app-service",
+    "rescanned_at_rule": true
    },
    {
     "host": "workfromhere.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3ss1ybr5cwl0n.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "wpadmin-sharedmarketingcontent.acxiom.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T15:31:23Z"
+    "target": "acxweb-prod-admin-app-elb-1149841591.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "wpdev.m-files.com",
     "verdict": "claimed",
-    "at": "2026-12-28T12:47:54Z"
+    "target": "wp.wpenginepowered.com",
+    "provider": "wpengine",
+    "rescanned_at_rule": true
    },
    {
     "host": "writeapp.platform.cert.flight.heinemann.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:33:44Z"
+    "target": "flightwr-web-dev-alb-338937242.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "writeapp.platform.flight.heinemann.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:33:44Z"
+    "target": "flightwr-web-alb-965659208.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "writecf-pdfs.platform.cert.flight.heinemann.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:33:44Z"
+    "target": "d3azds0zgntdj6.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "writecf-pdfs.platform.flight.heinemann.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:33:44Z"
+    "target": "dvkrizfnbqc41.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "writecf-submissions.platform.cert.flight.heinemann.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:33:44Z"
+    "target": "d7ao52cza78ub.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "writecf-submissions.platform.flight.heinemann.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:38:24Z"
+    "target": "dgabe9heuih42.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "writechat-media.platform.cert.flight.heinemann.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:38:24Z"
+    "target": "d1cb6qn6xujtel.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "writechat-media.platform.flight.heinemann.com",
     "verdict": "not_a_candidate",
-    "at": "2026-12-28T17:38:24Z"
+    "target": "d2qz5pea7eufhb.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "writechat.platform.cert.flight.heinemann.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:38:24Z"
+    "target": "flightbr-web-dev-alb-1240293315.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "writechat.platform.flight.heinemann.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:38:24Z"
+    "target": "flightbr-web-alb-2075912230.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "writestatic.platform.cert.flight.heinemann.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:38:24Z"
+    "target": "flightwr-web-dev-alb-338937242.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "writestatic.platform.flight.heinemann.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:38:24Z"
+    "target": "flightwr-web-alb-965659208.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "ws-staging.smartkarma.com",
     "verdict": "claimed",
-    "at": "2026-12-28T17:26:24Z"
+    "target": "sk-web-staging-288690416.ap-southeast-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "ww.expedia.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d3g1up4mwwrv96.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.a.et.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "not_a_candidate",
+    "target": "www.a.et.dev.nytimes.com",
+    "provider": null,
+    "rescanned_at_rule": true
    },
    {
     "host": "www.asterix.sbx.nytimes.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1of1hbywxxm65.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.business.yelp.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d39mal7c871bmf.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.capi.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.converse.co.jp",
     "verdict": "claimed",
-    "at": "2026-12-28T15:52:02Z"
+    "target": "shops.myshopify.com",
+    "provider": "shopify",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.edge-fl.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.homedelivery.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.join.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d2jothlt68ryaj.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.makethecut.adobe.com",
-    "verdict": "dead_cname"
+    "verdict": "dead_cname",
+    "target": "makethecut-adobe-com-1240001926.us-east-1.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.messaging-custom-newsletters.dev.nytimes.com",
-    "verdict": "unverifiable"
+    "verdict": "not_a_candidate",
+    "target": "www.messaging-custom-newsletters.dev.nytimes.com",
+    "provider": null,
+    "rescanned_at_rule": true
    },
    {
     "host": "www.messaging-sub.api.dev.nytimes.com",
-    "verdict": "unverifiable"
+    "verdict": "unverifiable",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.myaccount-sbx.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.stg.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "nytimes.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "www.story-portrait-api.dev.nytimes.com",
-    "verdict": "claimed"
+    "verdict": "not_a_candidate",
+    "target": "www.story-portrait-api.dev.nytimes.com",
+    "provider": null,
+    "rescanned_at_rule": true
    },
    {
     "host": "www.yelp.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "yelpcdn.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "xml.affiliate.rakuten.co.jp",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "rakuten.map.fastly.net",
+    "provider": "fastly",
+    "rescanned_at_rule": true
    },
    {
     "host": "your.booking.com",
-    "verdict": "not_a_candidate"
+    "verdict": "not_a_candidate",
+    "target": "d1of1hbywxxm65.cloudfront.net",
+    "provider": "cloudfront",
+    "rescanned_at_rule": true
    },
    {
     "host": "yt-ols.adobe.com",
-    "verdict": "claimed"
+    "verdict": "claimed",
+    "target": "cm-youtube-ols-elb-prod-279938225.us-west-2.elb.amazonaws.com",
+    "provider": "elb",
+    "rescanned_at_rule": true
    }
   ],
   "findings": [
@@ -6884,17 +9247,7 @@
     "decided_by": "fingerprint"
    }
   ],
-  "queue": [],
-  "second_opinion": {
-   "checked": 0,
-   "confirmed": 0,
-   "downgraded": []
-  },
-  "second_opinion_totals": {
-   "checked": 4,
-   "confirmed": 1,
-   "downgraded": 3
-  },
+  "rule": "re-decided 2026-12-28T19:14:32Z under the apex-target rule (a CNAME target equal to a provider's suffix is the provider's own zone root): 851 of 852 rows",
   "candidates": 852,
   "unscanned": 0,
   "redacted": [
@@ -6908,6 +9261,17 @@
     "held": "privately, reported to the owner of this repository",
     "re_scan_note": "A later scan re-discovers this host from certificate transparency and writes its real name again. Any run that scans a domain containing it must redact it again before committing; tests/test_field_scan_record.py fails if it is missed."
    }
-  ]
+  ],
+  "second_opinion": {
+   "checked": 0,
+   "confirmed": 0,
+   "downgraded": []
+  },
+  "queue": [],
+  "second_opinion_totals": {
+   "checked": 6,
+   "confirmed": 1,
+   "downgraded": 5
+  }
  }
 }
