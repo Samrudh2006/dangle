@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T05:36:18Z",
+ "measured_at": "2026-12-28T05:47:36Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -597,14 +597,14 @@
    "answered": true
   }
  ],
- "seconds": 38.1,
+ "seconds": 52.8,
  "scan": {
-  "hosts": 514,
+  "hosts": 528,
   "verdicts": {
    "claimed": 369,
-   "not_a_candidate": 74,
-   "unverifiable": 31,
-   "dead_cname": 39,
+   "not_a_candidate": 79,
+   "unverifiable": 39,
+   "dead_cname": 40,
    "dangling": 1
   },
   "rows": [
@@ -1241,6 +1241,22 @@
     "verdict": "unverifiable"
    },
    {
+    "host": "cschangeteam.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "cseps-support.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "cslearning-support.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "customer-service.transport.booking.com",
+    "verdict": "dead_cname"
+   },
+   {
     "host": "customerchat.dev.nytimes.com",
     "verdict": "claimed"
    },
@@ -1299,6 +1315,10 @@
    {
     "host": "dining.rakuten.co.jp",
     "verdict": "claimed"
+   },
+   {
+    "host": "distribution-xml.booking.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "dm.rakuten.co.jp",
@@ -1429,6 +1449,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "finbase.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "fooddeliverywebapp.mercadolibre.com",
     "verdict": "claimed"
    },
@@ -1439,6 +1463,14 @@
    {
     "host": "formscentral.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "freelance.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "freelancejobs.booking.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "freelancers.nytimes.com",
@@ -1471,6 +1503,10 @@
    {
     "host": "global-selling.mercadolibre.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "globalguru.booking.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "groove.yelp.com",
@@ -1529,6 +1565,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "help.business.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "help.nytimes.com",
     "verdict": "claimed"
    },
@@ -1543,6 +1583,10 @@
    {
     "host": "helpcenter.washingtonpost.com",
     "verdict": "unverifiable"
+   },
+   {
+    "host": "hero.booking.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "history.id.rakuten.co.jp",
@@ -1597,12 +1641,24 @@
     "verdict": "claimed"
    },
    {
+    "host": "insights.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "integrate.hubspot.com",
     "verdict": "dead_cname"
    },
    {
     "host": "internal-api.mercadolibre.com",
     "verdict": "unverifiable"
+   },
+   {
+    "host": "iphone-xml-aws.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "iphone-xml.booking.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "ips.stage.adobe.com",
@@ -2673,20 +2729,6 @@
    }
   ],
   "queue": [
-   "cschangeteam.booking.com",
-   "cseps-support.booking.com",
-   "cslearning-support.booking.com",
-   "customer-service.transport.booking.com",
-   "distribution-xml.booking.com",
-   "finbase.booking.com",
-   "freelance.booking.com",
-   "freelancejobs.booking.com",
-   "globalguru.booking.com",
-   "help.business.booking.com",
-   "hero.booking.com",
-   "insights.booking.com",
-   "iphone-xml-aws.booking.com",
-   "iphone-xml.booking.com",
    "link.sg.booking.com",
    "m.booking.com",
    "mobile-apps.booking.com",
@@ -2727,8 +2769,13 @@
    "www.join.booking.com",
    "your.booking.com"
   ],
+  "second_opinion": {
+   "checked": 0,
+   "confirmed": 0,
+   "downgraded": []
+  },
   "candidates": 567,
-  "unscanned": 53,
+  "unscanned": 39,
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",
@@ -2740,16 +2787,6 @@
     "held": "privately, reported to the owner of this repository",
     "re_scan_note": "A later scan re-discovers this host from certificate transparency and writes its real name again. Any run that scans a domain containing it must redact it again before committing; tests/test_field_scan_record.py fails if it is missed."
    }
-  ],
-  "second_opinion": {
-   "checked": 1,
-   "confirmed": 0,
-   "downgraded": [
-    {
-     "host": "bookingmecm.itspublic.booking.com",
-     "why": "two public resolvers were asked and did not agree: not_confirmed"
-    }
-   ]
-  }
+  ]
  }
 }

@@ -227,6 +227,19 @@ def second_opinion(block, hashes, timeout=8.0, random_labels=("alpha", "beta")):
     return block, report
 
 
+def unheld_findings(rows, hashes):
+    """Confirmed findings whose name is not yet covered by the verification record.
+
+    A row already carrying the withheld label is not one of them: its hash is in the record under
+    the real name, and the label's own hash never will be. Flagging it stopped every scan dead on
+    2026-12-28 with a message that named the finding it was protecting.
+    """
+    return [row["host"] for row in rows
+            if row.get("verdict") == engine.FINDING
+            and row.get("host") != PLACEHOLDER
+            and _host_hash(row["host"]) not in hashes]
+
+
 def scan_queue(previous_scan, candidates, rows):
     """The names an earlier run found and this one has not decided yet.
 
@@ -268,6 +281,9 @@ def main(argv=None):
                     help="scan at most this many candidates in one run; 0 scans them all. A "
                          "domain with a hundred candidates cannot be scanned inside one "
                          "command, and the merge keeps what earlier runs scanned")
+    ap.add_argument("--unheld-out", default=None,
+                    help="where a confirmed finding with no verification hash may be named, so it "
+                         "can be verified and withheld; never inside the repository")
     ap.add_argument("--scan", action="store_true",
                     help="run the whole tool over the hosts that point into a provider, which is "
                          "the precision measurement this file exists to make possible")
@@ -393,12 +409,19 @@ def main(argv=None):
         # A finding that survived the second opinion is somebody else's dangling record and its
         # name must not reach the repository until its hash is in the verification record. Refuse
         # to write the record rather than publish it.
-        unheld = [row["host"] for row in doc["scan"]["rows"]
-                  if row.get("verdict") == engine.FINDING and _host_hash(row["host"]) not in known]
+        unheld = unheld_findings(doc["scan"]["rows"], known)
         if unheld:
+            # The names go to a private file, never to the record: a confirmed finding is somebody
+            # else's dangling record and the repository must not carry it before its owner is told.
+            # Printing them would put them in a CI log, so they go to a path the caller chooses.
+            if args.unheld_out:
+                with open(args.unheld_out, "w", encoding="utf-8") as fh:
+                    json.dump({"unheld": unheld}, fh, indent=1)
+                    fh.write("\n")
             print("refusing to write: %d confirmed finding(s) have no hash in "
                   "bench/data/finding-verification.json - run bench/verify_finding.py --host <name> "
-                  "for each, then re-run this scan" % len(unheld))
+                  "for each, then re-run this scan%s"
+                  % (len(unheld), (" (names written to %s)" % args.unheld_out) if args.unheld_out else ""))
             return 1
         if rewritten:
             print("redacted %d re-discovered withheld host name(s)" % rewritten)

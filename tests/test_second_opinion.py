@@ -85,5 +85,20 @@ class SecondOpinionTest(unittest.TestCase):
         self.assertEqual(redacted["rows"][0]["verdict"], "unverifiable")
 
 
+class UnheldTest(unittest.TestCase):
+    def test_the_withheld_label_is_not_an_unheld_finding(self):
+        rows = [{"host": field_cnames.PLACEHOLDER, "verdict": "dangling"}]
+        self.assertEqual(field_cnames.unheld_findings(rows, set()), [])
+
+    def test_a_named_finding_without_a_hash_is(self):
+        rows = [{"host": "dangle.example.test", "verdict": "dangling"}]
+        self.assertEqual(field_cnames.unheld_findings(rows, set()), ["dangle.example.test"])
+
+    def test_a_verified_finding_is_not_unheld(self):
+        rows = [{"host": "dangle.example.test", "verdict": "dangling"}]
+        hashes = {field_cnames._host_hash("dangle.example.test")}
+        self.assertEqual(field_cnames.unheld_findings(rows, hashes), [])
+
+
 if __name__ == "__main__":
     unittest.main()

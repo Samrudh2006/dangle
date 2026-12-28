@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T05:39:43Z",
+ "measured_at": "2026-12-28T05:49:33Z",
  "not_measured": {
   "providers": [
    "None",
@@ -17,21 +17,21 @@
   "why_it_matters": "every target in this record answers with an address today, which is a fact about the target and not a verdict on the name: at a provider whose name-release rule is unmeasured, an address cannot be read as 'live'. Applying the CloudFront rule here would be the same defect as the generic Apache not-found page withdrawn from the Unbounce entry - a claim carried by a signal that does not mean what the claim needs it to mean"
  },
  "what": "each host the field scan could not decide, re-walked: where its CNAME lands, whether that target answered with an address, and whether the address signal measured in bench/data/empty-answer-signal.json covers that provider",
- "hosts": 31,
+ "hosts": 39,
  "by_provider": {
   "elb": 17,
-  "zendesk": 4,
-  "None": 4,
+  "zendesk": 12,
+  "fastly": 4,
   "elasticbeanstalk": 2,
   "azure-cloudapp": 1,
-  "fastly": 2,
+  "None": 2,
   "firebase": 1
  },
  "disagrees_with_the_scan": [
   {
    "host": "api.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
+   "rewalk_verdict": "claimed"
   },
   {
    "host": "bookingmecm.itspublic.booking.com",
@@ -56,14 +56,14 @@
   {
    "host": "www.messaging-sub.api.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
+   "rewalk_verdict": "claimed"
   }
  ],
  "address_signal_covers": [
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 27,
+ "with_an_address": 36,
  "rows": [
   {
    "host": "activate.stage.adobe.com",
@@ -91,14 +91,14 @@
   },
   {
    "host": "api.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "api.dev.nytimes.com",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   },
   {
@@ -198,6 +198,42 @@
    "address_would_decide": false
   },
   {
+   "host": "cschangeteam.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "bookingcsimplementationsnew.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
+   "host": "cseps-support.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "cseps.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
+   "host": "cslearning-support.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "cslearning.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
    "host": "ebook.stage.adobe.com",
    "provider": "elb",
    "class": "nxdomain",
@@ -207,6 +243,66 @@
    "page_status": null,
    "verdict": "unverifiable",
    "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "finbase.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "booking-zen-6.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
+   "host": "freelance.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "bookingfreelance.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
+   "host": "freelancejobs.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "bookingfreelancejobs.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
+   "host": "globalguru.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "bookingcomhd.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
+   "host": "help.business.booking.com",
+   "provider": "zendesk",
+   "class": "blocked",
+   "target": "booking-zen-1.zendesk.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 403,
+   "verdict": "unverifiable",
+   "reason": "provider answered with a bot challenge; nothing can be concluded",
    "address_would_decide": false
   },
   {
@@ -427,14 +523,14 @@
   },
   {
    "host": "www.messaging-sub.api.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "www.messaging-sub.api.dev.nytimes.com",
-   "target_status": "NXDOMAIN",
-   "target_addresses": 0,
-   "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
+   "target_status": "NOERROR",
+   "target_addresses": 4,
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   }
  ]
