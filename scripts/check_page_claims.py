@@ -57,6 +57,30 @@ def request_ceiling() -> int:
     return 1 + 2 + 2 + discover.CONTROL_NAMES
 
 
+def verify_claims():
+    """The page's "measured day" sentence has to be the verify record's own numbers.
+
+    It said "66 of 66 matched, 0 drifted" after a run that matched 65 and drifted 1. A nightly
+    claim that is not read back from the record is a sentence that stays true only until a provider
+    changes its mind, which is the event the sentence exists to report.
+    """
+    import json
+    record = os.path.join(ROOT, "bench", "data", "fingerprints-verify.json")
+    page_path = os.path.join(ROOT, "docs", "index.html")
+    if not os.path.exists(record) or not os.path.exists(page_path):
+        return []
+    with open(record, encoding="utf-8") as fh:
+        summary = (json.load(fh) or {}).get("summary") or {}
+    with open(page_path, encoding="utf-8") as fh:
+        page = fh.read()
+    entries, matched, drifted = summary.get("entries"), summary.get("matched"), summary.get("drifted")
+    if None in (entries, matched, drifted):
+        return []
+    want = "%d of %d matched, %d drifted" % (matched, entries, drifted)
+    return [] if want in page else ["docs/index.html does not say \"%s\" about the fingerprint "
+                                    "verify record" % want]
+
+
 def rescan_delta_claims():
     """Every host the delta record names has to be named on the page, with the same counts.
 
@@ -177,6 +201,7 @@ def main() -> int:
 
     problems.extend(scope_claims())
     problems.extend(rescan_delta_claims())
+    problems.extend(verify_claims())
 
     for line in problems:
         print("FAIL: %s" % line, file=sys.stderr)

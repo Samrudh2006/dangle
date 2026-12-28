@@ -94,11 +94,11 @@
  },
  "fingerprint_liveness": {
   "entries": 66,
-  "matched": 66,
-  "drifted": 0,
+  "matched": 65,
+  "drifted": 1,
   "unreachable": 0,
   "unprobeable": 0,
-  "mismatched": 0
+  "mismatched": 1
  },
  "nuclei_full_tag_recheck": {
   "ran_at": "2026-12-27",

@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dangle-header.svg" alt="dangle: 66 of 66 provider fingerprints matched on the 27 Dec re-probe, 388 quiet hosts checked, 6 providers that cannot be decided" width="940"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dangle-header.svg" alt="dangle: 65 of 66 provider fingerprints matched on the 27 Dec re-probe, 388 quiet hosts checked, 6 providers that cannot be decided" width="940"></p>
 
 # dangle
 
@@ -128,7 +128,7 @@ Detection is measured on 66 labelled positives: one random unregistered label pe
 
 **The nuclei row was re-run at its widest setting on 2026-12-27.** A reader can fairly ask whether the comparison used the narrowest template set. It did: `http/takeovers` only, on 2026-12-24. Re-run with the full `-tags takeover` set, which pulls in the `dns/` takeover templates as well, nuclei reported **9 of 66** instead of 8. Nothing matched in the DNS templates; the one host it gained came from a `http` template that was added to nuclei-templates after 24 December. The command and the raw output are in `bench/results.json` under `nuclei_full_tag_recheck` and in `bench/data/nuclei-tags-positive.jsonl`.
 
-Fingerprint liveness on the same day: **66 of 66** entries matched the provider's live response, 0 drifted.
+Fingerprint liveness on the same day: **65 of 66** entries matched the provider's live response, 1 drifted.
 
 ## The false positives this is built to avoid
 

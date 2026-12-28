@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T19:54:37Z",
+ "built_at": "2026-12-28T19:59:19Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
    "path": "bench/results.json",
-   "sha256": "7b29dbce9ee1cb24ecbfcadf354fc35ca16d941c0d4f6a3ed11c13a87a40c1e9"
+   "sha256": "fa8633182559507e08df9332e493fe72bf31d0d00ba7f1d16746123843a0d708"
   },
   "sweep": {
    "path": "bench/data/sweep-state.json",
@@ -113,8 +113,8 @@
   },
   "fingerprints": {
    "entries": 66,
-   "matched": 66,
-   "drifted": 0,
+   "matched": 65,
+   "drifted": 1,
    "undecided": 6
   },
   "field_cnames": {
@@ -357,11 +357,11 @@
    },
    "fingerprint_liveness": {
     "entries": 66,
-    "matched": 66,
-    "drifted": 0,
+    "matched": 65,
+    "drifted": 1,
     "unreachable": 0,
     "unprobeable": 0,
-    "mismatched": 0
+    "mismatched": 1
    },
    "nuclei_full_tag_recheck": {
     "ran_at": "2026-12-27",
