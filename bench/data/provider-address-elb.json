@@ -1,0 +1,81 @@
+{
+ "conclusion": "the address is a usable signal for this provider in the safe direction: an address means the name exists, so a host whose target has one is not dangling",
+ "live": [
+  {
+   "addresses": 3,
+   "name": "conditional-activation-alb-1939803881.us-east-1.elb.amazonaws.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 3,
+   "name": "fsp-ko-exter-2ynij83wpyhm-2015685429.us-west-2.elb.amazonaws.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "cgs-tt-service-p-160jzdh6qxz-d1a-2129277820.us-west-2.elb.amazonaws.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 1,
+   "name": "bestsellers-ext-dev-1-550535980.us-east-1.elb.amazonaws.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "cgs-tt-service-t-j126gdgub3j-d1a-1447034720.us-west-2.elb.amazonaws.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "cgs-tt-service-t-alw8s3dps3p-d1a-639234433.us-west-2.elb.amazonaws.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "cgs-tt-service-p-9hw2w10qlxo-d1a-1100006637.us-west-2.elb.amazonaws.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "cgs-tt-service-t-mjiq36vgm7a-d1a-196361334.us-west-2.elb.amazonaws.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 4,
+   "name": "internal-np-cooking-admin-prd-1178846425.us-east-1.elb.amazonaws.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 4,
+   "name": "internal-np-cooking-admin-stg-1782283326.us-east-1.elb.amazonaws.com",
+   "status": "NOERROR"
+  }
+ ],
+ "live_names": 10,
+ "live_with_an_address": 10,
+ "measured_at": "2026-12-28T06:19:24Z",
+ "provider": "elb",
+ "rule_sound": true,
+ "unregistered": [
+  {
+   "addresses": 0,
+   "name": "dangle-addr-ca978112ca.elb.amazonaws.com",
+   "status": "NXDOMAIN"
+  },
+  {
+   "addresses": 0,
+   "name": "dangle-addr-3e23e81600.elb.amazonaws.com",
+   "status": "NXDOMAIN"
+  },
+  {
+   "addresses": 0,
+   "name": "dangle-addr-2e7d2c03a9.elb.amazonaws.com",
+   "status": "NXDOMAIN"
+  }
+ ],
+ "unregistered_names": 3,
+ "unregistered_with_an_address": 0,
+ "what": "names behind hosts the field scan could not decide, and names nobody registered, asked of DNS: an address is usable as a liveness signal only if the live names all answer with one and no unregistered name does",
+ "zone": "elb.amazonaws.com"
+}

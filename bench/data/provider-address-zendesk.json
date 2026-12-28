@@ -1,0 +1,81 @@
+{
+ "conclusion": "the measurement does not support the rule for this provider: 10 of 10 live names answered with an address and 3 of 3 unregistered names did",
+ "live": [
+  {
+   "addresses": 2,
+   "name": "bookingcom-agencywise.zendesk.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "bookingchainssupport.zendesk.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "bookingcom-cs.zendesk.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "bookingcsimplementationsnew.zendesk.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "cseps.zendesk.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "cslearning.zendesk.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "booking-zen-6.zendesk.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "bookingfreelance.zendesk.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "bookingfreelancejobs.zendesk.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "bookingcomhd.zendesk.com",
+   "status": "NOERROR"
+  }
+ ],
+ "live_names": 10,
+ "live_with_an_address": 10,
+ "measured_at": "2026-12-28T06:19:16Z",
+ "provider": "zendesk",
+ "rule_sound": false,
+ "unregistered": [
+  {
+   "addresses": 2,
+   "name": "dangle-addr-ca978112ca.zendesk.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "dangle-addr-3e23e81600.zendesk.com",
+   "status": "NOERROR"
+  },
+  {
+   "addresses": 2,
+   "name": "dangle-addr-2e7d2c03a9.zendesk.com",
+   "status": "NOERROR"
+  }
+ ],
+ "unregistered_names": 3,
+ "unregistered_with_an_address": 3,
+ "what": "names behind hosts the field scan could not decide, and names nobody registered, asked of DNS: an address is usable as a liveness signal only if the live names all answer with one and no unregistered name does",
+ "zone": "zendesk.com"
+}

@@ -184,6 +184,15 @@ def _unverifiable():
         return json.load(fh) or {}
 
 
+def _provider_address(provider):
+    """The address-rule measurement for one provider, if one was taken."""
+    path = os.path.join(HERE, "data", "provider-address-%s.json" % provider)
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh) or {}
+
+
 def _elb_names():
     """Whether the public route to an ELB name-release rule is open, and what it said."""
     path = os.path.join(HERE, "data", "elb-names.json")
@@ -249,6 +258,23 @@ def _undecided_paragraph():
             "<code>bench/elb_names.py</code> re-takes it.</p>"
             % (elb.get("source") or "the source", elb.get("source_error") or "nothing",
                elb.get("zone") or "the ELB zone"))
+    elb_addr = _provider_address("elb")
+    zendesk_addr = _provider_address("zendesk")
+    if elb_addr and zendesk_addr:
+        sentence = sentence[:-4] + (
+            " The address rule itself was then measured for the two largest undecided providers, "
+            "which is what D-9 asks before a provider may declare it: for ELB, "
+            "%d of %d live names answered with an address and %d of %d names nobody registered did, "
+            "so an address there means the name exists; for Zendesk, %d of %d live names answered "
+            "with an address and %d of %d unregistered names did too - the zone answers for "
+            "anything, so an address there means nothing and its hosts stay undecided. "
+            "<code>bench/provider_address.py</code> re-takes both.</p>"
+            % (elb_addr.get("live_with_an_address") or 0, elb_addr.get("live_names") or 0,
+               elb_addr.get("unregistered_with_an_address") or 0,
+               elb_addr.get("unregistered_names") or 0,
+               zendesk_addr.get("live_with_an_address") or 0, zendesk_addr.get("live_names") or 0,
+               zendesk_addr.get("unregistered_with_an_address") or 0,
+               zendesk_addr.get("unregistered_names") or 0))
     return sentence
 
 
