@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T16:53:04Z",
+ "measured_at": "2026-12-28T17:14:13Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -1064,6 +1064,37 @@
    ]
   },
   {
+   "domain": "icatcare.org",
+   "hosts": 16,
+   "hosts_with_a_cname": 4,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 13,
+     "seconds": 0.6,
+     "unique": 0,
+     "shared": 13
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 16,
+     "seconds": 17.2,
+     "unique": 3,
+     "shared": 13
+    }
+   ],
+   "enumerated": 16,
+   "at": "2026-12-28T17:14:13Z"
+  },
+  {
    "domain": "iggapis.com",
    "hosts": 1,
    "hosts_with_a_cname": 0,
@@ -1693,6 +1724,37 @@
      "shared": 0
     }
    ]
+  },
+  {
+   "domain": "onlineshop.cz",
+   "hosts": 13,
+   "hosts_with_a_cname": 3,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 13,
+     "seconds": 1.4,
+     "unique": 13,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "TimeoutError: The read operation timed out",
+     "count": 0,
+     "seconds": 45.3,
+     "unique": 0,
+     "shared": 0
+    }
+   ],
+   "enumerated": 13,
+   "at": "2026-12-28T17:13:55Z"
   },
   {
    "domain": "playablefactory.app",
@@ -2508,10 +2570,10 @@
    "enumerated": 6
   }
  ],
- "hosts": 13886,
- "hosts_with_a_cname": 3440,
+ "hosts": 13915,
+ "hosts_with_a_cname": 3447,
  "hosts_into_a_provider": 791,
- "per_thousand": 57.0,
+ "per_thousand": 56.8,
  "providers": [
   "azure-app-service",
   "azure-cloudapp",
@@ -2606,7 +2668,7 @@
    ]
   }
  ],
- "seconds": 31.8,
+ "seconds": 63.9,
  "scan": {
   "hosts": 813,
   "verdicts": {

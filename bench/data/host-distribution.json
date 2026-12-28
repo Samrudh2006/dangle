@@ -1,8 +1,8 @@
 {
- "companies": 80,
- "hosts": 13886,
+ "companies": 82,
+ "hosts": 13915,
  "hosts_into_a_provider": 791,
- "hosts_median": 13,
+ "hosts_median": 15,
  "hosts_quartile_1": 5,
  "hosts_quartile_3": 90,
  "hosts_decile_1": 1,
@@ -11,8 +11,8 @@
  "hosts_min": 0,
  "hosts_max": 2540,
  "companies_with_no_cname": 24,
- "companies_with_no_candidate": 46,
- "top3_share_of_hosts": 36.1,
+ "companies_with_no_candidate": 48,
+ "top3_share_of_hosts": 36.0,
  "top3_share_of_candidates": 20.7,
  "top3": [
   {
@@ -32,10 +32,10 @@
   }
  ],
  "ten_plus": {
-  "companies": 49,
-  "hosts": 13780,
+  "companies": 51,
+  "hosts": 13809,
   "hosts_into_a_provider": 780,
-  "per_thousand": 56.6
+  "per_thousand": 56.5
  },
  "truncated_domains": [],
  "attempted": [
@@ -66,13 +66,13 @@
  "leave_one_out": {
   "domain": "rakuten.co.jp",
   "candidates": 166,
-  "per_thousand_without": 49.0,
-  "per_thousand": 57.0,
-  "points": 8.0
+  "per_thousand_without": 48.9,
+  "per_thousand": 56.8,
+  "points": 7.9
  },
  "single_source": {
-  "companies": 34,
-  "hosts": 7314
+  "companies": 35,
+  "hosts": 7327
  },
  "truncated_enumerated": 0,
  "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"
