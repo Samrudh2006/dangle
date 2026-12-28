@@ -1,21 +1,23 @@
 {
  "corpus_size": 200,
- "walked": 19,
- "companies_in_record": 34,
- "remaining": 181,
+ "walked": 25,
+ "companies_in_record": 39,
+ "remaining": 175,
  "refused": [
-  "ngrok-free.dev"
+  "amzndns.com",
+  "ngrok-free.dev",
+  "verywellfamily.com"
  ],
- "window": 9,
+ "window": 10,
  "first_window": {
-  "companies": 9,
-  "hosts": 1021,
-  "hosts_into_a_provider": 16
+  "companies": 10,
+  "hosts": 1039,
+  "hosts_into_a_provider": 17
  },
  "last_window": {
-  "companies": 9,
-  "hosts": 75,
-  "hosts_into_a_provider": 4
+  "companies": 10,
+  "hosts": 508,
+  "hosts_into_a_provider": 0
  },
  "rule": "walked domains in Tranco rank order, taken from bench/data/corpus.json; the first and last windows are the first and last N walked companies in that order"
 }

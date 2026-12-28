@@ -88,6 +88,9 @@ def main() -> int:
         # the source gave, and a reader is told how many there are.
         "attempted": [{"domain": a.get("domain"), "why": a.get("why"), "at": a.get("at")}
                       for a in doc.get("attempted") or [] if isinstance(a, dict)],
+        # A measured zero, not a refusal: the sources answered and there was nothing to find.
+        "enumerated_empty": [a.get("domain") for a in doc.get("enumerated_empty") or []
+                             if isinstance(a, dict)],
         "truncated_enumerated": sum(b.get("enumerated") or b.get("hosts") or 0
                                     for b in blocks if b.get("truncated")),
         "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; "

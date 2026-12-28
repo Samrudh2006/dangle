@@ -280,8 +280,16 @@ def _record(name: str) -> dict:
 def _refused_note(rec: dict) -> str:
     """Domains the sources would not enumerate: undecided with a reason, not zero-host companies."""
     refused = rec.get("attempted") or []
-    if not refused:
+    empty = rec.get("enumerated_empty") or []
+    if not refused and not empty:
         return ""
+    zero = ""
+    if empty:
+        zero = (" %d domain(s) were enumerated cleanly and returned no hostnames at all (%s) - a "
+                "measured zero rather than a refusal, and kept apart from the undecided list."
+                % (len(empty), ", ".join(empty)))
+    if not refused:
+        return "<p><strong>Nothing to enumerate.</strong>" + zero + "</p>"
     names = ", ".join(r.get("domain") or "?" for r in refused)
     headline = ("One domain in corpus order could not be enumerated." if len(refused) == 1
                 else "%d domains in corpus order could not be enumerated." % len(refused))
@@ -291,7 +299,7 @@ def _refused_note(rec: dict) -> str:
             "no hostnames: an empty block would sit in the company count and dilute a rate over a "
             "population it never measured. <code>bench/field_cnames.py</code> retries them on the "
             "next pass and the reason moves when the source does.</p>"
-            % names)
+            % names + zero)
 
 
 def _truncation_note(rec: dict) -> str:

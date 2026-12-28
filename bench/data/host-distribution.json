@@ -1,18 +1,18 @@
 {
- "companies": 34,
- "hosts": 10937,
+ "companies": 39,
+ "hosts": 11439,
  "hosts_into_a_provider": 632,
- "hosts_median": 35,
- "hosts_quartile_1": 5,
+ "hosts_median": 28,
+ "hosts_quartile_1": 4,
  "hosts_quartile_3": 424,
  "hosts_decile_1": 1,
  "hosts_decile_9": 1121,
- "companies_under_10_hosts": 11,
+ "companies_under_10_hosts": 14,
  "hosts_min": 0,
  "hosts_max": 2540,
- "companies_with_no_cname": 9,
- "companies_with_no_candidate": 11,
- "top3_share_of_hosts": 45.8,
+ "companies_with_no_cname": 11,
+ "companies_with_no_candidate": 16,
+ "top3_share_of_hosts": 43.8,
  "top3_share_of_candidates": 25.9,
  "top3": [
   {
@@ -32,19 +32,30 @@
   }
  ],
  "ten_plus": {
-  "companies": 23,
-  "hosts": 10906,
+  "companies": 25,
+  "hosts": 11398,
   "hosts_into_a_provider": 626,
-  "per_thousand": 57.4
+  "per_thousand": 54.9
  },
  "truncated_domains": [],
  "attempted": [
   {
+   "domain": "amzndns.com",
+   "why": "every certificate source refused: certspotter http_429",
+   "at": "2026-12-28T09:20:10Z"
+  },
+  {
    "domain": "ngrok-free.dev",
    "why": "every certificate source refused: certspotter http_403, crt.sh http_502",
    "at": "2026-12-28T09:04:26Z"
+  },
+  {
+   "domain": "verywellfamily.com",
+   "why": "every certificate source refused: certspotter http_429, crt.sh http_502",
+   "at": "2026-12-28T09:19:03Z"
   }
  ],
+ "enumerated_empty": [],
  "truncated_enumerated": 0,
  "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"
 }

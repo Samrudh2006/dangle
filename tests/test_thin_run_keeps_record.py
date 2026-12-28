@@ -51,6 +51,27 @@ class ThinRunTest(unittest.TestCase):
         with mock.patch.object(field_cnames.enum_mod, "enumerate_domain", return_value=stub):
             field_cnames.main(["--domain", "example.com", "--out", self.out])
 
+    def test_a_run_without_scan_keeps_the_scan_block(self):
+        # Measured 2026-12-28: a two-domain enumeration run without --scan rewrote the
+        # record with no scan block, taking 654 scanned rows, their verdicts and the
+        # withheld finding with it. Enumeration and scanning are separate questions.
+        before = json.load(open(self.out, encoding="utf-8"))
+        before["scan"] = {"hosts": 3, "candidates": 3, "unscanned": 0,
+                          "rows": [{"host": "a.example.com", "verdict": "claimed"}],
+                          "verdicts": {"claimed": 1}}
+        with open(self.out, "w", encoding="utf-8") as fh:
+            json.dump(before, fh, indent=1)
+        stub = {"hosts": ["a.example.com", "b.example.com"],
+                "sources": [{"source": "crt.sh", "ok": True, "count": 2}]}
+        with mock.patch.object(field_cnames.enum_mod, "enumerate_domain", return_value=stub), \
+                mock.patch.object(field_cnames, "cname_of",
+                                  return_value={"host": "h", "targets": [], "provider": None}):
+            field_cnames.main(["--domain", "example.com", "--out", self.out])
+        with open(self.out, encoding="utf-8") as fh:
+            after = json.load(fh)
+        self.assertEqual(after["scan"]["rows"], before["scan"]["rows"])
+        self.assertEqual(after["scan"]["hosts"], 3)
+
     def test_a_refused_domain_is_recorded_as_undecided_not_as_a_zero_host_company(self):
         # A domain whose enumeration the sources refused is not a company with no
         # hostnames. Recorded as an empty block it would enter the company count and
