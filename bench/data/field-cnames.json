@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T03:23:51Z",
+ "measured_at": "2026-12-28T03:27:14Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -260,14 +260,14 @@
    "answered": true
   }
  ],
- "seconds": 42.7,
+ "seconds": 41.3,
  "scan": {
-  "hosts": 59,
+  "hosts": 70,
   "verdicts": {
-   "claimed": 24,
-   "not_a_candidate": 12,
-   "unverifiable": 5,
-   "dead_cname": 17,
+   "claimed": 31,
+   "not_a_candidate": 13,
+   "unverifiable": 6,
+   "dead_cname": 19,
    "dangling": 1
   },
   "rows": [
@@ -464,8 +464,52 @@
     "verdict": "claimed"
    },
    {
+    "host": "exportpdf.adobe.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "facebook.ols.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "formscentral.adobe.com",
+    "verdict": "dead_cname"
+   },
+   {
+    "host": "genuine.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "hbrcv.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "hl2rcv.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "hlrcv.adobe.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "ips.stage.adobe.com",
+    "verdict": "dead_cname"
+   },
+   {
     "host": "jss.corp.salesforce.com",
     "verdict": "unverifiable"
+   },
+   {
+    "host": "kuler-api.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "kuler.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "link.99u.adobe.com",
+    "verdict": "claimed"
    },
    {
     "host": "qa-api.docs.salesforce.com",
@@ -516,7 +560,7 @@
    }
   ],
   "candidates": 73,
-  "unscanned": 14,
+  "unscanned": 3,
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",

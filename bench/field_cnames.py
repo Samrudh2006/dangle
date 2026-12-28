@@ -214,6 +214,11 @@ def main(argv=None):
         # verdicts" and hide the rest.
         doc["scan"]["candidates"] = len(candidates)
         doc["scan"]["unscanned"] = max(0, len(candidates) - len(doc["scan"].get("rows") or []))
+        if previous_scan.get("redacted"):
+            # Why a host is missing from a record is part of the record. A scan rewrites the
+            # block, and dropping the note would leave a withheld row with no explanation -
+            # caught by the test that requires one, on 2026-12-28.
+            doc["scan"]["redacted"] = previous_scan["redacted"]
     elif args.scan:
         # A scan with nothing to scan is not a result. Keeping the previous block is the
         # same rule the totals get above, one level down.

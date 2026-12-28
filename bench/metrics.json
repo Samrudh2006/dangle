@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T03:25:16Z",
+ "built_at": "2026-12-28T03:28:21Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -57,7 +57,7 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "00fff362b6e74b63ea791395b8d23290e9cab9422bc88ffeafce137e5580672b"
+   "sha256": "4c17c84e535230484071cb041cd8d9ea13a45b3681f670be1d10d3adc922bc40"
   },
   "finding_verification": {
    "path": "bench/data/finding-verification.json",
@@ -115,14 +115,14 @@
    "into_a_provider": 187,
    "per_thousand": 35.9,
    "with_a_cname": 1381,
-   "scan_scanned": 59,
+   "scan_scanned": 70,
    "scan_candidates": 73,
-   "scan_unscanned": 14,
-   "scan_claimed": 24,
-   "scan_dead": 17,
-   "scan_unverifiable": 5,
+   "scan_unscanned": 3,
+   "scan_claimed": 31,
+   "scan_dead": 19,
+   "scan_unverifiable": 6,
    "scan_dangling": 1,
-   "scan_not_a_candidate": 12,
+   "scan_not_a_candidate": 13,
    "scan_findings": 1
   },
   "finding_verification": {
@@ -15838,7 +15838,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T03:23:51Z",
+   "measured_at": "2026-12-28T03:27:14Z",
    "domains": [
     {
      "domain": "adobe.com",
@@ -16099,14 +16099,14 @@
      "answered": true
     }
    ],
-   "seconds": 42.7,
+   "seconds": 41.3,
    "scan": {
-    "hosts": 59,
+    "hosts": 70,
     "verdicts": {
-     "claimed": 24,
-     "not_a_candidate": 12,
-     "unverifiable": 5,
-     "dead_cname": 17,
+     "claimed": 31,
+     "not_a_candidate": 13,
+     "unverifiable": 6,
+     "dead_cname": 19,
      "dangling": 1
     },
     "rows": [
@@ -16303,8 +16303,52 @@
       "verdict": "claimed"
      },
      {
+      "host": "exportpdf.adobe.com",
+      "verdict": "not_a_candidate"
+     },
+     {
+      "host": "facebook.ols.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "formscentral.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
+      "host": "genuine.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "hbrcv.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "hl2rcv.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "hlrcv.adobe.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "ips.stage.adobe.com",
+      "verdict": "dead_cname"
+     },
+     {
       "host": "jss.corp.salesforce.com",
       "verdict": "unverifiable"
+     },
+     {
+      "host": "kuler-api.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "kuler.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "link.99u.adobe.com",
+      "verdict": "claimed"
      },
      {
       "host": "qa-api.docs.salesforce.com",
@@ -16355,7 +16399,7 @@
      }
     ],
     "candidates": 73,
-    "unscanned": 14,
+    "unscanned": 3,
     "redacted": [
      {
       "what": "one dangling record found on 2026-12-28, host withheld",
