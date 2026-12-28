@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T03:28:21Z",
+ "built_at": "2026-12-28T03:34:20Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -57,7 +57,7 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "4c17c84e535230484071cb041cd8d9ea13a45b3681f670be1d10d3adc922bc40"
+   "sha256": "cba3e5d13777286d14e5a0cab98a2bbd1911285bd5125d3b722660eb83cdb59f"
   },
   "finding_verification": {
    "path": "bench/data/finding-verification.json",
@@ -115,12 +115,12 @@
    "into_a_provider": 187,
    "per_thousand": 35.9,
    "with_a_cname": 1381,
-   "scan_scanned": 70,
-   "scan_candidates": 73,
-   "scan_unscanned": 3,
-   "scan_claimed": 31,
+   "scan_scanned": 85,
+   "scan_candidates": 187,
+   "scan_unscanned": 102,
+   "scan_claimed": 42,
    "scan_dead": 19,
-   "scan_unverifiable": 6,
+   "scan_unverifiable": 10,
    "scan_dangling": 1,
    "scan_not_a_candidate": 13,
    "scan_findings": 1
@@ -15838,7 +15838,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T03:27:14Z",
+   "measured_at": "2026-12-28T03:32:44Z",
    "domains": [
     {
      "domain": "adobe.com",
@@ -16059,57 +16059,61 @@
    ],
    "examples": [
     {
-     "host": "acc-learn-cdn.adobe.com",
+     "host": "abra.api.dev.nytimes.com",
      "targets": [
-      "prospective.shared.global.fastly.net"
+      "nytimes.map.fastly.net"
      ],
      "provider": "fastly",
      "answered": true
     },
     {
-     "host": "acrobatplus.adobe.com",
+     "host": "adhoc.dev.nytimes.com",
      "targets": [
-      "d1prs87en1l8ks.cloudfront.net"
+      "nytimes.map.fastly.net"
      ],
-     "provider": "cloudfront",
+     "provider": "fastly",
      "answered": true
     },
     {
-     "host": "activate.adobe.com",
+     "host": "api.dev.nytimes.com",
      "targets": [
-      "conditional-activation-prod-alb-83635191.us-east-1.elb.amazonaws.com"
+      "nytimes.map.fastly.net"
      ],
-     "provider": "elb",
+     "provider": "fastly",
      "answered": true
     },
     {
-     "host": "activate.stage.adobe.com",
+     "host": "asterix.sbx.nytimes.com",
      "targets": [
-      "conditional-activation-alb-1939803881.us-east-1.elb.amazonaws.com"
+      "nytimes.map.fastly.net"
      ],
-     "provider": "elb",
+     "provider": "fastly",
      "answered": true
     },
     {
-     "host": "agc.adobe.com",
+     "host": "bestsellers.dev.nytimes.com",
      "targets": [
-      "agsflipproduction-lb-1574182685.us-west-1.elb.amazonaws.com"
+      "bestsellers-ext-dev-1-550535980.us-east-1.elb.amazonaws.com"
      ],
      "provider": "elb",
      "answered": true
     }
    ],
-   "seconds": 41.3,
+   "seconds": 25.3,
    "scan": {
-    "hosts": 70,
+    "hosts": 85,
     "verdicts": {
-     "claimed": 31,
+     "claimed": 42,
      "not_a_candidate": 13,
-     "unverifiable": 6,
+     "unverifiable": 10,
      "dead_cname": 19,
      "dangling": 1
     },
     "rows": [
+     {
+      "host": "abra.api.dev.nytimes.com",
+      "verdict": "claimed"
+     },
      {
       "host": "acc-learn-cdn.adobe.com",
       "verdict": "claimed"
@@ -16125,6 +16129,10 @@
      {
       "host": "activate.stage.adobe.com",
       "verdict": "unverifiable"
+     },
+     {
+      "host": "adhoc.dev.nytimes.com",
+      "verdict": "claimed"
      },
      {
       "host": "agc.adobe.com",
@@ -16155,6 +16163,10 @@
       "verdict": "claimed"
      },
      {
+      "host": "api.dev.nytimes.com",
+      "verdict": "unverifiable"
+     },
+     {
       "host": "api.docs.salesforce.com",
       "verdict": "dead_cname"
      },
@@ -16168,6 +16180,10 @@
      },
      {
       "host": "appexchangejp.salesforce.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "asterix.sbx.nytimes.com",
       "verdict": "claimed"
      },
      {
@@ -16187,11 +16203,27 @@
       "verdict": "unverifiable"
      },
      {
+      "host": "bestsellers.dev.nytimes.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "bestsellers.nytimes.com",
+      "verdict": "claimed"
+     },
+     {
       "host": "blogs.adobe.com",
       "verdict": "claimed"
      },
      {
+      "host": "blogs.nytimes.com",
+      "verdict": "claimed"
+     },
+     {
       "host": "bloom.salesforce.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "capi.dev.nytimes.com",
       "verdict": "claimed"
      },
      {
@@ -16212,6 +16244,18 @@
      },
      {
       "host": "cgen.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "ckraken-event-processor.auth.dev.nytimes.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "ckraken-lire-ui-bff.auth.dev.nytimes.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "cms-workflow-cf.dev.nytimes.com",
       "verdict": "claimed"
      },
      {
@@ -16244,6 +16288,22 @@
      },
      {
       "host": "contributor.stock.adobe.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "cooking-admin.dev.nytimes.com",
+      "verdict": "claimed"
+     },
+     {
+      "host": "cooking-admin.em.nytimes.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "cooking-admin.stg.nytimes.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "cooking-preview.dev.nytimes.com",
       "verdict": "claimed"
      },
      {
@@ -16398,8 +16458,8 @@
       "decided_by": "fingerprint"
      }
     ],
-    "candidates": 73,
-    "unscanned": 3,
+    "candidates": 187,
+    "unscanned": 102,
     "redacted": [
      {
       "what": "one dangling record found on 2026-12-28, host withheld",

@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T03:27:14Z",
+ "measured_at": "2026-12-28T03:32:44Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -220,57 +220,61 @@
  ],
  "examples": [
   {
-   "host": "acc-learn-cdn.adobe.com",
+   "host": "abra.api.dev.nytimes.com",
    "targets": [
-    "prospective.shared.global.fastly.net"
+    "nytimes.map.fastly.net"
    ],
    "provider": "fastly",
    "answered": true
   },
   {
-   "host": "acrobatplus.adobe.com",
+   "host": "adhoc.dev.nytimes.com",
    "targets": [
-    "d1prs87en1l8ks.cloudfront.net"
+    "nytimes.map.fastly.net"
    ],
-   "provider": "cloudfront",
+   "provider": "fastly",
    "answered": true
   },
   {
-   "host": "activate.adobe.com",
+   "host": "api.dev.nytimes.com",
    "targets": [
-    "conditional-activation-prod-alb-83635191.us-east-1.elb.amazonaws.com"
+    "nytimes.map.fastly.net"
    ],
-   "provider": "elb",
+   "provider": "fastly",
    "answered": true
   },
   {
-   "host": "activate.stage.adobe.com",
+   "host": "asterix.sbx.nytimes.com",
    "targets": [
-    "conditional-activation-alb-1939803881.us-east-1.elb.amazonaws.com"
+    "nytimes.map.fastly.net"
    ],
-   "provider": "elb",
+   "provider": "fastly",
    "answered": true
   },
   {
-   "host": "agc.adobe.com",
+   "host": "bestsellers.dev.nytimes.com",
    "targets": [
-    "agsflipproduction-lb-1574182685.us-west-1.elb.amazonaws.com"
+    "bestsellers-ext-dev-1-550535980.us-east-1.elb.amazonaws.com"
    ],
    "provider": "elb",
    "answered": true
   }
  ],
- "seconds": 41.3,
+ "seconds": 25.3,
  "scan": {
-  "hosts": 70,
+  "hosts": 85,
   "verdicts": {
-   "claimed": 31,
+   "claimed": 42,
    "not_a_candidate": 13,
-   "unverifiable": 6,
+   "unverifiable": 10,
    "dead_cname": 19,
    "dangling": 1
   },
   "rows": [
+   {
+    "host": "abra.api.dev.nytimes.com",
+    "verdict": "claimed"
+   },
    {
     "host": "acc-learn-cdn.adobe.com",
     "verdict": "claimed"
@@ -286,6 +290,10 @@
    {
     "host": "activate.stage.adobe.com",
     "verdict": "unverifiable"
+   },
+   {
+    "host": "adhoc.dev.nytimes.com",
+    "verdict": "claimed"
    },
    {
     "host": "agc.adobe.com",
@@ -316,6 +324,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "api.dev.nytimes.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "api.docs.salesforce.com",
     "verdict": "dead_cname"
    },
@@ -329,6 +341,10 @@
    },
    {
     "host": "appexchangejp.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "asterix.sbx.nytimes.com",
     "verdict": "claimed"
    },
    {
@@ -348,11 +364,27 @@
     "verdict": "unverifiable"
    },
    {
+    "host": "bestsellers.dev.nytimes.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "bestsellers.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "blogs.adobe.com",
     "verdict": "claimed"
    },
    {
+    "host": "blogs.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "bloom.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "capi.dev.nytimes.com",
     "verdict": "claimed"
    },
    {
@@ -373,6 +405,18 @@
    },
    {
     "host": "cgen.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "ckraken-event-processor.auth.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "ckraken-lire-ui-bff.auth.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "cms-workflow-cf.dev.nytimes.com",
     "verdict": "claimed"
    },
    {
@@ -405,6 +449,22 @@
    },
    {
     "host": "contributor.stock.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "cooking-admin.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "cooking-admin.em.nytimes.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "cooking-admin.stg.nytimes.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "cooking-preview.dev.nytimes.com",
     "verdict": "claimed"
    },
    {
@@ -559,8 +619,8 @@
     "decided_by": "fingerprint"
    }
   ],
-  "candidates": 73,
-  "unscanned": 3,
+  "candidates": 187,
+  "unscanned": 102,
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",

@@ -212,8 +212,12 @@ def main(argv=None):
         # How much of the candidate set the record actually covers. A partial run that
         # reported only what it scanned would read as "this many candidates, these
         # verdicts" and hide the rest.
-        doc["scan"]["candidates"] = len(candidates)
-        doc["scan"]["unscanned"] = max(0, len(candidates) - len(doc["scan"].get("rows") or []))
+        # Coverage is a property of the whole record, not of the domain scanned last: the
+        # scan block merges every domain's rows, so the denominator is the candidates every
+        # domain found. Reporting the last run's count made 85 rows sit under a denominator
+        # of 75, which reads as more scanned than exists.
+        doc["scan"]["candidates"] = total_into
+        doc["scan"]["unscanned"] = max(0, total_into - len(doc["scan"].get("rows") or []))
         if previous_scan.get("redacted"):
             # Why a host is missing from a record is part of the record. A scan rewrites the
             # block, and dropping the note would leave a withheld row with no explanation -
