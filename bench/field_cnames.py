@@ -76,6 +76,24 @@ def main(argv=None):
         })
         print("  %-20s %5d hosts, %3d into a provider" % (domain, len(rows), len(into_provider)),
               flush=True)
+    # Keep every domain this file has ever measured, replacing one only when it is
+    # measured again. A record that holds one sample makes the rate swing with whichever
+    # two companies were picked last: 41.2 per thousand over three, 25.7 over two, both
+    # true of their samples and neither a property of the web.
+    merged = {}
+    if os.path.exists(args.out):
+        try:
+            with open(args.out, encoding="utf-8") as fh:
+                for old in (json.load(fh).get("domains") or []):
+                    if old.get("domain"):
+                        merged[old["domain"]] = old
+        except (OSError, ValueError):
+            merged = {}
+    for block in blocks:
+        merged[block["domain"]] = block
+    blocks = [merged[name] for name in sorted(merged)]
+    total_hosts = sum(b["hosts"] for b in blocks)
+    total_into = sum(b["hosts_into_a_provider"] for b in blocks)
     doc = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "domains": blocks,

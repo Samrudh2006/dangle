@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T00:37:12Z",
+ "built_at": "2026-12-28T00:43:57Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,7 +41,7 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "f05dada8f366ed7dc5eef0081db042ed6223407cf937730d6e4aad4bd1abafeb"
+   "sha256": "835b736ff3d44724d234faed8b8d083c6c81d8a0e8ee5ed6a37d4b508819b48b"
   },
   "source_availability": {
    "path": "bench/data/source-availability.json",
@@ -86,11 +86,11 @@
    "undecided": 6
   },
   "field_cnames": {
-   "domains": 3,
-   "hosts": 3589,
-   "into_a_provider": 148,
-   "per_thousand": 41.2,
-   "with_a_cname": 818
+   "domains": 5,
+   "hosts": 5031,
+   "into_a_provider": 185,
+   "per_thousand": 36.8,
+   "with_a_cname": 1363
   },
   "measured_channel": {
    "positives": 66,
@@ -10877,8 +10877,43 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T00:37:06Z",
+   "measured_at": "2026-12-28T00:42:33Z",
    "domains": [
+    {
+     "domain": "adobe.com",
+     "hosts": 2540,
+     "hosts_with_a_cname": 400,
+     "hosts_into_a_provider": 73,
+     "providers": [
+      "cloudfront",
+      "elasticbeanstalk",
+      "elb",
+      "fastly",
+      "github-pages"
+     ],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": false,
+       "status": null,
+       "error": "http_429",
+       "count": 0,
+       "seconds": 12.6,
+       "unique": 0,
+       "shared": 0
+      },
+      {
+       "source": "crt.sh",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 2540,
+       "seconds": 13.4,
+       "unique": 2540,
+       "shared": 0
+      }
+     ]
+    },
     {
      "domain": "huntington.com",
      "hosts": 617,
@@ -10949,16 +10984,46 @@
      ]
     },
     {
-     "domain": "adobe.com",
-     "hosts": 2540,
-     "hosts_with_a_cname": 400,
-     "hosts_into_a_provider": 73,
+     "domain": "salesforce.com",
+     "hosts": 1137,
+     "hosts_with_a_cname": 311,
+     "hosts_into_a_provider": 19,
      "providers": [
       "cloudfront",
-      "elasticbeanstalk",
       "elb",
       "fastly",
-      "github-pages"
+      "heroku"
+     ],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": false,
+       "status": null,
+       "error": "http_429",
+       "count": 0,
+       "seconds": 22.6,
+       "unique": 0,
+       "shared": 0
+      },
+      {
+       "source": "crt.sh",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 1137,
+       "seconds": 32.3,
+       "unique": 1137,
+       "shared": 0
+      }
+     ]
+    },
+    {
+     "domain": "shopify.com",
+     "hosts": 305,
+     "hosts_with_a_cname": 234,
+     "hosts_into_a_provider": 18,
+     "providers": [
+      "shopify"
      ],
      "sources": [
       {
@@ -10976,18 +11041,18 @@
        "ok": true,
        "status": 200,
        "error": null,
-       "count": 2540,
-       "seconds": 13.4,
-       "unique": 2540,
+       "count": 305,
+       "seconds": 42.2,
+       "unique": 305,
        "shared": 0
       }
      ]
     }
    ],
-   "hosts": 3589,
-   "hosts_with_a_cname": 818,
-   "hosts_into_a_provider": 148,
-   "per_thousand": 41.2,
+   "hosts": 5031,
+   "hosts_with_a_cname": 1363,
+   "hosts_into_a_provider": 185,
+   "per_thousand": 36.8,
    "providers": [
     "azure-cloudapp",
     "cloudfront",
@@ -10997,95 +11062,110 @@
     "firebase",
     "github-pages",
     "helpjuice",
+    "heroku",
     "shopify"
    ],
    "examples": [
     {
-     "host": "api.lending.huntington.com",
+     "host": "api.appexchange.salesforce.com",
      "targets": [
-      "d67qniweg0nd1.cloudfront.net"
+      "api.appexchange.salesforce.com.00d3u000003xonleaw.live.siteforce.com",
+      "j.sni.global.fastly.net"
+     ],
+     "provider": "fastly",
+     "answered": true
+    },
+    {
+     "host": "api.docs.salesforce.com",
+     "targets": [
+      "d18ab3jea8g7s5.cloudfront.net"
      ],
      "provider": "cloudfront",
      "answered": true
     },
     {
-     "host": "calculators.huntington.com",
+     "host": "api.trailhead.salesforce.com",
      "targets": [
-      "lf-huntington.tools.leadfusion.com",
-      "cgw1.leadfusion.com",
-      "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
-     ],
-     "provider": "elb",
-     "answered": true
-    },
-    {
-     "host": "educators.huntington.com",
-     "targets": [
-      "educators.tools.leadfusion.com",
-      "cgw1.leadfusion.com",
-      "lf-prod-alb-494092844.us-west-2.elb.amazonaws.com"
-     ],
-     "provider": "elb",
-     "answered": true
-    },
-    {
-     "host": "hnbcmg.huntington.com",
-     "targets": [
-      "hnbcmg.eastus2.cloudapp.azure.com"
-     ],
-     "provider": "azure-cloudapp",
-     "answered": true
-    },
-    {
-     "host": "hnbcmgqa.huntington.com",
-     "targets": [
-      "hnbcmgqa.eastus2.cloudapp.azure.com"
-     ],
-     "provider": "azure-cloudapp",
-     "answered": true
-    },
-    {
-     "host": "adhoc.dev.nytimes.com",
-     "targets": [
-      "nytimes.map.fastly.net"
+      "j.sni.global.fastly.net"
      ],
      "provider": "fastly",
      "answered": true
     },
     {
-     "host": "asterix.sbx.nytimes.com",
+     "host": "appexchange.salesforce.com",
      "targets": [
-      "nytimes.map.fastly.net"
+      "appexchange.salesforce.com.00d3u000003xonleaw.live.siteforce.com",
+      "j.sni.global.fastly.net"
      ],
      "provider": "fastly",
      "answered": true
     },
     {
-     "host": "bestsellers.dev.nytimes.com",
+     "host": "appexchangejp.salesforce.com",
      "targets": [
-      "bestsellers-ext-dev-1-550535980.us-east-1.elb.amazonaws.com"
-     ],
-     "provider": "elb",
-     "answered": true
-    },
-    {
-     "host": "bestsellers.nytimes.com",
-     "targets": [
-      "nytimes.map.fastly.net"
+      "appexchangejp.salesforce.com.00d3u000003xonleaw.live.siteforce.com",
+      "j.sni.global.fastly.net"
      ],
      "provider": "fastly",
      "answered": true
     },
     {
-     "host": "blogs.nytimes.com",
+     "host": "b.ssl.shopify.com",
      "targets": [
-      "nytimes.map.fastly.net"
+      "shops.myshopify.com"
      ],
-     "provider": "fastly",
+     "provider": "shopify",
+     "answered": true
+    },
+    {
+     "host": "c.ssl.shopify.com",
+     "targets": [
+      "shops.myshopify.com"
+     ],
+     "provider": "shopify",
+     "answered": true
+    },
+    {
+     "host": "d.ssl.shopify.com",
+     "targets": [
+      "shops.myshopify.com"
+     ],
+     "provider": "shopify",
+     "answered": true
+    },
+    {
+     "host": "e.ssl.shopify.com",
+     "targets": [
+      "shops.myshopify.com"
+     ],
+     "provider": "shopify",
+     "answered": true
+    },
+    {
+     "host": "f.ssl.shopify.com",
+     "targets": [
+      "shops.myshopify.com"
+     ],
+     "provider": "shopify",
      "answered": true
     }
    ],
-   "seconds": 103.8
+   "seconds": 85.4,
+   "scan": {
+    "hosts": 37,
+    "verdicts": {
+     "claimed": 30,
+     "dangling": 1,
+     "unverifiable": 6
+    },
+    "findings": [
+     {
+      "host": "connect.docs.salesforce.com",
+      "reason": "the host gets the same page and status the provider serves for a name nobody has registered in herokussl.com",
+      "decided_by": "differential"
+     }
+    ]
+   }
   },
   "source_availability": {
    "measured_at": "2026-12-27T18:30:31Z",
