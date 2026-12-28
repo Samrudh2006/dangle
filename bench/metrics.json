@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T16:34:08Z",
+ "built_at": "2026-12-28T16:54:27Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,7 +41,7 @@
   },
   "claim_sources": {
    "path": "bench/data/claim-sources.json",
-   "sha256": "336f187660e286bcf5c8316dbc09dc7ae852a4db9cfd02626dae8a10f14c4705"
+   "sha256": "cfaf92a1050c72cd1f3fcc4735fc3e3d6e5bdddb4713cbcb1bcbec1fe7f95ae4"
   },
   "console": {
    "path": "bench/data/console-inputs.json",
@@ -61,11 +61,11 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "48d3b92a08af7607e785a17647366928a929bfae72b668341b9e86480ebdb816"
+   "sha256": "9c007967d2baa2e52734ccc56a90b7c500f632a7b3684f9c82c62cb692fa7c18"
   },
   "host_distribution": {
    "path": "bench/data/host-distribution.json",
-   "sha256": "ed637356973dbff541046d377bd03ae9f610cf0c540fe62f513cf4a9602a082c"
+   "sha256": "4317a418dec47cc4d00a80747b24c125303988f39311c50de87e6b466934704e"
   },
   "finding_verification": {
    "path": "bench/data/finding-verification.json",
@@ -118,15 +118,15 @@
    "undecided": 6
   },
   "field_cnames": {
-   "domains": 78,
-   "hosts": 13809,
-   "into_a_provider": 788,
-   "per_thousand": 57.1,
-   "with_a_cname": 3400,
-   "scan_scanned": 810,
-   "scan_candidates": 810,
+   "domains": 80,
+   "hosts": 13886,
+   "into_a_provider": 791,
+   "per_thousand": 57.0,
+   "with_a_cname": 3440,
+   "scan_scanned": 813,
+   "scan_candidates": 813,
    "scan_unscanned": 0,
-   "scan_claimed": 463,
+   "scan_claimed": 466,
    "scan_dead": 68,
    "scan_unverifiable": 85,
    "scan_dangling": 1,
@@ -15262,7 +15262,7 @@
    "entries": 66,
    "list_rows": 76,
    "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
-   "measured_at": "2026-12-28T16:33:06Z",
+   "measured_at": "2026-12-28T16:53:10Z",
    "open_disputes": 0,
    "rows": [
     {
@@ -16626,7 +16626,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T16:33:02Z",
+   "measured_at": "2026-12-28T16:53:04Z",
    "domains": [
     {
      "domain": "54ads.com",
@@ -16913,6 +16913,40 @@
       }
      ],
      "enumerated": 1
+    },
+    {
+     "domain": "bcentral.cl",
+     "hosts": 71,
+     "hosts_with_a_cname": 39,
+     "hosts_into_a_provider": 3,
+     "providers": [
+      "azure-app-service",
+      "azure-traffic-manager"
+     ],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 71,
+       "seconds": 4.8,
+       "unique": 71,
+       "shared": 0
+      },
+      {
+       "source": "crt.sh",
+       "ok": false,
+       "status": null,
+       "error": "http_502",
+       "count": 0,
+       "seconds": 25.4,
+       "unique": 0,
+       "shared": 0
+      }
+     ],
+     "enumerated": 71,
+     "at": "2026-12-28T16:52:59Z"
     },
     {
      "domain": "bioone.org",
@@ -17407,6 +17441,37 @@
        "shared": 0
       }
      ]
+    },
+    {
+     "domain": "finology.in",
+     "hosts": 6,
+     "hosts_with_a_cname": 1,
+     "hosts_into_a_provider": 0,
+     "providers": [],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 4,
+       "seconds": 1.4,
+       "unique": 0,
+       "shared": 4
+      },
+      {
+       "source": "crt.sh",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 6,
+       "seconds": 4.5,
+       "unique": 2,
+       "shared": 4
+      }
+     ],
+     "enumerated": 6,
+     "at": "2026-12-28T16:53:04Z"
     },
     {
      "domain": "flashjoin.net",
@@ -19070,10 +19135,10 @@
      "enumerated": 6
     }
    ],
-   "hosts": 13809,
-   "hosts_with_a_cname": 3400,
-   "hosts_into_a_provider": 788,
-   "per_thousand": 57.1,
+   "hosts": 13886,
+   "hosts_with_a_cname": 3440,
+   "hosts_into_a_provider": 791,
+   "per_thousand": 57.0,
    "providers": [
     "azure-app-service",
     "azure-cloudapp",
@@ -19101,19 +19166,36 @@
    ],
    "examples": [
     {
-     "host": "snreq.kofc.org",
+     "host": "intranet.bcentral.cl",
      "targets": [
-      "apgv2-hec45-kfc-prod-02.eastus.cloudapp.azure.com"
+      "intranet-bcentral.msappproxy.net",
+      "d1bf4087-52c2-42b9-913e-a262f9f83199.tenant.runtime.msappproxy.net",
+      "cwap-nam1-runtime.routing.msappproxy.net",
+      "nam.proxy-3.appproxy.msidentity.com",
+      "www.tm.nam.proxy-3.appproxy.trafficmanager.net"
      ],
-     "provider": "azure-cloudapp",
+     "provider": "azure-traffic-manager",
      "answered": true
     },
     {
-     "host": "videos.kofc.org",
+     "host": "revistadigital.bcentral.cl",
      "targets": [
-      "d2rlrzk4rp8jro.cloudfront.net"
+      "revistadigital-bcentral.msappproxy.net",
+      "d1bf4087-52c2-42b9-913e-a262f9f83199.tenant.runtime.msappproxy.net",
+      "cwap-nam1-runtime.routing.msappproxy.net",
+      "nam.proxy-3.appproxy.msidentity.com",
+      "www.tm.nam.proxy-3.appproxy.trafficmanager.net"
      ],
-     "provider": "cloudfront",
+     "provider": "azure-traffic-manager",
+     "answered": true
+    },
+    {
+     "host": "sistemacontactocentral.bcentral.cl",
+     "targets": [
+      "sgcw-zpp.azurewebsites.net",
+      "ssl.sgcw-zpp.azurewebsites.net"
+     ],
+     "provider": "azure-app-service",
      "answered": true
     }
    ],
@@ -19151,11 +19233,11 @@
      ]
     }
    ],
-   "seconds": 60.9,
+   "seconds": 31.8,
    "scan": {
-    "hosts": 810,
+    "hosts": 813,
     "verdicts": {
-     "claimed": 463,
+     "claimed": 466,
      "dead_cname": 68,
      "not_a_candidate": 193,
      "unverifiable": 85,
@@ -20741,6 +20823,11 @@
       "verdict": "not_a_candidate"
      },
      {
+      "host": "intranet.bcentral.cl",
+      "verdict": "claimed",
+      "at": "2026-12-28T16:53:04Z"
+     },
+     {
       "host": "iphone-xml-aws.booking.com",
       "verdict": "not_a_candidate"
      },
@@ -21619,6 +21706,11 @@
       "verdict": "not_a_candidate"
      },
      {
+      "host": "revistadigital.bcentral.cl",
+      "verdict": "claimed",
+      "at": "2026-12-28T16:53:04Z"
+     },
+     {
       "host": "reward.rakuten.co.jp",
       "verdict": "claimed"
      },
@@ -21906,6 +21998,11 @@
      {
       "host": "simulator-partner-api.yelp.com",
       "verdict": "claimed"
+     },
+     {
+      "host": "sistemacontactocentral.bcentral.cl",
+      "verdict": "claimed",
+      "at": "2026-12-28T16:53:04Z"
      },
      {
       "host": "sli.washingtonpost.com",
@@ -22569,7 +22666,7 @@
      "confirmed": 1,
      "downgraded": 3
     },
-    "candidates": 810,
+    "candidates": 813,
     "unscanned": 0,
     "redacted": [
      {
@@ -22586,21 +22683,21 @@
    }
   },
   "host_distribution": {
-   "companies": 78,
-   "hosts": 13809,
-   "hosts_into_a_provider": 788,
-   "hosts_median": 15,
+   "companies": 80,
+   "hosts": 13886,
+   "hosts_into_a_provider": 791,
+   "hosts_median": 13,
    "hosts_quartile_1": 5,
-   "hosts_quartile_3": 112,
+   "hosts_quartile_3": 90,
    "hosts_decile_1": 1,
-   "hosts_decile_9": 443,
-   "companies_under_10_hosts": 30,
+   "hosts_decile_9": 433,
+   "companies_under_10_hosts": 31,
    "hosts_min": 0,
    "hosts_max": 2540,
    "companies_with_no_cname": 24,
-   "companies_with_no_candidate": 45,
-   "top3_share_of_hosts": 36.3,
-   "top3_share_of_candidates": 20.8,
+   "companies_with_no_candidate": 46,
+   "top3_share_of_hosts": 36.1,
+   "top3_share_of_candidates": 20.7,
    "top3": [
     {
      "domain": "adobe.com",
@@ -22619,10 +22716,10 @@
     }
    ],
    "ten_plus": {
-    "companies": 48,
-    "hosts": 13709,
-    "hosts_into_a_provider": 777,
-    "per_thousand": 56.7
+    "companies": 49,
+    "hosts": 13780,
+    "hosts_into_a_provider": 780,
+    "per_thousand": 56.6
    },
    "truncated_domains": [],
    "attempted": [
@@ -22654,12 +22751,12 @@
     "domain": "rakuten.co.jp",
     "candidates": 166,
     "per_thousand_without": 49.0,
-    "per_thousand": 57.1,
-    "points": 8.1
+    "per_thousand": 57.0,
+    "points": 8.0
    },
    "single_source": {
-    "companies": 33,
-    "hosts": 7243
+    "companies": 34,
+    "hosts": 7314
    },
    "truncated_enumerated": 0,
    "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"
