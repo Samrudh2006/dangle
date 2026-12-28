@@ -138,6 +138,13 @@ def match_provider(chain: dict, fpdb: dict) -> dict | None:
     for target in targets:
         best = _first_match(target, fpdb)
         if best:
+            # A target that IS the provider's zone root is not a name inside it: nobody can claim
+            # unbouncepages.com at Unbounce, so a CNAME pointing there is not a dangling record.
+            # Measured 2026-12-28 on find.uniplaces.com, which the tool reported as a finding.
+            suffixes = best.get("suffixes") or []
+            if target.lower().rstrip(".") in [x.lower().rstrip(".") for x in suffixes]:
+                best = None
+                continue
             break
     if best is None or not best.get("shared_cdn"):
         return best
@@ -174,6 +181,24 @@ def _match_host_as_target(host: str, fpdb: dict) -> dict | None:
         for frag in entry.get("suffix_contains", []):
             if frag in host:
                 return dict(entry, matched_target=host, matched_on="contains:%s" % frag)
+    return None
+
+
+def _zone_root_of(name: str, fpdb: dict) -> str | None:
+    """The provider whose zone root this name is, or None.
+
+    A target equal to a provider's suffix is the provider's own name. A CNAME pointing there is
+    not a dangling record, and the measured channel cannot say otherwise: the apex serves the
+    provider's unregistered-name page because that is what it is, so the differential matches by
+    construction. Measured 2026-12-28 on find.uniplaces.com, reported as a finding.
+    """
+    name = (name or "").lower().rstrip(".")
+    if not name:
+        return None
+    for entry in fpdb["entries"]:
+        for suffix in entry.get("suffixes", []):
+            if name == suffix.lower().rstrip("."):
+                return entry.get("id")
     return None
 
 
@@ -249,6 +274,13 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
             record["evidence"]["zone_root"] = True
             return record
     if provider is None:
+        root = _zone_root_of(chain.get("target"), fpdb)
+        if root:
+            record["verdict"] = NOT_A_CANDIDATE
+            record["reason"] = ("the CNAME target is %s, the provider's own zone root, so there is no "
+                                "name inside the zone to claim" % chain.get("target"))
+            record["evidence"]["zone_root"] = True
+            return record
         record["verdict"] = NOT_A_CANDIDATE
         record["reason"] = "no_cname_into_a_takeover_prone_provider"
         return record
