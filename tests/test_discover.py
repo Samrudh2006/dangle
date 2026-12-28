@@ -167,6 +167,17 @@ class DecisionTests(Clean):
                                    timeout=1)
         self.assertIsNone(found["zone"])
 
+    def test_a_zone_that_answers_with_no_address_says_the_name_is_absent(self):
+        result = discover.measure(HOST, TARGET, fetch=Provider().fetch,
+                                  resolve=lambda n, t: {"answered": True, "status": "NOERROR", "records": []})
+        self.assertEqual(result["decision"], discover.NO_PAGE)
+        self.assertIn("no address", result["zone_answer"])
+
+    def test_a_zone_that_answers_nxdomain_is_refusing(self):
+        result = discover.measure(HOST, TARGET, fetch=Provider().fetch,
+                                  resolve=lambda n, t: {"answered": True, "status": "NXDOMAIN", "records": []})
+        self.assertIn("NXDOMAIN", result["zone_answer"])
+
     def test_no_answering_zone_means_nothing_is_measured(self):
         result = discover.measure(HOST, TARGET, fetch=Provider().fetch,
                                   resolve=lambda n, t: {"answered": True, "status": "NXDOMAIN", "records": []})

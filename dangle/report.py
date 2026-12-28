@@ -78,6 +78,11 @@ def _discovery_lines(record: dict) -> list:
         out.append("               control      %s (%s) status %s, same page as unregistered: %s"
                    % (entry.get("name"), entry.get("kind"), entry.get("status"),
                       "yes" if entry.get("same_as_unregistered") else "no"))
+    if measured.get("zone_answer") and not measured.get("zone"):
+        # Why there is no page to compare, in words a reader can act on: a zone that
+        # answers NXDOMAIN is refusing, a zone that answers with no address is saying
+        # the name is absent. Same verdict, different next step.
+        out.append("               zone       %s" % measured["zone_answer"])
     if measured.get("reason"):
         out.append("               because      %s" % measured["reason"])
     return out

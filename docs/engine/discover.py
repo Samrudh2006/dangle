@@ -363,6 +363,27 @@ def _zone_profile(zone: str, fetch, timeout: float, controls=None) -> dict:
     return profile
 
 
+def zone_answer(attempts) -> str:
+    """What the zone said when it was asked for a name nobody registered.
+
+    "No page to compare" is three different facts, and a reader deciding what to do next
+    needs the difference: a zone that NXDOMAINs every unregistered name is refusing to
+    say anything, a zone that answers NOERROR with no address is saying the name is not
+    there (there is nothing to fetch a page from), and a zone that answers with an
+    address is one the walk should have used.
+    """
+    statuses = [a.get("status") for a in attempts or []]
+    addresses = [len(a.get("addresses") or []) for a in attempts or []]
+    if not statuses:
+        return "there was no ancestor zone to ask"
+    if any(s == "NOERROR" and n == 0 for s, n in zip(statuses, addresses)):
+        return ("the zone exists but answers a name nobody registered with no address, so "
+                "there is no page to compare")
+    if all(s == "NXDOMAIN" for s in statuses):
+        return "the zone answers a name nobody registered with NXDOMAIN"
+    return "the zone answered a name nobody registered inconsistently"
+
+
 def measure(host: str, target: str, timeout: float = 10.0, fetch=None, resolve=None,
             controls=None) -> dict:
     """Measure this host against the provider's own unregistered-name page."""
@@ -381,6 +402,7 @@ def measure(host: str, target: str, timeout: float = 10.0, fetch=None, resolve=N
     zone = find_zone(out["target"], resolve=resolve, timeout=timeout) if out["target"] else \
         {"zone": None, "probe": None, "attempts": []}
     out["zone_walk"] = zone["attempts"]
+    out["zone_answer"] = zone_answer(zone["attempts"])
     if not zone["zone"]:
         out["reason"] = "no ancestor zone of the target answered a name nobody registered"
         return out
