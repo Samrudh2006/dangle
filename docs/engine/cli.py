@@ -33,8 +33,44 @@ def _read_hosts(path: str) -> list:
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
-            hosts.append(line.lower())
+            hosts.append(normalize_host(line)[0])
     return hosts
+
+
+def normalize_host(text: str):
+    """What to check, given what someone typed. Returns (host, notes).
+
+    A stranger's first input is usually not a bare hostname: it is a URL copied
+    out of a browser, or a host with a port on it. The honest reading of
+    "https://blog.example.com:8443/post?id=2" is blog.example.com, and refusing
+    it with "a hostname is letters, digits, dots and hyphens" blames the visitor
+    for the tool's narrowness. Every change is returned as a note so the caller
+    can say what it did rather than quietly checking something else.
+    """
+    raw = (text or "").strip()
+    if not raw:
+        return "", []
+    s, notes = raw, []
+    if "://" in s:
+        s = s.split("://", 1)[1]
+        notes.append("dropped the scheme")
+    for sep, note in (("/", "dropped the path"), ("?", "dropped the query"),
+                      ("#", "dropped the fragment")):
+        if sep in s:
+            s = s.split(sep, 1)[0]
+            notes.append(note)
+    if "@" in s:
+        s = s.rsplit("@", 1)[1]
+        notes.append("dropped the user part")
+    if ":" in s:
+        s = s.split(":", 1)[0]
+        notes.append("dropped the port")
+    if s.endswith(".") and s.strip("."):
+        s = s.rstrip(".")
+        notes.append("dropped the trailing dot")
+    if s != s.lower():
+        notes.append("lowercased")
+    return s.lower(), notes
 
 
 def hostname_problem(host: str):
@@ -74,6 +110,14 @@ def _valid_hosts(hosts, quiet=False) -> list:
     return good
 
 
+def _typed_host(text: str, quiet: bool = False) -> str:
+    """Normalise one host given on the command line, saying so when it changed."""
+    host, notes = normalize_host(text)
+    if notes and not quiet:
+        print("read %r as %s (%s)" % (text, host, ", ".join(notes)), file=sys.stderr)
+    return host
+
+
 def _dedupe(seq) -> list:
     seen, out = set(), []
     for item in seq:
@@ -101,7 +145,7 @@ def _scan(args) -> int:
     for path in args.from_file or []:
         inputs.append({"type": "file", "value": os.path.abspath(path)})
         hosts.extend(_read_hosts(path))
-    hosts.extend([h.lower().strip() for h in (args.hosts or [])])
+    hosts.extend([_typed_host(h, args.quiet) for h in (args.hosts or [])])
     hosts = _valid_hosts(_dedupe(hosts), args.quiet)
     if args.limit:
         hosts = hosts[:args.limit]
@@ -130,7 +174,7 @@ def _check(args) -> int:
     started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     t0 = time.time()
     fpdb = engine.load_fingerprints(args.fingerprints)
-    gathered = [h.lower().strip() for h in (args.hosts or [])]
+    gathered = [_typed_host(h, args.quiet) for h in (args.hosts or [])]
     for path in getattr(args, "from_file", None) or []:
         gathered.extend(_read_hosts(path))
     hosts = _valid_hosts(_dedupe(gathered), args.quiet)
@@ -155,11 +199,14 @@ def _check(args) -> int:
 
 def _explain(args) -> int:
     fpdb = engine.load_fingerprints(args.fingerprints)
-    problem = hostname_problem(args.host.strip().lower())
+    host, notes = normalize_host(args.host)
+    if notes:
+        print("read %r as %s (%s)" % (args.host, host, ", ".join(notes)), file=sys.stderr)
+    problem = hostname_problem(host)
     if problem:
         print("cannot check %r: %s" % (args.host, problem), file=sys.stderr)
         return 2
-    record = engine.check_host(args.host.strip().lower(), fpdb, do_http=not args.no_http, timeout=args.timeout,
+    record = engine.check_host(host, fpdb, do_http=not args.no_http, timeout=args.timeout,
                                discover=args.discover)
     print(report.render_json({"schema": 1, "tool": "dangle", "version": __version__,
                               "summary": engine.summarise([record]), "results": [record]}))
@@ -170,7 +217,7 @@ def _probe(args) -> int:
     """Ask the provider what it says about these names, with no CNAME needed."""
     fpdb = engine.load_fingerprints(args.fingerprints)
     results = []
-    for host in _dedupe([h.lower() for h in args.hosts]):
+    for host in _dedupe([_typed_host(h, args.quiet) for h in args.hosts]):
         results.append(engine.check_host(host, fpdb, do_http=not args.no_http,
                                          timeout=args.timeout, assume_target=True,
                                          discover=args.discover))

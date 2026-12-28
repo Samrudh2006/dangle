@@ -15,13 +15,36 @@ class HostnameTests(unittest.TestCase):
             "hello world": "cannot contain a space",
             "nodots": "needs a dot",
             "not..a..host": "two dots",
-            "http://example.com/x": "letters, digits, dots and hyphens",
+            "exa$mple.com": "letters, digits, dots and hyphens",
             "a" * 300 + ".com": "longer than 253",
         }
         for host, expected in cases.items():
             problem = cli.hostname_problem(host)
             self.assertIsNotNone(problem, host)
             self.assertIn(expected, problem, host)
+
+    def test_a_pasted_url_is_read_as_its_host(self):
+        cases = {
+            "https://blog.example.com/post?id=2": ("blog.example.com",
+                                                   ["dropped the scheme", "dropped the path"]),
+            "http://user:pw@shop.example.co.uk:8443/x#top": ("shop.example.co.uk",
+                                                             ["dropped the scheme", "dropped the path",
+                                                              "dropped the user part", "dropped the port"]),
+            "Example.COM": ("example.com", ["lowercased"]),
+            "example.com.": ("example.com", ["dropped the trailing dot"]),
+            "  blog.example.com  ": ("blog.example.com", []),
+            "": ("", []),
+        }
+        for typed, (host, notes) in cases.items():
+            got_host, got_notes = cli.normalize_host(typed)
+            self.assertEqual(got_host, host, typed)
+            self.assertEqual(got_notes, notes, typed)
+
+    def test_a_pasted_url_is_checked_rather_than_refused(self):
+        # The whole point of reading the host out of a URL: it reaches the
+        # resolver as a hostname instead of coming back as a bad input.
+        self.assertIsNone(cli.hostname_problem(cli.normalize_host("https://a.b.example/x")[0]))
+        self.assertIsNotNone(cli.hostname_problem(cli.normalize_host("https://nodots/x")[0]))
 
     def test_an_invalid_host_is_dropped_rather_than_checked(self):
         kept = cli._valid_hosts(["blog.example.com", "hello world", "nodots"], quiet=True)
