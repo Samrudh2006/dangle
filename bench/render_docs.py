@@ -502,9 +502,10 @@ def readme(results):
         lines.append("")
     if providers:
         lines.append("**Where it cannot decide, it says so and names them.** %d of the 66 providers answer a "
-                     "name nobody registered with nothing at all, so the measured channel gets no page to "
-                     "compare and no verdict is given. They are listed here rather than left to be discovered "
-                     "one unverifiable host at a time: %s. For these, check by hand - the tool will not guess."
+                     "name nobody registered with nothing at all: for those, comparing a host's page with the "
+                     "page served for an unregistered name cannot decide anything, and the tool says so "
+                     "instead of guessing. They are listed here rather than left to be discovered one "
+                     "unverifiable host at a time: %s. For these, check by hand - the tool will not guess."
                      % (len(providers), ", ".join("`%s` (%s)" % (zone, reason) for zone, reason in providers)))
         lines.append("")
     lines.append("**A redirect cannot point it somewhere else.** The host under test supplies the URL, so a "
