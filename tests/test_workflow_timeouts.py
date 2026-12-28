@@ -11,10 +11,28 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORKFLOW = os.path.join(ROOT, ".github", "workflows", "ci.yml")
+
+
+class NoAgentNamesTest(unittest.TestCase):
+    """A reader must never be told an agent produced what they are reading."""
+
+    def test_no_user_facing_surface_names_an_agent(self):
+        import subprocess
+        result = subprocess.run([sys.executable, os.path.join(ROOT, "scripts",
+                                                             "check_no_agent_names.py")],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_the_guard_rejects_a_sentence_that_credits_an_agent(self):
+        result = __import__("subprocess").run(
+            [sys.executable, os.path.join(ROOT, "scripts", "check_no_agent_names.py"),
+             "--self-test"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 class WorkflowTimeoutTest(unittest.TestCase):
