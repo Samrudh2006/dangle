@@ -26,6 +26,7 @@ import argparse
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -40,6 +41,12 @@ TIMEOUT = 10
 # camo return when a CI runner asks too often, so they are counted as unverified
 # rather than as a broken image - otherwise a busy afternoon turns every repo red.
 UNVERIFIABLE = {403, 429}
+# A 5xx from a CDN is the network, not the document. On 2026-12-28 the guards job went
+# red in CI because raw.githubusercontent answered 503 once for a README image while the
+# same commit passed every other guard; a retry is what that deserved, not a red build.
+RETRY_STATUS = range(500, 600)
+RETRIES = 3
+BACKOFF_SECONDS = 2.0
 SEP = re.compile(r"^\s*\|[\s:\-|]+\|\s*$")
 MD_IMAGE = re.compile(r"!\[[^\]]*\]\(\s*([^)\s]+)")
 HTML_IMAGE = re.compile(r"<img[^>]+src=[\"']([^\"']+)[\"']", re.I)
@@ -54,6 +61,7 @@ class Net:
         self.cache: dict[str, object] = {}
         self.skipped = 0
         self.rate_limited = False
+        self.unstable = False
 
     def status(self, url: str):
         if url in self.cache:
@@ -61,6 +69,23 @@ class Net:
         if self.offline:
             self.skipped += 1
             return None
+        code = self._code(url)
+        attempts = 0
+        while code in RETRY_STATUS and attempts < RETRIES:
+            attempts += 1
+            time.sleep(BACKOFF_SECONDS)
+            code = self._code(url)
+        if code in RETRY_STATUS:
+            # Still failing after the retries: the CDN is having a moment, and a guard
+            # that goes red for that teaches people to ignore it. Counted as unverified
+            # and said out loud, the same way a rate limit is.
+            self.unstable = True
+            self.skipped += 1
+            code = None
+        self.cache[url] = code
+        return code
+
+    def _code(self, url: str):
         code = None
         try:
             req = urllib.request.Request(url, method="HEAD",
@@ -91,7 +116,6 @@ class Net:
             self.offline = True
             self.skipped += 1
             return None
-        self.cache[url] = code
         return code
 
 
