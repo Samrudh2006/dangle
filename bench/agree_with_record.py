@@ -61,6 +61,10 @@ def _disagreement_class(why: str) -> str:
         return "the_network_did_not_answer"
     if "bot challenge" in text or "403" in text:
         return "provider_refused_the_request"
+    if "no_cname" in text:
+        return "the_record_no_longer_has_a_cname"
+    if "resource exists" in text or "something other than its unclaimed page" in text:
+        return "a_resource_answers_now"
     return "other"
 
 
