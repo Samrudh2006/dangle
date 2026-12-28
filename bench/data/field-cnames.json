@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T01:42:28Z",
+ "measured_at": "2026-12-28T01:52:38Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -263,13 +263,14 @@
    "answered": true
   }
  ],
- "seconds": 31.6,
+ "seconds": 41.6,
  "scan": {
   "hosts": 19,
   "verdicts": {
    "claimed": 12,
+   "dead_cname": 4,
    "not_a_candidate": 1,
-   "unverifiable": 6
+   "unverifiable": 2
   },
   "rows": [
    {
@@ -278,7 +279,7 @@
    },
    {
     "host": "api.docs.salesforce.com",
-    "verdict": "unverifiable"
+    "verdict": "dead_cname"
    },
    {
     "host": "api.trailhead.salesforce.com",
@@ -302,7 +303,7 @@
    },
    {
     "host": "dev-api.docs.salesforce.com",
-    "verdict": "unverifiable"
+    "verdict": "dead_cname"
    },
    {
     "host": "docs.developer.salesforce.com",
@@ -314,7 +315,7 @@
    },
    {
     "host": "qa-api.docs.salesforce.com",
-    "verdict": "unverifiable"
+    "verdict": "dead_cname"
    },
    {
     "host": "qa5.developer.salesforce.com",
@@ -346,7 +347,7 @@
    },
    {
     "host": "trustacademy.salesforce.com",
-    "verdict": "unverifiable"
+    "verdict": "dead_cname"
    }
   ],
   "findings": []

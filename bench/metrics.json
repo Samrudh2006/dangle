@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T01:51:27Z",
+ "built_at": "2026-12-28T01:53:22Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,7 +41,7 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "62f1e00180ab71d5249b23ee7605b822abc3abf36c757c0e83c9dd4f1338e1cc"
+   "sha256": "df69fe6e5dc5189216fed34a250c4aec283d2d66d59fc19138c7997d4617f54a"
   },
   "source_availability": {
    "path": "bench/data/source-availability.json",
@@ -12858,7 +12858,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T01:42:28Z",
+   "measured_at": "2026-12-28T01:52:38Z",
    "domains": [
     {
      "domain": "adobe.com",
@@ -13122,13 +13122,14 @@
      "answered": true
     }
    ],
-   "seconds": 31.6,
+   "seconds": 41.6,
    "scan": {
     "hosts": 19,
     "verdicts": {
      "claimed": 12,
+     "dead_cname": 4,
      "not_a_candidate": 1,
-     "unverifiable": 6
+     "unverifiable": 2
     },
     "rows": [
      {
@@ -13137,7 +13138,7 @@
      },
      {
       "host": "api.docs.salesforce.com",
-      "verdict": "unverifiable"
+      "verdict": "dead_cname"
      },
      {
       "host": "api.trailhead.salesforce.com",
@@ -13161,7 +13162,7 @@
      },
      {
       "host": "dev-api.docs.salesforce.com",
-      "verdict": "unverifiable"
+      "verdict": "dead_cname"
      },
      {
       "host": "docs.developer.salesforce.com",
@@ -13173,7 +13174,7 @@
      },
      {
       "host": "qa-api.docs.salesforce.com",
-      "verdict": "unverifiable"
+      "verdict": "dead_cname"
      },
      {
       "host": "qa5.developer.salesforce.com",
@@ -13205,7 +13206,7 @@
      },
      {
       "host": "trustacademy.salesforce.com",
-      "verdict": "unverifiable"
+      "verdict": "dead_cname"
      }
     ],
     "findings": []
