@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T05:22:30Z",
+ "measured_at": "2026-12-28T05:27:33Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -397,6 +397,38 @@
    ]
   },
   {
+   "domain": "wayfair.com",
+   "hosts": 160,
+   "hosts_with_a_cname": 29,
+   "hosts_into_a_provider": 17,
+   "providers": [
+    "elb",
+    "fastly"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": null,
+     "error": "http_429",
+     "count": 160,
+     "seconds": 14.2,
+     "unique": 160,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "TimeoutError: The read operation timed out",
+     "count": 0,
+     "seconds": 45.3,
+     "unique": 0,
+     "shared": 0
+    }
+   ]
+  },
+  {
    "domain": "yelp.com",
    "hosts": 90,
    "hosts_with_a_cname": 59,
@@ -462,10 +494,10 @@
    ]
   }
  ],
- "hosts": 8099,
- "hosts_with_a_cname": 2195,
- "hosts_into_a_provider": 463,
- "per_thousand": 57.2,
+ "hosts": 8259,
+ "hosts_with_a_cname": 2224,
+ "hosts_into_a_provider": 480,
+ "per_thousand": 58.1,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -487,53 +519,54 @@
  ],
  "examples": [
   {
-   "host": "api-cbt.mercadolibre.com",
+   "host": "api.wayfair.com",
    "targets": [
-    "dbjfce6tekir0.cloudfront.net"
+    "csnzoo.wayfair.map.fastly.net"
    ],
-   "provider": "cloudfront",
+   "provider": "fastly",
    "answered": true
   },
   {
-   "host": "cbt.mercadolibre.com",
+   "host": "jss.wayfair.com",
    "targets": [
-    "d2g9ak52q0ogkf.cloudfront.net"
-   ],
-   "provider": "cloudfront",
-   "answered": true
-  },
-  {
-   "host": "chattest.mercadolibre.com",
-   "targets": [
-    "d2g9ak52q0ogkf.cloudfront.net"
-   ],
-   "provider": "cloudfront",
-   "answered": true
-  },
-  {
-   "host": "fooddeliverywebapp.mercadolibre.com",
-   "targets": [
-    "slave-2-orion-alb-1721994217.us-east-1.elb.amazonaws.com"
+    "wayfair1.jamfcloud.com",
+    "atlas-d504548c39674ce9a3bc5c2305-1651391177.us-east-2.elb.amazonaws.com"
    ],
    "provider": "elb",
    "answered": true
   },
   {
-   "host": "global-selling.mercadolibre.com",
+   "host": "partners.wayfair.com",
    "targets": [
-    "d2g9ak52q0ogkf.cloudfront.net"
+    "www.wayfair.map.fastly.net"
    ],
-   "provider": "cloudfront",
+   "provider": "fastly",
+   "answered": true
+  },
+  {
+   "host": "prx.wayfair.com",
+   "targets": [
+    "www.wayfair.map.fastly.net"
+   ],
+   "provider": "fastly",
+   "answered": true
+  },
+  {
+   "host": "px.wayfair.com",
+   "targets": [
+    "www.wayfair.map.fastly.net"
+   ],
+   "provider": "fastly",
    "answered": true
   }
  ],
- "seconds": 13.5,
+ "seconds": 46.5,
  "scan": {
-  "hosts": 485,
+  "hosts": 497,
   "verdicts": {
-   "claimed": 353,
+   "claimed": 364,
    "not_a_candidate": 66,
-   "unverifiable": 26,
+   "unverifiable": 27,
    "dead_cname": 39,
    "dangling": 1
   },
@@ -724,6 +757,10 @@
    },
    {
     "host": "api.travel.rakuten.co.jp",
+    "verdict": "claimed"
+   },
+   {
+    "host": "api.wayfair.com",
     "verdict": "claimed"
    },
    {
@@ -1511,6 +1548,10 @@
     "verdict": "unverifiable"
    },
    {
+    "host": "jss.wayfair.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "k.ssl.shopify.com",
     "verdict": "claimed"
    },
@@ -1839,6 +1880,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "partners.wayfair.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "pay.adobe.com",
     "verdict": "dead_cname"
    },
@@ -1939,11 +1984,19 @@
     "verdict": "claimed"
    },
    {
+    "host": "prx.wayfair.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "pt.afl.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
     "host": "publicnotices.washingtonpost.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "px.wayfair.com",
     "verdict": "claimed"
    },
    {
@@ -2067,7 +2120,19 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "s.admin.wayfair.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "s.partners.wayfair.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "s.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "s.wayfair.com",
     "verdict": "claimed"
    },
    {
@@ -2099,6 +2164,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "sandbox.api.wayfair.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "score.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -2108,6 +2177,10 @@
    },
    {
     "host": "seatme.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "secure.partners.wayfair.com",
     "verdict": "claimed"
    },
    {
@@ -2156,6 +2229,10 @@
    },
    {
     "host": "sp.yelp.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "sso.auth.wayfair.com",
     "verdict": "claimed"
    },
    {
@@ -2256,6 +2333,10 @@
    },
    {
     "host": "surveycustomer.dev.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "t.admin.wayfair.com",
     "verdict": "claimed"
    },
    {
@@ -2486,9 +2567,15 @@
     "decided_by": "fingerprint"
    }
   ],
-  "queue": [],
-  "candidates": 485,
-  "unscanned": 0,
+  "queue": [
+   "t.auth.wayfair.com",
+   "t.partners.wayfair.com",
+   "t.wayfair.com",
+   "t.wms.wayfair.com",
+   "wam.wayfair.com"
+  ],
+  "candidates": 502,
+  "unscanned": 5,
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",

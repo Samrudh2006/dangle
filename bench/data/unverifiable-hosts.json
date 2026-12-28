@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T05:24:18Z",
+ "measured_at": "2026-12-28T05:29:23Z",
  "not_measured": {
   "providers": [
    "None",
@@ -16,25 +16,30 @@
   "why_it_matters": "every target in this record answers with an address today, which is a fact about the target and not a verdict on the name: at a provider whose name-release rule is unmeasured, an address cannot be read as 'live'. Applying the CloudFront rule here would be the same defect as the generic Apache not-found page withdrawn from the Unbounce entry - a claim carried by a signal that does not mean what the claim needs it to mean"
  },
  "what": "each host the field scan could not decide, re-walked: where its CNAME lands, whether that target answered with an address, and whether the address signal measured in bench/data/empty-answer-signal.json covers that provider",
- "hosts": 26,
+ "hosts": 27,
  "by_provider": {
-  "elb": 16,
-  "None": 3,
+  "elb": 17,
+  "fastly": 4,
   "elasticbeanstalk": 2,
   "zendesk": 1,
-  "fastly": 3,
+  "None": 2,
   "firebase": 1
  },
  "disagrees_with_the_scan": [
   {
    "host": "api.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
+   "rewalk_verdict": "claimed"
   },
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
    "scan_verdict": "unverifiable",
    "rewalk_verdict": "not_a_candidate"
+  },
+  {
+   "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
+   "scan_verdict": "unverifiable",
+   "rewalk_verdict": "claimed"
   },
   {
    "host": "www.messaging-custom-newsletters.dev.nytimes.com",
@@ -46,7 +51,7 @@
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 23,
+ "with_an_address": 25,
  "rows": [
   {
    "host": "activate.stage.adobe.com",
@@ -62,14 +67,14 @@
   },
   {
    "host": "api.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "api.dev.nytimes.com",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
-   "target_addresses": 0,
-   "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "target_addresses": 4,
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   },
   {
@@ -193,6 +198,18 @@
    "address_would_decide": false
   },
   {
+   "host": "jss.wayfair.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "atlas-d504548c39674ce9a3bc5c2305-1651391177.us-east-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 3,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno 111] Connection refused>",
+   "address_would_decide": false
+  },
+  {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
    "provider": null,
    "class": null,
@@ -211,9 +228,9 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": null,
-   "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   },
   {
@@ -357,7 +374,7 @@
    "target_addresses": 4,
    "page_status": null,
    "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
    "address_would_decide": false
   }
  ]
