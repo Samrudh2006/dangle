@@ -184,12 +184,15 @@ def confirm_missing_target(host: str, target: str, timeout: float = 8.0,
         points_at_target = any((rec.get("data") or "").rstrip(".").lower() == target.lower()
                                for rec in chain.get("records") or [])
         target_a = dns.query(target, 1, timeout, resolver=name)
+        target_aaaa = dns.query(target, 28, timeout, resolver=name)
+        # Empty means no address of either family. An IPv6-only target is a live target.
         target_empty = (target_a.get("answered") and target_a.get("status") == "NOERROR"
-                        and not target_a.get("records"))
+                        and not target_a.get("records") and not target_aaaa.get("records"))
         control_statuses = [dns.query(c, 1, timeout, resolver=name).get("status") for c in controls]
         controls_absent = all(status == "NXDOMAIN" for status in control_statuses)
         out[name] = {"answered": True, "points_at_target": points_at_target,
                      "target_empty": target_empty, "controls_absent": controls_absent,
+                     "target_aaaa_answers": len(target_aaaa.get("records") or []),
                      "control_statuses": control_statuses}
     usable = [r for r in out.values() if r.get("answered")]
     agreeing = [r for r in usable

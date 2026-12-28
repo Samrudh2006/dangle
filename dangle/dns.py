@@ -151,13 +151,19 @@ def cname_chain(name: str, timeout: float = 8.0, max_hops: int = 10) -> dict:
                          "resolver": res["resolver"]})
             current = nxt
             continue
-        # no CNAME at this hop: it is the end of the chain, resolve it to addresses
+        # No CNAME at this hop: it is the end of the chain, so resolve it to addresses.
+        # A and AAAA both, because a target that answers only over IPv6 is a live target:
+        # asking A alone made it look like a name that answers with nothing, which is the
+        # state a finding is built on.
         a = query(current, 1, timeout)
-        for rec in a.get("records", []):
+        found = list(a.get("records", []))
+        aaaa = query(current, 28, timeout)
+        found.extend(aaaa.get("records", []))
+        for rec in found:
             addresses.append(rec["data"])
         target_status = a["status"] if a["answered"] else "UNANSWERED"
-        hops.append({"name": current, "status": target_status, "addresses": [r["data"] for r in a.get("records", [])],
-                     "resolver": a["resolver"]})
+        hops.append({"name": current, "status": target_status, "addresses": [r["data"] for r in found],
+                     "resolver": a["resolver"], "aaaa_answers": len(aaaa.get("records") or [])})
         break
     else:
         target_status = "TOO_MANY_HOPS"
