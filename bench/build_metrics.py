@@ -102,6 +102,16 @@ def figures(data: dict) -> dict:
                       .get("no_unowned_page_measured", 0)), 1),
             "field_hosts": disc["field"]["hosts"],
             "field_hosts_confirmed": disc["field"]["confirmed"],
+            # The same split for the field corpus: how many of those real hosts got a
+            # page to compare at all, so "0 of 388" is not read as 388 decisions.
+            "field_decidable": (disc["field"]["hosts"]
+                                - (disc["field"].get("decisions") or {})
+                                .get("no_unowned_page_measured", 0)),
+            "field_rate_among_decidable": round(
+                100.0 * disc["field"]["confirmed"]
+                / max(1, disc["field"]["hosts"]
+                      - (disc["field"].get("decisions") or {})
+                      .get("no_unowned_page_measured", 0)), 1),
             "ct_control_refused": bool(disc.get("ct_control", {}).get("refused")),
         },
         "measured_channel_with_the_table": {

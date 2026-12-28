@@ -371,6 +371,12 @@ def readme(results):
                      "stopped matching the page it serves for a name nobody registered. A run of this "
                      "measurement is a reading of a moving provider, not a constant.")
         lines.append("")
+        if mc.get("field_decidable") is not None:
+            lines.append("The field row splits the same way: %d of those %d hosts got no page to compare, and "
+                         "of the %d the channel could decide it flagged %d."
+                         % (mc["field_hosts"] - mc["field_decidable"], mc["field_hosts"],
+                            mc["field_decidable"], mc["field_hosts_confirmed"]))
+            lines.append("")
         lines.append("The second row is the one that matters for noise: every host in the field corpus is a "
                      "real subdomain of a real company and none of them is a dangling record, so every "
                      "confirmation there would be a false positive. The record is `bench/data/discover.json`, "

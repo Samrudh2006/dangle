@@ -81,6 +81,8 @@ The headline is out of 66 because 30 of those hosts get no page to compare and n
 
 The positives figure moves by one host between runs, and on the volatile half rather than the DNS half: `dangle-pweqe626qnbz.agilecrm.com` read dangling at 17:12Z and not_a_candidate at 21:29Z on 2026-12-27 because the page the provider serves for it stopped matching the page it serves for a name nobody registered. A run of this measurement is a reading of a moving provider, not a constant.
 
+The field row splits the same way: 380 of those 388 hosts got no page to compare, and of the 8 the channel could decide it flagged 0.
+
 The second row is the one that matters for noise: every host in the field corpus is a real subdomain of a real company and none of them is a dangling record, so every confirmation there would be a false positive. The record is `bench/data/discover.json`, run on 2026-12-27, one row per host with the zone it measured, the status of the unregistered-name page and the decision it reached; the certificate-transparency control was refused (certspotter: certspotter_403), so every decision above rests on the unregistered-name page, its noise and the error-status rule alone.
 
 Re-checked on the same 66 hosts on 2026-12-27, three days after they were generated: the fingerprint table confirms 5 of them and the measured channel 21, 26 together. The chains moved in those days (S3 now answers from s3-w.us-east-1.amazonaws.com, which no entry matches), which is the cost of a fixed list and the reason for a measurement.
