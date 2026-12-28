@@ -168,6 +168,22 @@ def _valid_hosts_split(hosts):
     return good, bad
 
 
+def _say_skipped(skipped, quiet: bool, have_hosts: bool) -> None:
+    """Say what was dropped from an input, and why.
+
+    Normally --quiet silences this, because the report carries the same facts. When nothing
+    survived there is no report, and a script got exit 2 and "no valid hostnames given" with no
+    explanation - measured 2026-12-29 with `dangle check --quiet nonsense`. The tool promises that
+    what was dropped is said rather than assumed, so in that one case it is said anyway.
+    """
+    if not skipped:
+        return
+    if quiet and have_hosts:
+        return
+    for host, problem in skipped:
+        print("skipping %r: %s" % (host, problem), file=sys.stderr)
+
+
 def _valid_hosts(hosts, quiet=False) -> list:
     good, bad = _valid_hosts_split(hosts)
     if bad and not quiet:
@@ -235,9 +251,7 @@ def _scan(args) -> int:
         hosts.extend(_read_hosts(path))
     hosts.extend([_typed_host(h, args.quiet) for h in (args.hosts or [])])
     good, skipped = _valid_hosts_split(_dedupe(hosts))
-    if skipped and not args.quiet:
-        for host, problem in skipped:
-            print("skipping %r: %s" % (host, problem), file=sys.stderr)
+    _say_skipped(skipped, args.quiet, bool(hosts))
     hosts = good
     given = len(hosts)
     truncated = None
@@ -288,9 +302,7 @@ def _check(args) -> int:
     for path in getattr(args, "from_file", None) or []:
         gathered.extend(_read_hosts(path))
     hosts, skipped = _valid_hosts_split(_dedupe(gathered))
-    if skipped and not args.quiet:
-        for host, problem in skipped:
-            print("skipping %r: %s" % (host, problem), file=sys.stderr)
+    _say_skipped(skipped, args.quiet, bool(hosts))
     if not hosts:
         print("no valid hostnames given; pass a host, or --from-file with one per line",
               file=sys.stderr)
@@ -337,9 +349,7 @@ def _probe(args) -> int:
     for path in getattr(args, "from_file", None) or []:
         gathered.extend(_read_hosts(path))
     hosts, skipped = _valid_hosts_split(_dedupe(gathered))
-    if skipped and not args.quiet:
-        for host, problem in skipped:
-            print("skipping %r: %s" % (host, problem), file=sys.stderr)
+    _say_skipped(skipped, args.quiet, bool(hosts))
     if not hosts:
         print("no valid hostnames given; pass a provider name, like acme.herokuapp.com, "
               "or --from-file with one per line", file=sys.stderr)
