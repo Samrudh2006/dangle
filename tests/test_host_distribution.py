@@ -48,6 +48,20 @@ class HostDistributionTest(unittest.TestCase):
         self.assertEqual(self.dist["companies_under_10_hosts"], under_ten)
         self.assertGreaterEqual(self.dist["companies_under_10_hosts"], 1)
 
+    def test_the_subset_is_reported_beside_the_total_not_instead_of_it(self):
+        # Main's ruling: no sampling rule, so the corpus keeps every company and the
+        # same figure is reported over the ten-plus subset as well.
+        sub = self.dist["ten_plus"]
+        blocks = [b for b in self.field["domains"] if isinstance(b, dict)]
+        ten_plus = [b for b in blocks if (b.get("hosts") or 0) >= 10]
+        self.assertEqual(sub["companies"], len(ten_plus))
+        self.assertEqual(sub["hosts"], sum(b.get("hosts") or 0 for b in ten_plus))
+        self.assertEqual(sub["hosts_into_a_provider"],
+                         sum(b.get("hosts_into_a_provider") or 0 for b in ten_plus))
+        # The total still counts every company, including the ones the subset leaves out.
+        self.assertEqual(self.dist["companies"], len(blocks))
+        self.assertGreater(self.dist["companies"], sub["companies"])
+
     def test_the_largest_three_are_the_largest_three(self):
         blocks = [b for b in self.field["domains"] if isinstance(b, dict)]
         top = sorted(blocks, key=lambda b: -(b.get("hosts") or 0))[:3]

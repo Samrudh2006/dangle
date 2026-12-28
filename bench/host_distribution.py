@@ -31,6 +31,17 @@ def quantile(values, fraction):
     return ordered[rank - 1]
 
 
+def _subset(blocks) -> dict:
+    hosts = sum(b.get("hosts") or 0 for b in blocks)
+    into = sum(b.get("hosts_into_a_provider") or 0 for b in blocks)
+    return {
+        "companies": len(blocks),
+        "hosts": hosts,
+        "hosts_into_a_provider": into,
+        "per_thousand": round(1000.0 * into / hosts, 1) if hosts else 0.0,
+    }
+
+
 def main() -> int:
     with open(RECORD, encoding="utf-8") as fh:
         doc = json.load(fh)
@@ -62,11 +73,22 @@ def main() -> int:
         "top3_share_of_candidates": round(100.0 * top_into / max(1, sum(into)), 1),
         "top3": [{"domain": b.get("domain"), "hosts": b.get("hosts"),
                   "hosts_into_a_provider": b.get("hosts_into_a_provider")} for b in top],
-        "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json",
+        # The same figure over the subset of companies with ten or more hostnames. Not a
+        # replacement for the total and not a sampling rule: the corpus keeps every
+        # company, and both figures are reported side by side with their own company
+        # counts, so a reader can see how much of the headline rests on the large ones
+        # without either number being computed over a set that changed underneath it.
+        "ten_plus": _subset([b for b in blocks if (b.get("hosts") or 0) >= 10]),
+        "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; "
+                "ten_plus is the same figure over companies with ten or more hostnames, reported beside the "
+                "total rather than instead of it",
     }
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1)
         fh.write("\n")
+    print("ten or more hostnames: %d companies, %d hosts, %d into a provider (%.1f per thousand)"
+          % (out["ten_plus"]["companies"], out["ten_plus"]["hosts"],
+             out["ten_plus"]["hosts_into_a_provider"], out["ten_plus"]["per_thousand"]))
     print("%d companies: hosts median %d (q1 %d, q3 %d), range %d-%d; the largest three hold "
           "%.1f%% of the hosts and %.1f%% of the candidates; %d companies have no CNAME at all"
           % (out["companies"], out["hosts_median"], out["hosts_quartile_1"], out["hosts_quartile_3"],

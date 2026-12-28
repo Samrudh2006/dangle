@@ -227,7 +227,27 @@ def _distribution_paragraph():
                rec["hosts_decile_1"], rec["hosts_decile_9"], rec["hosts_min"], rec["hosts_max"],
                rec["top3_share_of_hosts"], rec["hosts"], rec["top3_share_of_candidates"],
                rec["hosts_into_a_provider"], rec["companies_with_no_cname"],
-               rec["companies_under_10_hosts"]))
+               rec["companies_under_10_hosts"])
+            + _ten_plus_sentence(rec))
+
+
+def _ten_plus_sentence(rec: dict) -> str:
+    """The same rate over companies with ten or more hostnames, beside the total."""
+    sub = rec.get("ten_plus") or {}
+    if not sub.get("companies"):
+        return ""
+    total_rate = round(1000.0 * rec["hosts_into_a_provider"] / max(1, rec["hosts"]), 1)
+    gap = abs(sub["per_thousand"] - total_rate)
+    return ("<p><strong>The same figure without the tail.</strong> Every company stays in the corpus - "
+            "a sampling rule would change the denominator mid-corpus and make the figures before it "
+            "incomparable with the figures after it - so the small companies are reported beside the "
+            "total rather than removed from it. Over the %d companies with ten or more hostnames the "
+            "rate is %.1f per thousand (%d hosts, %d of them into a provider), against %.1f per "
+            "thousand over all %d companies. The two differ by %.1f, which is what says the headline "
+            "does not rest on the tail even though the tail is %d of the %d companies.</p>"
+            % (sub["companies"], sub["per_thousand"], sub["hosts"],
+               sub["hosts_into_a_provider"], total_rate, rec["companies"], gap,
+               rec["companies_under_10_hosts"], rec["companies"]))
 
 
 def _host_distribution():

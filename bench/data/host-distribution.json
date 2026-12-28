@@ -31,5 +31,11 @@
    "hosts_into_a_provider": 19
   }
  ],
- "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json"
+ "ten_plus": {
+  "companies": 22,
+  "hosts": 10871,
+  "hosts_into_a_provider": 625,
+  "per_thousand": 57.5
+ },
+ "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"
 }
