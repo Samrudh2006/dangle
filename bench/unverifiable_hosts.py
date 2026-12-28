@@ -48,6 +48,13 @@ def hosts(path=FIELD, verdict="unverifiable"):
     return [row["host"] for row in scan.get("rows") or [] if row.get("verdict") == verdict]
 
 
+def scan_verdict_by_host(path=FIELD):
+    """The verdict the field scan recorded, per host."""
+    with open(path, encoding="utf-8") as fh:
+        scan = json.load(fh).get("scan") or {}
+    return {row["host"]: row.get("verdict") for row in scan.get("rows") or []}
+
+
 def describe(host, fpdb, decidable, timeout=6.0):
     record = engine._fingerprint_check(host, fpdb, timeout=timeout)
     chain = record.get("dns") or {}
@@ -80,11 +87,20 @@ def main(argv=None):
     todo = hosts(args.field)
     with ThreadPoolExecutor(max_workers=8) as pool:
         rows = list(pool.map(lambda h: describe(h, fpdb, decidable), todo))
+    # A row whose verdict does not reproduce is reported as a disagreement, not as a stale
+    # row: one re-walk cannot tell a CNAME that changed from a resolver that answered oddly.
+    # Measured 2026-12-28, when a first walk of api.dev.nytimes.com returned no CNAME at all
+    # and the next returned the Fastly one - the same host, two answers, minutes apart.
+    live_rows = rows
+    scan_verdicts = scan_verdict_by_host()
+    disagreements = [{"host": r["host"], "scan_verdict": scan_verdicts.get(r["host"]),
+                      "rewalk_verdict": r["verdict"]}
+                     for r in rows if scan_verdicts.get(r["host"]) not in (None, r["verdict"])]
     counts = {}
-    for row in rows:
+    for row in live_rows:
         counts[str(row["provider"])] = counts.get(str(row["provider"]), 0) + 1
     unmeasured = {
-        "providers": sorted({str(r["provider"]) for r in rows} - decidable),
+        "providers": sorted({str(r["provider"]) for r in live_rows} - decidable),
         "measured_for": sorted(decidable),
         "not_measured_because": "no resource at these providers has been created and deleted to "
                                 "watch its name go, and that needs a credential the project has "
@@ -107,9 +123,10 @@ def main(argv=None):
                 "measured in bench/data/empty-answer-signal.json covers that provider",
         "hosts": len(rows),
         "by_provider": counts,
+        "disagrees_with_the_scan": disagreements,
         "address_signal_covers": sorted(decidable),
-        "address_would_decide": sum(1 for r in rows if r["address_would_decide"]),
-        "with_an_address": sum(1 for r in rows if r["target_addresses"]),
+        "address_would_decide": sum(1 for r in live_rows if r["address_would_decide"]),
+        "with_an_address": sum(1 for r in live_rows if r["target_addresses"]),
         "rows": rows,
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)

@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T04:14:08Z",
+ "measured_at": "2026-12-28T04:18:55Z",
  "not_measured": {
   "providers": [
    "elasticbeanstalk",
@@ -13,17 +13,18 @@
   "why_it_matters": "every target in this record answers with an address today, which is a fact about the target and not a verdict on the name: at a provider whose name-release rule is unmeasured, an address cannot be read as 'live'. Applying the CloudFront rule here would be the same defect as the generic Apache not-found page withdrawn from the Unbounce entry - a claim carried by a signal that does not mean what the claim needs it to mean"
  },
  "what": "each host the field scan could not decide, re-walked: where its CNAME lands, whether that target answered with an address, and whether the address signal measured in bench/data/empty-answer-signal.json covers that provider",
- "hosts": 10,
+ "hosts": 11,
  "by_provider": {
-  "elb": 7,
+  "elb": 8,
   "fastly": 1,
   "elasticbeanstalk": 2
  },
+ "disagrees_with_the_scan": [],
  "address_signal_covers": [
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 10,
+ "with_an_address": 11,
  "rows": [
   {
    "host": "activate.stage.adobe.com",
@@ -46,7 +47,7 @@
    "target_addresses": 4,
    "page_status": null,
    "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
    "address_would_decide": false
   },
   {
@@ -143,6 +144,18 @@
    "page_status": null,
    "verdict": "unverifiable",
    "reason": "no_http_answer: URLError: <urlopen error [Errno 111] Connection refused>",
+   "address_would_decide": false
+  },
+  {
+   "host": "privatebank.qainvestmentsecuredlending.huntington.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "core-extco-ng0k2x8w4y9z-1717080249.us-east-1.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 3,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)>",
    "address_would_decide": false
   }
  ]

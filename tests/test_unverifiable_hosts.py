@@ -42,6 +42,13 @@ class UnverifiableHostsTest(unittest.TestCase):
             if row["address_would_decide"]:
                 self.assertIn(row["provider"], self.record["address_signal_covers"])
 
+    def test_a_disagreement_is_one_of_this_records_own_rows(self):
+        """A re-walk that decides differently is reported, not silently overwritten."""
+        hosts = {r["host"] for r in self.record["rows"]}
+        for row in self.record["disagrees_with_the_scan"]:
+            self.assertIn(row["host"], hosts)
+            self.assertNotEqual(row["scan_verdict"], row["rewalk_verdict"])
+
     def test_no_row_is_a_withheld_host(self):
         for row in self.record["rows"]:
             self.assertNotIn("withheld", row["host"])

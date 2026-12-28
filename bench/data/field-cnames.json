@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T04:04:41Z",
+ "measured_at": "2026-12-28T04:15:47Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -69,10 +69,11 @@
   },
   {
    "domain": "huntington.com",
-   "hosts": 847,
-   "hosts_with_a_cname": 269,
-   "hosts_into_a_provider": 3,
+   "hosts": 927,
+   "hosts_with_a_cname": 299,
+   "hosts_into_a_provider": 6,
    "providers": [
+    "azure-cloudapp",
     "cloudfront",
     "elb"
    ],
@@ -82,10 +83,10 @@
      "ok": true,
      "status": null,
      "error": "http_429",
-     "count": 312,
-     "seconds": 14.0,
-     "unique": 116,
-     "shared": 196
+     "count": 451,
+     "seconds": 15.0,
+     "unique": 196,
+     "shared": 255
     },
     {
      "source": "crt.sh",
@@ -93,9 +94,9 @@
      "status": 200,
      "error": null,
      "count": 731,
-     "seconds": 3.8,
-     "unique": 535,
-     "shared": 196
+     "seconds": 15.2,
+     "unique": 476,
+     "shared": 255
     }
    ]
   },
@@ -201,11 +202,12 @@
    ]
   }
  ],
- "hosts": 5441,
- "hosts_with_a_cname": 1352,
- "hosts_into_a_provider": 182,
- "per_thousand": 33.4,
+ "hosts": 5521,
+ "hosts_with_a_cname": 1382,
+ "hosts_into_a_provider": 185,
+ "per_thousand": 33.5,
  "providers": [
+  "azure-cloudapp",
   "cloudfront",
   "elasticbeanstalk",
   "elb",
@@ -238,6 +240,14 @@
    "answered": true
   },
   {
+   "host": "hnbcmgqa.huntington.com",
+   "targets": [
+    "hnbcmgqa.eastus2.cloudapp.azure.com"
+   ],
+   "provider": "azure-cloudapp",
+   "answered": true
+  },
+  {
    "host": "image.email.huntington.com",
    "targets": [
     "tl1r3-n7fjc0pg8xyjsk5hx4pf10.image-sap.sfmc-content.com",
@@ -245,15 +255,23 @@
    ],
    "provider": "cloudfront",
    "answered": true
+  },
+  {
+   "host": "privatebank.investmentsecuredlending.huntington.com",
+   "targets": [
+    "core-extco-1xxxs6a6v8o4z-185679490.us-east-1.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
   }
  ],
- "seconds": 13.4,
+ "seconds": 22.7,
  "scan": {
-  "hosts": 88,
+  "hosts": 91,
   "verdicts": {
-   "claimed": 44,
+   "claimed": 46,
    "not_a_candidate": 14,
-   "unverifiable": 10,
+   "unverifiable": 11,
    "dead_cname": 19,
    "dangling": 1
   },
@@ -547,6 +565,10 @@
     "verdict": "unverifiable"
    },
    {
+    "host": "hnbcmgqa.huntington.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "image.email.huntington.com",
     "verdict": "not_a_candidate"
    },
@@ -569,6 +591,14 @@
    {
     "host": "link.99u.adobe.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "privatebank.investmentsecuredlending.huntington.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "privatebank.qainvestmentsecuredlending.huntington.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "qa-api.docs.salesforce.com",
@@ -618,8 +648,9 @@
     "decided_by": "fingerprint"
    }
   ],
-  "candidates": 182,
+  "candidates": 185,
   "unscanned": 94,
+  "queue": [],
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",
