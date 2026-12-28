@@ -40,6 +40,23 @@ class HostnameTests(unittest.TestCase):
             self.assertEqual(got_host, host, typed)
             self.assertEqual(got_notes, notes, typed)
 
+    def test_a_name_in_its_own_script_is_sent_as_its_a_label(self):
+        # Handing UTF-8 to the resolver came back "unresolved", which reads as the
+        # name not existing when it does.
+        self.assertEqual(cli.normalize_host("münchen.de"),
+                         ("xn--mnchen-3ya.de", ["converted to punycode"]))
+        host, notes = cli.normalize_host("https://München.DE/straße?q=1")
+        self.assertEqual(host, "xn--mnchen-3ya.de")
+        self.assertIn("converted to punycode", notes)
+        self.assertIsNone(cli.hostname_problem(cli.normalize_host("münchen.de")[0]))
+
+    def test_a_name_that_cannot_be_written_as_an_a_label_says_so(self):
+        # Two dots in a row survive the idna codec, so the punycode attempt leaves
+        # a non-ASCII string behind; the check has to name that rather than send it.
+        problem = cli.hostname_problem("münchen..de")
+        self.assertIsNotNone(problem)
+        self.assertIn("ASCII on the wire", problem)
+
     def test_a_pasted_url_is_checked_rather_than_refused(self):
         # The whole point of reading the host out of a URL: it reaches the
         # resolver as a hostname instead of coming back as a bad input.

@@ -70,7 +70,19 @@ def normalize_host(text: str):
         notes.append("dropped the trailing dot")
     if s != s.lower():
         notes.append("lowercased")
-    return s.lower(), notes
+    s = s.lower()
+    if any(ord(ch) > 127 for ch in s):
+        # A name typed in its own script is a hostname, not a mistake: DNS wants
+        # the A-label form of it. Handing the raw UTF-8 to the resolver produced
+        # "unresolved", which reads as the name not existing when it does.
+        try:
+            ascii_form = s.encode("idna").decode("ascii")
+        except UnicodeError:
+            ascii_form = s
+        if ascii_form != s:
+            notes.append("converted to punycode")
+            s = ascii_form
+    return s, notes
 
 
 def hostname_problem(host: str):
@@ -85,6 +97,8 @@ def hostname_problem(host: str):
         return "empty"
     if any(ch.isspace() for ch in host):
         return "a hostname cannot contain a space"
+    if any(ord(ch) > 127 for ch in host):
+        return "a hostname is ASCII on the wire; write it in punycode, like xn--mnchen-3ya.de"
     if not all(ch.isalnum() or ch in ".-" for ch in host):
         return "a hostname is letters, digits, dots and hyphens"
     if ".." in host:

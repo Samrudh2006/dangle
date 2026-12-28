@@ -202,11 +202,22 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
     if (port >= 0) { s = s.slice(0, port); notes.push("dropped the port"); }
     if (/\.$/.test(s) && s.replace(/\./g, "")) { s = s.replace(/\.+$/, ""); notes.push("dropped the trailing dot"); }
     if (s !== s.toLowerCase()) notes.push("lowercased");
-    return {host: s.toLowerCase(), notes: notes};
+    s = s.toLowerCase();
+    if (/[^\x00-\x7F]/.test(s)) {
+      // A name typed in its own script is a hostname, not a mistake. The browser
+      // already knows how to write it as an A-label, so the page asks it rather
+      // than sending UTF-8 to a resolver that cannot use it.
+      try {
+        var ascii = new URL("http://" + s).hostname;
+        if (ascii && ascii !== s) { notes.push("converted to punycode"); s = ascii; }
+      } catch (e) { /* leave it: hostnameProblem will say what is wrong */ }
+    }
+    return {host: s, notes: notes};
   }
   function hostnameProblem(host){
     if (!host) return "type a hostname first";
     if (/\s/.test(host)) return "a hostname cannot contain a space";
+    if (/[^\x00-\x7F]/.test(host)) return "a hostname is ASCII on the wire; write it in punycode, like xn--mnchen-3ya.de";
     if (!/^[a-z0-9.-]+$/i.test(host)) return "a hostname is letters, digits, dots and hyphens";
     if (host.indexOf("..") >= 0) return "a hostname cannot have two dots in a row";
     if (host.indexOf(".") < 0) return "a hostname needs a dot, like blog.example.com";
