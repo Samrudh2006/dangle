@@ -187,7 +187,8 @@ def _undecided_paragraph():
     hosts = rec.get("hosts") or 0
     counts = rec.get("by_provider") or {}
     labels = {"elb": "ELB load balancers", "elasticbeanstalk": "Elastic Beanstalk environments",
-              "fastly": "Fastly", "cloudfront": "CloudFront", "firebase": "Firebase"}
+              "fastly": "Fastly", "cloudfront": "CloudFront", "firebase": "Firebase",
+              "zendesk": "Zendesk", "heroku": "Heroku", "github-pages": "GitHub Pages"}
     # Every provider the record holds is named, including ones added after this sentence was
     # written: a provider that falls through the list reads as "no longer points at anything",
     # which would be a false statement about a host that points somewhere perfectly well.
@@ -209,13 +210,19 @@ def _undecided_paragraph():
         sentence += (", and %d no longer point%s into a provider at all - for %s the re-walk disagrees "
                      "with the scan's verdict, and the record says so rather than overwriting either"
                      % (unknown, "s" if unknown == 1 else "", "it" if unknown == 1 else "them"))
+    with_addr = rec.get("with_an_address") or 0
+    if with_addr and with_addr == hosts:
+        address_clause = ("Every one of the %d targets answers with an address today," % hosts)
+    else:
+        address_clause = ("%d of the %d targets answer with an address today and the rest do not "
+                          "resolve at all," % (with_addr, hosts))
     sentence += (". Nobody has watched a deleted resource's name go at any of the providers named here, and "
                  "closing that needs a credential this project has no route to, so they stay unverifiable "
-                 "rather than being decided by a rule taken somewhere else. Every one of the %d targets "
-                 "answers with an address today, which is a fact about the target and not a verdict on the "
-                 "name: an address can be read as 'still live' only where a deleted name was measured to "
-                 "lose its address. <code>bench/unverifiable_hosts.py</code> re-takes it and names the "
-                 "provider each host sits at.</p>" % (rec.get("with_an_address") or 0))
+                 "rather than being decided by a rule taken somewhere else. %s "
+                 "which is a fact about the target and not a verdict on the name: an address can be read "
+                 "as 'still live' only where a deleted name was measured to lose its address. "
+                 "<code>bench/unverifiable_hosts.py</code> re-takes it and names the "
+                 "provider each host sits at.</p>" % address_clause)
     return sentence
 
 

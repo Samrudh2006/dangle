@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T04:48:57Z",
+ "measured_at": "2026-12-28T04:55:13Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -200,12 +200,49 @@
      "shared": 0
     }
    ]
+  },
+  {
+   "domain": "washingtonpost.com",
+   "hosts": 424,
+   "hosts_with_a_cname": 77,
+   "hosts_into_a_provider": 13,
+   "providers": [
+    "cloudfront",
+    "elb",
+    "frontify",
+    "netlify",
+    "shopify",
+    "vercel",
+    "zendesk"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 37,
+     "seconds": 0.8,
+     "unique": 3,
+     "shared": 34
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 421,
+     "seconds": 33.1,
+     "unique": 387,
+     "shared": 34
+    }
+   ]
   }
  ],
- "hosts": 5521,
- "hosts_with_a_cname": 1382,
- "hosts_into_a_provider": 185,
- "per_thousand": 33.5,
+ "hosts": 5945,
+ "hosts_with_a_cname": 1459,
+ "hosts_into_a_provider": 198,
+ "per_thousand": 33.3,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -213,61 +250,67 @@
   "elb",
   "fastly",
   "firebase",
+  "frontify",
   "github-pages",
   "helpjuice",
   "heroku",
-  "shopify"
+  "netlify",
+  "shopify",
+  "vercel",
+  "zendesk"
  ],
  "examples": [
   {
-   "host": "adhoc.dev.nytimes.com",
+   "host": "brand.washingtonpost.com",
    "targets": [
-    "nytimes.map.fastly.net"
+    "c-b8a35827cf309a758661ef134b78e1d9.frontify.com"
    ],
-   "provider": "fastly",
+   "provider": "frontify",
    "answered": true
   },
   {
-   "host": "api.dev.nytimes.com",
+   "host": "crosswalker.washingtonpost.com",
    "targets": [
-    "nytimes.map.fastly.net"
+    "crosswalker.vercel.app"
    ],
-   "provider": "fastly",
+   "provider": "vercel",
    "answered": true
   },
   {
-   "host": "asterix.sbx.nytimes.com",
+   "host": "helpcenter.washingtonpost.com",
    "targets": [
-    "nytimes.map.fastly.net"
+    "washposthelp.zendesk.com"
    ],
-   "provider": "fastly",
+   "provider": "zendesk",
    "answered": true
   },
   {
-   "host": "bestsellers.dev.nytimes.com",
+   "host": "jobs.washingtonpost.com",
    "targets": [
-    "bestsellers-ext-dev-1-550535980.us-east-1.elb.amazonaws.com"
+    "wpinf-rdr1-1228855995.us-east-1.elb.amazonaws.com"
    ],
    "provider": "elb",
    "answered": true
   },
   {
-   "host": "bestsellers.nytimes.com",
+   "host": "legalsadv.washingtonpost.com",
    "targets": [
-    "nytimes.map.fastly.net"
+    "twp-legals-prod.ipublishadportal.com",
+    "webserverlb4.ipublishadportal.com",
+    "adportalwebserverlb-4-1022237479.us-east-1.elb.amazonaws.com"
    ],
-   "provider": "fastly",
+   "provider": "elb",
    "answered": true
   }
  ],
- "seconds": 24.5,
+ "seconds": 44.0,
  "scan": {
-  "hosts": 203,
+  "hosts": 216,
   "verdicts": {
-   "claimed": 129,
-   "not_a_candidate": 28,
-   "unverifiable": 18,
-   "dead_cname": 27,
+   "claimed": 139,
+   "not_a_candidate": 29,
+   "unverifiable": 19,
+   "dead_cname": 28,
    "dangling": 1
   },
   "rows": [
@@ -389,6 +432,10 @@
    },
    {
     "host": "bloom.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "brand.washingtonpost.com",
     "verdict": "claimed"
    },
    {
@@ -522,6 +569,10 @@
    {
     "host": "createpdf.adobe.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "crosswalker.washingtonpost.com",
+    "verdict": "claimed"
    },
    {
     "host": "customerchat.dev.nytimes.com",
@@ -668,6 +719,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "helpcenter.washingtonpost.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "hl2rcv.adobe.com",
     "verdict": "claimed"
    },
@@ -712,6 +767,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "jobs.washingtonpost.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "jss.corp.salesforce.com",
     "verdict": "unverifiable"
    },
@@ -737,6 +796,10 @@
    },
    {
     "host": "l.ssl.shopify.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "legalsadv.washingtonpost.com",
     "verdict": "claimed"
    },
    {
@@ -848,7 +911,15 @@
     "verdict": "unverifiable"
    },
    {
+    "host": "postfun.washingtonpost.com",
+    "verdict": "dead_cname"
+   },
+   {
     "host": "preprod-advertising.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "printedition.washingtonpost.com",
     "verdict": "claimed"
    },
    {
@@ -861,6 +932,10 @@
    },
    {
     "host": "projects.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "publicnotices.washingtonpost.com",
     "verdict": "claimed"
    },
    {
@@ -944,6 +1019,10 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "sli.washingtonpost.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "staging.admin.salesforce.com",
     "verdict": "not_a_candidate"
    },
@@ -960,6 +1039,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "stats.washingtonpost.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "stg.blogs.nytimes.com",
     "verdict": "claimed"
    },
@@ -969,6 +1052,10 @@
    },
    {
     "host": "store.stg.nytimes.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "store.washingtonpost.com",
     "verdict": "claimed"
    },
    {
@@ -985,6 +1072,14 @@
    },
    {
     "host": "t.messages.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "test-ipublishportal.washingtonpost.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "test-legalsadv.washingtonpost.com",
     "verdict": "claimed"
    },
    {
@@ -1091,7 +1186,7 @@
     "decided_by": "fingerprint"
    }
   ],
-  "candidates": 203,
+  "candidates": 216,
   "unscanned": 0,
   "queue": [],
   "redacted": [
