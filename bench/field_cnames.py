@@ -38,6 +38,33 @@ def cname_of(host, fpdb, timeout):
             "answered": bool(chain.get("answered"))}
 
 
+def merge_scans(previous, fresh):
+    """Every candidate ever scanned, with this run's verdict winning for a host.
+
+    The precision block had the same overwrite problem as the totals: a run over two
+    candidates replaced a run over eighteen, and the number a reader would find went from
+    "18 scanned, none flagged" to "2 scanned". Rows are kept now, so the block grows.
+    """
+    if not (previous or {}).get("rows") and (previous or {}).get("hosts", 0) > (fresh or {}).get("hosts", 0):
+        # An older block may carry counts without rows, from before this function existed.
+        # It cannot be merged row by row, so keep whichever covered more hosts.
+        return previous
+    rows = {}
+    for row in list((previous or {}).get("rows") or []) + list((fresh or {}).get("rows") or []):
+        if row.get("host"):
+            rows[row["host"]] = row
+    if not rows:
+        return fresh or previous
+    verdicts = {}
+    for row in rows.values():
+        verdicts[row["verdict"]] = verdicts.get(row["verdict"], 0) + 1
+    findings = [f for f in list((previous or {}).get("findings") or []) + list((fresh or {}).get("findings") or [])
+                if f.get("host") in rows and rows[f["host"]]["verdict"] == "dangling"]
+    return {"hosts": len(rows), "verdicts": verdicts,
+            "rows": sorted(rows.values(), key=lambda r: r["host"]),
+            "findings": findings}
+
+
 def merge_blocks(previous, fresh):
     """Every domain ever measured, with the fuller enumeration winning.
 
@@ -138,10 +165,12 @@ def main(argv=None):
             "hosts": len(scanned),
             "verdicts": {v: sum(1 for r in scanned if r["verdict"] == v)
                          for v in sorted({r["verdict"] for r in scanned})},
+            "rows": [{"host": r["host"], "verdict": r["verdict"]} for r in scanned],
             "findings": [{"host": r["host"], "reason": r.get("reason"),
                           "decided_by": r.get("decided_by")}
                          for r in scanned if r["verdict"] == engine.FINDING],
         }
+        doc["scan"] = merge_scans(previous_scan, doc["scan"])
     elif args.scan:
         # A scan with nothing to scan is not a result. Keeping the previous block is the
         # same rule the totals get above, one level down.

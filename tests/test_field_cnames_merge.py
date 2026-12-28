@@ -39,5 +39,32 @@ class MergeBlocksTest(unittest.TestCase):
         self.assertEqual([b["domain"] for b in out], ["a.com"])
 
 
+class MergeScansTest(unittest.TestCase):
+    def scan(self, rows):
+        verdicts = {}
+        for r in rows:
+            verdicts[r["verdict"]] = verdicts.get(r["verdict"], 0) + 1
+        return {"hosts": len(rows), "verdicts": verdicts, "rows": rows, "findings": []}
+
+    def test_a_scan_over_two_candidates_does_not_replace_a_scan_over_eighteen(self):
+        old = self.scan([{"host": "h%d.example.com" % i, "verdict": "claimed"} for i in range(18)])
+        new = self.scan([{"host": "a.example.com", "verdict": "unverifiable"}])
+        out = field_cnames.merge_scans(old, new)
+        self.assertEqual(out["hosts"], 19)
+        self.assertEqual(out["verdicts"], {"claimed": 18, "unverifiable": 1})
+
+    def test_this_runs_verdict_wins_for_a_host(self):
+        old = self.scan([{"host": "a.example.com", "verdict": "dangling"}])
+        new = self.scan([{"host": "a.example.com", "verdict": "claimed"}])
+        out = field_cnames.merge_scans(old, new)
+        self.assertEqual(out["hosts"], 1)
+        self.assertEqual(out["verdicts"], {"claimed": 1})
+
+    def test_a_block_with_counts_but_no_rows_is_kept_when_it_covered_more(self):
+        old = {"hosts": 18, "verdicts": {"claimed": 18}}
+        new = self.scan([{"host": "a.example.com", "verdict": "unverifiable"}])
+        self.assertEqual(field_cnames.merge_scans(old, new), old)
+
+
 if __name__ == "__main__":
     unittest.main()

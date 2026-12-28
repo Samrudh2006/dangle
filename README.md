@@ -83,7 +83,7 @@ The positives figure moves by one host between runs, and on the volatile half ra
 
 The field row splits the same way: 380 of those 388 hosts got no page to compare, and of the 8 the channel could decide it flagged 0.
 
-A corpus with candidates in it is buildable rather than hypothetical: of the 5031 real hosts enumerated under 5 companies, 185 point into a takeover-prone provider (36.8 per thousand). At that rate a hundred candidates costs about 2717 hosts, which is one or two companies rather than a survey.
+A corpus with candidates in it is buildable rather than hypothetical: of the 5211 real hosts enumerated under 6 companies, 187 point into a takeover-prone provider (35.9 per thousand). At that rate a hundred candidates costs about 2785 hosts, which is one or two companies rather than a survey.
 
 And none of the 388 carries a CNAME into a takeover-prone provider, so the differential channel had nothing to decide there at all: the zero says the corpus holds no candidates, which is a weaker claim than precision and is the one the record supports.
 

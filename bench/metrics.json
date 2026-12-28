@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T01:32:26Z",
+ "built_at": "2026-12-28T01:37:00Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,7 +41,7 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "20cfbdc4e5bf5216150850c990345103c4a1fa4af5c997d1cb076190bc9da39a"
+   "sha256": "72145be4b5e34dd4cf9b6b0e6f3b7452d60ccc7eff1001e31c13d6f6c9c47f1b"
   },
   "source_availability": {
    "path": "bench/data/source-availability.json",
@@ -86,11 +86,11 @@
    "undecided": 6
   },
   "field_cnames": {
-   "domains": 5,
-   "hosts": 5031,
-   "into_a_provider": 185,
-   "per_thousand": 36.8,
-   "with_a_cname": 1363
+   "domains": 6,
+   "hosts": 5211,
+   "into_a_provider": 187,
+   "per_thousand": 35.9,
+   "with_a_cname": 1381
   },
   "measured_channel": {
    "positives": 66,
@@ -12862,7 +12862,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T01:31:06Z",
+   "measured_at": "2026-12-28T01:36:46Z",
    "domains": [
     {
      "domain": "adobe.com",
@@ -12896,6 +12896,37 @@
        "seconds": 13.4,
        "unique": 2540,
        "shared": 0
+      }
+     ]
+    },
+    {
+     "domain": "hubspot.com",
+     "hosts": 180,
+     "hosts_with_a_cname": 18,
+     "hosts_into_a_provider": 2,
+     "providers": [
+      "cloudfront"
+     ],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": null,
+       "error": "http_429",
+       "count": 22,
+       "seconds": 14.7,
+       "unique": 13,
+       "shared": 9
+      },
+      {
+       "source": "crt.sh",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 167,
+       "seconds": 20.0,
+       "unique": 158,
+       "shared": 9
       }
      ]
     },
@@ -13034,10 +13065,10 @@
      ]
     }
    ],
-   "hosts": 5031,
-   "hosts_with_a_cname": 1363,
-   "hosts_into_a_provider": 185,
-   "per_thousand": 36.8,
+   "hosts": 5211,
+   "hosts_with_a_cname": 1381,
+   "hosts_into_a_provider": 187,
+   "per_thousand": 35.9,
    "providers": [
     "azure-cloudapp",
     "cloudfront",
@@ -13050,8 +13081,26 @@
     "heroku",
     "shopify"
    ],
-   "examples": [],
-   "seconds": 45.3,
+   "examples": [
+    {
+     "host": "cdn1-origin.hubspot.com",
+     "targets": [
+      "d8fk70yj6xfhx.cloudfront.net"
+     ],
+     "provider": "cloudfront",
+     "answered": true
+    },
+    {
+     "host": "integrate.hubspot.com",
+     "targets": [
+      "mjmao93648.lithium.com",
+      "dvvl5y4hsgybk.cloudfront.net"
+     ],
+     "provider": "cloudfront",
+     "answered": true
+    }
+   ],
+   "seconds": 21.5,
    "scan": {
     "hosts": 18,
     "verdicts": {
