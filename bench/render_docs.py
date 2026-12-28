@@ -228,7 +228,8 @@ def _distribution_paragraph():
                rec["top3_share_of_hosts"], rec["hosts"], rec["top3_share_of_candidates"],
                rec["hosts_into_a_provider"], rec["companies_with_no_cname"],
                rec["companies_under_10_hosts"])
-            + _ten_plus_sentence(rec) + _truncation_note(rec) + _refused_note(rec)
+            + _ten_plus_sentence(rec) + _truncation_note(rec) + _single_source_note(rec)
+            + _refused_note(rec)
             + _walk_yield_sentence())
 
 
@@ -275,6 +276,20 @@ def _record(name: str) -> dict:
         return {}
     with open(path, encoding="utf-8") as fh:
         return json.load(fh) or {}
+
+
+def _single_source_note(rec: dict) -> str:
+    """How much of the corpus was enumerated by one certificate source rather than two."""
+    one = rec.get("single_source") or {}
+    if not one.get("companies"):
+        return ""
+    return ("<p><strong>%d of the %d companies were enumerated by one certificate source.</strong> "
+            "The other timed out or refused on that pass, and together those companies hold %d of "
+            "the %d hostnames - so their counts are floors in the same sense as a capped "
+            "enumeration: a second source can only add names, never remove one. The record keeps "
+            "which sources answered for every company, and this is that field counted rather than "
+            "remembered.</p>"
+            % (one["companies"], rec["companies"], one["hosts"], rec["hosts"]))
 
 
 def _refused_note(rec: dict) -> str:

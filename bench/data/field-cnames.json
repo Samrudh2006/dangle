@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T09:25:45Z",
+ "measured_at": "2026-12-28T09:42:23Z",
  "domains": [
   {
    "domain": "aacrjournals.org",
@@ -1063,6 +1063,36 @@
    ]
   },
   {
+   "domain": "skhynix.com",
+   "hosts": 12,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 12,
+     "seconds": 0.3,
+     "unique": 12,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "TimeoutError: The read operation timed out",
+     "count": 0,
+     "seconds": 45.3,
+     "unique": 0,
+     "shared": 0
+    }
+   ],
+   "enumerated": 12
+  },
+  {
    "domain": "target.com",
    "hosts": 0,
    "hosts_with_a_cname": 0,
@@ -1117,6 +1147,36 @@
      "seconds": 33.9,
      "unique": 0,
      "shared": 1
+    }
+   ],
+   "enumerated": 1
+  },
+  {
+   "domain": "utiqcontent.com",
+   "hosts": 1,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 0.2,
+     "unique": 1,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0,
+     "seconds": 13.4,
+     "unique": 0,
+     "shared": 0
     }
    ],
    "enumerated": 1
@@ -1286,10 +1346,10 @@
    ]
   }
  ],
- "hosts": 11451,
+ "hosts": 11464,
  "hosts_with_a_cname": 2625,
  "hosts_into_a_provider": 632,
- "per_thousand": 55.2,
+ "per_thousand": 55.1,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -1346,7 +1406,7 @@
   }
  ],
  "enumerated_empty": [],
- "seconds": 37.8,
+ "seconds": 45.9,
  "scan": {
   "hosts": 654,
   "verdicts": {

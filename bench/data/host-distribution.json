@@ -1,17 +1,17 @@
 {
- "companies": 41,
- "hosts": 11451,
+ "companies": 43,
+ "hosts": 11464,
  "hosts_into_a_provider": 632,
- "hosts_median": 23,
- "hosts_quartile_1": 5,
+ "hosts_median": 21,
+ "hosts_quartile_1": 4,
  "hosts_quartile_3": 351,
  "hosts_decile_1": 1,
  "hosts_decile_9": 971,
- "companies_under_10_hosts": 16,
+ "companies_under_10_hosts": 17,
  "hosts_min": 0,
  "hosts_max": 2540,
- "companies_with_no_cname": 11,
- "companies_with_no_candidate": 18,
+ "companies_with_no_cname": 13,
+ "companies_with_no_candidate": 20,
  "top3_share_of_hosts": 43.7,
  "top3_share_of_candidates": 25.9,
  "top3": [
@@ -32,8 +32,8 @@
   }
  ],
  "ten_plus": {
-  "companies": 25,
-  "hosts": 11398,
+  "companies": 26,
+  "hosts": 11410,
   "hosts_into_a_provider": 626,
   "per_thousand": 54.9
  },
@@ -61,6 +61,10 @@
   }
  ],
  "enumerated_empty": [],
+ "single_source": {
+  "companies": 18,
+  "hosts": 6578
+ },
  "truncated_enumerated": 0,
  "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"
 }

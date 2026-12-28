@@ -91,6 +91,16 @@ def main() -> int:
         # A measured zero, not a refusal: the sources answered and there was nothing to find.
         "enumerated_empty": [a.get("domain") for a in doc.get("enumerated_empty") or []
                              if isinstance(a, dict)],
+        # Companies whose hostnames came from one certificate source because the other timed
+        # out or refused. A missing source can only add names, so those counts are floors in
+        # the same sense as a capped enumeration - and the page had no way to say how much of
+        # the corpus rests on one source.
+        "single_source": {
+            "companies": len([b for b in blocks
+                              if len([s for s in b.get("sources") or [] if s.get("ok")]) == 1]),
+            "hosts": sum(b.get("hosts") or 0 for b in blocks
+                         if len([s for s in b.get("sources") or [] if s.get("ok")]) == 1),
+        },
         "truncated_enumerated": sum(b.get("enumerated") or b.get("hosts") or 0
                                     for b in blocks if b.get("truncated")),
         "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; "

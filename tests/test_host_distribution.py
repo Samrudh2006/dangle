@@ -102,6 +102,15 @@ class HostDistributionTest(unittest.TestCase):
         self.assertEqual(yield_rec["last_window"]["hosts"],
                          sum((by_domain.get(d) or {}).get("hosts") or 0 for d in walked[-n:]))
 
+    def test_single_source_companies_are_counted_from_the_record(self):
+        # A company enumerated by one certificate source is a floor, and the page says how
+        # much of the corpus that is. Counted from the record's own per-source reports.
+        blocks = [b for b in self.field["domains"] if isinstance(b, dict)]
+        one = [b for b in blocks if len([s for s in b.get("sources") or [] if s.get("ok")]) == 1]
+        self.assertEqual(self.dist["single_source"]["companies"], len(one))
+        self.assertEqual(self.dist["single_source"]["hosts"],
+                         sum(b.get("hosts") or 0 for b in one))
+
     def test_a_capped_enumeration_is_carried_as_a_floor(self):
         # A domain whose enumeration was capped reports the slice it kept. That slice is a
         # floor, and the record says so where the total is read rather than only inside the
