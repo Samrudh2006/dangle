@@ -433,15 +433,10 @@
      "No such website"
     ]
    },
-   "claimable": true,
-   "claim_note": "the site slug is free to register",
-   "reference": "https://support.squarespace.com/",
-   "probe_status": 404,
-   "claim_disputed": {
-    "list_status": "not vulnerable",
-    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
-    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
-   }
+   "claimable": false,
+   "claim_note": "a site ID is a free choice and a name nobody holds can be taken by anyone, but Squarespace says a built-in domain still in use on one of your removed sites is only re-usable after contacting support, so the name a removed site leaves behind is not open to a stranger",
+   "reference": "https://support.squarespace.com/hc/en-us/articles/206541717-Built-in-domains",
+   "probe_status": 404
   },
   {
    "id": "ngrok",
