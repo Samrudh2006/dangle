@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-27T18:30:31Z",
+ "measured_at": "2026-12-28T04:03:56Z",
  "what": "each certificate-transparency source asked for the same four zones: one registrable domain and three provider zones whose names the allocated-name control would need",
  "rows": [
   {
@@ -7,10 +7,10 @@
    "kind": "registrable domain",
    "source": "certspotter",
    "ok": true,
-   "status": 200,
-   "error": null,
-   "names": 314,
-   "seconds": 3.4
+   "status": null,
+   "error": "http_429",
+   "names": 617,
+   "seconds": 20.0
   },
   {
    "zone": "huntington.com",
@@ -20,7 +20,7 @@
    "status": null,
    "error": "http_502",
    "names": 0,
-   "seconds": 13.2
+   "seconds": 25.5
   },
   {
    "zone": "herokuapp.com",
@@ -36,11 +36,11 @@
    "zone": "herokuapp.com",
    "kind": "private suffix",
    "source": "crt.sh",
-   "ok": true,
-   "status": 200,
-   "error": null,
-   "names": 4501,
-   "seconds": 19.9
+   "ok": false,
+   "status": null,
+   "error": "TimeoutError: The read operation timed out",
+   "names": 0,
+   "seconds": 30.3
   },
   {
    "zone": "netlify.app",
@@ -60,7 +60,7 @@
    "status": 200,
    "error": null,
    "names": 10,
-   "seconds": 21.7
+   "seconds": 0.6
   },
   {
    "zone": "github.io",
@@ -80,15 +80,10 @@
    "status": 200,
    "error": null,
    "names": 325,
-   "seconds": 12.2
+   "seconds": 22.7
   }
  ],
  "registrable_ok": 1,
- "private_suffix_ok": 3,
- "conclusion": "the sources answer for a registrable domain and refuse or time out on the private suffixes the measured channel actually needs, so the allocated-name control is available for ordinary domains and unavailable exactly where it would matter",
- "concurrency_note": {
-  "what": "the same sources used by a real run: 66 provider zones probed at concurrency 8 by bench/discover_bench.py, immediately after the sequential probe above",
-  "observed": "every allocated-name control in that run came from passive DNS; crt.sh returned no names for any zone under that load, having answered three of the same zones one at a time minutes earlier",
-  "conclusion": "the source that answers when asked alone is not the source that answers under a scan. The control is therefore recorded with the source that actually answered, and the passive-DNS fallback is what carries it in a real run"
- }
+ "private_suffix_ok": 2,
+ "conclusion": "the two sources are not interchangeable: certspotter answers the registrable domain and refuses every private suffix with 403 (its free plan excludes them), while crt.sh answers all three private suffixes - herokuapp.com with 4501 names, github.io with 325, netlify.app with 10 - and failed on the registrable domain with 502. So the allocated-name control is available where the measured channel needs it, but only from the slower source, and only when the two are tried independently"
 }

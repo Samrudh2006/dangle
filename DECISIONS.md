@@ -198,3 +198,27 @@ gain - and if it is applied to a provider it does not hold for, it turns a live 
 into a finding, which is the failure this tool exists to avoid. So it ships as a decision
 with its evidence, and the next change to the engine that uses it has to carry the
 per-provider measurement with it.
+
+## D-10 - A partial scan carries the names it has not scanned
+
+The field candidate scan is the coverage number the page quotes: how many real hosts that
+point into a takeover-prone provider were decided, out of how many were found. It has only
+ever been able to move forward one way - a run re-enumerates the domain, takes the
+candidates that are not already rows, and scans those. That works while each enumeration is
+at least as wide as the last.
+
+It stopped working on 2026-12-28. The record held 88 decided hosts of 182 candidates, and
+the next runs' certificate enumeration returned only hosts already decided, because both
+free sources were thinner that hour. `scan_todo` saw nothing new, scanned nothing, and the
+record stayed at 88 - not because the other 94 were undecidable, but because the names had
+never been written down anywhere but that one run's memory.
+
+**The rule.** What a partial scan has not scanned is part of the record, by name
+(`scan.queue`), and a run with nothing new falls back to it. A decided host is dropped from
+the queue; a redacted host is never in it, because redaction rewrites the row the host is
+already in and the queue is built from rows that exist.
+
+**What this does not fix.** The 94 names from the run that found them are gone: they were
+never stored, and the queue starts from the next enumeration that is wide enough to produce
+them. The record still says 88 of 182, which is the truth. What changes is that the number
+can no longer get stuck this way.

@@ -103,6 +103,26 @@ def _rescan(args):
     return 0
 
 
+def scan_queue(previous_scan, candidates, rows):
+    """The names an earlier run found and this one has not decided yet.
+
+    Kept in the record so a run whose enumeration is thinner can still reach them. A host
+    that already has a row is dropped; a redacted host is never in here, because redaction
+    rewrites the row it is in, and the queue is built from rows that exist.
+    """
+    decided = {row.get("host") for row in (rows or [])}
+    return sorted((set((previous_scan or {}).get("queue") or []) | set(candidates)) - decided)
+
+
+def scan_todo(previous_scan, candidates, max_scan=0):
+    """Which candidates this run should scan: new ones first, then the carried queue."""
+    already = {row.get("host") for row in ((previous_scan or {}).get("rows") or [])}
+    fresh = [c for c in candidates if c not in already]
+    if not fresh:
+        fresh = [h for h in ((previous_scan or {}).get("queue") or []) if h not in already]
+    return fresh[:max_scan] if max_scan else fresh
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--domain", action="append", default=[],
@@ -195,9 +215,12 @@ def main(argv=None):
         # A partial scan has to move forward. Taking the first N candidates every time
         # re-scanned the same N and never reached the rest: measured on 2026-12-28, two
         # runs with --max-scan 40 and 20 left the record at the same 40 of 73.
-        already = {row.get("host") for row in (previous_scan.get("rows") or [])}
-        fresh_candidates = [c for c in candidates if c not in already]
-        todo = fresh_candidates[:args.max_scan] if args.max_scan else fresh_candidates
+        # A thinner enumeration must not strand the names an earlier run found and did not
+        # scan. Measured 2026-12-28: 94 of 182 candidates were unscanned, and the next run's
+        # enumeration returned only hosts already scanned, so the scan block could never move
+        # and the record sat at 88 of 182 with no way forward. scan_todo falls back to the
+        # queue the record carries.
+        todo = scan_todo(previous_scan, candidates, args.max_scan)
         scanned = engine.scan(todo, fpdb, concurrency=args.workers, timeout=10.0, discover=True)
         doc["scan"] = {
             "hosts": len(scanned),
@@ -218,6 +241,10 @@ def main(argv=None):
         # of 75, which reads as more scanned than exists.
         doc["scan"]["candidates"] = total_into
         doc["scan"]["unscanned"] = max(0, total_into - len(doc["scan"].get("rows") or []))
+        # What has not been scanned yet, by name, so the next run can reach it even when its
+        # enumeration is thinner than the one that found these.
+        doc["scan"]["queue"] = scan_queue(previous_scan, candidates,
+                                          doc["scan"].get("rows") or [])
         if previous_scan.get("redacted"):
             # Why a host is missing from a record is part of the record. A scan rewrites the
             # block, and dropping the note would leave a withheld row with no explanation -
