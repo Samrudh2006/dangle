@@ -291,3 +291,19 @@ CloudFront, Fastly and ELB, and were being attributed to the CDN) exists because
 match" was already adjusted once for a measured problem. Changing the order without a
 measured case would be the same mistake in the other direction. If `chain_providers.py`
 ever reports a chain with two providers, that host is the case to fix it on.
+
+## D-14 - A dangling host is withheld by default, and only a positive instruction discloses it
+
+The one host this record holds a dangling verdict on sits on a live company domain. It was
+put to its owner twice on 2026-12-28 and not answered. The decision, taken 2026-12-28: it
+stays withheld. Withholding is the safe default and costs nothing; a question asked a third
+time is a nag rather than a decision.
+
+The general rule, which applies to every disclosure question on this project and not only
+to the host held today: **the default is withhold, and only a positive instruction from the
+owner of the record makes something disclosable.** An unanswered question leaves it
+withheld. `bench/data/disclosure-policy.json` holds the decision with its date, and the page
+states it from that file rather than from memory.
+
+If a future lane finds the held host already published elsewhere, that is a different fact -
+it comes back with the evidence rather than being decided inside the lane.

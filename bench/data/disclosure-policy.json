@@ -1,0 +1,7 @@
+{
+ "decided_at": "2026-12-28",
+ "decision": "withhold by default",
+ "rule": "A host found dangling on a live company domain is withheld from this repository by default. It becomes disclosable only on a positive instruction from the owner of the record. A question that goes unanswered leaves it withheld and is not asked a third time.",
+ "history": "asked twice on 2026-12-28; no answer; ruled withheld on 2026-12-28",
+ "applies_to": "every disclosure question on this project, not only the host held today"
+}

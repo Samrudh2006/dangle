@@ -62,6 +62,22 @@ class HostDistributionTest(unittest.TestCase):
         self.assertEqual(self.dist["companies"], len(blocks))
         self.assertGreater(self.dist["companies"], sub["companies"])
 
+    def test_the_page_states_the_disclosure_decision_with_its_date(self):
+        # Ruled 2026-12-28: withhold by default, disclose only on a positive instruction.
+        # The page states it, and the date on the page comes from the decision record.
+        policy = load("disclosure-policy.json")
+        self.assertIn("withhold", policy["decision"])
+        self.assertEqual(policy["decided_at"], "2026-12-28")
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
+            readme = fh.read()
+        self.assertIn("withheld by default", readme)
+        self.assertIn(policy["decided_at"], readme)
+        # And the decision is written down where the reasoning lives, not only rendered.
+        with open(os.path.join(ROOT, "DECISIONS.md"), encoding="utf-8") as fh:
+            decisions = fh.read()
+        self.assertIn("D-14", decisions)
+        self.assertIn(policy["decided_at"], decisions)
+
     def test_the_walk_yield_is_taken_in_rank_order_from_the_corpus(self):
         # The record's blocks are stored sorted by domain, so walk order has to come from
         # the corpus, not from the record. A yield computed from record order would be a

@@ -232,6 +232,23 @@ def _distribution_paragraph():
             + _walk_yield_sentence())
 
 
+def _disclosure_rule() -> str:
+    """The standing decision on disclosure, with the date it was made.
+
+    Ruled 2026-12-28: the default is withhold, and only a positive instruction from the
+    owner of the record changes it. Written from bench/data/disclosure-policy.json so the
+    date on the page cannot drift from the decision it belongs to.
+    """
+    rec = _record("disclosure-policy.json")
+    if not rec.get("decided_at"):
+        return "No standing disclosure decision is recorded, which is itself a gap."
+    return ("The standing decision, made %s, is that a dangling host on a live company "
+            "domain stays withheld by default and becomes disclosable only on a positive "
+            "instruction from the owner of the record - so an unanswered question leaves it "
+            "withheld rather than making it public. The same rule covers every disclosure "
+            "question on this project." % rec["decided_at"])
+
+
 def _walk_yield_sentence() -> str:
     """What the walk down the corpus is buying, measured in rank order."""
     rec = _record("walk-yield.json")
@@ -780,7 +797,7 @@ def readme(results):
                              int(100 * 1000 / max(fc["per_thousand"], 0.1))))
             lines.append("")
         if fc.get("scan_scanned"):
-            lines.append("The candidates have been through the tool, not only counted: %d scanned so far, "
+            lines.append(("The candidates have been through the tool, not only counted: %d scanned so far, "
                          "which is %d claimed by a live resource, %d dead records pointing at nothing, %d not a "
                          "candidate because the provider's name resolves and only resolves while the "
                          "resource exists, %d refused as unverifiable, and %d dangling. That last one is a real finding on a live "
@@ -788,11 +805,12 @@ def readme(results):
                          "and answers that one name with no address. It was put to two public resolvers "
                          "over HTTPS, google and cloudflare, and both answered the same way, which is the "
                          "evidence `bench/data/finding-verification.json` holds - the statuses, the counts "
-                         "and a hash of the host, never the name. Its host is withheld from this repository "
-                         "until its owner has been told, and no claim was attempted."
+                         "and a hash of the host, never the name. Its host is withheld, and no claim was "
+                         "attempted. "
                          % (fc["scan_scanned"], fc.get("scan_claimed") or 0, fc.get("scan_dead") or 0,
                             fc.get("scan_not_a_candidate") or 0,
                             fc.get("scan_unverifiable") or 0, fc.get("scan_dangling") or 0))
+                         + _disclosure_rule())
             lines.append("")
         if mc.get("field_with_provider_cname") == 0:
             lines.append("And none of the %d carries a CNAME into a takeover-prone provider, so the differential "
