@@ -71,6 +71,11 @@ FIGURES = [
      "of the rows whose verdict is not_a_candidate; a resolver that serves no CNAME would hide a chain"),
     ("Flattened CNAMEs, google", FLAT, ["per_resolver", "google", "flattened"], "value",
      "the same question put to the second resolver"),
+    ("Console boot, warm", CONSOLE, ["boot_ms_warm"], "value",
+     "a warm boot: the runtime is already cached. The cold boot fetches it from a CDN and is recorded "
+     "beside this one rather than averaged into it"),
+    ("Console boot, cold", CONSOLE, ["boot_ms_cold"], "value",
+     "the first boot of a run, which fetches the runtime from a CDN"),
     ("Console inputs agreeing with the CLI", CONSOLE,
      ["cli_agreement", "agree_on_dns_only", "cli_agreement", "inputs"], "ratio",
      "the browser console against dangle check --no-http on the same evidence"),

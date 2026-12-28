@@ -280,7 +280,14 @@ def figures(data: dict) -> dict:
             "inputs": len(con.get("inputs") or []),
             "distinct_verdicts": con.get("distinct_verdicts"),
             "page_errors": con.get("page_errors"),
+            # The samples in a run are not interchangeable: the first boot fetches the runtime cold
+            # and the rest hit the browser cache. Measured 2026-12-29, one run gave
+            # [1452, 1453, 1474, 2643] - an 82% spread - so a median over all four moved by tens of
+            # milliseconds between runs for reasons that have nothing to do with the page.
+            "boot_ms_cold": con.get("boot_ms_cold"),
+            "boot_ms_warm": con.get("boot_ms_warm"),
             "boot_ms_median": int(statistics.median(boots)) if boots else None,
+            "boot_ms_spread_pct": con.get("boot_ms_spread_pct"),
             "boot_ms_after": (con.get("performance") or {}).get("after_ms"),
             "boot_ms_before": (con.get("performance") or {}).get("before_ms"),
         },

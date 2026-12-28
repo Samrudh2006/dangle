@@ -473,6 +473,19 @@ def main(argv=None):
         "verdicts": verdicts,
         "page_errors": errors,
         "boot_ms": sorted(r["boot_ms"] for r in rows),
+        # The four samples in a run are not four of the same thing: the first boot fetches the
+        # runtime cold, the rest hit the browser cache. Measured 2026-12-29: [1450, 1499, 1572, 2906]
+        # in one run, a 100% spread, which is why a median taken across all four moved by 30-50 ms
+        # between runs and looked like a regression. Cold and warm are recorded apart.
+        "boot_ms_cold": rows[0]["boot_ms"] if rows else None,
+        "boot_ms_warm": (sorted(r["boot_ms"] for r in rows[1:])[len(rows[1:]) // 2]
+                         if len(rows) > 1 else None),
+        "boot_ms_spread_pct": (round(100.0 * (max(r["boot_ms"] for r in rows)
+                                              - min(r["boot_ms"] for r in rows))
+                                     / max(1, min(r["boot_ms"] for r in rows)), 1) if rows else None),
+        "boot_ms_note": ("the first boot is cold - the runtime is fetched from a CDN - and the rest "
+                         "are warm. A median over all four mixes the two, and its movement between "
+                         "runs is the spread, not the page."),
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
