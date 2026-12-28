@@ -44,6 +44,12 @@ class FieldScanRecordTest(unittest.TestCase):
         for finding in self.scan.get("findings") or []:
             self.assertEqual(finding["host"], "withheld-until-the-owner-is-told")
 
+    def test_no_finding_is_listed_twice(self):
+        # A re-scan re-discovers the same host from certificate transparency and writes its
+        # real name again; after redaction it must not become a second withheld finding.
+        hosts = [f["host"] for f in self.scan.get("findings") or []]
+        self.assertEqual(len(hosts), len(set(hosts)))
+
     def test_a_withheld_finding_says_why(self):
         if not self.scan.get("findings"):
             self.skipTest("no findings in this record")

@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T02:56:30Z",
+ "measured_at": "2026-12-28T03:23:51Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -260,7 +260,7 @@
    "answered": true
   }
  ],
- "seconds": 41.9,
+ "seconds": 42.7,
  "scan": {
   "hosts": 59,
   "verdicts": {
@@ -520,12 +520,13 @@
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",
-    "why": "The host is a live company domain whose CNAME target answers NOERROR with no address while names nobody registered in the same zone answer NXDOMAIN. Publishing the host in this repository before its owner has been told would disclose a third party's dangling record. The verdict and the count stay in the record; the name does not.",
+    "why": "The host is a live company domain whose CNAME target answers NOERROR with no address while names nobody registered in the same zone answer NXDOMAIN. Publishing the host before its owner has been told would disclose a third party's dangling record. The verdict and the count stay in the record; the name does not.",
     "verified_by": [
      "the tool's own chain",
-     "a second public resolver over HTTPS"
+     "two public resolvers over HTTPS (bench/verify_finding.py)"
     ],
-    "held": "privately, reported to the owner of this repository"
+    "held": "privately, reported to the owner of this repository",
+    "re_scan_note": "A later scan re-discovers this host from certificate transparency and writes its real name again. Any run that scans a domain containing it must redact it again before committing; tests/test_field_scan_record.py fails if it is missed."
    }
   ]
  }
