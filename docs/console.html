@@ -219,10 +219,14 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
     if (!host) return "type a hostname first";
     if (/\s/.test(host)) return "a hostname cannot contain a space";
     if (/[^\x00-\x7F]/.test(host)) return "a hostname is ASCII on the wire; write it in punycode, like xn--mnchen-3ya.de";
+    if (host.indexOf("_") >= 0) return "a hostname cannot contain an underscore, like _dmarc.example.com";
     if (!/^[a-z0-9.-]+$/i.test(host)) return "a hostname is letters, digits, dots and hyphens";
     if (host.indexOf("..") >= 0) return "a hostname cannot have two dots in a row";
     if (host.indexOf(".") < 0) return "a hostname needs a dot, like blog.example.com";
     if (host.length > 253) return "a hostname cannot be longer than 253 characters";
+    if (host.replace(/^\.+|\.+$/g, "").split(".").some(function (l) { return l.length > 63; })) {
+      return "a hostname label cannot be longer than 63 characters";
+    }
     // A label may not begin or end with a hyphen. The command line refuses it and the console
     // accepted it until 2026-12-28: two validators, one rule apart, which is the kind of
     // disagreement a visitor would never see and never report.

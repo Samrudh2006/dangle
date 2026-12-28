@@ -208,7 +208,10 @@ REFUSAL_INPUTS = (("-dash.com", "a hostname label cannot begin or end with a hyp
                   ("dash-.com", "a hostname label cannot begin or end with a hyphen"),
                   ("not a host", "a hostname cannot contain a space"),
                   ("a..b", "a hostname cannot have two dots in a row"),
-                  ("localhost", "a hostname needs a dot, like blog.example.com"))
+                  ("localhost", "a hostname needs a dot, like blog.example.com"),
+                  ("_dmarc.example.com", "a hostname cannot contain an underscore, like "
+                                         "_dmarc.example.com"),
+                  ("a" * 64 + ".com", "a hostname label cannot be longer than 63 characters"))
 
 
 def run_refusal(browser, text, ready_timeout=180):

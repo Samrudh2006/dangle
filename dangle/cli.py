@@ -109,6 +109,11 @@ def hostname_problem(host: str):
         return "a hostname cannot contain a space"
     if any(ord(ch) > 127 for ch in host):
         return "a hostname is ASCII on the wire; write it in punycode, like xn--mnchen-3ya.de"
+    if "_" in host:
+        # The underscore is the character people actually type: _dmarc, _acme-challenge,
+        # _domainkey are DNS records, not hostnames. The generic alphabet message left the
+        # visitor to work out which character it meant; measured 2026-12-28.
+        return "a hostname cannot contain an underscore, like _dmarc.example.com"
     if not all(ch.isalnum() or ch in ".-" for ch in host):
         return "a hostname is letters, digits, dots and hyphens"
     if ".." in host:
@@ -117,6 +122,13 @@ def hostname_problem(host: str):
         return "a hostname needs a dot, like blog.example.com"
     if len(host) > 253:
         return "a hostname cannot be longer than 253 characters"
+    # One label is capped at 63 octets. Nothing checked it, so a 64-character label went to the
+    # resolver, which answers "no such name" for a name that can never exist, and the visitor was
+    # told the record was unresolved - a verdict about DNS for a string that was never a hostname.
+    # Measured 2026-12-28 with a 64-character label.
+    for label in host.strip(".").split("."):
+        if len(label) > 63:
+            return "a hostname label cannot be longer than 63 characters"
     # A label may not begin or end with a hyphen. "-dash.com" passed every check above and
     # went to the resolver, which answers "no such name" for it - the same blame-DNS-for-a-typo
     # problem this function exists to prevent. Measured 2026-12-28, feeding the CLI a file of

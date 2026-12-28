@@ -23,7 +23,7 @@ from dangle.cli import hostname_problem  # noqa: E402
 # command line says "empty" to a script and the console says "type a hostname first" to a person
 # who has just opened the page, and that difference is phrasing, not a rule.
 CASES = ("not a host", "münchen.de", "bad!host.com", "a..b", "localhost", "-dash.com",
-         "x" * 250 + ".com")
+         "x" * 250 + ".com", "_dmarc.example.com", "a" * 64 + ".com")
 
 
 class ConsoleParityTest(unittest.TestCase):

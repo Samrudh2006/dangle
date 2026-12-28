@@ -17,6 +17,8 @@ class HostnameTests(unittest.TestCase):
             "not..a..host": "two dots",
             "exa$mple.com": "letters, digits, dots and hyphens",
             "a" * 300 + ".com": "longer than 253",
+            "_dmarc.example.com": "cannot contain an underscore",
+            "a" * 64 + ".com": "label cannot be longer than 63",
         }
         for host, expected in cases.items():
             problem = cli.hostname_problem(host)
