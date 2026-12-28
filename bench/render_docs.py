@@ -224,6 +224,16 @@ def _refusal_providers():
     return sorted(out)
 
 
+def _refusal_recheck():
+    """The refusal-class re-check, read from the built metrics so check_page can guard it."""
+    path = os.path.join(HERE, "metrics.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        built = json.load(fh) or {}
+    return (built.get("figures") or built).get("refusal_class") or {}
+
+
 def _drift():
     """The drift figures, read from the built metrics so check_page can guard them."""
     path = os.path.join(HERE, "metrics.json")
@@ -588,10 +598,16 @@ def readme(results):
 def facts_html(results):
     s, q = results["sensitivity"], results["quietness"]
     _providers = _refusal_providers()
+    _recheck = _refusal_recheck()
     refusal_li = (("<li>For %d of the 66 providers it cannot decide at all, because the zone answers a name "
-                   "nobody registered with nothing: %s. Check those by hand; the tool will not guess.</li>")
+                   "nobody registered with nothing: %s. Check those by hand; the tool will not guess. That list "
+                   "is a measurement and it decays, so <code>bench/refusal_drift.py</code> asks every one of "
+                   "those zones again with two fresh random names: %d of %d still answer nothing, %d changed "
+                   "since the census was taken.</li>")
                   % (len(_providers), ", ".join("<code>%s</code> (%s)" % (zone, reason)
-                                                for zone, reason in _providers))) if _providers else ""
+                                                for zone, reason in _providers),
+                     _recheck.get("still_refusing") or 0, _recheck.get("rechecked") or 0,
+                     _recheck.get("changed_since_census") or 0)) if _providers else ""
     fallback_li = _fallback_candidates()
     fp = results.get("fingerprint_liveness") or {}
     drift = _drift()

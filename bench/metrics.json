@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T01:53:22Z",
+ "built_at": "2026-12-28T01:55:06Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -54,6 +54,10 @@
   "refusal_census": {
    "path": "bench/data/refusal-census.json",
    "sha256": "707955b50adbf8cb9c590f11a6f6cc09fd84f1ad502da1e2bd30dc85e9fd43e3"
+  },
+  "refusal_drift": {
+   "path": "bench/data/refusal-drift.json",
+   "sha256": "293816f55f73a8d833914d5a23cf8186d860ca2108f633f1c797fbe5a2bcbb5f"
   },
   "name_level_signal": {
    "path": "bench/data/name-level-signal.json",
@@ -128,7 +132,10 @@
   "refusal_class": {
    "providers": 21,
    "silent_at_dns": 16,
-   "answers_any_name_at_dns": 5
+   "answers_any_name_at_dns": 5,
+   "rechecked": 21,
+   "still_refusing": 21,
+   "changed_since_census": 0
   },
   "control_experiment": {
    "wrong_refusals": 3,
@@ -15468,6 +15475,500 @@
    ],
    "seconds": 18.6,
    "taken_at": "2026-12-27T18:48:16Z"
+  },
+  "refusal_drift": {
+   "census_taken_at": "2026-12-27T18:48:16Z",
+   "changed": 0,
+   "requests": 44,
+   "rows": [
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a4ca59fe481.azurewebsites.net",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b7629302fcf.azurewebsites.net",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "azure-app-service",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "azurewebsites.net"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-adb5f1466a6.cloudapp.azure.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b45395ee29c.cloudapp.azure.com",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "azure-cloudapp",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "cloudapp.azure.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-aa220924d66.trafficmanager.net",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b3cd167809a.trafficmanager.net",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "azure-traffic-manager",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "trafficmanager.net"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-aba0c7efab0.cloudfront.net",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b52a639806a.cloudfront.net",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "cloudfront",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "cloudfront.net"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-aa32035ff7d.elb.amazonaws.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b080a2291dd.elb.amazonaws.com",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "elb",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "elb.amazonaws.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-ac5ecc7cc50.fastly.net",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-bfd114ec987.fastly.net",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "fastly",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "fastly.net"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a26540dec30.digitaloceanspaces.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b94e0a6ca41.digitaloceanspaces.com",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "digitalocean-spaces",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "digitaloceanspaces.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a003a3da23a.ondigitalocean.app",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-bd8f5e4bdf4.ondigitalocean.app",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "digitalocean-app",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "ondigitalocean.app"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-acbd51973b6.fly.dev",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b6e722c0a79.fly.dev",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "fly",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "fly.dev"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-adc14bf4e01.trydiscourse.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-bf907b0d60e.trydiscourse.com",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "discourse",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "trydiscourse.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a4fb47a3963.cargocollective.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b8cf93408fe.cargocollective.com",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "cargocollective",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "cargocollective.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-abbddaedf14.jetbrains.space",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b010bd2f745.jetbrains.space",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "jetbrains-space",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "jetbrains.space"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a2094c28001.elasticbeanstalk.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b7f18e3905b.elasticbeanstalk.com",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "elasticbeanstalk",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "elasticbeanstalk.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-abb57c1c917.short.io",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b939e2b706a.short.io",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "short-io",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "short.io"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-af062f48cd8.tierranet.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b1924496b8b.tierranet.com",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "tierranet",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "tierranet.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a54aef0047e.brightcove.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b1058093579.brightcove.com",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "brightcove",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "brightcove.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-abb3d358602.pingdom.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b732c6950cf.pingdom.com",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "pingdom",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "pingdom.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'dangle-census-a5cc4ab6a93.simplebooklet.com'. (_ssl.c:1009)>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a5cc4ab6a93.simplebooklet.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'dangle-census-b55675da1a3.simplebooklet.com'. (_ssl.c:1009)>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b55675da1a3.simplebooklet.com",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "simplebooklet",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "simplebooklet.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-ad42a30ad8e.instapage.com",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b52702b999f.instapage.com",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "instapage",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "instapage.com"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "TimeoutError: timed out",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a299e75eaf2.worksites.net",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "TimeoutError: timed out",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-bfb5b4aa168.worksites.net",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "worksites",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "worksites.net"
+    },
+    {
+     "answers": [
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error timed out>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-a8ae9e009eb.zohopublic.in",
+       "status": null
+      },
+      {
+       "bytes": 0,
+       "error": "URLError: <urlopen error timed out>",
+       "hash": "e3b0c44298fc1c14",
+       "host": "dangle-census-b93b4faaaa3.zohopublic.in",
+       "status": null
+      }
+     ],
+     "changed": false,
+     "id": "zoho-forms",
+     "now": "still_refuses",
+     "was": "no_answer",
+     "zone": "zohopublic.in"
+    }
+   ],
+   "seconds": 16.2,
+   "still_refuses": 21,
+   "taken_at": "2026-12-28T01:54:48Z",
+   "zones": 21
   },
   "name_level_signal": {
    "counts": {

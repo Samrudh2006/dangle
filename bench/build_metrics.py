@@ -38,6 +38,7 @@ SOURCES = [
     ("source_availability", "bench/data/source-availability.json"),
     ("fingerprint_drift", "bench/data/fingerprint-drift.json"),
     ("refusal_census", "bench/data/refusal-census.json"),
+    ("refusal_drift", "bench/data/refusal-drift.json"),
     ("name_level_signal", "bench/data/name-level-signal.json"),
     ("discovery_timing", "bench/data/discovery-timing.json"),
 ]
@@ -153,6 +154,9 @@ def figures(data: dict) -> dict:
                               if r.get("kind") == "no_answer"]),
             "silent_at_dns": (data["name_level_signal"].get("counts") or {}).get("silent_zone"),
             "answers_any_name_at_dns": (data["name_level_signal"].get("counts") or {}).get("answers_any_name"),
+            "rechecked": data["refusal_drift"].get("zones"),
+            "still_refusing": data["refusal_drift"].get("still_refuses"),
+            "changed_since_census": data["refusal_drift"].get("changed"),
         },
         "control_experiment": {
             "wrong_refusals": len(data["control_experiment"].get("refused_wrongly") or []),
