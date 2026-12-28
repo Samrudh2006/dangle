@@ -104,6 +104,16 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
       statusEl.className = "status ready";
       runBtn.disabled = false;
       out.textContent = "ready. type a hostname and press Check the chain.";
+      // ?run=1 is the entry point the landing page's Use now uses: a visitor who follows that link
+      // should arrive at a page that is already computing, not at a page that says ready and waits
+      // for a second press. A visitor who opens the console plainly still gets the quiet page.
+      if (/[?&]run=1\b/.test(location.search)) {
+        if (!hostEl.value) {
+          hostEl.value = "dangle-nfott6n9oi1u.herokuapp.com";
+          hostEl.dispatchEvent(new Event("input", {bubbles: true}));
+        }
+        runBtn.click();
+      }
     } catch (err) {
       statusEl.textContent = "the engine did not load: " + (err && err.message || err);
       statusEl.className = "status failed";
