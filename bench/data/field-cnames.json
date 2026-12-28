@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T13:48:18Z",
+ "measured_at": "2026-12-28T14:11:54Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -30,6 +30,36 @@
     }
    ],
    "enumerated": 12
+  },
+  {
+   "domain": "91jingyun.com",
+   "hosts": 18,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 18,
+     "seconds": 0.5,
+     "unique": 18,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0,
+     "seconds": 13.4,
+     "unique": 0,
+     "shared": 0
+    }
+   ],
+   "enumerated": 18
   },
   {
    "domain": "aacrjournals.org",
@@ -1743,6 +1773,36 @@
    "enumerated": 433
   },
   {
+   "domain": "vnpost.vn",
+   "hosts": 54,
+   "hosts_with_a_cname": 1,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 6,
+     "seconds": 1.0,
+     "unique": 0,
+     "shared": 6
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 54,
+     "seconds": 15.7,
+     "unique": 48,
+     "shared": 6
+    }
+   ],
+   "enumerated": 54
+  },
+  {
    "domain": "washingtonpost.com",
    "hosts": 424,
    "hosts_with_a_cname": 77,
@@ -1907,10 +1967,10 @@
    "enumerated": 6
   }
  ],
- "hosts": 12555,
- "hosts_with_a_cname": 3041,
+ "hosts": 12627,
+ "hosts_with_a_cname": 3042,
  "hosts_into_a_provider": 763,
- "per_thousand": 60.8,
+ "per_thousand": 60.4,
  "providers": [
   "azure-app-service",
   "azure-cloudapp",
@@ -1992,7 +2052,7 @@
   }
  ],
  "enumerated_empty": [],
- "seconds": 41.5,
+ "seconds": 31.5,
  "scan": {
   "hosts": 785,
   "verdicts": {
