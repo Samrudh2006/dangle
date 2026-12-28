@@ -138,7 +138,7 @@ it, row by row, with each host's target and both verdicts.</p>
 <h2>Fingerprint liveness</h2>
 <p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the
 response to the stored fingerprint. On 2026-12-24: <strong>65 of 66</strong>
-matched, 1 drifted, 0 unreachable. The same command runs nightly in CI.
+matched, 0 drifted, 1 unprobeable, 0 unreachable. The same command runs nightly in CI, on the schedule at the top of .github/workflows/ci.yml.
 <p>That re-probe compares the provider's response, which is a weaker claim than recognising the hostname its CNAME
 lands on. On 2026-12-28 an S3 alias began landing on <code>s3-w.us-east-1.amazonaws.com</code>, the response still
 matched the fingerprint, and a dangling bucket was read as not a candidate. <code>bench/fingerprint_drift.py</code>

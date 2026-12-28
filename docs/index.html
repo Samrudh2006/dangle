@@ -203,7 +203,7 @@ section.stats{display:flex;flex-wrap:wrap}
       <div class="card"><h3>Providers that answer every name</h3>
         <p>Five providers &mdash; cloudfront, short.io, worksites, zoho, simplebooklet &mdash; resolve any label you ask for. A tool that reads NXDOMAIN as "claimable" reports them as free. dangle found this in its own first verification run and marks those hosts unverifiable.</p></div>
       <div class="card"><h3>Fingerprints that drift</h3>
-        <p>66 provider entries, every one written from a response dangle captured itself. <span class="mono">dangle fingerprints --verify</span> re-probes each provider with a random unregistered label and reports drift; CI runs it nightly. On the measured day: 65 of 66 matched, 1 drifted &mdash; zendesk, whose unregistered names now redirect to its own site, which dangle refuses to follow rather than read as a free name.</p></div>
+        <p>66 provider entries, every one written from a response dangle captured itself. <span class="mono">dangle fingerprints --verify</span> re-probes each provider with a random unregistered label and reports drift; CI runs it nightly. On the measured day: 65 of 66 matched, 0 drifted, 1 unprobeable &mdash; zendesk, whose unregistered names now redirect to its own site, which dangle refuses to follow rather than read as a free name, so the entry says it cannot be probed instead of reporting drift nobody can act on.</p></div>
     </div>
   </div></section>
 

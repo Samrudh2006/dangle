@@ -73,12 +73,30 @@ def verify_claims():
         summary = (json.load(fh) or {}).get("summary") or {}
     with open(page_path, encoding="utf-8") as fh:
         page = fh.read()
-    entries, matched, drifted = summary.get("entries"), summary.get("matched"), summary.get("drifted")
-    if None in (entries, matched, drifted):
+    entries, matched = summary.get("entries"), summary.get("matched")
+    drifted, unprobeable = summary.get("drifted"), summary.get("unprobeable")
+    if None in (entries, matched, drifted, unprobeable):
         return []
-    want = "%d of %d matched, %d drifted" % (matched, entries, drifted)
-    return [] if want in page else ["docs/index.html does not say \"%s\" about the fingerprint "
-                                    "verify record" % want]
+    want = "%d of %d matched, %d drifted, %d unprobeable" % (matched, entries, drifted, unprobeable)
+    problems = [] if want in page else ["docs/index.html does not say \"%s\" about the fingerprint "
+                                        "verify record" % want]
+    # Every page that states the verify result in prose, not just the one with a stat block: a
+    # nightly red went stale in the prose while the number beside it was guarded, and the lesson is
+    # only worth writing down if the guard covers the places a reader trusts.
+    unreachable = summary.get("unreachable")
+    for rel in ("README.md", os.path.join("docs", "facts.html")):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        if "Fingerprint liveness" not in text and "drifted" not in text:
+            continue
+        for needle in ("%d drifted" % drifted, "%d unprobeable" % unprobeable,
+                       "%d unreachable" % (unreachable or 0)):
+            if needle not in text:
+                problems.append("%s does not state \"%s\" from the verify record" % (rel, needle))
+    return problems
 
 
 def rescan_delta_claims():

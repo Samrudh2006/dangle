@@ -34,6 +34,13 @@ def verify_entry(entry: dict, timeout: float = 12.0) -> dict:
         "result": None,
         "detail": {},
     }
+    if entry.get("probe_disabled_reason"):
+        # An entry whose provider no longer answers an unregistered label in a way this can read.
+        # Saying so is better than a nightly drift nobody can act on: zendesk now redirects such a
+        # name to its own site, and the tool refuses to follow a redirect to another host.
+        result["result"] = "unprobeable"
+        result["detail"]["why"] = entry["probe_disabled_reason"]
+        return result
     suffixes = entry.get("suffixes") or []
     if not suffixes and not entry.get("probe_suffix"):
         result["result"] = "unprobeable"

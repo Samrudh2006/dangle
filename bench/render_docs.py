@@ -943,6 +943,18 @@ def readme(results):
                  % (fp.get("entries") or 0, drift.get("aliasing", 0), drift.get("entries", 0),
                     drift.get("drifted", 0), drift.get("unmatched", 0)))
     lines.append("")
+    # The lesson, in the place a reader trusts: two things went stale on 2026-12-28 in exactly this
+    # way, and both were a guard that covered one surface and not its neighbour.
+    lines.append("**A guard on a number is not a guard on the sentence about the number.** On 2026-12-28 the "
+                 "stat block on the page was compared to the benchmark on every run, and the prose sentence "
+                 "beside it - \"66 of 66 matched, 0 drifted\" - was compared to nothing, so a red nightly "
+                 "verify left the page claiming green in words while the number changed underneath it. The "
+                 "same shape appeared twice in one night: `docs/schema.json` described a JSON key as a boolean "
+                 "and the tool printed an object, and nothing compared the description with the output. Both "
+                 "now derive from the record they describe (`scripts/check_page_claims.py`, "
+                 "`tests/test_json_schema.py`), and the rule is written down here because the next sentence "
+                 "added to this page will be trusted more than the number beside it.")
+    lines.append("")
     # The per-host record, not the copy inside results.json: the copy is a snapshot
     # from 17:16Z and the record has been re-run since. Citing the snapshot while the
     # metrics file cites the record is how a page and its guard disagree without
@@ -1132,7 +1144,9 @@ def readme(results):
         lines.append("")
     if fp:
         lines.append("Fingerprint liveness on the same day: **%d of %d** entries matched the provider's live "
-                     "response, %d drifted." % (fp.get("matched", 0), fp.get("entries", 0), fp.get("drifted", 0)))
+                     "response, %d drifted, %d unprobeable and %d unreachable."
+                     % (fp.get("matched", 0), fp.get("entries", 0), fp.get("drifted", 0),
+                        fp.get("unprobeable", 0), fp.get("unreachable", 0)))
         lines.append("")
     lines.append("## The false positives this is built to avoid")
     lines.append("")
@@ -1383,7 +1397,7 @@ it, row by row, with each host's target and both verdicts.</p>
 <h2>Fingerprint liveness</h2>
 <p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the
 response to the stored fingerprint. On 2026-12-24: <strong>""" + str(fp.get("matched", 0)) + """ of """ + str(fp.get("entries", 0)) + """</strong>
-matched, """ + str(fp.get("drifted", 0)) + """ drifted, """ + str(fp.get("unreachable", 0)) + """ unreachable. The same command runs nightly in CI.
+matched, """ + str(fp.get("drifted", 0)) + """ drifted, """ + str(fp.get("unprobeable", 0)) + """ unprobeable, """ + str(fp.get("unreachable", 0)) + """ unreachable. The same command runs nightly in CI, on the schedule at the top of .github/workflows/ci.yml.
 <p>That re-probe compares the provider's response, which is a weaker claim than recognising the hostname its CNAME
 lands on. On 2026-12-28 an S3 alias began landing on <code>s3-w.us-east-1.amazonaws.com</code>, the response still
 matched the fingerprint, and a dangling bucket was read as not a candidate. <code>bench/fingerprint_drift.py</code>
