@@ -88,6 +88,18 @@ def figures(data: dict) -> dict:
         "measured_channel": {
             "positives": disc["positives"]["hosts"],
             "positives_confirmed_without_a_table": disc["positives"]["confirmed"],
+            # The headline is out of 66, but a third of those hosts get no page to
+            # compare, so the rate among the hosts the channel could decide is the
+            # number a reader actually wants. Both are in the record so both can be
+            # stated, and neither can drift from the run.
+            "positives_decidable": (disc["positives"]["hosts"]
+                                    - (disc["positives"].get("decisions") or {})
+                                    .get("no_unowned_page_measured", 0)),
+            "positives_rate_among_decidable": round(
+                100.0 * disc["positives"]["confirmed"]
+                / max(1, disc["positives"]["hosts"]
+                      - (disc["positives"].get("decisions") or {})
+                      .get("no_unowned_page_measured", 0)), 1),
             "field_hosts": disc["field"]["hosts"],
             "field_hosts_confirmed": disc["field"]["confirmed"],
             "ct_control_refused": bool(disc.get("ct_control", {}).get("refused")),

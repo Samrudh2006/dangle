@@ -117,6 +117,16 @@ def _timing():
     return (built.get("figures") or built).get("discovery_timing") or {}
 
 
+def _measured_channel():
+    """The measured-channel figures, read from the built metrics so check_page guards them."""
+    path = os.path.join(HERE, "metrics.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        built = json.load(fh) or {}
+    return (built.get("figures") or built).get("measured_channel") or {}
+
+
 def _scan_unique(source):
     """How many names that source alone had on the recorded end-to-end run."""
     record = _scan_record()
@@ -347,6 +357,14 @@ def readme(results):
                      % (fld["hosts"], fld["hosts"], fld["confirmed"],
                         pct(fld["confirmed"] / float(fld["hosts"])) if fld["hosts"] else "-"))
         lines.append("")
+        mc = _measured_channel()
+        if mc.get("positives_decidable"):
+            lines.append("The headline is out of %d because %d of those hosts get no page to compare and no "
+                         "verdict either way. Among the %d the channel could decide, it confirmed %d - %s."
+                         % (mc["positives"], mc["positives"] - mc["positives_decidable"],
+                            mc["positives_decidable"], mc["positives_confirmed_without_a_table"],
+                            pct(mc["positives_rate_among_decidable"] / 100.0)))
+            lines.append("")
         lines.append("The positives figure moves by one host between runs, and on the volatile half rather "
                      "than the DNS half: `dangle-pweqe626qnbz.agilecrm.com` read dangling at 17:12Z and "
                      "not_a_candidate at 21:29Z on 2026-12-27 because the page the provider serves for it "
