@@ -54,10 +54,10 @@ class EngineTests(unittest.TestCase):
     def setUp(self):
         self.fpdb = engine.load_fingerprints()
 
-    def run_host(self, hops, target_status="NOERROR", http=None, do_http=True):
+    def run_host(self, hops, target_status="NOERROR", http=None, do_http=True, confirm=None):
         with mock.patch.object(engine.dns, "cname_chain", return_value=chain(hops, target_status)):
             with mock.patch.object(engine.http, "fetch_site", FakeHttp(**http) if http else FakeHttp()):
-                return engine.check_host(hops[0]["name"], self.fpdb, do_http=do_http)
+                return engine.check_host(hops[0]["name"], self.fpdb, do_http=do_http, confirm=confirm)
 
     def test_no_cname_is_never_a_candidate(self):
         record = self.run_host([terminal("www.example.com")])
@@ -124,12 +124,34 @@ class EngineTests(unittest.TestCase):
 
     def test_an_empty_answer_at_a_claimable_provider_is_still_a_finding(self):
         # The other half of D-12: NoError with no address is a state the project measured
-        # at these providers, so it stays a finding; NXDOMAIN does not and does not.
+        # at these providers, so it stays a finding when the second opinion confirms it.
         record = self.run_host([cname("app.example.com", "acme-app.azurewebsites.net"),
                                 {"name": "acme-app.azurewebsites.net", "status": "NOERROR",
-                                 "addresses": [], "resolver": "test"}], target_status="NOERROR")
+                                 "addresses": [], "resolver": "test"}], target_status="NOERROR",
+                               confirm=lambda *a, **k: {"verdict": "confirmed", "why": "both agreed"})
         self.assertEqual(record["verdict"], engine.FINDING)
         self.assertEqual(record["reason"], "cname_target_missing_and_name_is_claimable")
+        self.assertEqual(record["evidence"]["second_opinion"]["verdict"], "confirmed")
+
+    def test_an_empty_answer_a_second_resolver_contradicts_is_not_a_finding(self):
+        record = self.run_host([cname("app.example.com", "acme-app.azurewebsites.net"),
+                                {"name": "acme-app.azurewebsites.net", "status": "NOERROR",
+                                 "addresses": [], "resolver": "test"}], target_status="NOERROR",
+                               confirm=lambda *a, **k: {"verdict": "not_confirmed",
+                                                        "why": "google did not confirm it"})
+        self.assertEqual(record["verdict"], engine.UNVERIFIABLE)
+        self.assertIn("one observation and not a finding", record["reason"])
+
+    def test_an_empty_answer_only_one_resolver_could_see_is_not_a_finding(self):
+        # A browser can reach one DoH resolver, so the console lands here: the question
+        # was never put twice, and the verdict says so instead of claiming a finding.
+        record = self.run_host([cname("app.example.com", "acme-app.azurewebsites.net"),
+                                {"name": "acme-app.azurewebsites.net", "status": "NOERROR",
+                                 "addresses": [], "resolver": "test"}], target_status="NOERROR",
+                               confirm=lambda *a, **k: {"verdict": "single_source",
+                                                        "why": "only 1 resolver answered, so the question was never put twice"})
+        self.assertEqual(record["verdict"], engine.UNVERIFIABLE)
+        self.assertIn("never put twice", record["reason"])
 
     def test_a_missing_cname_target_at_cloudfront_is_not_claimable(self):
         record = self.run_host([cname("cdn.example.com", "d111111abcdef8.cloudfront.net"),

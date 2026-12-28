@@ -147,3 +147,63 @@ def render_text(doc: dict) -> str:
     if s["mismatched"] == 0:
         lines.append("Every fingerprint matched. The list is live today.")
     return "\n".join(lines)
+
+
+# The second opinion a finding needs. A finding reached from one resolver's answer is
+# one observation; this asks two resolvers the same three questions and requires both to
+# agree before the verdict stays a finding (D-12).
+CONTROL_COUNT = 2
+CONFIRMING_RESOLVERS = 2
+
+
+def confirm_missing_target(host: str, target: str, timeout: float = 8.0,
+                           resolvers=None) -> dict:
+    """Put a missing-target finding to two public resolvers.
+
+    Three questions per resolver, and all three have to hold: the host still points at
+    the target, the target still answers with nothing, and two names nobody registered in
+    the same zone are absent too - so the zone is answering rather than broken.
+
+    Returns `verdict`: `confirmed` (two resolvers agreed), `not_confirmed` (a resolver
+    answered and disagreed), or `single_source` (only one resolver could be asked, so the
+    question was never put twice). Only `confirmed` is a finding.
+    """
+    if not target or target == host:
+        return {"verdict": "not_confirmed", "why": "there is no separate target to ask about",
+                "resolvers": {}}
+    zone = target.split(".", 1)[1] if "." in target else target
+    controls = ["dangle-confirm-%s.%s" % (random_label("").lstrip("-"), zone)
+                for _ in range(CONTROL_COUNT)]
+    names = [r[0] for r in dns.RESOLVERS] if resolvers is None else list(resolvers)
+    out = {}
+    for name in names:
+        chain = dns.query(host, 5, timeout, resolver=name)
+        if not chain.get("answered"):
+            out[name] = {"answered": False, "why": "the resolver did not answer"}
+            continue
+        points_at_target = any((rec.get("data") or "").rstrip(".").lower() == target.lower()
+                               for rec in chain.get("records") or [])
+        target_a = dns.query(target, 1, timeout, resolver=name)
+        target_empty = (target_a.get("answered") and target_a.get("status") == "NOERROR"
+                        and not target_a.get("records"))
+        control_statuses = [dns.query(c, 1, timeout, resolver=name).get("status") for c in controls]
+        controls_absent = all(status == "NXDOMAIN" for status in control_statuses)
+        out[name] = {"answered": True, "points_at_target": points_at_target,
+                     "target_empty": target_empty, "controls_absent": controls_absent,
+                     "control_statuses": control_statuses}
+    usable = [r for r in out.values() if r.get("answered")]
+    agreeing = [r for r in usable
+                if r.get("points_at_target") and r.get("target_empty") and r.get("controls_absent")]
+    if len(usable) < CONFIRMING_RESOLVERS:
+        verdict = "single_source"
+        why = ("only %d resolver%s answered, so the question was never put twice"
+               % (len(usable), "" if len(usable) == 1 else "s"))
+    elif len(agreeing) >= CONFIRMING_RESOLVERS:
+        verdict = "confirmed"
+        why = "both resolvers agree the target answers with nothing and the zone is otherwise answering"
+    else:
+        verdict = "not_confirmed"
+        failing = [name for name, r in out.items()
+                   if r.get("answered") and r not in agreeing]
+        why = ("%s did not confirm it" % (", ".join(failing) if failing else "a resolver"))
+    return {"verdict": verdict, "why": why, "resolvers": out, "controls": len(controls)}

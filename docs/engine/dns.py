@@ -53,14 +53,18 @@ def _query(name: str, rrtype: int, resolver: str, timeout: float) -> dict:
     return payload
 
 
-def query(name: str, rrtype: int = 1, timeout: float = 8.0) -> dict:
-    """Ask each resolver in turn. Returns the first usable answer.
+def query(name: str, rrtype: int = 1, timeout: float = 8.0, resolver: str | None = None) -> dict:
+    """Ask each resolver in turn, or exactly one when `resolver` names it.
+
+    The one-resolver form exists for the second opinion: a finding that rests on a
+    resolver's answer has to be put to a second resolver, and asking "whichever
+    answers first" twice can be the same resolver twice.
 
     A transport failure is recorded, not converted into an answer. If every
     resolver fails, the result says `answered=False` and the caller must treat
     the name as unknown rather than as missing.
     """
-    key = (name.lower().rstrip("."), rrtype)
+    key = (name.lower().rstrip("."), rrtype, resolver)
     with _LOCK:
         hit = _CACHE.get(key)
     if hit and (time.time() - hit[0]) < _CACHE_TTL:
@@ -68,6 +72,8 @@ def query(name: str, rrtype: int = 1, timeout: float = 8.0) -> dict:
 
     attempts = []
     for resolver_name, resolver_url, _browser_ok in RESOLVERS:
+        if resolver is not None and resolver_name != resolver:
+            continue
         try:
             payload = _query(name, rrtype, resolver_url, timeout)
         except Exception as exc:  # transport, TLS, JSON

@@ -160,7 +160,7 @@ def _body_markers(entry: dict, body: str) -> tuple[list, list]:
 
 
 def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.0,
-                       assume_target: bool = False) -> dict:
+                       assume_target: bool = False, confirm=None) -> dict:
     """The table's answer for one hostname, with its evidence."""
     started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     chain = dns.cname_chain(host, timeout=min(timeout, 8.0))
@@ -219,8 +219,22 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
             record["verdict"] = DEAD
             record["reason"] = "cname_target_missing_but_a_stranger_cannot_claim_that_name"
         elif provider["class"] in ("nxdomain", "confirming") and empty_answer:
-            record["verdict"] = FINDING
-            record["reason"] = "cname_target_missing_and_name_is_claimable"
+            # A finding is what the verification step would confirm (D-12). One
+            # resolver's answer is one observation; the finding stands only when a
+            # second resolver agrees the target answers with nothing and the zone is
+            # otherwise answering. Where a second resolver cannot be asked - a browser
+            # can reach one - the verdict is unconfirmed, not a finding.
+            from . import verify as verify_mod
+            second = (confirm or verify_mod.confirm_missing_target)(
+                record["host"], chain.get("target"), timeout=timeout)
+            record["evidence"]["second_opinion"] = second
+            if second.get("verdict") == "confirmed":
+                record["verdict"] = FINDING
+                record["reason"] = "cname_target_missing_and_name_is_claimable"
+            else:
+                record["verdict"] = UNVERIFIABLE
+                record["reason"] = ("the CNAME target answers with nothing, but %s, so this is one "
+                                    "observation and not a finding" % second.get("why"))
         elif provider["class"] in ("nxdomain", "confirming"):
             # Not a finding. What is measured here is that this name does not exist and
             # that names nobody registered in the same zone do not exist either. What is
@@ -313,7 +327,8 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
 
 
 def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.0,
-               assume_target: bool = False, discover: bool = False, discover_fetch=None) -> dict:
+               assume_target: bool = False, discover: bool = False, discover_fetch=None,
+               confirm=None) -> dict:
     """The table's answer, then - when asked - the measured one.
 
     The table is a set of claims somebody measured once, so it is silent about a
@@ -326,7 +341,7 @@ def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.
     see when the two disagree.
     """
     record = _fingerprint_check(host, fpdb, do_http=do_http, timeout=timeout,
-                                assume_target=assume_target)
+                                assume_target=assume_target, confirm=confirm)
     record.setdefault("decided_by", "fingerprint")
     if not discover or not do_http or record["verdict"] == FINDING:
         return record
