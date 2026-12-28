@@ -1,6 +1,37 @@
 {
- "measured_at": "2026-12-28T08:22:59Z",
+ "measured_at": "2026-12-28T08:25:39Z",
  "domains": [
+  {
+   "domain": "aacrjournals.org",
+   "hosts": 21,
+   "hosts_with_a_cname": 1,
+   "hosts_into_a_provider": 1,
+   "providers": [
+    "elb"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 19,
+     "seconds": 0.3,
+     "unique": 0,
+     "shared": 19
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 21,
+     "seconds": 4.3,
+     "unique": 2,
+     "shared": 19
+    }
+   ]
+  },
   {
    "domain": "adobe.com",
    "hosts": 2540,
@@ -772,9 +803,9 @@
    ]
   }
  ],
- "hosts": 10823,
- "hosts_with_a_cname": 2574,
- "hosts_into_a_provider": 626,
+ "hosts": 10844,
+ "hosts_with_a_cname": 2575,
+ "hosts_into_a_provider": 627,
  "per_thousand": 57.8,
  "providers": [
   "azure-cloudapp",
@@ -798,51 +829,20 @@
  ],
  "examples": [
   {
-   "host": "c.jsuol.com.br",
+   "host": "content.aacrjournals.org",
    "targets": [
-    "d3a965827bqypm.cloudfront.net"
+    "domains.feathr.co",
+    "aa2368c4e426e4fe2a9108563e25551f-1249307439.us-east-1.elb.amazonaws.com"
    ],
-   "provider": "cloudfront",
-   "answered": true
-  },
-  {
-   "host": "cdn.jsuol.com.br",
-   "targets": [
-    "d332k2h3zc6g8y.cloudfront.net"
-   ],
-   "provider": "cloudfront",
-   "answered": true
-  },
-  {
-   "host": "cdnme.jsuol.com.br",
-   "targets": [
-    "dfsve3vpjh9j1.cloudfront.net"
-   ],
-   "provider": "cloudfront",
-   "answered": true
-  },
-  {
-   "host": "conteudo.jsuol.com.br",
-   "targets": [
-    "d387nziaigehmj.cloudfront.net"
-   ],
-   "provider": "cloudfront",
-   "answered": true
-  },
-  {
-   "host": "tm.jsuol.com.br",
-   "targets": [
-    "d2j6syf6c0cltf.cloudfront.net"
-   ],
-   "provider": "cloudfront",
+   "provider": "elb",
    "answered": true
   }
  ],
- "seconds": 30.4,
+ "seconds": 4.6,
  "scan": {
-  "hosts": 648,
+  "hosts": 649,
   "verdicts": {
-   "claimed": 376,
+   "claimed": 377,
    "dead_cname": 63,
    "not_a_candidate": 177,
    "unverifiable": 31,
@@ -1492,6 +1492,10 @@
    {
     "host": "connect.docs.salesforce.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "content.aacrjournals.org",
+    "verdict": "claimed"
    },
    {
     "host": "content.insider.com",
@@ -3460,7 +3464,7 @@
    "confirmed": 1,
    "downgraded": 1
   },
-  "candidates": 648,
+  "candidates": 649,
   "unscanned": 0,
   "redacted": [
    {
