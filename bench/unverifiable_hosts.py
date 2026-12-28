@@ -79,13 +79,16 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--field", default=FIELD)
     ap.add_argument("--timeout", type=float, default=6.0)
+    ap.add_argument("--workers", type=int, default=8,
+                    help="how many hosts to walk at once; a corpus of eighty undecided hosts needs "
+                         "more than eight to finish inside a command")
     ap.add_argument("--answer", default=ANSWER)
     ap.add_argument("--out", default=os.path.join(ROOT, "bench", "data", "unverifiable-hosts.json"))
     args = ap.parse_args(argv)
     fpdb = engine.load_fingerprints()
     decidable = measured_providers(args.answer)
     todo = hosts(args.field)
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         rows = list(pool.map(lambda h: describe(h, fpdb, decidable), todo))
     # A row whose verdict does not reproduce is reported as a disagreement, not as a stale
     # row: one re-walk cannot tell a CNAME that changed from a resolver that answered oddly.

@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T06:03:16Z",
+ "measured_at": "2026-12-28T06:13:53Z",
  "not_measured": {
   "providers": [
    "None",
@@ -17,14 +17,14 @@
   "why_it_matters": "every target in this record answers with an address today, which is a fact about the target and not a verdict on the name: at a provider whose name-release rule is unmeasured, an address cannot be read as 'live'. Applying the CloudFront rule here would be the same defect as the generic Apache not-found page withdrawn from the Unbounce entry - a claim carried by a signal that does not mean what the claim needs it to mean"
  },
  "what": "each host the field scan could not decide, re-walked: where its CNAME lands, whether that target answered with an address, and whether the address signal measured in bench/data/empty-answer-signal.json covers that provider",
- "hosts": 60,
+ "hosts": 83,
  "by_provider": {
-  "elb": 27,
+  "elb": 50,
   "zendesk": 23,
-  "None": 3,
+  "None": 4,
   "elasticbeanstalk": 2,
   "azure-cloudapp": 1,
-  "fastly": 3,
+  "fastly": 2,
   "firebase": 1
  },
  "disagrees_with_the_scan": [
@@ -39,7 +39,17 @@
    "rewalk_verdict": "dangling"
   },
   {
+   "host": "kraken-event-processor.auth.dev.nytimes.com",
+   "scan_verdict": "unverifiable",
+   "rewalk_verdict": "claimed"
+  },
+  {
    "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
+   "scan_verdict": "unverifiable",
+   "rewalk_verdict": "not_a_candidate"
+  },
+  {
+   "host": "www.messaging-custom-newsletters.dev.nytimes.com",
    "scan_verdict": "unverifiable",
    "rewalk_verdict": "not_a_candidate"
   },
@@ -53,7 +63,7 @@
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 56,
+ "with_an_address": 78,
  "rows": [
   {
    "host": "activate.stage.adobe.com",
@@ -440,6 +450,18 @@
    "address_would_decide": false
   },
   {
+   "host": "int.cgs.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "cgs-tt-service-t-alw8s3dps3p-d1a-639234433.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
    "host": "internal-api.mercadolibre.com",
    "provider": "elb",
    "class": "nxdomain",
@@ -482,9 +504,9 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": null,
-   "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   },
   {
@@ -497,6 +519,18 @@
    "page_status": null,
    "verdict": "not_a_candidate",
    "reason": "no_cname_into_a_takeover_prone_provider",
+   "address_would_decide": false
+  },
+  {
+   "host": "lps-landing-pages.us-west-2.prod.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "lps-landing-pages-prod-1418979334.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
    "address_would_decide": false
   },
   {
@@ -536,6 +570,186 @@
    "address_would_decide": false
   },
   {
+   "host": "opex.prod.monitoring.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "vector-nodes-elb-1536642857.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "opex.test.monitoring.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "vector-nodes-elb-352269605.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "pacman-3ds-lab.us-west-2.test.payments.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "pacman-3ds-lab-m7td1-cfa9lc6fc9z-909168921.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "pacman-3ds-maui.us-west-2.test.payments.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "pacman-3ds-maui-nfak2-oourvuuivx-1807031133.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "pacman-descriptor-lab.us-west-2.test.payments.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "pacman-descrip-lab-ps8bp-orku6h8-1712182465.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "pacman-descriptor-maui.us-west-2.test.payments.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "pacman-descrip-maui-2pe7w-l14ifp-328361257.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "pacman-mid-lab.us-west-2.test.payments.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "pacman-mid-lab-43fds-h1xszctvh5s-685148158.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "pacman-mid-maui.us-west-2.test.payments.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "pacman-mid-maui-ghh9w-mhqfd14n9x-1779596705.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "pacman-parameter-manager-lab.us-west-2.test.payments.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "pacman-paramet-lab-mh5v1-8b7oq7h-349689139.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "pacman-parameter-manager-maui.us-west-2.test.payments.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "pacman-paramet-maui-zlfhm-mi016n-76175621.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "pacman-sonic-expedia-rules-lab.us-west-2.test.payments.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "pacman-sonic-e-lab-s6sjo-9sxcvc2-1681938211.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "pacman-sonic-expedia-rules-maui.us-west-2.test.payments.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "pacman-sonic-e-maui-huqwp-rtjuqm-540143557.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "pacman-sonic-merchant-preferences-lab.us-west-2.test.payments.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "pacman-sonic-m-lab-tiw12-3abmuy8-1118195615.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "pacman-sonic-merchant-preferences-maui.us-west-2.test.payments.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "pacman-sonic-m-maui-4msxw-ejnznt-1641859758.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "pay-payment-notification-listener-maui-publi.us-west-2.test.payments.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "pay-payment-no-maui-to712-ato2v6-1916924936.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
    "host": "pcm.nytimes.com",
    "provider": "firebase",
    "class": "confirming",
@@ -557,6 +771,18 @@
    "page_status": null,
    "verdict": "unverifiable",
    "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "prod.cgs.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "cgs-tt-service-p-9hw2w10qlxo-d1a-1100006637.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
    "address_would_decide": false
   },
   {
@@ -617,6 +843,18 @@
    "page_status": null,
    "verdict": "unverifiable",
    "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'realtime-prod.sellers.mercadolibre.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "reviewsvc.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "p-r-reviews-web-di-875dyrmip3w-290569127.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
    "address_would_decide": false
   },
   {
@@ -692,6 +930,18 @@
    "address_would_decide": false
   },
   {
+   "host": "test.cgs.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "cgs-tt-service-t-mjiq36vgm7a-d1a-196361334.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
    "host": "ticketedtransport-support.booking.com",
    "provider": "zendesk",
    "class": "blocked",
@@ -701,6 +951,18 @@
    "page_status": 403,
    "verdict": "unverifiable",
    "reason": "provider answered with a bot challenge; nothing can be concluded",
+   "address_would_decide": false
+  },
+  {
+   "host": "travelads-admin-tools-web.us-west-2.prod.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "p-r-travelads-admi-76t616gabh9-933221321.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
    "address_would_decide": false
   },
   {
@@ -725,6 +987,30 @@
    "page_status": null,
    "verdict": "unverifiable",
    "reason": "no_http_answer: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'ucs.orion-prd.mercadolibre.com'. (_ssl.c:1009)>",
+   "address_would_decide": false
+  },
+  {
+   "host": "vector.prod.monitoring.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "vector-nodes-elb-1536642857.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "vector.test.monitoring.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "vector-nodes-elb-352269605.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
    "address_would_decide": false
   },
   {
@@ -753,14 +1039,14 @@
   },
   {
    "host": "www.messaging-custom-newsletters.dev.nytimes.com",
-   "provider": "fastly",
-   "class": "nxdomain",
-   "target": "nytimes.map.fastly.net",
-   "target_status": "NOERROR",
-   "target_addresses": 4,
+   "provider": null,
+   "class": null,
+   "target": "www.messaging-custom-newsletters.dev.nytimes.com",
+   "target_status": "NXDOMAIN",
+   "target_addresses": 0,
    "page_status": null,
-   "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
    "address_would_decide": false
   },
   {

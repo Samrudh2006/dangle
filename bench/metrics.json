@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T06:04:49Z",
+ "built_at": "2026-12-28T06:14:06Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,11 +41,11 @@
   },
   "claim_sources": {
    "path": "bench/data/claim-sources.json",
-   "sha256": "3ed6932c68fdc624b1b52ac0df977e5a5e8fe2eaff9dee2b4ac69b8c01f5c7a2"
+   "sha256": "881035cfda21bae979ca89e8a1f4dec0af46311daf818f3c27042c9c98fa9ddf"
   },
   "console": {
    "path": "bench/data/console-inputs.json",
-   "sha256": "2a41a54c628bb37aa9f93fabfde56c6a397da2c7fa8aa6e33e94c7f9c48997ba"
+   "sha256": "3a688f6eb80970b3c32bd10c6c14ae2e9f34d52b7b274bd119d3a5b4669cddf8"
   },
   "control_experiment": {
    "path": "bench/data/control-experiment.json",
@@ -61,7 +61,7 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "6095a91bb7b3fc7a55e66e531ea23af1a790d17f8d7e2ffee08b1df8ebee1f95"
+   "sha256": "dbf65194ecd48bf49590743e4d7a7d92e6fbc26505c98622023b4d68764eb488"
   },
   "finding_verification": {
    "path": "bench/data/finding-verification.json",
@@ -119,14 +119,14 @@
    "into_a_provider": 617,
    "per_thousand": 57.4,
    "with_a_cname": 2557,
-   "scan_scanned": 601,
+   "scan_scanned": 639,
    "scan_candidates": 639,
-   "scan_unscanned": 38,
+   "scan_unscanned": 0,
    "scan_claimed": 372,
-   "scan_dead": 57,
-   "scan_unverifiable": 60,
+   "scan_dead": 63,
+   "scan_unverifiable": 83,
    "scan_dangling": 1,
-   "scan_not_a_candidate": 111,
+   "scan_not_a_candidate": 120,
    "scan_findings": 1
   },
   "finding_verification": {
@@ -251,7 +251,7 @@
    "inputs": 3,
    "distinct_verdicts": 3,
    "page_errors": 0,
-   "boot_ms_median": 1511,
+   "boot_ms_median": 1490,
    "boot_ms_after": null,
    "boot_ms_before": null
   }
@@ -15252,7 +15252,7 @@
    "entries": 66,
    "list_rows": 76,
    "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
-   "measured_at": "2026-12-28T06:04:40Z",
+   "measured_at": "2026-12-28T06:13:57Z",
    "open_disputes": 0,
    "rows": [
     {
@@ -15995,10 +15995,10 @@
    ]
   },
   "console": {
-   "measured_at": "2026-12-28T06:04:48Z",
-   "engine_commit": "74273a0",
+   "measured_at": "2026-12-28T06:14:06Z",
+   "engine_commit": "3d4d5a1",
    "shipped_engine": {
-    "base": "http://127.0.0.1:38197/engine/",
+    "base": "http://127.0.0.1:60695/engine/",
     "files": [
      {
       "file": "__init__.py",
@@ -16063,7 +16063,7 @@
     ],
     "all_match": true
    },
-   "page": "http://127.0.0.1:38197/console.html",
+   "page": "http://127.0.0.1:60695/console.html",
    "served_from": "the working tree",
    "console_sha256": "cd275fee4c49332c2642969beca8c673a3597a45b88bd67a30604cf6c03023cc",
    "verdict_note": "the verdicts are what the provider zones answered at the time, not a constant, and the console decides on DNS alone because it has no cross-origin fetch. Two things moved this input on 2026-12-28: at 00:38 it read unverifiable because find_zone returned at the first SOA-bearing ancestor instead of continuing the walk - that was this repository's bug, fixed in 02f3a42 - and at 00:57 it reads unverifiable again on the fixed engine because us-east-1.amazonaws.com answers a name nobody registered, so the chain alone cannot decide. The note dates both so neither is mistaken for the other.",
@@ -16076,11 +16076,11 @@
      "zone": "herokuapp.com",
      "provider": "heroku (Heroku, claimable=True)",
      "reason": "the zone herokuapp.com answers a name nobody registered, so the chain alone cannot say whether this name is dangling",
-     "timing": "432 ms in this tab",
-     "boot_ms": 2817,
+     "timing": "460 ms in this tab",
+     "boot_ms": 2621,
      "screenshot": "docs/img/console-input-1.png",
      "page_errors": [],
-     "console_output": "host      dangle-nfott6n9oi1u.herokuapp.com\nverdict   unverifiable\nchainonly candidate\nreason    the zone herokuapp.com answers a name nobody registered, so the chain alone cannot say whether this name is dangling\nprovider  heroku (Heroku, claimable=True)\nzone      herokuapp.com\nresolver  google\nchain\n  dangle-nfott6n9oi1u.herokuapp.com  CNAME  -> va06.ingress.herokuapp.com\n  va06.ingress.herokuapp.com  NOERROR\nsecond observation\n  probe dgnrp7e23vffy1.ingress.herokuapp.com  NOERROR  \n  probe dg41glikllmr0e.herokuapp.com  NOERROR  35.71.141.2,166.117.195.59,166.117.123.69,166.117.83.124\n\n{\n \"host\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n \"checked_at\": \"2026-12-28T06:04:44Z\",\n \"dns\": {\n  \"name\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n  \"hops\": [\n   {\n    \"name\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"va06.ingress.herokuapp.com\",\n    \"ttl\": 216,\n    \"resolver\": \"google\"\n   },\n   {\n    \"name\": \"va06.ingress.herokuapp.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"3.33.240.98\",\n     \"166.117.102.95\",\n     \"76.223.120.82\",\n     \"13.248.132.84\"\n    ],\n    \"resolver\": \"google\"\n   }\n  ],\n  \"target\": \"va06.ingress.herokuapp.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"3.33.240.98\",\n   \"166.117.102.95\",\n   \"76.223.120.82\",\n   \"13.248.132.84\"\n  ],\n  \"resolver\": \"google\",\n  \"answered\": true\n },\n \"verdict\": \"candidate\",\n \"reason\": \"dns_only_run\",\n \"provider\": {\n  \"id\": \"heroku\",\n  \"service\": \"Heroku\",\n  \"class\": \"confirming\",\n  \"claimable\": true,\n  \"claim_note\": \"app names are first-come; a new app takes the name\",\n  \"reference\": \"https://devcenter.heroku.com/articles/rename-app\",\n  \"matched_target\": \"va06.ingress.herokuapp.com\",\n  \"matched_on\": \"suffix:herokuapp.com\"\n },\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}"
+     "console_output": "host      dangle-nfott6n9oi1u.herokuapp.com\nverdict   unverifiable\nchainonly candidate\nreason    the zone herokuapp.com answers a name nobody registered, so the chain alone cannot say whether this name is dangling\nprovider  heroku (Heroku, claimable=True)\nzone      herokuapp.com\nresolver  google\nchain\n  dangle-nfott6n9oi1u.herokuapp.com  CNAME  -> va04.ingress.herokuapp.com\n  va04.ingress.herokuapp.com  NOERROR\nsecond observation\n  probe dgaokfup8276cn.ingress.herokuapp.com  NOERROR  \n  probe dg9ir10u7kyvpc.herokuapp.com  NOERROR  166.117.24.213,75.2.17.243,166.117.223.131,166.117.220.134\n\n{\n \"host\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n \"checked_at\": \"2026-12-28T06:14:01Z\",\n \"dns\": {\n  \"name\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n  \"hops\": [\n   {\n    \"name\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"va04.ingress.herokuapp.com\",\n    \"ttl\": 300,\n    \"resolver\": \"google\"\n   },\n   {\n    \"name\": \"va04.ingress.herokuapp.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"13.248.162.64\",\n     \"99.83.176.110\",\n     \"35.71.177.79\",\n     \"166.117.94.78\"\n    ],\n    \"resolver\": \"google\"\n   }\n  ],\n  \"target\": \"va04.ingress.herokuapp.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"13.248.162.64\",\n   \"99.83.176.110\",\n   \"35.71.177.79\",\n   \"166.117.94.78\"\n  ],\n  \"resolver\": \"google\",\n  \"answered\": true\n },\n \"verdict\": \"candidate\",\n \"reason\": \"dns_only_run\",\n \"provider\": {\n  \"id\": \"heroku\",\n  \"service\": \"Heroku\",\n  \"class\": \"confirming\",\n  \"claimable\": true,\n  \"claim_note\": \"app names are first-come; a new app takes the name\",\n  \"reference\": \"https://devcenter.heroku.com/articles/rename-app\",\n  \"matched_target\": \"va04.ingress.herokuapp.com\",\n  \"matched_on\": \"suffix:herokuapp.com\"\n },\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}"
     },
     {
      "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
@@ -16089,11 +16089,11 @@
      "zone": "None",
      "provider": "aws-s3 (Amazon S3 bucket, claimable=True)",
      "reason": "dns_only_run",
-     "timing": "496 ms in this tab",
-     "boot_ms": 1511,
+     "timing": "368 ms in this tab",
+     "boot_ms": 1490,
      "screenshot": "docs/img/console-input-2.png",
      "page_errors": [],
-     "console_output": "host      dangle-ii37ciu8cpku.s3.amazonaws.com\nverdict   candidate\nchainonly candidate\nreason    dns_only_run\nprovider  aws-s3 (Amazon S3 bucket, claimable=True)\nzone      None\nresolver  google\nchain\n  dangle-ii37ciu8cpku.s3.amazonaws.com  CNAME  -> s3-1-w.amazonaws.com\n  s3-1-w.amazonaws.com  CNAME  -> s3-w.us-east-1.amazonaws.com\n  s3-w.us-east-1.amazonaws.com  NOERROR\nsecond observation\n  probe dglwm5nb3zm7i1.us-east-1.amazonaws.com  NXDOMAIN  \n  probe dg3kx1o3ldouw9.amazonaws.com  NXDOMAIN  \n\n{\n \"host\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n \"checked_at\": \"2026-12-28T06:04:46Z\",\n \"dns\": {\n  \"name\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n  \"hops\": [\n   {\n    \"name\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"s3-1-w.amazonaws.com\",\n    \"ttl\": 21517,\n    \"resolver\": \"google\"\n   },\n   {\n    \"name\": \"s3-1-w.amazonaws.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"s3-w.us-east-1.amazonaws.com\",\n    \"ttl\": 99,\n    \"resolver\": \"google\"\n   },\n   {\n    \"name\": \"s3-w.us-east-1.amazonaws.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"16.15.183.108\",\n     \"52.217.128.42\",\n     \"52.217.233.10\",\n     \"54.231.172.18\",\n     \"16.15.228.128\",\n     \"16.15.254.216\",\n     \"16.15.238.47\",\n     \"16.15.245.177\"\n    ],\n    \"resolver\": \"google\"\n   }\n  ],\n  \"target\": \"s3-w.us-east-1.amazonaws.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"16.15.183.108\",\n   \"52.217.128.42\",\n   \"52.217.233.10\",\n   \"54.231.172.18\",\n   \"16.15.228.128\",\n   \"16.15.254.216\",\n   \"16.15.238.47\",\n   \"16.15.245.177\"\n  ],\n  \"resolver\": \"google\",\n  \"answered\": true\n },\n \"verdict\": \"candidate\",\n \"reason\": \"dns_only_run\",\n \"provider\": {\n  \"id\": \"aws-s3\",\n  \"service\": \"Amazon S3 bucket\",\n  \"class\": \"confirming\",\n  \"claimable\": true,\n  \"claim_note\": \"bucket names are globally unique; anyone can create the name in their own account\",\n  \"reference\": \"https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingBucket.html\",\n  \"matched_target\": \"s3-1-w.amazonaws.com\",\n  \"matched_on\": \"contains:s3-1-w.\"\n },\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}"
+     "console_output": "host      dangle-ii37ciu8cpku.s3.amazonaws.com\nverdict   candidate\nchainonly candidate\nreason    dns_only_run\nprovider  aws-s3 (Amazon S3 bucket, claimable=True)\nzone      None\nresolver  google\nchain\n  dangle-ii37ciu8cpku.s3.amazonaws.com  CNAME  -> s3-1-w.amazonaws.com\n  s3-1-w.amazonaws.com  CNAME  -> s3-w.us-east-1.amazonaws.com\n  s3-w.us-east-1.amazonaws.com  NOERROR\nsecond observation\n  probe dgfes7e5zx8hlj.us-east-1.amazonaws.com  NXDOMAIN  \n  probe dgi5kdca6a95a1.amazonaws.com  NXDOMAIN  \n\n{\n \"host\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n \"checked_at\": \"2026-12-28T06:14:03Z\",\n \"dns\": {\n  \"name\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n  \"hops\": [\n   {\n    \"name\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"s3-1-w.amazonaws.com\",\n    \"ttl\": 20960,\n    \"resolver\": \"google\"\n   },\n   {\n    \"name\": \"s3-1-w.amazonaws.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"s3-w.us-east-1.amazonaws.com\",\n    \"ttl\": 127,\n    \"resolver\": \"google\"\n   },\n   {\n    \"name\": \"s3-w.us-east-1.amazonaws.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"16.15.253.150\",\n     \"52.217.70.88\",\n     \"52.217.128.50\",\n     \"16.15.171.209\",\n     \"16.15.228.169\",\n     \"16.15.213.123\",\n     \"52.217.228.50\",\n     \"16.15.174.160\"\n    ],\n    \"resolver\": \"google\"\n   }\n  ],\n  \"target\": \"s3-w.us-east-1.amazonaws.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"16.15.253.150\",\n   \"52.217.70.88\",\n   \"52.217.128.50\",\n   \"16.15.171.209\",\n   \"16.15.228.169\",\n   \"16.15.213.123\",\n   \"52.217.228.50\",\n   \"16.15.174.160\"\n  ],\n  \"resolver\": \"google\",\n  \"answered\": true\n },\n \"verdict\": \"candidate\",\n \"reason\": \"dns_only_run\",\n \"provider\": {\n  \"id\": \"aws-s3\",\n  \"service\": \"Amazon S3 bucket\",\n  \"class\": \"confirming\",\n  \"claimable\": true,\n  \"claim_note\": \"bucket names are globally unique; anyone can create the name in their own account\",\n  \"reference\": \"https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingBucket.html\",\n  \"matched_target\": \"s3-1-w.amazonaws.com\",\n  \"matched_on\": \"contains:s3-1-w.\"\n },\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}"
     },
     {
      "host": "example.com",
@@ -16102,11 +16102,11 @@
      "zone": "None",
      "provider": "None",
      "reason": "no_cname_into_a_takeover_prone_provider",
-     "timing": "326 ms in this tab",
-     "boot_ms": 1479,
+     "timing": "312 ms in this tab",
+     "boot_ms": 1451,
      "screenshot": "docs/img/console-input-3.png",
      "page_errors": [],
-     "console_output": "host      example.com\nverdict   not_a_candidate\nchainonly not_a_candidate\nreason    no_cname_into_a_takeover_prone_provider\nprovider  None\nzone      None\nresolver  google\nchain\n  example.com  NOERROR\nsecond observation\n  probe dglh3l0xydp8zd.example.com  NOERROR  \n\n{\n \"host\": \"example.com\",\n \"checked_at\": \"2026-12-28T06:04:48Z\",\n \"dns\": {\n  \"name\": \"example.com\",\n  \"hops\": [\n   {\n    \"name\": \"example.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"172.66.147.243\",\n     \"104.20.23.154\"\n    ],\n    \"resolver\": \"google\"\n   }\n  ],\n  \"target\": \"example.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"172.66.147.243\",\n   \"104.20.23.154\"\n  ],\n  \"resolver\": \"google\",\n  \"answered\": true\n },\n \"verdict\": \"not_a_candidate\",\n \"reason\": \"no_cname_into_a_takeover_prone_provider\",\n \"provider\": null,\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}"
+     "console_output": "host      example.com\nverdict   not_a_candidate\nchainonly not_a_candidate\nreason    no_cname_into_a_takeover_prone_provider\nprovider  None\nzone      None\nresolver  google\nchain\n  example.com  NOERROR\nsecond observation\n  probe dgbt8ddijaz67c.example.com  NOERROR  \n\n{\n \"host\": \"example.com\",\n \"checked_at\": \"2026-12-28T06:14:05Z\",\n \"dns\": {\n  \"name\": \"example.com\",\n  \"hops\": [\n   {\n    \"name\": \"example.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"172.66.147.243\",\n     \"104.20.23.154\"\n    ],\n    \"resolver\": \"google\"\n   }\n  ],\n  \"target\": \"example.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"172.66.147.243\",\n   \"104.20.23.154\"\n  ],\n  \"resolver\": \"google\",\n  \"answered\": true\n },\n \"verdict\": \"not_a_candidate\",\n \"reason\": \"no_cname_into_a_takeover_prone_provider\",\n \"provider\": null,\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}"
     }
    ],
    "distinct_verdicts": 3,
@@ -16117,9 +16117,9 @@
    ],
    "page_errors": 0,
    "boot_ms": [
-    1479,
-    1511,
-    2817
+    1451,
+    1490,
+    2621
    ]
   },
   "control_experiment": {
@@ -16610,7 +16610,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T05:59:27Z",
+   "measured_at": "2026-12-28T06:05:31Z",
    "domains": [
     {
      "domain": "adobe.com",
@@ -17198,55 +17198,54 @@
    ],
    "examples": [
     {
-     "host": "65543.bac-event-notification-service.us-west-2.int.expedia.com",
-     "targets": [
-      "bac-event-notification-service.us-west-2.int.expedia.com",
-      "internal-i-r-bac-event-noti-f1kkzb8dh1o-818334678.us-west-2.elb.amazonaws.com"
-     ],
-     "provider": "elb",
-     "answered": true
-    },
-    {
-     "host": "adaptive-alerting-int.test.monitoring.expedia.com",
-     "targets": [
-      "adaptive-alerting-int-nodes-elb-2091878533.us-west-2.elb.amazonaws.com"
-     ],
-     "provider": "elb",
-     "answered": true
-    },
-    {
-     "host": "adaptive-alerting-test.test.monitoring.expedia.com",
-     "targets": [
-      "adaptive-alerting-test-nodes-elb-528567084.us-west-2.elb.amazonaws.com"
-     ],
-     "provider": "elb",
-     "answered": true
-    },
-    {
-     "host": "adaptive-alerting.prod.monitoring.expedia.com",
-     "targets": [
-      "adaptive-alerting-nodes-elb-1139529630.us-west-2.elb.amazonaws.com"
-     ],
-     "provider": "elb",
-     "answered": true
-    },
-    {
      "host": "allinclusivehilton.expedia.com",
      "targets": [
       "d3au6wm9veeh52.cloudfront.net"
      ],
      "provider": "cloudfront",
      "answered": true
+    },
+    {
+     "host": "api-ext-shadow.fspdecaf.expedia.com",
+     "targets": [
+      "fsp-ko-exter-2ynij83wpyhm-2015685429.us-west-2.elb.amazonaws.com"
+     ],
+     "provider": "elb",
+     "answered": true
+    },
+    {
+     "host": "australia.expedia.com",
+     "targets": [
+      "d1ej086qtowrzx.cloudfront.net"
+     ],
+     "provider": "cloudfront",
+     "answered": true
+    },
+    {
+     "host": "cgs-tt-service-dev.us-west-2.test.lodgingshared.expedia.com",
+     "targets": [
+      "cgs-tt-service-t-j126gdgub3j-d1a-1447034720.us-west-2.elb.amazonaws.com"
+     ],
+     "provider": "elb",
+     "answered": true
+    },
+    {
+     "host": "cgs-tt-service-int.us-west-2.test.lodgingshared.expedia.com",
+     "targets": [
+      "cgs-tt-service-t-alw8s3dps3p-d1a-639234433.us-west-2.elb.amazonaws.com"
+     ],
+     "provider": "elb",
+     "answered": true
     }
    ],
-   "seconds": 30.0,
+   "seconds": 25.4,
    "scan": {
-    "hosts": 601,
+    "hosts": 639,
     "verdicts": {
      "claimed": 372,
-     "dead_cname": 57,
-     "not_a_candidate": 111,
-     "unverifiable": 60,
+     "dead_cname": 63,
+     "not_a_candidate": 120,
+     "unverifiable": 83,
      "dangling": 1
     },
     "rows": [
@@ -18403,6 +18402,10 @@
       "verdict": "claimed"
      },
      {
+      "host": "image.eg.expedia.com",
+      "verdict": "not_a_candidate"
+     },
+     {
       "host": "image.email.huntington.com",
       "verdict": "not_a_candidate"
      },
@@ -18421,6 +18424,14 @@
      {
       "host": "insights.booking.com",
       "verdict": "not_a_candidate"
+     },
+     {
+      "host": "insurance-booking-service.int.expedia.com",
+      "verdict": "dead_cname"
+     },
+     {
+      "host": "int.cgs.expedia.com",
+      "verdict": "unverifiable"
      },
      {
       "host": "integrate.hubspot.com",
@@ -18567,6 +18578,10 @@
       "verdict": "claimed"
      },
      {
+      "host": "lps-landing-pages.us-west-2.prod.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
       "host": "m.arcade.rakuten.co.jp",
       "verdict": "claimed"
      },
@@ -18669,6 +18684,10 @@
      {
       "host": "mgmt-prequal.auth-staging.adobe.com",
       "verdict": "claimed"
+     },
+     {
+      "host": "mi.expedia.com",
+      "verdict": "not_a_candidate"
      },
      {
       "host": "mobile-apps.booking.com",
@@ -18791,6 +18810,14 @@
       "verdict": "claimed"
      },
      {
+      "host": "opex.prod.monitoring.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "opex.test.monitoring.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
       "host": "orate.adobe.com",
       "verdict": "dead_cname"
      },
@@ -18807,6 +18834,10 @@
       "verdict": "dead_cname"
      },
      {
+      "host": "oss-deploy.test.monitoring.expedia.com",
+      "verdict": "dead_cname"
+     },
+     {
       "host": "oubo.rakuten.co.jp",
       "verdict": "claimed"
      },
@@ -18815,8 +18846,60 @@
       "verdict": "claimed"
      },
      {
+      "host": "pacman-3ds-lab.us-west-2.test.payments.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "pacman-3ds-maui.us-west-2.test.payments.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "pacman-descriptor-lab.us-west-2.test.payments.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "pacman-descriptor-maui.us-west-2.test.payments.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "pacman-mid-lab.us-west-2.test.payments.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "pacman-mid-maui.us-west-2.test.payments.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "pacman-parameter-manager-lab.us-west-2.test.payments.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "pacman-parameter-manager-maui.us-west-2.test.payments.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "pacman-sonic-expedia-rules-lab.us-west-2.test.payments.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "pacman-sonic-expedia-rules-maui.us-west-2.test.payments.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "pacman-sonic-merchant-preferences-lab.us-west-2.test.payments.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "pacman-sonic-merchant-preferences-maui.us-west-2.test.payments.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
       "host": "panic.booking.com",
       "verdict": "not_a_candidate"
+     },
+     {
+      "host": "partner-api-preview.test.lodgingpartner.expedia.com",
+      "verdict": "dead_cname"
      },
      {
       "host": "partner-api.yelp.com",
@@ -18841,6 +18924,10 @@
      {
       "host": "passport.booking.com",
       "verdict": "not_a_candidate"
+     },
+     {
+      "host": "pay-payment-notification-listener-maui-publi.us-west-2.test.payments.expedia.com",
+      "verdict": "unverifiable"
      },
      {
       "host": "pay.adobe.com",
@@ -18924,6 +19011,10 @@
      },
      {
       "host": "privatebank.qainvestmentsecuredlending.huntington.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "prod.cgs.expedia.com",
       "verdict": "unverifiable"
      },
      {
@@ -19067,6 +19158,10 @@
       "verdict": "claimed"
      },
      {
+      "host": "rental-cars.expedia.com",
+      "verdict": "not_a_candidate"
+     },
+     {
       "host": "res.messages.adobe.com",
       "verdict": "claimed"
      },
@@ -19081,6 +19176,10 @@
      {
       "host": "restaurants.yelp.com",
       "verdict": "claimed"
+     },
+     {
+      "host": "reviewsvc.expedia.com",
+      "verdict": "unverifiable"
      },
      {
       "host": "reward.rakuten.co.jp",
@@ -19219,6 +19318,10 @@
       "verdict": "claimed"
      },
      {
+      "host": "shortly.prod.expedia.com",
+      "verdict": "dead_cname"
+     },
+     {
       "host": "simulator-partner-api.yelp.com",
       "verdict": "claimed"
      },
@@ -19237,6 +19340,10 @@
      {
       "host": "sp.yelp.com",
       "verdict": "claimed"
+     },
+     {
+      "host": "splunkewe.test.monitoring.expedia.com",
+      "verdict": "dead_cname"
      },
      {
       "host": "sso.auth.wayfair.com",
@@ -19323,6 +19430,10 @@
       "verdict": "claimed"
      },
      {
+      "host": "store.test.expedia.com",
+      "verdict": "dead_cname"
+     },
+     {
       "host": "store.washingtonpost.com",
       "verdict": "claimed"
      },
@@ -19336,6 +19447,10 @@
      },
      {
       "host": "suite.booking.com",
+      "verdict": "not_a_candidate"
+     },
+     {
+      "host": "summerofsoccer.expedia.com",
       "verdict": "not_a_candidate"
      },
      {
@@ -19415,6 +19530,10 @@
       "verdict": "not_a_candidate"
      },
      {
+      "host": "test.cgs.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
       "host": "test.developer.salesforce.com",
       "verdict": "claimed"
      },
@@ -19433,6 +19552,10 @@
      {
       "host": "theblog.adobe.com",
       "verdict": "claimed"
+     },
+     {
+      "host": "thingstodo.expedia.com",
+      "verdict": "not_a_candidate"
      },
      {
       "host": "thumbnail.image.rakuten.co.jp",
@@ -19477,6 +19600,10 @@
      {
       "host": "travel.faq.rakuten.co.jp",
       "verdict": "claimed"
+     },
+     {
+      "host": "travelads-admin-tools-web.us-west-2.prod.expedia.com",
+      "verdict": "unverifiable"
      },
      {
       "host": "travelagents.booking.com",
@@ -19531,6 +19658,14 @@
       "verdict": "not_a_candidate"
      },
      {
+      "host": "vector.prod.monitoring.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
+      "host": "vector.test.monitoring.expedia.com",
+      "verdict": "unverifiable"
+     },
+     {
       "host": "vendedores.mercadolibre.com",
       "verdict": "not_a_candidate"
      },
@@ -19547,8 +19682,16 @@
       "verdict": "claimed"
      },
      {
+      "host": "visittampabay.expedia.com",
+      "verdict": "not_a_candidate"
+     },
+     {
       "host": "vsim.api.mobile.rakuten.co.jp",
       "verdict": "claimed"
+     },
+     {
+      "host": "w.expedia.com",
+      "verdict": "not_a_candidate"
      },
      {
       "host": "wam.wayfair.com",
@@ -19573,6 +19716,14 @@
      {
       "host": "withheld-until-the-owner-is-told",
       "verdict": "dangling"
+     },
+     {
+      "host": "workfromhere.expedia.com",
+      "verdict": "not_a_candidate"
+     },
+     {
+      "host": "ww.expedia.com",
+      "verdict": "not_a_candidate"
      },
      {
       "host": "www.a.et.dev.nytimes.com",
@@ -19662,53 +19813,19 @@
       "decided_by": "fingerprint"
      }
     ],
-    "queue": [
-     "image.eg.expedia.com",
-     "insurance-booking-service.int.expedia.com",
-     "int.cgs.expedia.com",
-     "lps-landing-pages.us-west-2.prod.expedia.com",
-     "mi.expedia.com",
-     "opex.prod.monitoring.expedia.com",
-     "opex.test.monitoring.expedia.com",
-     "oss-deploy.test.monitoring.expedia.com",
-     "pacman-3ds-lab.us-west-2.test.payments.expedia.com",
-     "pacman-3ds-maui.us-west-2.test.payments.expedia.com",
-     "pacman-descriptor-lab.us-west-2.test.payments.expedia.com",
-     "pacman-descriptor-maui.us-west-2.test.payments.expedia.com",
-     "pacman-mid-lab.us-west-2.test.payments.expedia.com",
-     "pacman-mid-maui.us-west-2.test.payments.expedia.com",
-     "pacman-parameter-manager-lab.us-west-2.test.payments.expedia.com",
-     "pacman-parameter-manager-maui.us-west-2.test.payments.expedia.com",
-     "pacman-sonic-expedia-rules-lab.us-west-2.test.payments.expedia.com",
-     "pacman-sonic-expedia-rules-maui.us-west-2.test.payments.expedia.com",
-     "pacman-sonic-merchant-preferences-lab.us-west-2.test.payments.expedia.com",
-     "pacman-sonic-merchant-preferences-maui.us-west-2.test.payments.expedia.com",
-     "partner-api-preview.test.lodgingpartner.expedia.com",
-     "pay-payment-notification-listener-maui-publi.us-west-2.test.payments.expedia.com",
-     "prod.cgs.expedia.com",
-     "rental-cars.expedia.com",
-     "reviewsvc.expedia.com",
-     "shortly.prod.expedia.com",
-     "splunkewe.test.monitoring.expedia.com",
-     "store.test.expedia.com",
-     "summerofsoccer.expedia.com",
-     "test.cgs.expedia.com",
-     "thingstodo.expedia.com",
-     "travelads-admin-tools-web.us-west-2.prod.expedia.com",
-     "vector.prod.monitoring.expedia.com",
-     "vector.test.monitoring.expedia.com",
-     "visittampabay.expedia.com",
-     "w.expedia.com",
-     "workfromhere.expedia.com",
-     "ww.expedia.com"
-    ],
+    "queue": [],
     "second_opinion": {
      "checked": 0,
      "confirmed": 0,
      "downgraded": []
     },
+    "second_opinion_totals": {
+     "checked": 2,
+     "confirmed": 1,
+     "downgraded": 1
+    },
     "candidates": 639,
-    "unscanned": 38,
+    "unscanned": 0,
     "redacted": [
      {
       "what": "one dangling record found on 2026-12-28, host withheld",
@@ -19720,12 +19837,7 @@
       "held": "privately, reported to the owner of this repository",
       "re_scan_note": "A later scan re-discovers this host from certificate transparency and writes its real name again. Any run that scans a domain containing it must redact it again before committing; tests/test_field_scan_record.py fails if it is missed."
      }
-    ],
-    "second_opinion_totals": {
-     "checked": 2,
-     "confirmed": 1,
-     "downgraded": 1
-    }
+    ]
    }
   },
   "finding_verification": {

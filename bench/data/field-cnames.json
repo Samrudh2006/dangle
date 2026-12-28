@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T05:59:27Z",
+ "measured_at": "2026-12-28T06:05:31Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -587,55 +587,54 @@
  ],
  "examples": [
   {
-   "host": "65543.bac-event-notification-service.us-west-2.int.expedia.com",
-   "targets": [
-    "bac-event-notification-service.us-west-2.int.expedia.com",
-    "internal-i-r-bac-event-noti-f1kkzb8dh1o-818334678.us-west-2.elb.amazonaws.com"
-   ],
-   "provider": "elb",
-   "answered": true
-  },
-  {
-   "host": "adaptive-alerting-int.test.monitoring.expedia.com",
-   "targets": [
-    "adaptive-alerting-int-nodes-elb-2091878533.us-west-2.elb.amazonaws.com"
-   ],
-   "provider": "elb",
-   "answered": true
-  },
-  {
-   "host": "adaptive-alerting-test.test.monitoring.expedia.com",
-   "targets": [
-    "adaptive-alerting-test-nodes-elb-528567084.us-west-2.elb.amazonaws.com"
-   ],
-   "provider": "elb",
-   "answered": true
-  },
-  {
-   "host": "adaptive-alerting.prod.monitoring.expedia.com",
-   "targets": [
-    "adaptive-alerting-nodes-elb-1139529630.us-west-2.elb.amazonaws.com"
-   ],
-   "provider": "elb",
-   "answered": true
-  },
-  {
    "host": "allinclusivehilton.expedia.com",
    "targets": [
     "d3au6wm9veeh52.cloudfront.net"
    ],
    "provider": "cloudfront",
    "answered": true
+  },
+  {
+   "host": "api-ext-shadow.fspdecaf.expedia.com",
+   "targets": [
+    "fsp-ko-exter-2ynij83wpyhm-2015685429.us-west-2.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "australia.expedia.com",
+   "targets": [
+    "d1ej086qtowrzx.cloudfront.net"
+   ],
+   "provider": "cloudfront",
+   "answered": true
+  },
+  {
+   "host": "cgs-tt-service-dev.us-west-2.test.lodgingshared.expedia.com",
+   "targets": [
+    "cgs-tt-service-t-j126gdgub3j-d1a-1447034720.us-west-2.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "cgs-tt-service-int.us-west-2.test.lodgingshared.expedia.com",
+   "targets": [
+    "cgs-tt-service-t-alw8s3dps3p-d1a-639234433.us-west-2.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
   }
  ],
- "seconds": 30.0,
+ "seconds": 25.4,
  "scan": {
-  "hosts": 601,
+  "hosts": 639,
   "verdicts": {
    "claimed": 372,
-   "dead_cname": 57,
-   "not_a_candidate": 111,
-   "unverifiable": 60,
+   "dead_cname": 63,
+   "not_a_candidate": 120,
+   "unverifiable": 83,
    "dangling": 1
   },
   "rows": [
@@ -1792,6 +1791,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "image.eg.expedia.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "image.email.huntington.com",
     "verdict": "not_a_candidate"
    },
@@ -1810,6 +1813,14 @@
    {
     "host": "insights.booking.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "insurance-booking-service.int.expedia.com",
+    "verdict": "dead_cname"
+   },
+   {
+    "host": "int.cgs.expedia.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "integrate.hubspot.com",
@@ -1956,6 +1967,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "lps-landing-pages.us-west-2.prod.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "m.arcade.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -2058,6 +2073,10 @@
    {
     "host": "mgmt-prequal.auth-staging.adobe.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "mi.expedia.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "mobile-apps.booking.com",
@@ -2180,6 +2199,14 @@
     "verdict": "claimed"
    },
    {
+    "host": "opex.prod.monitoring.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "opex.test.monitoring.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "orate.adobe.com",
     "verdict": "dead_cname"
    },
@@ -2196,6 +2223,10 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "oss-deploy.test.monitoring.expedia.com",
+    "verdict": "dead_cname"
+   },
+   {
     "host": "oubo.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -2204,8 +2235,60 @@
     "verdict": "claimed"
    },
    {
+    "host": "pacman-3ds-lab.us-west-2.test.payments.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "pacman-3ds-maui.us-west-2.test.payments.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "pacman-descriptor-lab.us-west-2.test.payments.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "pacman-descriptor-maui.us-west-2.test.payments.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "pacman-mid-lab.us-west-2.test.payments.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "pacman-mid-maui.us-west-2.test.payments.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "pacman-parameter-manager-lab.us-west-2.test.payments.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "pacman-parameter-manager-maui.us-west-2.test.payments.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "pacman-sonic-expedia-rules-lab.us-west-2.test.payments.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "pacman-sonic-expedia-rules-maui.us-west-2.test.payments.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "pacman-sonic-merchant-preferences-lab.us-west-2.test.payments.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "pacman-sonic-merchant-preferences-maui.us-west-2.test.payments.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "panic.booking.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "partner-api-preview.test.lodgingpartner.expedia.com",
+    "verdict": "dead_cname"
    },
    {
     "host": "partner-api.yelp.com",
@@ -2230,6 +2313,10 @@
    {
     "host": "passport.booking.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "pay-payment-notification-listener-maui-publi.us-west-2.test.payments.expedia.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "pay.adobe.com",
@@ -2313,6 +2400,10 @@
    },
    {
     "host": "privatebank.qainvestmentsecuredlending.huntington.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "prod.cgs.expedia.com",
     "verdict": "unverifiable"
    },
    {
@@ -2456,6 +2547,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "rental-cars.expedia.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "res.messages.adobe.com",
     "verdict": "claimed"
    },
@@ -2470,6 +2565,10 @@
    {
     "host": "restaurants.yelp.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "reviewsvc.expedia.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "reward.rakuten.co.jp",
@@ -2608,6 +2707,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "shortly.prod.expedia.com",
+    "verdict": "dead_cname"
+   },
+   {
     "host": "simulator-partner-api.yelp.com",
     "verdict": "claimed"
    },
@@ -2626,6 +2729,10 @@
    {
     "host": "sp.yelp.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "splunkewe.test.monitoring.expedia.com",
+    "verdict": "dead_cname"
    },
    {
     "host": "sso.auth.wayfair.com",
@@ -2712,6 +2819,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "store.test.expedia.com",
+    "verdict": "dead_cname"
+   },
+   {
     "host": "store.washingtonpost.com",
     "verdict": "claimed"
    },
@@ -2725,6 +2836,10 @@
    },
    {
     "host": "suite.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "summerofsoccer.expedia.com",
     "verdict": "not_a_candidate"
    },
    {
@@ -2804,6 +2919,10 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "test.cgs.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "test.developer.salesforce.com",
     "verdict": "claimed"
    },
@@ -2822,6 +2941,10 @@
    {
     "host": "theblog.adobe.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "thingstodo.expedia.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "thumbnail.image.rakuten.co.jp",
@@ -2866,6 +2989,10 @@
    {
     "host": "travel.faq.rakuten.co.jp",
     "verdict": "claimed"
+   },
+   {
+    "host": "travelads-admin-tools-web.us-west-2.prod.expedia.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "travelagents.booking.com",
@@ -2920,6 +3047,14 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "vector.prod.monitoring.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "vector.test.monitoring.expedia.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "vendedores.mercadolibre.com",
     "verdict": "not_a_candidate"
    },
@@ -2936,8 +3071,16 @@
     "verdict": "claimed"
    },
    {
+    "host": "visittampabay.expedia.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "vsim.api.mobile.rakuten.co.jp",
     "verdict": "claimed"
+   },
+   {
+    "host": "w.expedia.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "wam.wayfair.com",
@@ -2962,6 +3105,14 @@
    {
     "host": "withheld-until-the-owner-is-told",
     "verdict": "dangling"
+   },
+   {
+    "host": "workfromhere.expedia.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "ww.expedia.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "www.a.et.dev.nytimes.com",
@@ -3051,53 +3202,19 @@
     "decided_by": "fingerprint"
    }
   ],
-  "queue": [
-   "image.eg.expedia.com",
-   "insurance-booking-service.int.expedia.com",
-   "int.cgs.expedia.com",
-   "lps-landing-pages.us-west-2.prod.expedia.com",
-   "mi.expedia.com",
-   "opex.prod.monitoring.expedia.com",
-   "opex.test.monitoring.expedia.com",
-   "oss-deploy.test.monitoring.expedia.com",
-   "pacman-3ds-lab.us-west-2.test.payments.expedia.com",
-   "pacman-3ds-maui.us-west-2.test.payments.expedia.com",
-   "pacman-descriptor-lab.us-west-2.test.payments.expedia.com",
-   "pacman-descriptor-maui.us-west-2.test.payments.expedia.com",
-   "pacman-mid-lab.us-west-2.test.payments.expedia.com",
-   "pacman-mid-maui.us-west-2.test.payments.expedia.com",
-   "pacman-parameter-manager-lab.us-west-2.test.payments.expedia.com",
-   "pacman-parameter-manager-maui.us-west-2.test.payments.expedia.com",
-   "pacman-sonic-expedia-rules-lab.us-west-2.test.payments.expedia.com",
-   "pacman-sonic-expedia-rules-maui.us-west-2.test.payments.expedia.com",
-   "pacman-sonic-merchant-preferences-lab.us-west-2.test.payments.expedia.com",
-   "pacman-sonic-merchant-preferences-maui.us-west-2.test.payments.expedia.com",
-   "partner-api-preview.test.lodgingpartner.expedia.com",
-   "pay-payment-notification-listener-maui-publi.us-west-2.test.payments.expedia.com",
-   "prod.cgs.expedia.com",
-   "rental-cars.expedia.com",
-   "reviewsvc.expedia.com",
-   "shortly.prod.expedia.com",
-   "splunkewe.test.monitoring.expedia.com",
-   "store.test.expedia.com",
-   "summerofsoccer.expedia.com",
-   "test.cgs.expedia.com",
-   "thingstodo.expedia.com",
-   "travelads-admin-tools-web.us-west-2.prod.expedia.com",
-   "vector.prod.monitoring.expedia.com",
-   "vector.test.monitoring.expedia.com",
-   "visittampabay.expedia.com",
-   "w.expedia.com",
-   "workfromhere.expedia.com",
-   "ww.expedia.com"
-  ],
+  "queue": [],
   "second_opinion": {
    "checked": 0,
    "confirmed": 0,
    "downgraded": []
   },
+  "second_opinion_totals": {
+   "checked": 2,
+   "confirmed": 1,
+   "downgraded": 1
+  },
   "candidates": 639,
-  "unscanned": 38,
+  "unscanned": 0,
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",
@@ -3109,11 +3226,6 @@
     "held": "privately, reported to the owner of this repository",
     "re_scan_note": "A later scan re-discovers this host from certificate transparency and writes its real name again. Any run that scans a domain containing it must redact it again before committing; tests/test_field_scan_record.py fails if it is missed."
    }
-  ],
-  "second_opinion_totals": {
-   "checked": 2,
-   "confirmed": 1,
-   "downgraded": 1
-  }
+  ]
  }
 }

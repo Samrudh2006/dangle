@@ -80,20 +80,19 @@ standing, and the table records the outcome: 0 of
 <code>claim_note</code> names the first-party source the table's reading rests on. A finding at one of
 those providers is a dangling record, and whether a stranger can claim it is the question this
 table and that list disagree about. <code>bench/claim_sources.py</code> re-takes it.</p>
-<p><strong>Which providers have a measured name-release rule, and which do not.</strong> The address rule above is measured for CloudFront and for nothing else. Of the 60 hosts the field scan could not decide, 27 point at ELB load balancers, 23 at Zendesk, 3 at Fastly, 2 at Elastic Beanstalk environments, 1 at azure-cloudapp and 1 at Firebase, and 3 no longer point into a provider at all - for them the re-walk disagrees with the scan's verdict, and the record says so rather than overwriting either. Nobody has watched a deleted resource's name go at any of the providers named here, and closing that needs a credential this project has no route to, so they stay unverifiable rather than being decided by a rule taken somewhere else. 56 of the 60 targets answer with an address today and the rest do not resolve at all, which is a fact about the target and not a verdict on the name: an address can be read as 'still live' only where a deleted name was measured to lose its address. <code>bench/unverifiable_hosts.py</code> re-takes it and names the provider each host sits at.</p>
+<p><strong>Which providers have a measured name-release rule, and which do not.</strong> The address rule above is measured for CloudFront and for nothing else. Of the 83 hosts the field scan could not decide, 50 point at ELB load balancers, 23 at Zendesk, 2 at Elastic Beanstalk environments, 2 at Fastly, 1 at azure-cloudapp and 1 at Firebase, and 4 no longer point into a provider at all - for them the re-walk disagrees with the scan's verdict, and the record says so rather than overwriting either. Nobody has watched a deleted resource's name go at any of the providers named here, and closing that needs a credential this project has no route to, so they stay unverifiable rather than being decided by a rule taken somewhere else. 78 of the 83 targets answer with an address today and the rest do not resolve at all, which is a fact about the target and not a verdict on the name: an address can be read as 'still live' only where a deleted name was measured to lose its address. <code>bench/unverifiable_hosts.py</code> re-takes it and names the provider each host sits at.</p>
 <p><strong>How much of the field corpus has actually been decided.</strong> Of 10750 hostnames enumerated
 from certificate transparency across 17 domains, 617 point into a
 provider that has a fingerprint here - that is the rate for a single run, over these companies and
 not over the web. The rate is a property of the domains chosen as much as of the web:
 yelp.com sends 55 of its 90 enumerated hostnames into a
 provider, while the corpus as a whole is 57.4 per thousand. Across every enumeration
-this record has kept, 639 candidate names have been found and 601 decided: 372 claimed,
-57 dead, 111 not a candidate, 60 undecidable and 1 withheld until
+this record has kept, 639 candidate names have been found and 639 decided: 372 claimed,
+63 dead, 120 not a candidate, 83 undecidable and 1 withheld until
 its owner is told. The union is larger than any one run's count because each enumeration returns a
 slightly different set of names; a coverage number taken from the last run alone would undercount
 what has been decided, and one taken from a run that was wide and never kept would overcount it.
-38 names are still queued, which D-10 keeps so a
-wide hour is not lost. <code>bench/field_cnames.py</code> re-takes it.</p>
+<code>bench/field_cnames.py</code> re-takes it.</p>
 <p><strong>A dangling verdict is not a finding until a public resolver agrees.</strong> The scan
 decides by its own resolver chain and one page fetch, and that is one opinion. Every dangling verdict
 it produces is asked again of Google and Cloudflare before the record is written: of 2 such verdicts, 1 was confirmed and 1 was downgraded to
