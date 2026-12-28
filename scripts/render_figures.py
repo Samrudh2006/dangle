@@ -25,6 +25,7 @@ FOLDED = "bench/data/folded-estimate.json"
 FLAT = "bench/data/flattened-scan.json"
 CONSOLE = "bench/data/console-inputs.json"
 RESULTS = "bench/results.json"
+RUNNER = "bench/results/runner.json"
 
 # name, file, keys, op, note. op is how several keys become one value:
 #   value  one key, printed as it is      ratio  two keys, "a/b"      range  two keys, "low-high"
@@ -77,6 +78,10 @@ FIGURES = [
      "one random unregistered label per fingerprint entry, every one a real dangling target"),
     ("Noise hosts checked", RESULTS, ["quietness", "hosts"], "value",
      "real subdomains of corpus companies, checked by hand, none a dangling record"),
+    ("Tests in the suite", RUNNER, ["tests"], "value",
+     "collected and run by scripts/check_all.py, which writes this record after a green run"),
+    ("Guards in the runner", RUNNER, ["guards"], "value",
+     "enumerated and run by scripts/check_all.py; the floor is recorded beside it"),
 ]
 
 

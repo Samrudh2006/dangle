@@ -30,6 +30,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -149,6 +150,7 @@ def run_all(verbose: bool = True) -> int:
             tail = (result.stdout or result.stderr).strip().splitlines()
             print("ok   %s%s%s" % (name, requirements(path), ("  " + tail[-1]) if tail else ""))
     floor = _guard_floor()
+    guards_ran = ran
     print("%d guards ran (floor %d)" % (ran, floor))
     if floor and ran < floor:
         failures += 1
@@ -210,6 +212,7 @@ def run_all(verbose: bool = True) -> int:
         # rather than left as a silence somebody could mistake for agreement.
         print("note: pytest is not installed here, so only the CI runner (unittest) was "
               "collected; install pytest to compare the two")
+    _write_runner_record(collected, guards_ran, floor)
     after = _tree_state()
     if after != before:
         changed = sorted({line[3:] for line in after.splitlines()} -
@@ -221,6 +224,41 @@ def run_all(verbose: bool = True) -> int:
         return 1
     print("\nall guards pass")
     return 0
+
+
+def _write_runner_record(tests, guards, floor) -> None:
+    """Record what this run produced, where render_figures.py can read it.
+
+    A page that states a test count is stating a figure, and a figure with no owner is the thing
+    results/figures.json exists to prevent. Written only when the numbers change, so a quiet run
+    does not dirty the tree; ran_at and commit say when the numbers were last measured, not when
+    the runner last ran.
+    """
+    path = os.path.join(ROOT, "bench", "results", "runner.json")
+    fresh = {"tests": tests, "guards": guards, "floor": floor}
+    current = {}
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                current = json.load(fh)
+        except (OSError, ValueError):
+            current = {}
+    if all(current.get(k) == v for k, v in fresh.items()):
+        return
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+                            capture_output=True, text=True).stdout.strip() or None
+    fresh.update({
+        "ran_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "commit": commit,
+        "note": "written by scripts/check_all.py after a run in which every guard and the suite "
+                "passed; read by scripts/render_figures.py",
+    })
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(fresh, fh, indent=1)
+        fh.write("\n")
+    print("wrote %s: %s tests, %s guards (floor %s)"
+          % (os.path.relpath(path, ROOT), tests, guards, floor))
 
 
 def _visible_numbers(page: str, limit: int = 8) -> list:

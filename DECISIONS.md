@@ -392,3 +392,19 @@ Not published: figures with no field to read, such as the test count and the gua
 runner output, they are stated where the runner prints them, and putting them here would be a value
 with no owner.
 
+## D-19 - The runner writes the numbers it produces
+
+D-18 left the test count and the guard count unpublished because they had no field to read. That was
+the wrong half of the rule: a published figure with no owner is the problem, so the answer is an
+owner, not an omission. scripts/check_all.py now writes bench/results/runner.json after a run in
+which every guard and the suite passed: {tests, guards, floor, ran_at, commit, note}. It writes only
+when tests, guards or floor change, so a quiet run leaves the tree alone and ran_at means "when these
+numbers were measured", not "when the runner last ran".
+
+Measured 2026-12-29: 315 tests, 21 guards, floor 18. Publishing 314 against that record gives
+"FAIL figures: 'Tests in the suite' publishes 314; bench/results/runner.json says 315", exit 1.
+
+Both directions are covered: the figures guard fails when the published value leaves the record, and
+the runner rewrites the record when the record leaves the run - a hand-edited runner.json is
+corrected by the next green run, and the stale published figure then fails.
+
