@@ -42,6 +42,22 @@ def _subset(blocks) -> dict:
     }
 
 
+def _leave_one_out(blocks) -> dict:
+    """The rate with the densest company removed, and how many points that company carries."""
+    total_hosts = sum(b.get("hosts") or 0 for b in blocks)
+    total_into = sum(b.get("hosts_into_a_provider") or 0 for b in blocks)
+    if not blocks or not total_hosts:
+        return {}
+    worst = max(blocks, key=lambda b: (b.get("hosts_into_a_provider") or 0))
+    hosts = total_hosts - (worst.get("hosts") or 0)
+    into = total_into - (worst.get("hosts_into_a_provider") or 0)
+    whole = round(1000.0 * total_into / total_hosts, 1)
+    without = round(1000.0 * into / hosts, 1) if hosts else 0.0
+    return {"domain": worst.get("domain"), "candidates": worst.get("hosts_into_a_provider") or 0,
+            "per_thousand_without": without, "per_thousand": whole,
+            "points": round(whole - without, 1)}
+
+
 def main() -> int:
     with open(RECORD, encoding="utf-8") as fh:
         doc = json.load(fh)
@@ -95,6 +111,10 @@ def main() -> int:
         # out or refused. A missing source can only add names, so those counts are floors in
         # the same sense as a capped enumeration - and the page had no way to say how much of
         # the corpus rests on one source.
+        # How much of the headline one company carries. The rate moved eight points when a
+        # single company with 115 candidates landed; a reader deserves to see that number
+        # beside the rate rather than having to work it out from the top-three share.
+        "leave_one_out": _leave_one_out(blocks),
         "single_source": {
             "companies": len([b for b in blocks
                               if len([s for s in b.get("sources") or [] if s.get("ok")]) == 1]),

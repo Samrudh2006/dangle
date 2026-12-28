@@ -102,6 +102,17 @@ class HostDistributionTest(unittest.TestCase):
         self.assertEqual(yield_rec["last_window"]["hosts"],
                          sum((by_domain.get(d) or {}).get("hosts") or 0 for d in walked[-n:]))
 
+    def test_the_leave_one_out_figure_matches_removing_the_densest_company(self):
+        # One company can carry the headline. The page says how many points, computed from the
+        # blocks, so a reader never has to work it out from the top-three share.
+        loo = self.dist["leave_one_out"]
+        blocks = [b for b in self.field["domains"] if isinstance(b, dict)]
+        worst = max(blocks, key=lambda b: b.get("hosts_into_a_provider") or 0)
+        self.assertEqual(loo["domain"], worst["domain"])
+        hosts = sum(b.get("hosts") or 0 for b in blocks) - (worst.get("hosts") or 0)
+        into = sum(b.get("hosts_into_a_provider") or 0 for b in blocks) - (worst["hosts_into_a_provider"])
+        self.assertAlmostEqual(loo["per_thousand_without"], round(1000.0 * into / hosts, 1), places=1)
+
     def test_the_reproduction_figure_on_the_page_is_the_record_s(self):
         # A snapshot number is only worth quoting beside its time, and it must not drift from
         # the record it is drawn from.

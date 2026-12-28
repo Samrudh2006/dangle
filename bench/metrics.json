@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T12:49:22Z",
+ "built_at": "2026-12-28T13:09:12Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -61,11 +61,11 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "d2741b6f31d385ba25abdb3d007225b6d0d5c2ed52ef27372ef4f8c5c9cb24cc"
+   "sha256": "fbc5be85b71471c3529f3cb2f061dfecfc8fabfce3107b74a87fe219e08a11e5"
   },
   "host_distribution": {
    "path": "bench/data/host-distribution.json",
-   "sha256": "efc53bc633d61302c7d2e635caaa8bcdd808c87071c17a7100319ac390bfe690"
+   "sha256": "606e3a19507d283214b138128806e83ca2500bd015d6ceddce2dd1f25e0855c2"
   },
   "finding_verification": {
    "path": "bench/data/finding-verification.json",
@@ -118,11 +118,11 @@
    "undecided": 6
   },
   "field_cnames": {
-   "domains": 55,
-   "hosts": 12130,
+   "domains": 57,
+   "hosts": 12141,
    "into_a_provider": 760,
-   "per_thousand": 62.7,
-   "with_a_cname": 3024,
+   "per_thousand": 62.6,
+   "with_a_cname": 3025,
    "scan_scanned": 782,
    "scan_candidates": 782,
    "scan_unscanned": 0,
@@ -16626,7 +16626,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T12:46:35Z",
+   "measured_at": "2026-12-28T13:07:08Z",
    "domains": [
     {
      "domain": "54ads.com",
@@ -17094,6 +17094,36 @@
        "shared": 0
       }
      ]
+    },
+    {
+     "domain": "flashjoin.net",
+     "hosts": 1,
+     "hosts_with_a_cname": 0,
+     "hosts_into_a_provider": 0,
+     "providers": [],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 1,
+       "seconds": 0.7,
+       "unique": 1,
+       "shared": 0
+      },
+      {
+       "source": "crt.sh",
+       "ok": false,
+       "status": null,
+       "error": "http_502",
+       "count": 0,
+       "seconds": 13.4,
+       "unique": 0,
+       "shared": 0
+      }
+     ],
+     "enumerated": 1
     },
     {
      "domain": "flipkart.com",
@@ -17817,6 +17847,36 @@
      "enumerated": 5
     },
     {
+     "domain": "qwenwork.cn",
+     "hosts": 10,
+     "hosts_with_a_cname": 1,
+     "hosts_into_a_provider": 0,
+     "providers": [],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 10,
+       "seconds": 0.4,
+       "unique": 10,
+       "shared": 0
+      },
+      {
+       "source": "crt.sh",
+       "ok": false,
+       "status": null,
+       "error": "http_502",
+       "count": 0,
+       "seconds": 13.4,
+       "unique": 0,
+       "shared": 0
+      }
+     ],
+     "enumerated": 10
+    },
+    {
      "domain": "rakuten.co.jp",
      "hosts": 1121,
      "hosts_with_a_cname": 480,
@@ -18352,10 +18412,10 @@
      "enumerated": 6
     }
    ],
-   "hosts": 12130,
-   "hosts_with_a_cname": 3024,
+   "hosts": 12141,
+   "hosts_with_a_cname": 3025,
    "hosts_into_a_provider": 760,
-   "per_thousand": 62.7,
+   "per_thousand": 62.6,
    "providers": [
     "azure-app-service",
     "azure-cloudapp",
@@ -18456,7 +18516,7 @@
     }
    ],
    "enumerated_empty": [],
-   "seconds": 0.0,
+   "seconds": 28.1,
    "scan": {
     "hosts": 782,
     "verdicts": {
@@ -21751,20 +21811,20 @@
    }
   },
   "host_distribution": {
-   "companies": 55,
-   "hosts": 12130,
+   "companies": 57,
+   "hosts": 12141,
    "hosts_into_a_provider": 760,
-   "hosts_median": 16,
+   "hosts_median": 15,
    "hosts_quartile_1": 4,
-   "hosts_quartile_3": 305,
+   "hosts_quartile_3": 180,
    "hosts_decile_1": 1,
    "hosts_decile_9": 927,
-   "companies_under_10_hosts": 22,
+   "companies_under_10_hosts": 23,
    "hosts_min": 0,
    "hosts_max": 2540,
-   "companies_with_no_cname": 16,
-   "companies_with_no_candidate": 28,
-   "top3_share_of_hosts": 41.3,
+   "companies_with_no_cname": 17,
+   "companies_with_no_candidate": 30,
+   "top3_share_of_hosts": 41.2,
    "top3_share_of_candidates": 21.6,
    "top3": [
     {
@@ -21784,8 +21844,8 @@
     }
    ],
    "ten_plus": {
-    "companies": 33,
-    "hosts": 12058,
+    "companies": 34,
+    "hosts": 12068,
     "hosts_into_a_provider": 754,
     "per_thousand": 62.5
    },
@@ -21813,9 +21873,16 @@
     }
    ],
    "enumerated_empty": [],
+   "leave_one_out": {
+    "domain": "rakuten.co.jp",
+    "candidates": 166,
+    "per_thousand_without": 53.9,
+    "per_thousand": 62.6,
+    "points": 8.7
+   },
    "single_source": {
-    "companies": 23,
-    "hosts": 6672
+    "companies": 25,
+    "hosts": 6683
    },
    "truncated_enumerated": 0,
    "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"

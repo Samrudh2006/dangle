@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T12:46:35Z",
+ "measured_at": "2026-12-28T13:07:08Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -467,6 +467,36 @@
      "shared": 0
     }
    ]
+  },
+  {
+   "domain": "flashjoin.net",
+   "hosts": 1,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 0.7,
+     "unique": 1,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0,
+     "seconds": 13.4,
+     "unique": 0,
+     "shared": 0
+    }
+   ],
+   "enumerated": 1
   },
   {
    "domain": "flipkart.com",
@@ -1190,6 +1220,36 @@
    "enumerated": 5
   },
   {
+   "domain": "qwenwork.cn",
+   "hosts": 10,
+   "hosts_with_a_cname": 1,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 10,
+     "seconds": 0.4,
+     "unique": 10,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0,
+     "seconds": 13.4,
+     "unique": 0,
+     "shared": 0
+    }
+   ],
+   "enumerated": 10
+  },
+  {
    "domain": "rakuten.co.jp",
    "hosts": 1121,
    "hosts_with_a_cname": 480,
@@ -1725,10 +1785,10 @@
    "enumerated": 6
   }
  ],
- "hosts": 12130,
- "hosts_with_a_cname": 3024,
+ "hosts": 12141,
+ "hosts_with_a_cname": 3025,
  "hosts_into_a_provider": 760,
- "per_thousand": 62.7,
+ "per_thousand": 62.6,
  "providers": [
   "azure-app-service",
   "azure-cloudapp",
@@ -1829,7 +1889,7 @@
   }
  ],
  "enumerated_empty": [],
- "seconds": 0.0,
+ "seconds": 28.1,
  "scan": {
   "hosts": 782,
   "verdicts": {

@@ -228,7 +228,8 @@ def _distribution_paragraph():
                rec["top3_share_of_hosts"], rec["hosts"], rec["top3_share_of_candidates"],
                rec["hosts_into_a_provider"], rec["companies_with_no_cname"],
                rec["companies_under_10_hosts"])
-            + _ten_plus_sentence(rec) + _truncation_note(rec) + _single_source_note(rec)
+            + _ten_plus_sentence(rec) + _leave_one_out_note(rec) + _truncation_note(rec)
+            + _single_source_note(rec)
             + _refused_note(rec) + _reproduction_paragraph()
             + _walk_yield_sentence())
 
@@ -332,6 +333,20 @@ def _minutes_between(start, end) -> str:
     if minutes < 1:
         return "less than a minute"
     return "%d minute%s" % (minutes, "" if minutes == 1 else "s")
+
+
+def _leave_one_out_note(rec: dict) -> str:
+    """How many points of the headline rate the densest single company carries."""
+    loo = rec.get("leave_one_out") or {}
+    if not loo.get("domain") or not loo.get("points"):
+        return ""
+    return ("<p><strong>How much of that rate is one company.</strong> Remove %s - the company "
+            "with the most candidates, %d of them - and the rate is %.1f per thousand instead of "
+            "%.1f: that one company carries %.1f points of the headline. The record is a sample of "
+            "companies drawn by rank, not a random sample of the internet, so a single company's "
+            "shape can move the figure, and this is the measurement of how far.</p>"
+            % (loo["domain"], loo["candidates"], loo["per_thousand_without"],
+               loo["per_thousand"], loo["points"]))
 
 
 def _single_source_note(rec: dict) -> str:
