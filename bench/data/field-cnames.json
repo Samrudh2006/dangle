@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T08:13:02Z",
+ "measured_at": "2026-12-28T08:22:59Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -350,6 +350,37 @@
      "seconds": 29.5,
      "unique": 6,
      "shared": 9
+    }
+   ]
+  },
+  {
+   "domain": "jsuol.com.br",
+   "hosts": 8,
+   "hosts_with_a_cname": 6,
+   "hosts_into_a_provider": 5,
+   "providers": [
+    "cloudfront"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 7,
+     "seconds": 0.8,
+     "unique": 0,
+     "shared": 7
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 8,
+     "seconds": 29.7,
+     "unique": 1,
+     "shared": 7
     }
    ]
   },
@@ -741,10 +772,10 @@
    ]
   }
  ],
- "hosts": 10815,
- "hosts_with_a_cname": 2568,
- "hosts_into_a_provider": 621,
- "per_thousand": 57.4,
+ "hosts": 10823,
+ "hosts_with_a_cname": 2574,
+ "hosts_into_a_provider": 626,
+ "per_thousand": 57.8,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -767,38 +798,53 @@
  ],
  "examples": [
   {
-   "host": "content.insider.com",
+   "host": "c.jsuol.com.br",
    "targets": [
-    "insider.tenant-services.seismic.com",
-    "smc-prod-eastus-ngx-cdp0.eastus.cloudapp.azure.com"
+    "d3a965827bqypm.cloudfront.net"
    ],
-   "provider": "azure-cloudapp",
+   "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "muse-dev.insider.com",
+   "host": "cdn.jsuol.com.br",
    "targets": [
-    "e.sni.global.fastly.net"
+    "d332k2h3zc6g8y.cloudfront.net"
    ],
-   "provider": "fastly",
+   "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "muse.insider.com",
+   "host": "cdnme.jsuol.com.br",
    "targets": [
-    "e.sni.global.fastly.net"
+    "dfsve3vpjh9j1.cloudfront.net"
    ],
-   "provider": "fastly",
+   "provider": "cloudfront",
+   "answered": true
+  },
+  {
+   "host": "conteudo.jsuol.com.br",
+   "targets": [
+    "d387nziaigehmj.cloudfront.net"
+   ],
+   "provider": "cloudfront",
+   "answered": true
+  },
+  {
+   "host": "tm.jsuol.com.br",
+   "targets": [
+    "d2j6syf6c0cltf.cloudfront.net"
+   ],
+   "provider": "cloudfront",
    "answered": true
   }
  ],
- "seconds": 20.1,
+ "seconds": 30.4,
  "scan": {
-  "hosts": 643,
+  "hosts": 648,
   "verdicts": {
    "claimed": 376,
    "dead_cname": 63,
-   "not_a_candidate": 172,
+   "not_a_candidate": 177,
    "unverifiable": 31,
    "dangling": 1
   },
@@ -1244,6 +1290,10 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "c.jsuol.com.br",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "c.ssl.shopify.com",
     "verdict": "claimed"
    },
@@ -1304,6 +1354,10 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "cdn.jsuol.com.br",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "cdn.notifications.campaign.adobe.com",
     "verdict": "not_a_candidate"
    },
@@ -1326,6 +1380,10 @@
    {
     "host": "cdn1.video-platform.cms.rakuten.co.jp",
     "verdict": "claimed"
+   },
+   {
+    "host": "cdnme.jsuol.com.br",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "cgen-stage.adobe.com",
@@ -1454,6 +1512,10 @@
    {
     "host": "contentviewer.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "conteudo.jsuol.com.br",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "contributor.stock.adobe.com",
@@ -3152,6 +3214,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "tm.jsuol.com.br",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "toolbar.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -3394,7 +3460,7 @@
    "confirmed": 1,
    "downgraded": 1
   },
-  "candidates": 643,
+  "candidates": 648,
   "unscanned": 0,
   "redacted": [
    {
