@@ -38,6 +38,27 @@ def cname_of(host, fpdb, timeout):
             "answered": bool(chain.get("answered"))}
 
 
+def merge_blocks(previous, fresh):
+    """Every domain ever measured, with the fuller enumeration winning.
+
+    Three overwrite defects in one night, all in this file: a refused run replacing the
+    totals with zeros, a scan with nothing to scan replacing the precision block, and a
+    re-run that enumerated fewer names replacing a fuller block and moving the rate. A
+    record that holds only the last run makes the number follow whichever sources answered;
+    this keeps the best evidence per domain instead.
+    """
+    merged = {}
+    for block in list(previous or []) + list(fresh or []):
+        domain = block.get("domain")
+        if not domain:
+            continue
+        old = merged.get(domain)
+        if old and old.get("hosts", 0) > block.get("hosts", 0):
+            continue
+        merged[domain] = block
+    return [merged[name] for name in sorted(merged)]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--domain", action="append", default=[],
@@ -76,28 +97,14 @@ def main(argv=None):
         })
         print("  %-20s %5d hosts, %3d into a provider" % (domain, len(rows), len(into_provider)),
               flush=True)
-    # Keep every domain this file has ever measured, replacing one only when it is
-    # measured again. A record that holds one sample makes the rate swing with whichever
-    # two companies were picked last: 41.2 per thousand over three, 25.7 over two, both
-    # true of their samples and neither a property of the web.
-    merged = {}
+    previous = []
     if os.path.exists(args.out):
         try:
             with open(args.out, encoding="utf-8") as fh:
-                for old in (json.load(fh).get("domains") or []):
-                    if old.get("domain"):
-                        merged[old["domain"]] = old
+                previous = json.load(fh).get("domains") or []
         except (OSError, ValueError):
-            merged = {}
-    for block in blocks:
-        old = merged.get(block["domain"])
-        # Keep the larger enumeration for a domain. A re-run that found fewer names - which
-        # happens whenever one certificate source refuses - would otherwise shrink the
-        # record and move the rate, which is the same overwrite in a subtler form.
-        if old and old.get("hosts", 0) > block.get("hosts", 0):
-            continue
-        merged[block["domain"]] = block
-    blocks = [merged[name] for name in sorted(merged)]
+            previous = []
+    blocks = merge_blocks(previous, blocks)
     total_hosts = sum(b["hosts"] for b in blocks)
     total_into = sum(b["hosts_into_a_provider"] for b in blocks)
     doc = {
