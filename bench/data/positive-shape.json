@@ -1,6 +1,6 @@
 {
   "hosts": 66,
-  "measured_at": "2026-12-28T02:22:13Z",
+  "measured_at": "2026-12-28T02:28:35Z",
   "no_cname": {
     "confirmed": 20,
     "decisions": {
@@ -23,6 +23,32 @@
       "has_cname": true,
       "host": "dangle-1oikabfstq94.launchrock.com",
       "measured_decision": "no_unowned_page_measured",
+      "no_page": {
+        "attempts": [
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dgt813az22wepn.us-east-1.elb.amazonaws.com",
+            "status": "NXDOMAIN",
+            "zone": "us-east-1.elb.amazonaws.com"
+          },
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dggl5o4v9lxt8e.elb.amazonaws.com",
+            "status": "NXDOMAIN",
+            "zone": "elb.amazonaws.com"
+          },
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dg8hmikqvjtfmh.amazonaws.com",
+            "status": "NXDOMAIN",
+            "zone": "amazonaws.com"
+          }
+        ],
+        "why": "the zone answers a name nobody registered with NXDOMAIN"
+      },
       "table_verdict": "candidate",
       "target": "legacy-apps-production-2089176803.us-east-1.elb.amazonaws.com"
     },
@@ -51,6 +77,18 @@
       "has_cname": true,
       "host": "dangle-46d5hbdvpy6y.helpjuice.com",
       "measured_decision": "no_unowned_page_measured",
+      "no_page": {
+        "attempts": [
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dgdjv30b2px30p.cloudfront.net",
+            "status": "NOERROR",
+            "zone": "cloudfront.net"
+          }
+        ],
+        "why": "the zone exists but answers a name nobody registered with no records"
+      },
       "table_verdict": "dangling",
       "target": "d279wn0r5doaz5.cloudfront.net"
     },
@@ -58,6 +96,18 @@
       "has_cname": true,
       "host": "dangle-4gvz4su4tk06.smugmug.com",
       "measured_decision": "no_unowned_page_measured",
+      "no_page": {
+        "attempts": [
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dgl17qjt2e6ccu.cloudfront.net",
+            "status": "NOERROR",
+            "zone": "cloudfront.net"
+          }
+        ],
+        "why": "the zone exists but answers a name nobody registered with no records"
+      },
       "table_verdict": "candidate",
       "target": "dq33tynpwunh.cloudfront.net"
     },
@@ -65,6 +115,32 @@
       "has_cname": true,
       "host": "dangle-4je7vs5c6ekk.mashery.com",
       "measured_decision": "no_unowned_page_measured",
+      "no_page": {
+        "attempts": [
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dgp6lml3wbp8p3.us-east-1.elb.amazonaws.com",
+            "status": "NXDOMAIN",
+            "zone": "us-east-1.elb.amazonaws.com"
+          },
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dg835kz7e3km6l.elb.amazonaws.com",
+            "status": "NXDOMAIN",
+            "zone": "elb.amazonaws.com"
+          },
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dgelj6luea9ma9.amazonaws.com",
+            "status": "NXDOMAIN",
+            "zone": "amazonaws.com"
+          }
+        ],
+        "why": "the zone answers a name nobody registered with NXDOMAIN"
+      },
       "table_verdict": "dangling",
       "target": "ptl-star-mashery-com-v2-624658862.us-east-1.elb.amazonaws.com"
     },
@@ -72,6 +148,25 @@
       "has_cname": true,
       "host": "dangle-4ukjfyn0fgvj.ghost.io",
       "measured_decision": "no_unowned_page_measured",
+      "no_page": {
+        "attempts": [
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dgk3kqhcrmhb7o.map.fastly.net",
+            "status": "NXDOMAIN",
+            "zone": "map.fastly.net"
+          },
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dggbli4mffvk79.fastly.net",
+            "status": "NXDOMAIN",
+            "zone": "fastly.net"
+          }
+        ],
+        "why": "the zone answers a name nobody registered with NXDOMAIN"
+      },
       "table_verdict": "dangling",
       "target": "ghost.map.fastly.net"
     },
@@ -149,6 +244,20 @@
       "has_cname": true,
       "host": "dangle-bphypiwak0od.zohopublic.in",
       "measured_decision": "no_unowned_page_measured",
+      "no_page": {
+        "attempts": [
+          {
+            "addresses": [
+              "169.148.146.107"
+            ],
+            "answered": true,
+            "name": "dg7ztsgaelysfj.zohopublic.in",
+            "status": "NOERROR",
+            "zone": "zohopublic.in"
+          }
+        ],
+        "why": "the walk got mixed answers"
+      },
       "table_verdict": "unverifiable",
       "target": "zs-in2-lcpre-h2.zohopublic.in"
     },
@@ -191,6 +300,21 @@
       "has_cname": true,
       "host": "dangle-fwgfxy0n87sk.simplebooklet.com",
       "measured_decision": "no_unowned_page_measured",
+      "no_page": {
+        "attempts": [
+          {
+            "addresses": [
+              "72.52.250.19"
+            ],
+            "answered": true,
+            "chosen_by": "the_target_is_the_zone",
+            "name": "dg411goaj8xhi4.simplebooklet.com",
+            "status": "NOERROR",
+            "zone": "simplebooklet.com"
+          }
+        ],
+        "why": "the walk got mixed answers"
+      },
       "table_verdict": "unverifiable",
       "target": "simplebooklet.com"
     },
@@ -233,6 +357,25 @@
       "has_cname": true,
       "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
       "measured_decision": "no_unowned_page_measured",
+      "no_page": {
+        "attempts": [
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dg068mj3nqxlmi.us-east-1.amazonaws.com",
+            "status": "NXDOMAIN",
+            "zone": "us-east-1.amazonaws.com"
+          },
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dg2up1zebre53p.amazonaws.com",
+            "status": "NXDOMAIN",
+            "zone": "amazonaws.com"
+          }
+        ],
+        "why": "the zone answers a name nobody registered with NXDOMAIN"
+      },
       "table_verdict": "dangling",
       "target": "s3-w.us-east-1.amazonaws.com"
     },
@@ -297,7 +440,7 @@
       "host": "dangle-nfott6n9oi1u.herokuapp.com",
       "measured_decision": "host_matches_unowned_page",
       "table_verdict": "dangling",
-      "target": "va03.ingress.herokuapp.com"
+      "target": "ie01.ingress.herokuapp.com"
     },
     {
       "has_cname": true,
@@ -366,6 +509,18 @@
       "has_cname": true,
       "host": "dangle-rz30wu9uzgfp.animaapp.io",
       "measured_decision": "no_unowned_page_measured",
+      "no_page": {
+        "attempts": [
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dgirts0jxm2ele.cloudfront.net",
+            "status": "NOERROR",
+            "zone": "cloudfront.net"
+          }
+        ],
+        "why": "the zone exists but answers a name nobody registered with no records"
+      },
       "table_verdict": "candidate",
       "target": "d2bpbxj073a3ev.cloudfront.net"
     },
@@ -421,7 +576,7 @@
     {
       "has_cname": true,
       "host": "dangle-wcq4w718qzuy.bitbucket.io",
-      "measured_decision": "no_unowned_page_measured",
+      "measured_decision": "host_matches_unowned_page",
       "table_verdict": "dangling",
       "target": "bitbucket.io"
     },
@@ -450,6 +605,25 @@
       "has_cname": true,
       "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
       "measured_decision": "no_unowned_page_measured",
+      "no_page": {
+        "attempts": [
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dgo8e5larerb00.us-east-1.amazonaws.com",
+            "status": "NXDOMAIN",
+            "zone": "us-east-1.amazonaws.com"
+          },
+          {
+            "addresses": [],
+            "answered": true,
+            "name": "dgdq6jpykej165.amazonaws.com",
+            "status": "NXDOMAIN",
+            "zone": "amazonaws.com"
+          }
+        ],
+        "why": "the zone answers a name nobody registered with NXDOMAIN"
+      },
       "table_verdict": "dangling",
       "target": "s3-website.us-east-1.amazonaws.com"
     },
@@ -475,13 +649,18 @@
       "target": "dangle-zcc3wbexxrcn.unbouncepages.com"
     }
   ],
-  "seconds": 16.3,
+  "seconds": 16.4,
+  "why_no_page": {
+    "the walk got mixed answers": 2,
+    "the zone answers a name nobody registered with NXDOMAIN": 5,
+    "the zone exists but answers a name nobody registered with no records": 3
+  },
   "with_a_cname": {
-    "confirmed": 3,
+    "confirmed": 4,
     "decisions": {
       "host_differs_from_unowned_page": 4,
-      "host_matches_unowned_page": 3,
-      "no_unowned_page_measured": 11
+      "host_matches_unowned_page": 4,
+      "no_unowned_page_measured": 10
     },
     "hosts": 18
   }

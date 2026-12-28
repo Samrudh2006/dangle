@@ -420,12 +420,11 @@ def readme(results):
             lines.append("That rate is one label per provider, so it could be a property of the names drawn "
                          "rather than of the providers. A second run drew a fresh label for every one of the "
                          "same providers and reached the same decision on %d of %d of them, confirming %d "
-                         "against the first run's %d. The decision is a fact about the zone, not about the "
-                         "name: the %d hosts that get no page to compare are structurally undecidable, not "
-                         "unlucky."
+                         "against the first run's %d. Where the two differ it is the provider, not the "
+                         "label: %d of them served two different pages to two names nobody registered in "
+                         "the second run, which the tool refuses to decide on purpose."
                          % (draws["same_decision"], draws["shared"], draws.get("confirmed_second") or 0,
-                            draws.get("confirmed_first") or 0,
-                            (mc.get("positives") or 0) - (mc.get("positives_decidable") or 0)))
+                            draws.get("confirmed_first") or 0, draws.get("unstable_second") or 0))
             lines.append("")
         tu = _table_on_undecidable()
         if tu.get("hosts"):
@@ -731,9 +730,9 @@ complaint about takeover scanners is exactly that trade.</p>
 unregistered label for every one of the """ + str(_draw_agreement().get("shared") or 0) + """ providers and ran the same
 measurement with the table off: it reached the same decision on """ + str(_draw_agreement().get("same_decision") or 0) + """ of
 them, confirming """ + str(_draw_agreement().get("confirmed_second") or 0) + """ against the first draw's """ + str(_draw_agreement().get("confirmed_first") or 0) + """,
-and """ + str(_draw_agreement().get("differ") or 0) + """ providers moved. The decision is a property of the provider zone, not of the name
-drawn, so the hosts that get no page to compare are structurally undecidable rather than unluckily sampled. The second
-record is <code>bench/data/discover-draw2.json</code>.</p>
+and """ + str(_draw_agreement().get("differ") or 0) + """ providers moved, all of them providers that served two different pages to two
+names nobody registered in one of the runs and are refused for that reason. The decision is a property of the provider
+zone, not of the name drawn. The second record is <code>bench/data/discover-draw2.json</code>.</p>
 <p><strong>No page to compare is a limit of that channel, not of the tool.</strong> The measurement runs with the
 fingerprint table switched off on purpose. With the shipped table on, the """ + str(_table_on_undecidable().get("hosts") or 0) + """ hosts the channel
 could not decide split into """ + str(_table_on_undecidable().get("findings") or 0) + """ findings, """ + str(_table_on_undecidable().get("candidates") or 0) + """ candidates, """ + str(_table_on_undecidable().get("unverifiable") or 0) + """ refused as unverifiable and

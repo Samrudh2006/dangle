@@ -21,18 +21,43 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from dangle import dns, engine  # noqa: E402
+from dangle import discover, dns, engine  # noqa: E402
+
+
+def why_no_page(target, timeout):
+    """Whether the zone walk failed because the zone refuses or because it exists empty.
+
+    The two are different facts. A zone that NXDOMAINs a name nobody registered is
+    refusing to say anything; a zone that answers NOERROR with no records is saying the
+    name is not there, and there is simply no page to fetch for it. Neither is a bug in
+    the walk, and the page should not imply that it is.
+    """
+    walk = discover.find_zone(target, timeout=timeout)
+    statuses = [a.get("status") for a in walk["attempts"]]
+    records = [len(a.get("addresses") or []) for a in walk["attempts"]]
+    if any(s_ == "NOERROR" and r == 0 for s_, r in zip(statuses, records)):
+        why = "the zone exists but answers a name nobody registered with no records"
+    elif statuses and all(s_ == "NXDOMAIN" for s_ in statuses):
+        why = "the zone answers a name nobody registered with NXDOMAIN"
+    elif not statuses:
+        why = "there was no ancestor zone to ask"
+    else:
+        why = "the walk got mixed answers"
+    return {"attempts": walk["attempts"], "why": why}
 
 
 def shape(host, measured, fpdb, timeout):
     chain = dns.cname_chain(host, timeout=timeout)
     target = chain.get("target")
     table = engine.check_host(host, fpdb, discover=False, timeout=timeout)
-    return {"host": host,
-            "has_cname": bool(target) and target != host,
-            "target": target,
-            "measured_decision": measured,
-            "table_verdict": table["verdict"]}
+    row = {"host": host,
+           "has_cname": bool(target) and target != host,
+           "target": target,
+           "measured_decision": measured,
+           "table_verdict": table["verdict"]}
+    if measured == "no_unowned_page_measured" and row["has_cname"]:
+        row["no_page"] = why_no_page(target, timeout)
+    return row
 
 
 def main(argv=None):
@@ -60,7 +85,13 @@ def main(argv=None):
 
     cname = [r for r in out if r["has_cname"]]
     direct = [r for r in out if not r["has_cname"]]
+    whys = {}
+    for row in out:
+        why = (row.get("no_page") or {}).get("why")
+        if why:
+            whys[why] = whys.get(why, 0) + 1
     summary = {"measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+               "why_no_page": whys,
                "hosts": len(out),
                "with_a_cname": {"hosts": len(cname), "decisions": tally(cname),
                                 "confirmed": len([r for r in cname
@@ -73,7 +104,8 @@ def main(argv=None):
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, sort_keys=True)
         fh.write("\n")
-    print(json.dumps({k: summary[k] for k in ("hosts", "with_a_cname", "no_cname")}, indent=1))
+    print(json.dumps({k: summary[k] for k in ("hosts", "with_a_cname", "no_cname", "why_no_page")},
+                     indent=1))
     print("%.1fs" % summary["seconds"])
     return 0
 

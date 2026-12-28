@@ -133,6 +133,20 @@ def find_zone(target: str, resolve=None, timeout: float = 10.0) -> dict:
                          "addresses": [r.get("data") for r in answer.get("records", [])][:4]})
         if answer.get("answered") and answer.get("status") == "NOERROR" and answer.get("records"):
             return {"zone": zone, "probe": name, "attempts": attempts}
+    if not attempts and len(labels) >= 2:
+        # A target that is itself the provider's zone - simplebooklet.com, bitbucket.io -
+        # has nothing to drop, so the loop above asks nothing at all and the host is
+        # reported undecidable without a single question. Measured 2026-12-28: 2 of the
+        # 66 labelled positives are this shape and both answer a name nobody registered.
+        apex = target.lower().rstrip(".")
+        name = "%s.%s" % (_label(), apex)
+        answer = resolve(name, timeout)
+        attempts.append({"name": name, "zone": apex,
+                         "status": answer.get("status"), "answered": bool(answer.get("answered")),
+                         "addresses": [r.get("data") for r in answer.get("records", [])][:4],
+                         "chosen_by": "the_target_is_the_zone"})
+        if answer.get("answered") and answer.get("status") == "NOERROR" and answer.get("records"):
+            return {"zone": apex, "probe": name, "attempts": attempts}
     return {"zone": None, "probe": None, "attempts": attempts}
 
 

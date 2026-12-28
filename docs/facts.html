@@ -56,21 +56,21 @@ checked by hand.</p>
 complaint about takeover scanners is exactly that trade.</p>
 <p><strong>The detection row is one label per provider, so it was drawn twice.</strong> A second run generated a fresh
 unregistered label for every one of the 66 providers and ran the same
-measurement with the table off: it reached the same decision on 66 of
-them, confirming 23 against the first draw's 23,
-and 0 providers moved. The decision is a property of the provider zone, not of the name
-drawn, so the hosts that get no page to compare are structurally undecidable rather than unluckily sampled. The second
-record is <code>bench/data/discover-draw2.json</code>.</p>
+measurement with the table off: it reached the same decision on 64 of
+them, confirming 23 against the first draw's 24,
+and 2 providers moved, all of them providers that served two different pages to two
+names nobody registered in one of the runs and are refused for that reason. The decision is a property of the provider
+zone, not of the name drawn. The second record is <code>bench/data/discover-draw2.json</code>.</p>
 <p><strong>No page to compare is a limit of that channel, not of the tool.</strong> The measurement runs with the
-fingerprint table switched off on purpose. With the shipped table on, the 30 hosts the channel
-could not decide split into 6 findings, 3 candidates, 2 refused as unverifiable and
+fingerprint table switched off on purpose. With the shipped table on, the 29 hosts the channel
+could not decide split into 5 findings, 3 candidates, 2 refused as unverifiable and
 19 not a candidate. The ones that come back not a candidate are names with no CNAME at all: a
 name registered at the provider's own zone, which is not the shape of a dangling record - a real one is a customer
-subdomain that points into such a name. 29 of the 30 have their own zone in the
+subdomain that points into such a name. 28 of the 29 have their own zone in the
 fingerprint table already, so this is the labelled corpus's shape, not a gap in the table.
 <code>bench/table_on_undecidable.py</code> re-takes it.</p>
 <p><strong>Those labels are two shapes.</strong> 18 of the 66 carry a CNAME and 48 resolve
-at the provider's own zone with none. The channel confirms 20 of the second shape and 3 of the first, so the no-CNAME
+at the provider's own zone with none. The channel confirms 20 of the second shape and 4 of the first, so the no-CNAME
 group is not a handicap - it is where most of the confirmations are. <code>bench/positive_shape.py</code> re-takes
 it, row by row, with each host's target and both verdicts.</p>
 

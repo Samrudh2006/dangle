@@ -1,16 +1,16 @@
 {
-  "hosts": 30,
-  "measured_at": "2026-12-28T02:21:03Z",
+  "hosts": 29,
+  "measured_at": "2026-12-28T02:28:19Z",
   "provider_match": {
-    "host_zone_in_table": 29,
-    "matched": 11,
+    "host_zone_in_table": 28,
+    "matched": 10,
     "no_cname": 19,
     "no_entry": 19,
     "no_target": 0
   },
   "rows": [
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-1oikabfstq94.launchrock.com",
       "host_zone": "launchrock.com",
       "host_zone_in_table": "launchrock",
@@ -21,7 +21,7 @@
       "verdict": "candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-46d5hbdvpy6y.helpjuice.com",
       "host_zone": "helpjuice.com",
       "host_zone_in_table": "helpjuice",
@@ -32,7 +32,7 @@
       "verdict": "dangling"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-4gvz4su4tk06.smugmug.com",
       "host_zone": "smugmug.com",
       "host_zone_in_table": "smugmug",
@@ -43,7 +43,7 @@
       "verdict": "candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-4je7vs5c6ekk.mashery.com",
       "host_zone": "mashery.com",
       "host_zone_in_table": "mashery",
@@ -54,7 +54,7 @@
       "verdict": "dangling"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-4ukjfyn0fgvj.ghost.io",
       "host_zone": "ghost.io",
       "host_zone_in_table": "ghost",
@@ -65,7 +65,7 @@
       "verdict": "dangling"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-5rd64j3j2ib2.elasticbeanstalk.com",
       "host_zone": "elasticbeanstalk.com",
       "host_zone_in_table": "elasticbeanstalk",
@@ -76,7 +76,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-5ul218oa7873.elb.amazonaws.com",
       "host_zone": "elb.amazonaws.com",
       "host_zone_in_table": "elb",
@@ -87,7 +87,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-74ue1q293hh6.trafficmanager.net",
       "host_zone": "trafficmanager.net",
       "host_zone_in_table": "azure-traffic-manager",
@@ -98,7 +98,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-76bmj27psivb.tierranet.com",
       "host_zone": "tierranet.com",
       "host_zone_in_table": "tierranet",
@@ -109,7 +109,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-7bccd46s0bxn.cargocollective.com",
       "host_zone": "cargocollective.com",
       "host_zone_in_table": "cargocollective",
@@ -120,7 +120,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-9jyeptaabmrg.instapage.com",
       "host_zone": "instapage.com",
       "host_zone_in_table": "instapage",
@@ -131,7 +131,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-blouysit61z9.ondigitalocean.app",
       "host_zone": "ondigitalocean.app",
       "host_zone_in_table": "digitalocean-app",
@@ -142,7 +142,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:21:03Z",
+      "checked_at": "2026-12-28T02:28:19Z",
       "host": "dangle-bphypiwak0od.zohopublic.in",
       "host_zone": "zohopublic.in",
       "host_zone_in_table": "zoho-forms",
@@ -153,7 +153,7 @@
       "verdict": "unverifiable"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-e6lbvcszlbdc.digitaloceanspaces.com",
       "host_zone": "digitaloceanspaces.com",
       "host_zone_in_table": "digitalocean-spaces",
@@ -164,7 +164,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-ep1i8gw0z2h5.short.io",
       "host_zone": "short.io",
       "host_zone_in_table": "short-io",
@@ -175,7 +175,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:48Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-fwgfxy0n87sk.simplebooklet.com",
       "host_zone": "simplebooklet.com",
       "host_zone_in_table": "simplebooklet",
@@ -186,7 +186,7 @@
       "verdict": "unverifiable"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-gktjhh9fzka0.fastly.net",
       "host_zone": "fastly.net",
       "host_zone_in_table": "fastly",
@@ -197,7 +197,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-hnegiedefov8.jetbrains.space",
       "host_zone": "jetbrains.space",
       "host_zone_in_table": "jetbrains-space",
@@ -208,7 +208,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-i2ycjm5xybmg.pingdom.com",
       "host_zone": "pingdom.com",
       "host_zone_in_table": "pingdom",
@@ -219,7 +219,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
       "host_zone": "s3.amazonaws.com",
       "host_zone_in_table": "aws-s3",
@@ -230,7 +230,7 @@
       "verdict": "dangling"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-mg5lc8l1rlgq.trydiscourse.com",
       "host_zone": "trydiscourse.com",
       "host_zone_in_table": "discourse",
@@ -241,7 +241,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-nrilg3utxw3d.brightcove.com",
       "host_zone": "brightcove.com",
       "host_zone_in_table": "brightcove",
@@ -252,7 +252,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-p5acjldyz0hm.fly.dev",
       "host_zone": "fly.dev",
       "host_zone_in_table": "fly",
@@ -263,7 +263,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:48Z",
+      "checked_at": "2026-12-28T02:28:04Z",
       "host": "dangle-rz30wu9uzgfp.animaapp.io",
       "host_zone": "animaapp.io",
       "host_zone_in_table": "anima",
@@ -274,7 +274,7 @@
       "verdict": "candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-txbs7hk75wf9.cloudapp.azure.com",
       "host_zone": "cloudapp.azure.com",
       "host_zone_in_table": "azure-cloudapp",
@@ -285,7 +285,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-ugid4borqot8.cloudfront.net",
       "host_zone": "cloudfront.net",
       "host_zone_in_table": "cloudfront",
@@ -296,7 +296,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-usp6ai1razoo.azurewebsites.net",
       "host_zone": "azurewebsites.net",
       "host_zone_in_table": "azure-app-service",
@@ -307,18 +307,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:48Z",
-      "host": "dangle-wcq4w718qzuy.bitbucket.io",
-      "host_zone": "bitbucket.io",
-      "host_zone_in_table": "bitbucket",
-      "no_target": false,
-      "provider": "bitbucket",
-      "reason": "provider says the resource does not exist: Repository not found",
-      "target": "bitbucket.io",
-      "verdict": "dangling"
-    },
-    {
-      "checked_at": "2026-12-28T02:20:47Z",
+      "checked_at": "2026-12-28T02:28:03Z",
       "host": "dangle-wfit0q7bab1t.worksites.net",
       "host_zone": "worksites.net",
       "host_zone_in_table": "worksites",
@@ -329,7 +318,7 @@
       "verdict": "not_a_candidate"
     },
     {
-      "checked_at": "2026-12-28T02:20:56Z",
+      "checked_at": "2026-12-28T02:28:12Z",
       "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
       "host_zone": "s3-website-us-east-1.amazonaws.com",
       "host_zone_in_table": null,
@@ -344,7 +333,7 @@
   "source": "bench/data/discover.json",
   "verdicts": {
     "candidate": 3,
-    "dangling": 6,
+    "dangling": 5,
     "not_a_candidate": 19,
     "unverifiable": 2
   }

@@ -81,7 +81,12 @@ def _draw_agreement(first, second):
             "shared": len(shared), "same_decision": len(shared) - len(differ),
             "differ": len(differ), "differing_zones": differ,
             "confirmed_first": (first.get("positives") or {}).get("confirmed"),
-            "confirmed_second": (second.get("positives") or {}).get("confirmed")}
+            "confirmed_second": (second.get("positives") or {}).get("confirmed"),
+            # A provider that served two different pages to two names nobody registered
+            # in that run is refused on purpose, and it is why a draw can differ from
+            # the other without either being wrong.
+            "unstable_second": ((second.get("positives") or {}).get("decisions") or {})
+            .get("unowned_page_unstable", 0)}
 
 
 def figures(data: dict) -> dict:

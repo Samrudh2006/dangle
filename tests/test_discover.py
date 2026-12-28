@@ -154,6 +154,19 @@ class DecisionTests(Clean):
         self.assertEqual(found["zone"], ZONE)
         self.assertEqual(len(found["attempts"]), 2)
 
+    def test_a_target_that_is_itself_the_providers_zone_is_asked(self):
+        # simplebooklet.com, bitbucket.io: two labels, so the walk had nothing to drop
+        # and asked nothing, and the host was called undecidable without a question.
+        found = discover.find_zone("provider.example", resolve=lambda n, t: answer(), timeout=1)
+        self.assertEqual(found["zone"], "provider.example")
+        self.assertEqual(found["attempts"][0]["chosen_by"], "the_target_is_the_zone")
+
+    def test_a_target_with_nothing_to_drop_that_does_not_answer_stays_undecidable(self):
+        found = discover.find_zone("provider.example",
+                                   resolve=lambda n, t: {"answered": True, "status": "NXDOMAIN", "records": []},
+                                   timeout=1)
+        self.assertIsNone(found["zone"])
+
     def test_no_answering_zone_means_nothing_is_measured(self):
         result = discover.measure(HOST, TARGET, fetch=Provider().fetch,
                                   resolve=lambda n, t: {"answered": True, "status": "NXDOMAIN", "records": []})

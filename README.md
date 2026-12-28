@@ -74,14 +74,14 @@ That claim is measured with the table switched off - an empty fingerprint databa
 
 | Corpus | Hosts | Confirmed by the measured channel alone | Rate |
 | --- | --- | --- | --- |
-| the 66 labelled positives | 66 | 23 | 34.8% |
+| the 66 labelled positives | 66 | 24 | 36.4% |
 | the 388 real hosts of the field corpus | 388 | 0 | 0.0% |
 
-The headline is out of 66 because 30 of those hosts get no page to compare and no verdict either way. Among the 36 the channel could decide, it confirmed 23 - 63.9%.
+The headline is out of 66 because 29 of those hosts get no page to compare and no verdict either way. Among the 37 the channel could decide, it confirmed 24 - 64.9%.
 
-That rate is one label per provider, so it could be a property of the names drawn rather than of the providers. A second run drew a fresh label for every one of the same providers and reached the same decision on 66 of 66 of them, confirming 23 against the first run's 23. The decision is a fact about the zone, not about the name: the 30 hosts that get no page to compare are structurally undecidable, not unlucky.
+That rate is one label per provider, so it could be a property of the names drawn rather than of the providers. A second run drew a fresh label for every one of the same providers and reached the same decision on 64 of 66 of them, confirming 23 against the first run's 24. Where the two differ it is the provider, not the label: 2 of them served two different pages to two names nobody registered in the second run, which the tool refuses to decide on purpose.
 
-Those 30 hosts are not hosts the tool has no answer for: it is one channel that has no answer, and the experiment is run with the table off. With the shipped table on, the same 30 split into 6 findings, 3 candidates, 2 refused as unverifiable and 19 not a candidate - and the 19 that come back not a candidate are names with no CNAME at all, a name registered at the provider's own zone rather than a customer subdomain pointing into it, so there is no record to dangle and 29 of the 30 have their own zone in the table already.
+Those 29 hosts are not hosts the tool has no answer for: it is one channel that has no answer, and the experiment is run with the table off. With the shipped table on, the same 29 split into 5 findings, 3 candidates, 2 refused as unverifiable and 19 not a candidate - and the 19 that come back not a candidate are names with no CNAME at all, a name registered at the provider's own zone rather than a customer subdomain pointing into it, so there is no record to dangle and 28 of the 29 have their own zone in the table already.
 
 The positives figure moves by one host between runs, and on the volatile half rather than the DNS half: `dangle-pweqe626qnbz.agilecrm.com` read dangling at 17:12Z and not_a_candidate at 21:29Z on 2026-12-27 because the page the provider serves for it stopped matching the page it serves for a name nobody registered. A run of this measurement is a reading of a moving provider, not a constant.
 
@@ -95,7 +95,7 @@ The second row is the one that matters for noise: every host in the field corpus
 
 Re-checked on the same 66 hosts on 2026-12-27, three days after they were generated: the fingerprint table confirms 5 of them and the measured channel 21, 26 together. The chains moved in those days (S3 now answers from s3-w.us-east-1.amazonaws.com, which no entry matches), which is the cost of a fixed list and the reason for a measurement.
 
-The channel refuses more than it confirms, and says why: 12 host differs from unowned page, 30 no unowned page measured, 1 unregistered name answered with success.
+The channel refuses more than it confirms, and says why: 12 host differs from unowned page, 29 no unowned page measured, 1 unregistered name answered with success.
 
 ## One run of the command the page tells you to run
 
