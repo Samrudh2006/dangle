@@ -57,6 +57,18 @@ def merge_scans(previous, fresh):
     return {"hosts": len(rows), "verdicts": verdicts, "rows": rows, "findings": findings}
 
 
+def merge_attempts(previous, fresh):
+    """One entry per domain the sources refused, the latest reason winning."""
+    out = {a["domain"]: a for a in previous if isinstance(a, dict) and a.get("domain")}
+    for a in fresh:
+        old = out.get(a["domain"])
+        if old and old.get("at"):
+            a = dict(a)
+            a.setdefault("first_at", old.get("first_at") or old.get("at"))
+        out[a["domain"]] = a
+    return [out[d] for d in sorted(out)]
+
+
 def merge_blocks(previous, fresh):
     """Every domain ever measured, the fuller enumeration winning.
 
@@ -331,7 +343,7 @@ def main(argv=None):
     fpdb = engine.load_fingerprints()
     domains = args.domain or ["huntington.com"]
     blocks, total_hosts, total_into, examples, candidates = [], 0, 0, [], []
-    measured_this_run = 0
+    attempts, measured_this_run = [], 0
     for domain in domains:
         found = enum_mod.enumerate_domain(domain, ("certspotter", "crt.sh"), timeout=45.0)
         # What the sources returned, before the cap. A capped run that records only the
@@ -362,7 +374,20 @@ def main(argv=None):
             # sources offered. Neither is the other, and the record says which is which.
             block["truncated"] = True
             block["enumeration_limit"] = args.limit
-        blocks.append(block)
+        if enumerated:
+            blocks.append(block)
+        else:
+            # A domain whose enumeration the sources refused is not a company with no
+            # hostnames: it is an undecided domain with a stated reason. Recorded here
+            # rather than as an empty block, because an empty block would enter the
+            # company counts and dilute a rate over a population it never measured.
+            attempts.append({
+                "domain": domain,
+                "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "why": "every certificate source refused: " + ", ".join(
+                    "%s %s" % (r.get("source"), r.get("error") or r.get("status") or "no answer")
+                    for r in found["sources"] if not r.get("ok")) or "no source answered",
+            })
         print("  %-20s %5d hosts, %3d into a provider" % (domain, len(rows), len(into_provider)),
               flush=True)
     previous = previous_doc.get("domains") or []
@@ -390,14 +415,27 @@ def main(argv=None):
         # Which domains the enumeration was capped on, so a total that is a floor says so
         # where the total is read rather than only inside the block it came from.
         "truncated_domains": sorted(b["domain"] for b in blocks if b.get("truncated")),
+        # Domains the sources would not enumerate, with the reason each one gave. Kept out
+        # of the company counts and in the record, so "undecided" is visible instead of
+        # looking like a domain that has no hostnames.
+        "attempted": merge_attempts(previous_doc.get("attempted") or [], attempts),
         "seconds": round(time.time() - started, 1),
     }
     if total_hosts == 0:
         # A run where both certificate sources refused is not a measurement of how often
         # real hosts point at providers. Writing it would replace the last real record
-        # with a zero and the page would then claim a rate of nothing.
+        # with a zero and the page would then claim a rate of nothing. The refusal itself
+        # is still a fact worth keeping, so it is written beside the untouched figures.
+        if doc["attempted"] != (previous_doc.get("attempted") or []):
+            kept = dict(previous_doc or {})
+            kept["attempted"] = doc["attempted"]
+            with open(args.out, "w", encoding="utf-8") as fh:
+                json.dump(kept, fh, indent=1)
+                fh.write("\n")
+            print("recorded %d refused enumeration(s) without moving the measurement"
+                  % len(attempts))
         print("no hosts enumerated for any domain (%s); %s left unchanged"
-              % (", ".join(b["domain"] for b in blocks), os.path.basename(args.out)))
+              % (", ".join(attempts[0]["domain"] if attempts else "?"), os.path.basename(args.out)))
         return 1
     previous_scan = previous_doc.get("scan") or {}
     # A run whose enumeration came back empty can still have work: the queue holds names an

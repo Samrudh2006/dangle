@@ -228,7 +228,24 @@ def _distribution_paragraph():
                rec["top3_share_of_hosts"], rec["hosts"], rec["top3_share_of_candidates"],
                rec["hosts_into_a_provider"], rec["companies_with_no_cname"],
                rec["companies_under_10_hosts"])
-            + _ten_plus_sentence(rec) + _truncation_note(rec))
+            + _ten_plus_sentence(rec) + _truncation_note(rec) + _refused_note(rec))
+
+
+def _refused_note(rec: dict) -> str:
+    """Domains the sources would not enumerate: undecided with a reason, not zero-host companies."""
+    refused = rec.get("attempted") or []
+    if not refused:
+        return ""
+    names = ", ".join(r.get("domain") or "?" for r in refused)
+    headline = ("One domain in corpus order could not be enumerated." if len(refused) == 1
+                else "%d domains in corpus order could not be enumerated." % len(refused))
+    return ("<p><strong>" + headline + "</strong> %s - the "
+            "certificate sources refused every request, so nothing was measured there. They are "
+            "undecided with the reason recorded beside them rather than counted as companies with "
+            "no hostnames: an empty block would sit in the company count and dilute a rate over a "
+            "population it never measured. <code>bench/field_cnames.py</code> retries them on the "
+            "next pass and the reason moves when the source does.</p>"
+            % names)
 
 
 def _truncation_note(rec: dict) -> str:

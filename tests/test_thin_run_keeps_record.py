@@ -51,6 +51,23 @@ class ThinRunTest(unittest.TestCase):
         with mock.patch.object(field_cnames.enum_mod, "enumerate_domain", return_value=stub):
             field_cnames.main(["--domain", "example.com", "--out", self.out])
 
+    def test_a_refused_domain_is_recorded_as_undecided_not_as_a_zero_host_company(self):
+        # A domain whose enumeration the sources refused is not a company with no
+        # hostnames. Recorded as an empty block it would enter the company count and
+        # dilute a rate over a population nothing measured there.
+        stub = {"hosts": [], "sources": [
+            {"source": "certspotter", "ok": False, "error": "http_403", "count": 0},
+            {"source": "crt.sh", "ok": False, "error": "http_502", "count": 0}]}
+        with mock.patch.object(field_cnames.enum_mod, "enumerate_domain", return_value=stub):
+            field_cnames.main(["--domain", "refused.example", "--out", self.out])
+        with open(self.out, encoding="utf-8") as fh:
+            after = json.load(fh)
+        self.assertEqual([a["domain"] for a in after["attempted"]], ["refused.example"])
+        self.assertIn("http_403", after["attempted"][0]["why"])
+        self.assertIn("http_502", after["attempted"][0]["why"])
+        self.assertEqual(after["domains"], self.before["domains"])
+        self.assertEqual(after["measured_at"], self.before["measured_at"])
+
     def test_a_run_with_no_hosts_keeps_the_timestamp_and_the_examples(self):
         self.run_with([])
         with open(self.out, encoding="utf-8") as fh:

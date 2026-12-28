@@ -83,6 +83,11 @@ def main() -> int:
         # reads its figures, so the sentence that says so is built from the record rather
         # than remembered.
         "truncated_domains": sorted(b.get("domain") for b in blocks if b.get("truncated")),
+        # Domains the certificate sources refused. They are not companies with zero
+        # hostnames and they are not in the counts; they are undecided, with the reason
+        # the source gave, and a reader is told how many there are.
+        "attempted": [{"domain": a.get("domain"), "why": a.get("why"), "at": a.get("at")}
+                      for a in doc.get("attempted") or [] if isinstance(a, dict)],
         "truncated_enumerated": sum(b.get("enumerated") or b.get("hosts") or 0
                                     for b in blocks if b.get("truncated")),
         "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; "
