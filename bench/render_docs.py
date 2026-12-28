@@ -127,6 +127,16 @@ def _field_cnames():
     return (built.get("figures") or built).get("field_cnames") or {}
 
 
+def _claim_sources():
+    """Where the table's claimable flags agree with the list that tracks these providers."""
+    path = os.path.join(HERE, "metrics.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        built = json.load(fh) or {}
+    return (built.get("figures") or built).get("claim_sources") or {}
+
+
 def _empty_answer():
     """Whether an empty NOERROR answer means the name is absent, measured."""
     path = os.path.join(HERE, "metrics.json")
@@ -766,6 +776,15 @@ name registered at the provider's own zone, which is not the shape of a dangling
 subdomain that points into such a name. """ + str(_table_on_undecidable().get("host_zone_in_table") or 0) + """ of the """ + str(_table_on_undecidable().get("hosts") or 0) + """ have their own zone in the
 fingerprint table already, so this is the labelled corpus's shape, not a gap in the table.
 <code>bench/table_on_undecidable.py</code> re-takes it.</p>
+<p><strong>The claimable flag is checked against the list that tracks these providers.</strong> Of
+""" + str(_claim_sources().get("entries") or 0) + """ entries, """ + str(_claim_sources().get("agree") or 0) + """ agree with
+<a href="https://github.com/EdOverflow/can-i-take-over-xyz">can-i-take-over-xyz</a>,
+""" + str(_claim_sources().get("table_claims_claimable_list_says_no") or 0) + """ are marked claimable here and <em>not vulnerable</em> there,
+""" + str(_claim_sources().get("table_refuses_list_says_yes") or 0) + """ the other way round, and """ + str(_claim_sources().get("not_on_the_list") or 0) + """ are not on the list at all. The
+disagreements are stated rather than resolved: the table's fingerprint is measured, its claimable
+flag is a judgement, and the list is a third opinion with its own evidence. A finding at one of
+those providers is a dangling record, and whether a stranger can claim it is the question this
+table and that list disagree about. <code>bench/claim_sources.py</code> re-takes it.</p>
 <p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME
 target that answers NOERROR with no address is treated as a dead record. Of """ + str(_empty_answer().get("live_names") or 0) + """ distribution names behind hosts that serve a real
 site, """ + str(_empty_answer().get("live_with_an_address") or 0) + """ answer with an address; """ + str(_empty_answer().get("deleted_names") or 0) + """ deleted distributions and """ + str(_empty_answer().get("random_names") or 0) + """ names nobody registered answer with

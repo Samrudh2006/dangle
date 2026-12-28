@@ -1,0 +1,752 @@
+{
+  "cites_the_list": 1,
+  "counts": {
+    "agree": 41,
+    "not_on_the_list": 15,
+    "table_claims_claimable_list_says_no": 8,
+    "table_refuses_list_says_yes": 2
+  },
+  "entries": 66,
+  "list_rows": 76,
+  "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
+  "measured_at": "2026-12-28T03:38:17Z",
+  "rows": [
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "github-pages",
+      "list_provider": "Github",
+      "list_status": "edge case",
+      "suffixes": [
+        "github.io"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "heroku",
+      "list_provider": "Heroku",
+      "list_status": "edge case",
+      "suffixes": [
+        "herokuapp.com",
+        "herokussl.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "aws-s3",
+      "list_provider": "AWS/S3",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "s3.amazonaws.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "aws-s3-website",
+      "list_provider": "AWS/S3",
+      "list_status": "vulnerable",
+      "suffixes": []
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "netlify",
+      "list_provider": "Netlify",
+      "list_status": "edge case",
+      "suffixes": [
+        "netlify.app",
+        "netlify.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "vercel",
+      "list_provider": "Vercel",
+      "list_status": "edge case",
+      "suffixes": [
+        "vercel.app",
+        "now.sh"
+      ]
+    },
+    {
+      "agreement": "table_claims_claimable_list_says_no",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "firebase",
+      "list_provider": "Firebase",
+      "list_status": "not vulnerable",
+      "suffixes": [
+        "web.app",
+        "firebaseapp.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "surge",
+      "list_provider": "Surge.sh",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "surge.sh"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "bitbucket",
+      "list_provider": "Bitbucket",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "bitbucket.io"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "shopify",
+      "list_provider": "Shopify",
+      "list_status": "edge case",
+      "suffixes": [
+        "myshopify.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "ghost",
+      "list_provider": "Ghost",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "ghost.io"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "pantheon",
+      "list_provider": "Pantheon",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "pantheonsite.io",
+        "gotpantheon.com"
+      ]
+    },
+    {
+      "agreement": "table_claims_claimable_list_says_no",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "wpengine",
+      "list_provider": "WP Engine",
+      "list_status": "not vulnerable",
+      "suffixes": [
+        "wpengine.com",
+        "wpenginepowered.com"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "railway",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "up.railway.app",
+        "railway.app"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "canny",
+      "list_provider": "Canny",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "canny.io"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "helpscout",
+      "list_provider": "Help Scout",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "helpscoutdocs.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": false,
+      "id": "uservoice",
+      "list_provider": "UserVoice",
+      "list_status": "not vulnerable",
+      "suffixes": [
+        "uservoice.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "uberflip",
+      "list_provider": "Uberflip",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "uberflip.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "mashery",
+      "list_provider": "Mashery",
+      "list_status": "edge case",
+      "suffixes": [
+        "mashery.com"
+      ]
+    },
+    {
+      "agreement": "table_claims_claimable_list_says_no",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "squarespace",
+      "list_provider": "Squarespace",
+      "list_status": "not vulnerable",
+      "suffixes": [
+        "squarespace.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "ngrok",
+      "list_provider": "Ngrok",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "ngrok.io",
+        "ngrok.app",
+        "ngrok-free.app"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "kayako",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "kayako.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "hatenablog",
+      "list_provider": "HatenaBlog",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "hatenablog.com",
+        "hatenablog.jp"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "helpjuice",
+      "list_provider": "Help Juice",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "helpjuice.com"
+      ]
+    },
+    {
+      "agreement": "table_claims_claimable_list_says_no",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "freshdesk",
+      "list_provider": "Desk",
+      "list_status": "not vulnerable",
+      "suffixes": [
+        "freshdesk.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "readme",
+      "list_provider": "Readme.io",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "readme.io"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "render",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "onrender.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "intercom",
+      "list_provider": "Intercom",
+      "list_status": "edge case",
+      "suffixes": [
+        "intercom.help"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "tilda",
+      "list_provider": "Tilda",
+      "list_status": "edge case",
+      "suffixes": [
+        "tilda.ws"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "webflow",
+      "list_provider": "Webflow",
+      "list_status": "edge case",
+      "suffixes": [
+        "webflow.io"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "wix",
+      "list_provider": "Wix",
+      "list_status": "edge case",
+      "suffixes": [
+        "wixsite.com"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "bigcartel",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "bigcartel.com"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "leadpages",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "leadpages.co",
+        "lppages.co"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "launchrock",
+      "list_provider": "LaunchRock",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "launchrock.com"
+      ]
+    },
+    {
+      "agreement": "table_claims_claimable_list_says_no",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "unbounce",
+      "list_provider": "Unbounce",
+      "list_status": "not vulnerable",
+      "suffixes": [
+        "unbouncepages.com"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "smugmug",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "smugmug.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "anima",
+      "list_provider": "Anima",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "animaapp.io"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "bettermode",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "bettermode.io"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "frontify",
+      "list_provider": "Frontify",
+      "list_status": "edge case",
+      "suffixes": [
+        "frontify.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "tumblr",
+      "list_provider": "Tumblr",
+      "list_status": "edge case",
+      "suffixes": [
+        "tumblr.com"
+      ]
+    },
+    {
+      "agreement": "table_claims_claimable_list_says_no",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "zendesk",
+      "list_provider": "Desk",
+      "list_status": "not vulnerable",
+      "suffixes": [
+        "zendesk.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "agilecrm",
+      "list_provider": "Agile CRM",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "agilecrm.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "wordpress",
+      "list_provider": "Wordpress",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "wordpress.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "strikingly",
+      "list_provider": "Strikingly",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "strikingly.com"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "thinkific",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "thinkific.com"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "azure-app-service",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "azurewebsites.net"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "azure-cloudapp",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "cloudapp.azure.com"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "azure-traffic-manager",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "trafficmanager.net"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": false,
+      "id": "cloudfront",
+      "list_provider": "Cloudfront",
+      "list_status": "not vulnerable",
+      "suffixes": [
+        "cloudfront.net"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": false,
+      "id": "elb",
+      "list_provider": "AWS/Load Balancer (ELB)",
+      "list_status": "not vulnerable",
+      "suffixes": [
+        "elb.amazonaws.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": false,
+      "id": "fastly",
+      "list_provider": "Fastly",
+      "list_status": "not vulnerable",
+      "suffixes": [
+        "fastly.net",
+        "fastlylb.net"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "digitalocean-spaces",
+      "list_provider": "Digital Ocean",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "digitaloceanspaces.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "digitalocean-app",
+      "list_provider": "Digital Ocean",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "ondigitalocean.app"
+      ]
+    },
+    {
+      "agreement": "table_claims_claimable_list_says_no",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "fly",
+      "list_provider": "Fly.io",
+      "list_status": "not vulnerable",
+      "suffixes": [
+        "fly.dev"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "discourse",
+      "list_provider": "Discourse",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "trydiscourse.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "cargocollective",
+      "list_provider": "Cargo Collective",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "cargocollective.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "jetbrains-space",
+      "list_provider": "JetBrains",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "jetbrains.space"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": true,
+      "claimable": true,
+      "id": "elasticbeanstalk",
+      "list_provider": "AWS/Elastic Beanstalk",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "elasticbeanstalk.com"
+      ]
+    },
+    {
+      "agreement": "table_refuses_list_says_yes",
+      "cites_the_list": false,
+      "claimable": false,
+      "id": "short-io",
+      "list_provider": "Short.io",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "short.io"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "tierranet",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "tierranet.com"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "brightcove",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "brightcove.com"
+      ]
+    },
+    {
+      "agreement": "agree",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "pingdom",
+      "list_provider": "Pingdom",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "pingdom.com"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": false,
+      "id": "simplebooklet",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "simplebooklet.com"
+      ]
+    },
+    {
+      "agreement": "table_claims_claimable_list_says_no",
+      "cites_the_list": false,
+      "claimable": true,
+      "id": "instapage",
+      "list_provider": "Instapage",
+      "list_status": "not vulnerable",
+      "suffixes": [
+        "instapage.com"
+      ]
+    },
+    {
+      "agreement": "table_refuses_list_says_yes",
+      "cites_the_list": false,
+      "claimable": false,
+      "id": "worksites",
+      "list_provider": "Worksites",
+      "list_status": "vulnerable",
+      "suffixes": [
+        "worksites.net"
+      ]
+    },
+    {
+      "agreement": "not_on_the_list",
+      "cites_the_list": false,
+      "claimable": false,
+      "id": "zoho-forms",
+      "list_provider": null,
+      "list_status": null,
+      "suffixes": [
+        "zohopublic.in",
+        "zohopublic.com"
+      ]
+    }
+  ]
+}

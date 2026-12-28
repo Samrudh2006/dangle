@@ -34,6 +34,7 @@ SOURCES = [
     ("table_on_undecidable", "bench/data/table-on-undecidable.json"),
     ("positive_shape", "bench/data/positive-shape.json"),
     ("empty_answer", "bench/data/empty-answer-signal.json"),
+    ("claim_sources", "bench/data/claim-sources.json"),
     ("console", "bench/data/console-inputs.json"),
     ("control_experiment", "bench/data/control-experiment.json"),
     ("discover_cost", "bench/data/discover-cost.json"),
@@ -148,6 +149,17 @@ def figures(data: dict) -> dict:
             "resolvers": len(data["finding_verification"].get("resolvers") or []),
         },
         "draw_agreement": _draw_agreement(disc, data["discover_draw2"]),
+        "claim_sources": {
+            "entries": data["claim_sources"].get("entries"),
+            "list_rows": data["claim_sources"].get("list_rows"),
+            "agree": (data["claim_sources"].get("counts") or {}).get("agree"),
+            "table_claims_claimable_list_says_no": (data["claim_sources"].get("counts") or {})
+            .get("table_claims_claimable_list_says_no"),
+            "table_refuses_list_says_yes": (data["claim_sources"].get("counts") or {})
+            .get("table_refuses_list_says_yes"),
+            "not_on_the_list": (data["claim_sources"].get("counts") or {}).get("not_on_the_list"),
+            "cites_the_list": data["claim_sources"].get("cites_the_list"),
+        },
         "empty_answer": {
             "live_names": (data["empty_answer"].get("kinds") or {}).get("live", {}).get("names"),
             "live_with_an_address": ((data["empty_answer"].get("kinds") or {}).get("live", {}).get("names", 0)
