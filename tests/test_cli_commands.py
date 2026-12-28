@@ -95,6 +95,22 @@ class EveryCommandRuns(unittest.TestCase):
         self.assertEqual(code, 0, err)
         self.assertEqual(json.loads(out)["results"][0]["host"], "acme.herokuapp.com")
 
+    def test_an_unknown_only_name_is_refused(self):
+        # It selected nothing, and verifying nothing printed "Every fingerprint
+        # matched" - a typo producing a pass, in the command that proves the list.
+        for argv in (["fingerprints", "--only", "no-such-provider"],
+                     ["fingerprints", "--verify", "--only", "no-such-provider"]):
+            code, out, err = self.run_cli(argv)
+            self.assertEqual(code, 2, argv)
+            self.assertIn("no such fingerprint", err)
+            self.assertNotIn("Every fingerprint matched", out)
+
+    def test_only_filters_the_list(self):
+        code, out, err = self.run_cli(["fingerprints", "--only", "heroku"])
+        self.assertEqual(code, 0, err)
+        self.assertIn("heroku", out)
+        self.assertNotIn("zoho-forms", out)
+
     def test_fingerprints_lists_without_network(self):
         code, out, err = self.run_cli(["fingerprints", "--json"])
         self.assertEqual(code, 0, err)

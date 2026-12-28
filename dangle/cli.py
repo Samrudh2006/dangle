@@ -311,6 +311,16 @@ def _probe(args) -> int:
 def _fingerprints(args) -> int:
     from . import verify
     fpdb = engine.load_fingerprints(args.fingerprints)
+    known = {e["id"] for e in fpdb["entries"]}
+    if args.only:
+        unknown = [name for name in args.only if name not in known]
+        if unknown:
+            # `--only` with a name that is not in the table selected nothing, and
+            # verifying nothing printed "Every fingerprint matched". A typo must not
+            # produce a pass, in this command least of all.
+            print("no such fingerprint: %s (see `dangle fingerprints` for the list)"
+                  % ", ".join(unknown), file=sys.stderr)
+            return 2
     if args.verify:
         result = verify.verify_all(fpdb, concurrency=args.concurrency, timeout=args.timeout,
                                    only=args.only)
@@ -322,14 +332,15 @@ def _fingerprints(args) -> int:
     if args.json:
         print(report.render_json(fpdb))
         return 0
+    listed = [e for e in fpdb["entries"] if not args.only or e["id"] in args.only]
     counts = {}
-    for entry in fpdb["entries"]:
+    for entry in listed:
         counts[entry["class"]] = counts.get(entry["class"], 0) + 1
     print("dangle fingerprints, probed %s" % fpdb.get("probed_at"))
-    print("%d entries: %s" % (len(fpdb["entries"]),
+    print("%d entries: %s" % (len(listed),
                               ", ".join("%d %s" % (v, k) for k, v in sorted(counts.items()))))
     print("")
-    for entry in fpdb["entries"]:
+    for entry in listed:
         print("  %-22s %-28s %-11s claimable=%s" % (entry["id"], entry["service"], entry["class"],
                                                     "yes" if entry["claimable"] else "no"))
     print("")
