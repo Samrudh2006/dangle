@@ -73,8 +73,13 @@ def normalize_host(text: str):
         s = s.rsplit("@", 1)[1]
         notes.append("dropped the user part")
     if ":" in s:
-        s = s.split(":", 1)[0]
-        notes.append("dropped the port")
+        # Only a numeric tail is a port. Splitting on any colon turned "[::1]" into "[", and the
+        # visitor was then told that "[" was skipped - a string they never typed. Measured
+        # 2026-12-28 by running the CLI over a file of things a stranger pastes.
+        head, _, tail = s.partition(":")
+        if tail.isdigit():
+            s = head
+            notes.append("dropped the port")
     if s.endswith(".") and s.strip("."):
         s = s.rstrip(".")
         notes.append("dropped the trailing dot")
@@ -92,6 +97,12 @@ def normalize_host(text: str):
         if ascii_form != s:
             notes.append("converted to punycode")
             s = ascii_form
+    if not s:
+        # "http://" stripped to nothing and was then dropped without a word by the dedupe,
+        # so an input the visitor typed was neither checked nor refused. Keeping the raw text
+        # makes the skip message name it.
+        notes.append("nothing left after that")
+        return raw, notes
     return s, notes
 
 
@@ -120,6 +131,12 @@ def hostname_problem(host: str):
         return "a hostname cannot have two dots in a row"
     if "." not in host.strip("."):
         return "a hostname needs a dot, like blog.example.com"
+    labels = host.strip(".").split(".")
+    if len(labels) == 4 and all(label.isdigit() for label in labels):
+        # An address has no CNAME and no provider zone, so checking one answers a question
+        # nobody asked: 192.0.2.1 came back not_a_candidate, which reads as a judgement about
+        # a name. Measured 2026-12-28.
+        return "an IP address is not a hostname; dangle checks names, not addresses"
     if len(host) > 253:
         return "a hostname cannot be longer than 253 characters"
     # One label is capped at 63 octets. Nothing checked it, so a 64-character label went to the

@@ -6,8 +6,15 @@ from dangle import cli
 
 class HostnameTests(unittest.TestCase):
     def test_a_hostname_that_is_fine_has_no_problem(self):
-        for host in ("blog.example.com", "a-b.example.co.uk", "1.2.3.4", "example.com"):
+        # 1.2.3.4 left this list on 2026-12-28: an address is not a name, and checking one
+        # answered not_a_candidate, which reads as a judgement about a hostname. See
+        # test_an_address_is_not_a_name below.
+        for host in ("blog.example.com", "a-b.example.co.uk", "example.com"):
             self.assertIsNone(cli.hostname_problem(host), host)
+
+    def test_an_address_is_not_a_name(self):
+        for address in ("192.0.2.1", "10.0.0.1"):
+            self.assertIn("an IP address is not a hostname", cli.hostname_problem(address) or "")
 
     def test_the_things_a_stranger_types_are_named(self):
         cases = {
@@ -19,6 +26,7 @@ class HostnameTests(unittest.TestCase):
             "a" * 300 + ".com": "longer than 253",
             "_dmarc.example.com": "cannot contain an underscore",
             "a" * 64 + ".com": "label cannot be longer than 63",
+            "192.0.2.1": "an IP address is not a hostname",
         }
         for host, expected in cases.items():
             problem = cli.hostname_problem(host)

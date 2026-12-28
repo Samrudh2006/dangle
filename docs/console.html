@@ -200,7 +200,12 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
     var at2 = s.lastIndexOf("@");
     if (at2 >= 0) { s = s.slice(at2 + 1); notes.push("dropped the user part"); }
     var port = s.indexOf(":");
-    if (port >= 0) { s = s.slice(0, port); notes.push("dropped the port"); }
+    // Only a numeric tail is a port: splitting on any colon turns "[::1]" into "[", and the
+    // visitor is then told about a string they never typed. The command line had the same bug
+    // until 2026-12-28.
+    if (port >= 0 && /^[0-9]+$/.test(s.slice(port + 1))) {
+      s = s.slice(0, port); notes.push("dropped the port");
+    }
     if (/\.$/.test(s) && s.replace(/\./g, "")) { s = s.replace(/\.+$/, ""); notes.push("dropped the trailing dot"); }
     if (s !== s.toLowerCase()) notes.push("lowercased");
     s = s.toLowerCase();
@@ -223,6 +228,10 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
     if (!/^[a-z0-9.-]+$/i.test(host)) return "a hostname is letters, digits, dots and hyphens";
     if (host.indexOf("..") >= 0) return "a hostname cannot have two dots in a row";
     if (host.indexOf(".") < 0) return "a hostname needs a dot, like blog.example.com";
+    var labels = host.replace(/^\.+|\.+$/g, "").split(".");
+    if (labels.length === 4 && labels.every(function (l) { return /^[0-9]+$/.test(l); })) {
+      return "an IP address is not a hostname; dangle checks names, not addresses";
+    }
     if (host.length > 253) return "a hostname cannot be longer than 253 characters";
     if (host.replace(/^\.+|\.+$/g, "").split(".").some(function (l) { return l.length > 63; })) {
       return "a hostname label cannot be longer than 63 characters";
