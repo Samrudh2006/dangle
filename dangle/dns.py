@@ -159,6 +159,24 @@ def cname_chain(name: str, timeout: float = 8.0, max_hops: int = 10) -> dict:
         found = list(a.get("records", []))
         aaaa = query(current, 28, timeout)
         found.extend(aaaa.get("records", []))
+        # A resolver may flatten a CNAME: it answers with the final name's addresses and never
+        # serves the CNAME record. The addresses then carry an owner name that is not the name that
+        # was asked for, and that owner is the target the chain would have shown. Read as
+        # "no CNAME here", a flattened chain turns a real dangling record into
+        # "no_cname_into_a_takeover_prone_provider" - a decided verdict about a host the run never
+        # actually saw the chain for. The hop says so in its status instead.
+        owners = sorted({(r.get("name") or "").lower().rstrip(".")
+                         for r in found if r.get("name")})
+        owners = [o for o in owners if o and o != current]
+        if owners:
+            observed = owners[0]
+            hops.append({"name": current, "status": "CNAME_NOT_SERVED", "target": observed,
+                         "addresses": [r["data"] for r in found], "resolver": a["resolver"],
+                         "note": "the resolver answered with %s's addresses and served no CNAME record"
+                                 % observed})
+            current = observed
+            target_status = None
+            continue
         for rec in found:
             addresses.append(rec["data"])
         target_status = a["status"] if a["answered"] else "UNANSWERED"

@@ -340,3 +340,17 @@ patterns do not recognise (a make target, a nested script) is unaccounted only i
 catches nothing; a command CI runs through another tool is invisible until a pattern names it. The
 floor moves with the count (16 for 18 guards) so a guard dropped from the repository is caught.
 
+## D-17 - A CNAME the resolver does not serve is still a CNAME
+
+Measured 2026-12-29 against a stub resolver in tests/test_flattened_cname.py: when a resolver answers
+a CNAME query with the final name's addresses and no CNAME record, the addresses carry the final
+name as their owner. That owner is the target the chain would have shown.
+
+Before this, the hop read as the end of the chain, so a host whose chain was flattened came back
+`not_a_candidate, no_cname_into_a_takeover_prone_provider` - a decided verdict about a chain the run
+never saw. The hop now records `CNAME_NOT_SERVED` with the owner it observed and the chain continues
+from there, so the verdict is about the provider's answer.
+
+Not measured: how often the three resolvers this tool asks actually flatten. The fix removes a way
+for the tool to be confidently wrong; it does not claim a rate.
+
