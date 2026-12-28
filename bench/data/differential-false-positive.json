@@ -53,6 +53,11 @@
   "result": "nearly free but not free: 7 of the 8 apex-matching dangling positives carry their provider's marker in the unregistered page, and one - dangle-zcc3wbexxrcn.unbouncepages.com, marker 'The requested URL was not found on this server.' - does not. So the rule removes this false positive at the cost of one real finding",
   "measured_on": "bench/data/discover.jsonl, fresh run 2026-12-28, with the first 4000 characters of each provider's unregistered page recorded per row",
   "note": "the first version of this test recorded only 120 characters and reported 3 of 8 missing; the markers sat further down the page. The head is 4000 characters now, and that correction is why the number changed",
-  "recommendation": "either ship the marker rule and state the cost (one real finding refused, named), or look at unbouncepages' provider first: its marker is a generic Apache sentence, so the marker itself may be the weak part rather than the rule"
+  "recommendation": "either ship the marker rule and state the cost (one real finding refused, named), or look at unbouncepages' provider first: its marker is a generic Apache sentence, so the marker itself may be the weak part rather than the rule",
+  "correction": {
+   "what": "the 1 of 8 is not trustworthy: the row for dangle-zcc3wbexxrcn.unbouncepages.com has an empty unregistered_head while the tool measured that page at 47 bytes, so the marker check ran against nothing. Fetched directly, that zone serves 'The requested URL was not found on this server.' - the marker itself",
+   "so": "the marker rule's cost is somewhere between 0 and 1 of 8, not 1 of 8. A second attempt to re-test it with fresh names over http returned empty bodies for most of these zones because they answer https only, which is the same trap in a different place",
+   "consequence": "the rule can still be implemented safely if it only refuses when the unregistered page was actually captured and the marker is absent; an uncaptured page must fall back to today's behaviour. That needs the unregistered body kept in discover.measure's output, which is an engine change and therefore a console re-take in the same commit"
+  }
  }
 }
