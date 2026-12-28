@@ -674,6 +674,12 @@ one the table names, and """ + str(drift.get("unmatched", 0)) + """ match nothin
 """ + refusal_li + fallback_li + """
 <li>It cannot be redirected into the machine it runs on: a 302 is followed only within the same host and only to a public unicast address, so a scanned host cannot point it at 127.0.0.1, a private range or a cloud metadata endpoint. Each hop is recorded and counted. The asymmetry is deliberate: redirects are constrained, the original input is the operator's to choose - pointing dangle at a host you own is the tool doing its job, and the risk this closes is an untrusted host redirecting you somewhere, not an operator choosing an internal target.</li>
 <li>It does not claim anything. It sends one GET to a candidate host, and with the measured channel on - the default - up to eight more in the provider's own zone: two names nobody registered and up to six controls, its apex, www, and up to four names passive DNS lists. Nine requests at most per host before redirects, plus at most five redirect hops on any one of them, never a write, never a claim attempt; in the measured run the worst host cost nine, two cost five, and a host whose chain ends in its own zone cost none.</li>
+<li>It does not treat a page two names share as a missing resource. When the matched provider's own
+fingerprint says what its unclaimed page contains - Heroku's says "No such app" - and the page served for an
+unregistered name does not contain it, the zone is serving a server default rather than the provider's page, and
+the tool refuses the finding. That rule exists because it was wrong once: on 2026-12-28 <code>connect.docs.salesforce.com</code>
+pointed at a zone answering every name with a 19-byte <code>404 page not found</code>, and the comparison called it
+dangling. An uncaptured page is never evidence against a finding.</li>
 <li>It cannot confirm a takeover when the provider answers with a bot challenge; those hosts are reported as
 unverifiable, not as findings.</li>
 <li>It does not read A records into a provider's address space as a takeover condition.</li>
