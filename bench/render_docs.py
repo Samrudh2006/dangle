@@ -495,16 +495,27 @@ def readme(results):
                  "It runs the same way in Windows cmd or PowerShell, on Kali or any Linux, and in Termux. "
                  "CI runs the install and the CLI on ubuntu 22.04, windows-latest and macos-latest on Python 3.9 "
                  "and 3.12, plus a Termux userland job that does `pkg install python` and `pip install .` inside "
-                 "`termux/termux-docker`; every one of those jobs has to pass before a change lands.")
+                 "`termux/termux-docker`. A landing is read against its own run, per job, before it is called done: "
+                 "the CLI step is the one that catches a command that no unit test runs. The Termux container "
+                 "fails on its own now and then - a missing `getprop`, three failed `apt` attempts - and that is "
+                 "read in the log rather than counted as a regression, or as a pass.")
     lines.append("")
     lines.append("```")
     lines.append("dangle check blog.example.com api.example.com   # check explicit hostnames")
     lines.append("dangle explain blog.example.com                 # one host, full evidence, JSON")
     lines.append("dangle check --no-discover blog.example.com     # table only; the measured channel is on by default")
     lines.append("dangle check --from-file hosts.txt              # a list you already have")
+    lines.append("cat hosts.txt | dangle check --from-file -      # or the same list on stdin")
+    lines.append("dangle check https://blog.example.com/post      # a pasted URL is read as its host")
     lines.append("dangle fingerprints --verify                    # re-probe every provider, report drift")
     lines.append("dangle scan example.com --format json --out report.json")
     lines.append("```")
+    lines.append("")
+    lines.append("The exit code says what the run established, which is what a CI job needs to know: "
+                 "`0` every host was decided and nothing was found, `1` a finding (or a candidate, with "
+                 "`--fail-on candidate`), `2` the command could not run as given, `3` nothing could be "
+                 "decided - every host went unresolved, so a green result would be a statement about the "
+                 "network rather than about the names.")
     lines.append("")
     lines.append("### Try it now")
     lines.append("")

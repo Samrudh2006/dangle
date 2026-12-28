@@ -15,16 +15,20 @@ python3 -m dangle check blog.example.com
 
 Not on PyPI yet, so the clone line is the one that works.
 
-That is the whole setup: Python 3.9 or newer, no dependencies, no API key, no config file. It runs the same way in Windows cmd or PowerShell, on Kali or any Linux, and in Termux. CI runs the install and the CLI on ubuntu 22.04, windows-latest and macos-latest on Python 3.9 and 3.12, plus a Termux userland job that does `pkg install python` and `pip install .` inside `termux/termux-docker`; every one of those jobs has to pass before a change lands.
+That is the whole setup: Python 3.9 or newer, no dependencies, no API key, no config file. It runs the same way in Windows cmd or PowerShell, on Kali or any Linux, and in Termux. CI runs the install and the CLI on ubuntu 22.04, windows-latest and macos-latest on Python 3.9 and 3.12, plus a Termux userland job that does `pkg install python` and `pip install .` inside `termux/termux-docker`. A landing is read against its own run, per job, before it is called done: the CLI step is the one that catches a command that no unit test runs. The Termux container fails on its own now and then - a missing `getprop`, three failed `apt` attempts - and that is read in the log rather than counted as a regression, or as a pass.
 
 ```
 dangle check blog.example.com api.example.com   # check explicit hostnames
 dangle explain blog.example.com                 # one host, full evidence, JSON
 dangle check --no-discover blog.example.com     # table only; the measured channel is on by default
 dangle check --from-file hosts.txt              # a list you already have
+cat hosts.txt | dangle check --from-file -      # or the same list on stdin
+dangle check https://blog.example.com/post      # a pasted URL is read as its host
 dangle fingerprints --verify                    # re-probe every provider, report drift
 dangle scan example.com --format json --out report.json
 ```
+
+The exit code says what the run established, which is what a CI job needs to know: `0` every host was decided and nothing was found, `1` a finding (or a candidate, with `--fail-on candidate`), `2` the command could not run as given, `3` nothing could be decided - every host went unresolved, so a green result would be a statement about the network rather than about the names.
 
 ### Try it now
 
