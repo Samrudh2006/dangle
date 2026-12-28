@@ -43,10 +43,23 @@ CHECK_PATTERNS = (
 )
 
 
+def label(path):
+    """A short name for a path, and the path itself when it lives on another drive.
+
+    On Windows a fixture in the temp directory and the checkout can sit on different drives, and
+    os.path.relpath raises across drives - which turned the whole guard into a traceback with no
+    output the first time it ran in CI on Windows.
+    """
+    try:
+        return os.path.relpath(path, ROOT)
+    except ValueError:
+        return path
+
+
 def run_lines():
     """Every line inside a `run:` block, with its workflow and step for the report."""
     for path in WORKFLOWS:
-        rel = os.path.relpath(path, ROOT)
+        rel = label(path)
         with open(path, encoding="utf-8") as fh:
             lines = fh.read().splitlines()
         in_run = False
@@ -77,7 +90,7 @@ def runner_scripts() -> set:
     for folder in GUARD_DIRS:
         for path in glob.glob(os.path.join(ROOT, folder, "check_*.py")):
             if not path.endswith("check_all.py"):
-                found.add(os.path.relpath(path, ROOT))
+                found.add(label(path))
     return found
 
 
@@ -99,7 +112,7 @@ def covered_by_a_guard() -> dict:
             if not match:
                 continue
             for item in re.findall(r"\"([^\"]+)\"", match.group(1)):
-                covered[item] = os.path.relpath(path, ROOT)
+                covered[item] = label(path)
     return covered
 
 

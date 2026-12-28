@@ -23,10 +23,16 @@ def run(workflow_text):
 
 
 class CIParity(unittest.TestCase):
+    def assertRed(self, out):
+        # A crash also exits 1 with nothing on stdout, and a test that only reads stdout cannot
+        # tell the two apart. That is how this guard first went red on Windows.
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertNotIn("Traceback", out.stderr, out.stderr)
+
     def test_an_undeclared_check_is_red(self):
         out = run("jobs:\n  a:\n    steps:\n      - run: python3 scripts/check_all.py\n"
                   "      - run: python3 scripts/check_brand_new.py\n")
-        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertRed(out)
         self.assertIn("check_brand_new.py", out.stdout)
         self.assertIn("does not", out.stdout)
 
@@ -34,7 +40,7 @@ class CIParity(unittest.TestCase):
         # The repository declares three live re-probes. A workflow that runs only the runner must
         # not pass on those declarations, or a dropped CI job would look like full coverage.
         out = run("jobs:\n  a:\n    steps:\n      - run: python3 scripts/check_all.py\n")
-        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertRed(out)
         self.assertIn("declared as a CI-only check, and CI does not run it", out.stdout)
 
     def test_a_non_check_command_is_not_counted(self):
