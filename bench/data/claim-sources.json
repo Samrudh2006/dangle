@@ -1,15 +1,15 @@
 {
   "cites_the_list": 1,
   "counts": {
-    "agree": 45,
+    "agree": 46,
     "not_on_the_list": 14,
-    "table_claims_claimable_list_says_no": 6,
+    "table_claims_claimable_list_says_no": 5,
     "table_refuses_list_says_yes": 1
   },
   "entries": 66,
   "list_rows": 76,
   "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
-  "measured_at": "2026-12-28T03:53:31Z",
+  "measured_at": "2026-12-28T03:54:13Z",
   "rows": [
     {
       "agreement": "agree",
@@ -605,9 +605,9 @@
       ]
     },
     {
-      "agreement": "table_claims_claimable_list_says_no",
+      "agreement": "agree",
       "cites_the_list": false,
-      "claimable": true,
+      "claimable": false,
       "id": "fly",
       "list_provider": "Fly.io",
       "list_status": "not vulnerable",

@@ -1139,15 +1139,11 @@
     "status": [],
     "body_all": []
    },
-   "claimable": true,
-   "claim_note": "app names are globally unique and free to take",
+   "claimable": false,
+   "claim_note": "Fly states that app names are globally unique because every app receives an <app>.fly.dev hostname, and users report that a name stays taken after the app is deleted rather than being released to the next person. A name there is held rather than free, which agrees with the community list; Fly does not document whether or when a released name becomes claimable, so this is the observed behaviour rather than a promise",
    "reference": "https://fly.io/docs/apps/",
    "probe_status": null,
-   "claim_disputed": {
-    "list_status": "not vulnerable",
-    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
-    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
-   }
+   "claim_reference": "https://community.fly.io/t/name-already-taken/5559"
   },
   {
    "id": "discourse",
