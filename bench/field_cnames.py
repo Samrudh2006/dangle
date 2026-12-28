@@ -103,6 +103,82 @@ def _rescan(args):
     return 0
 
 
+PLACEHOLDER = "withheld-until-the-owner-is-told"
+
+
+def _host_hash(host):
+    import hashlib
+    return hashlib.sha256((host or "").strip().lower().rstrip(".").encode()).hexdigest()[:16]
+
+
+def withheld_hashes(path=None):
+    """Hashes of the hosts that must never appear in this record by name.
+
+    bench/data/finding-verification.json keeps each verified finding as a hash and a label,
+    which is what lets a later scan recognise a host it has already promised to withhold
+    without the name being stored anywhere. Before this existed the redaction was done by
+    hand after each scan, and on 2026-12-28 an adobe.com run re-discovered the withheld host
+    and wrote its real name into scan.rows and scan.findings; the guard caught it, but only
+    because someone remembered to look.
+    """
+    path = path or os.path.join(ROOT, "bench", "data", "finding-verification.json")
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh) or {}
+    return {f["host_hash"] for f in doc.get("findings") or [] if f.get("host_hash")}
+
+
+def redact_known_findings(block, hashes):
+    """Rewrite any withheld host the scan has just re-discovered, and drop duplicates.
+
+    Returns (block, how many host names were rewritten). Rows, findings and the queue are all
+    covered: a name left in findings after rows were redacted is the same disclosure.
+    """
+    if not hashes:
+        return block, 0
+    changed = 0
+
+    def label(value):
+        nonlocal changed
+        if value and _host_hash(value) in hashes:
+            changed += 1
+            return PLACEHOLDER
+        return value
+
+    rows, seen = [], set()
+    for row in block.get("rows") or []:
+        row = dict(row)
+        row["host"] = label(row.get("host"))
+        if row["host"] in seen:
+            continue
+        seen.add(row["host"])
+        rows.append(row)
+    block["rows"] = rows
+    findings, seen_f = [], set()
+    for finding in block.get("findings") or []:
+        finding = dict(finding)
+        finding["host"] = label(finding.get("host"))
+        if finding["host"] in seen_f:
+            continue
+        seen_f.add(finding["host"])
+        findings.append(finding)
+    block["findings"] = findings
+    kept = []
+    for host in block.get("queue") or []:
+        if host and _host_hash(host) in hashes:
+            changed += 1
+            continue
+        kept.append(host)
+    block["queue"] = kept
+    block["hosts"] = len(rows)
+    counts = {}
+    for row in rows:
+        counts[row.get("verdict")] = counts.get(row.get("verdict"), 0) + 1
+    block["verdicts"] = counts
+    return block, changed
+
+
 def scan_queue(previous_scan, candidates, rows):
     """The names an earlier run found and this one has not decided yet.
 
@@ -245,6 +321,13 @@ def main(argv=None):
         # enumeration is thinner than the one that found these.
         doc["scan"]["queue"] = scan_queue(previous_scan, candidates,
                                           doc["scan"].get("rows") or [])
+        # A scan that re-discovers a withheld host writes its real name; redact it here, by
+        # hash, so the record is never committed with it. Duplicates collapse too, because a
+        # re-discovered host already has a row.
+        doc["scan"], rewritten = redact_known_findings(doc["scan"], withheld_hashes())
+        if rewritten:
+            print("redacted %d re-discovered withheld host name(s)" % rewritten)
+        doc["scan"]["unscanned"] = max(0, total_into - len(doc["scan"].get("rows") or []))
         if previous_scan.get("redacted"):
             # Why a host is missing from a record is part of the record. A scan rewrites the
             # block, and dropping the note would leave a withheld row with no explanation -

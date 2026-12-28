@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T04:34:17Z",
+ "measured_at": "2026-12-28T04:37:54Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -220,54 +220,54 @@
  ],
  "examples": [
   {
-   "host": "b.ssl.shopify.com",
+   "host": "acc-learn-cdn.adobe.com",
    "targets": [
-    "shops.myshopify.com"
+    "prospective.shared.global.fastly.net"
    ],
-   "provider": "shopify",
+   "provider": "fastly",
    "answered": true
   },
   {
-   "host": "c.ssl.shopify.com",
+   "host": "acrobatplus.adobe.com",
    "targets": [
-    "shops.myshopify.com"
+    "d1prs87en1l8ks.cloudfront.net"
    ],
-   "provider": "shopify",
+   "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "d.ssl.shopify.com",
+   "host": "activate.adobe.com",
    "targets": [
-    "shops.myshopify.com"
+    "conditional-activation-prod-alb-83635191.us-east-1.elb.amazonaws.com"
    ],
-   "provider": "shopify",
+   "provider": "elb",
    "answered": true
   },
   {
-   "host": "e.ssl.shopify.com",
+   "host": "activate.stage.adobe.com",
    "targets": [
-    "shops.myshopify.com"
+    "conditional-activation-alb-1939803881.us-east-1.elb.amazonaws.com"
    ],
-   "provider": "shopify",
+   "provider": "elb",
    "answered": true
   },
   {
-   "host": "f.ssl.shopify.com",
+   "host": "agc.adobe.com",
    "targets": [
-    "shops.myshopify.com"
+    "agsflipproduction-lb-1574182685.us-west-1.elb.amazonaws.com"
    ],
-   "provider": "shopify",
+   "provider": "elb",
    "answered": true
   }
  ],
- "seconds": 45.3,
+ "seconds": 63.9,
  "scan": {
-  "hosts": 105,
+  "hosts": 116,
   "verdicts": {
-   "claimed": 58,
-   "not_a_candidate": 15,
-   "unverifiable": 11,
-   "dead_cname": 20,
+   "claimed": 64,
+   "not_a_candidate": 16,
+   "unverifiable": 12,
+   "dead_cname": 23,
    "dangling": 1
   },
   "rows": [
@@ -354,6 +354,10 @@
    {
     "host": "awc.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "withheld-until-the-owner-is-told",
+    "verdict": "dangling"
    },
    {
     "host": "awsl-stage.adobe.com",
@@ -640,8 +644,40 @@
     "verdict": "claimed"
    },
    {
+    "host": "m.messages.adobe.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "m.ssl.shopify.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "marketinghub.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "mgmt-prequal.auth-staging.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "olscore.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "opensource.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "orate.adobe.com",
+    "verdict": "dead_cname"
+   },
+   {
+    "host": "origin-www.echosign.adobe.com",
+    "verdict": "dead_cname"
+   },
+   {
+    "host": "pay.adobe.com",
+    "verdict": "dead_cname"
    },
    {
     "host": "privatebank.investmentsecuredlending.huntington.com",
@@ -658,6 +694,18 @@
    {
     "host": "qa5.developer.salesforce.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "readerscert.adobe.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "res.messages.adobe.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "research.adobe.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "staging.admin.salesforce.com",
@@ -686,10 +734,6 @@
    {
     "host": "trustacademy.salesforce.com",
     "verdict": "dead_cname"
-   },
-   {
-    "host": "withheld-until-the-owner-is-told",
-    "verdict": "dangling"
    }
   ],
   "findings": [
@@ -700,14 +744,25 @@
    }
   ],
   "candidates": 185,
-  "unscanned": 80,
+  "unscanned": 69,
   "queue": [
    "n.ssl.shopify.com",
    "o.ssl.shopify.com",
    "p.ssl.shopify.com",
    "q.ssl.shopify.com",
    "r.ssl.shopify.com",
-   "s.ssl.shopify.com"
+   "s.ssl.shopify.com",
+   "salescollateral.adobe.com",
+   "sendnow.adobe.com",
+   "shell-cdn.marketing-stage.adobe.com",
+   "shell-cdn.marketing.adobe.com",
+   "staging.apps.enterprise.adobe.com",
+   "t.messages.adobe.com",
+   "theblog.adobe.com",
+   "update.translate.adobe.com",
+   "viewerbuilder.adobe.com",
+   "www.makethecut.adobe.com",
+   "yt-ols.adobe.com"
   ],
   "redacted": [
    {

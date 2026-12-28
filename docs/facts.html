@@ -80,20 +80,12 @@ standing, and the table records the outcome: 0 of
 <code>claim_note</code> names the first-party source the table's reading rests on. A finding at one of
 those providers is a dangling record, and whether a stranger can claim it is the question this
 table and that list disagree about. <code>bench/claim_sources.py</code> re-takes it.</p>
-<p><strong>Which providers have a measured name-release rule, and which do not.</strong> The
-address rule above is measured for CloudFront and for nothing else. Of the 11 hosts the field
-scan could not decide, 8 point at ELB load balancers, 2 at Elastic
-Beanstalk environments and 1 at Fastly. Nobody has watched a deleted resource's name go at any of those three,
-and closing that needs a credential this project has no route to, so they stay unverifiable
-rather than being decided by a rule taken somewhere else. Every one of those 11 targets answers with an address
-today, which is a fact about the target and not a verdict on the name: an address can be read as
-"still live" only where a deleted name was measured to lose its address.
-<code>bench/unverifiable_hosts.py</code> re-takes it and names the provider each host sits at.</p>
+<p><strong>Which providers have a measured name-release rule, and which do not.</strong> The address rule above is measured for CloudFront and for nothing else. Of the 12 hosts the field scan could not decide, 9 point at ELB load balancers and 2 at Elastic Beanstalk environments, and 1 no longer points into a provider at all - for it the re-walk disagrees with the scan's verdict, and the record says so rather than overwriting either. Nobody has watched a deleted resource's name go at any of the providers named here, and closing that needs a credential this project has no route to, so they stay unverifiable rather than being decided by a rule taken somewhere else. Every one of the 12 targets answers with an address today, which is a fact about the target and not a verdict on the name: an address can be read as 'still live' only where a deleted name was measured to lose its address. <code>bench/unverifiable_hosts.py</code> re-takes it and names the provider each host sits at.</p>
 <p><strong>How much of the field corpus has actually been decided.</strong> Of 5521 hostnames enumerated
 from certificate transparency across 6 domains, 185 point into a
-provider that has a fingerprint here, and 105 of those 185 have been decided: 58 claimed,
-20 dead, 15 not a candidate, 11 undecidable and 1 withheld until
-its owner is told. The 80 left are names an earlier enumeration found and the record did not keep,
+provider that has a fingerprint here, and 116 of those 185 have been decided: 64 claimed,
+23 dead, 16 not a candidate, 12 undecidable and 1 withheld until
+its owner is told. The 69 left are names an earlier enumeration found and the record did not keep,
 which is the defect D-10 fixes going forward; they are counted here rather than left out, because a
 coverage number that silently excludes them is not one. <code>bench/field_cnames.py</code> re-takes it.</p>
 <p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME

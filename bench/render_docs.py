@@ -175,6 +175,44 @@ def _unverifiable():
         return json.load(fh) or {}
 
 
+def _undecided_paragraph():
+    """Which providers the undecided hosts sit at, written from the counts that exist.
+
+    The list of providers is built rather than typed: on 2026-12-28 the record held nine at
+    ELB, two at Elastic Beanstalk and none at Fastly, and a sentence that names a provider
+    with zero hosts reads as a measurement that was taken when it was not.
+    """
+    rec = _unverifiable()
+    hosts = rec.get("hosts") or 0
+    counts = rec.get("by_provider") or {}
+    names = [("elb", "ELB load balancers"), ("elasticbeanstalk", "Elastic Beanstalk environments"),
+             ("fastly", "Fastly"), ("cloudfront", "CloudFront")]
+    parts = [(counts.get(key) or 0, label) for key, label in names if counts.get(key)]
+    unknown = counts.get("None") or 0
+    if not parts and not unknown:
+        return ("<p><strong>Which providers have a measured name-release rule, and which do not.</strong> "
+                "No host in the field scan is undecided.</p>")
+    pieces = ["%d at %s" % (n, label) for n, label in parts]
+    if pieces:
+        pieces[0] = "%d point at %s" % parts[0]
+    listed = ", ".join(pieces[:-1]) + " and " + pieces[-1] if len(pieces) > 1 else "".join(pieces)
+    sentence = ("<p><strong>Which providers have a measured name-release rule, and which do not.</strong> "
+                "The address rule above is measured for CloudFront and for nothing else. Of the %d hosts "
+                "the field scan could not decide, %s" % (hosts, listed))
+    if unknown:
+        sentence += (", and %d no longer point%s into a provider at all - for %s the re-walk disagrees "
+                     "with the scan's verdict, and the record says so rather than overwriting either"
+                     % (unknown, "s" if unknown == 1 else "", "it" if unknown == 1 else "them"))
+    sentence += (". Nobody has watched a deleted resource's name go at any of the providers named here, and "
+                 "closing that needs a credential this project has no route to, so they stay unverifiable "
+                 "rather than being decided by a rule taken somewhere else. Every one of the %d targets "
+                 "answers with an address today, which is a fact about the target and not a verdict on the "
+                 "name: an address can be read as 'still live' only where a deleted name was measured to "
+                 "lose its address. <code>bench/unverifiable_hosts.py</code> re-takes it and names the "
+                 "provider each host sits at.</p>" % (rec.get("with_an_address") or 0))
+    return sentence
+
+
 def _positive_shape():
     """How many labelled positives carry a CNAME, and how many of each shape confirmed."""
     path = os.path.join(HERE, "metrics.json")
@@ -815,15 +853,7 @@ standing, and the table records the outcome: """ + str(_claim_sources().get("ope
 <code>claim_note</code> names the first-party source the table's reading rests on. A finding at one of
 those providers is a dangling record, and whether a stranger can claim it is the question this
 table and that list disagree about. <code>bench/claim_sources.py</code> re-takes it.</p>
-<p><strong>Which providers have a measured name-release rule, and which do not.</strong> The
-address rule above is measured for CloudFront and for nothing else. Of the """ + str(_unverifiable().get("hosts") or 0) + """ hosts the field
-scan could not decide, """ + str((_unverifiable().get("by_provider") or {}).get("elb") or 0) + """ point at ELB load balancers, """ + str((_unverifiable().get("by_provider") or {}).get("elasticbeanstalk") or 0) + """ at Elastic
-Beanstalk environments and """ + str((_unverifiable().get("by_provider") or {}).get("fastly") or 0) + """ at Fastly. Nobody has watched a deleted resource's name go at any of those three,
-and closing that needs a credential this project has no route to, so they stay unverifiable
-rather than being decided by a rule taken somewhere else. Every one of those """ + str(_unverifiable().get("with_an_address") or 0) + """ targets answers with an address
-today, which is a fact about the target and not a verdict on the name: an address can be read as
-"still live" only where a deleted name was measured to lose its address.
-<code>bench/unverifiable_hosts.py</code> re-takes it and names the provider each host sits at.</p>
+""" + _undecided_paragraph() + """
 <p><strong>How much of the field corpus has actually been decided.</strong> Of """ + str(_field_scan().get("hosts") or 0) + """ hostnames enumerated
 from certificate transparency across """ + str(_field_scan().get("domains") or 0) + """ domains, """ + str(_field_scan().get("into") or 0) + """ point into a
 provider that has a fingerprint here, and """ + str(_field_scan().get("decided") or 0) + """ of those """ + str(_field_scan().get("candidates") or 0) + """ have been decided: """ + str(_field_scan().get("claimed") or 0) + """ claimed,
