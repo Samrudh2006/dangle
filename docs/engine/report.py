@@ -19,6 +19,7 @@ def to_document(results: list, meta: dict) -> dict:
         "duration_ms": meta.get("duration_ms"),
         "inputs": meta.get("inputs", []),
         "sources": meta.get("sources", []),
+        "skipped_inputs": meta.get("skipped_inputs", []),
         "summary": summary,
         "results": sorted(results, key=lambda r: (engine.VERDICT_ORDER.index(r["verdict"])
                                                   if r["verdict"] in engine.VERDICT_ORDER else 99,
@@ -156,6 +157,13 @@ def render_text(doc: dict, show_candidates: bool = False) -> str:
                        % (s["unverifiable"], "" if s["unverifiable"] == 1 else "s"))
         else:
             out.append("No dangling records found. A clean run is the normal result.")
+    skipped = doc.get("skipped_inputs") or []
+    if skipped:
+        shown = ", ".join("%r (%s)" % (s.get("value"), s.get("problem")) for s in skipped[:3])
+        more = "" if len(skipped) <= 3 else " and %d more" % (len(skipped) - 3)
+        out.append("NOTE  %d input%s %s not checked: %s%s"
+                   % (len(skipped), "" if len(skipped) == 1 else "s",
+                      "was" if len(skipped) == 1 else "were", shown, more))
     if doc.get("sources"):
         for src in doc["sources"]:
             if src.get("ok") is False:

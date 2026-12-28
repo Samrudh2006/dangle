@@ -110,7 +110,8 @@ def hostname_problem(host: str):
     return None
 
 
-def _valid_hosts(hosts, quiet=False) -> list:
+def _valid_hosts_split(hosts):
+    """(checked, skipped) for a list of inputs, each skip with its reason."""
     good, bad = [], []
     for host in hosts:
         problem = hostname_problem(host)
@@ -118,18 +119,15 @@ def _valid_hosts(hosts, quiet=False) -> list:
             bad.append((host, problem))
         else:
             good.append(host)
+    return good, bad
+
+
+def _valid_hosts(hosts, quiet=False) -> list:
+    good, bad = _valid_hosts_split(hosts)
     if bad and not quiet:
         for host, problem in bad:
             print("skipping %r: %s" % (host, problem), file=sys.stderr)
     return good
-
-
-def _typed_host(text: str, quiet: bool = False) -> str:
-    """Normalise one host given on the command line, saying so when it changed."""
-    host, notes = normalize_host(text)
-    if notes and not quiet:
-        print("read %r as %s (%s)" % (text, host, ", ".join(notes)), file=sys.stderr)
-    return host
 
 
 def _dedupe(seq) -> list:
@@ -160,7 +158,11 @@ def _scan(args) -> int:
         inputs.append({"type": "file", "value": os.path.abspath(path)})
         hosts.extend(_read_hosts(path))
     hosts.extend([_typed_host(h, args.quiet) for h in (args.hosts or [])])
-    hosts = _valid_hosts(_dedupe(hosts), args.quiet)
+    good, skipped = _valid_hosts_split(_dedupe(hosts))
+    if skipped and not args.quiet:
+        for host, problem in skipped:
+            print("skipping %r: %s" % (host, problem), file=sys.stderr)
+    hosts = good
     if args.limit:
         hosts = hosts[:args.limit]
     if not hosts:
@@ -179,6 +181,7 @@ def _scan(args) -> int:
         "duration_ms": int((time.time() - t0) * 1000),
         "inputs": inputs,
         "sources": sources,
+        "skipped_inputs": [{"value": h, "problem": p} for h, p in skipped],
     })
     _emit(doc, args)
     return _exit_code(doc, args.fail_on)
@@ -191,7 +194,10 @@ def _check(args) -> int:
     gathered = [_typed_host(h, args.quiet) for h in (args.hosts or [])]
     for path in getattr(args, "from_file", None) or []:
         gathered.extend(_read_hosts(path))
-    hosts = _valid_hosts(_dedupe(gathered), args.quiet)
+    hosts, skipped = _valid_hosts_split(_dedupe(gathered))
+    if skipped and not args.quiet:
+        for host, problem in skipped:
+            print("skipping %r: %s" % (host, problem), file=sys.stderr)
     if not hosts:
         print("no valid hostnames given; pass a host, or --from-file with one per line",
               file=sys.stderr)
@@ -205,6 +211,7 @@ def _check(args) -> int:
         "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "duration_ms": int((time.time() - t0) * 1000),
         "inputs": [{"type": "host", "value": h} for h in hosts],
+        "skipped_inputs": [{"value": h, "problem": p} for h, p in skipped],
         "sources": [],
     })
     _emit(doc, args)

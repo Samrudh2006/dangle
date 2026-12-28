@@ -68,6 +68,40 @@ class ErrorPathTests(unittest.TestCase):
         self.assertTrue(engine.load_fingerprints()["entries"])
 
 
+class DroppedInputTests(unittest.TestCase):
+    """A run over part of its input says so where the reader is looking."""
+
+    def _run(self, argv):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = cli.main(argv)
+        return code, out.getvalue(), err.getvalue()
+
+    def test_a_bad_line_is_reported_even_when_quiet(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as fh:
+            fh.write("blog.example.com\nhello world\n")
+            path = fh.name
+        try:
+            code, out, err = self._run(["check", "--from-file", path, "--quiet", "--timeout", "0"])
+            self.assertEqual(code, 0)
+            self.assertIn("1 input was not checked", out)
+            self.assertIn("a hostname cannot contain a space", out)
+            self.assertEqual(err, "")
+        finally:
+            os.unlink(path)
+
+    def test_the_document_carries_what_was_dropped(self):
+        doc = report.to_document([{"host": "a.example.com", "verdict": "claimed"}],
+                                 {"skipped_inputs": [{"value": "hello world",
+                                                      "problem": "a hostname cannot contain a space"}]})
+        self.assertEqual(doc["skipped_inputs"][0]["value"], "hello world")
+        self.assertIn("not checked", report.render_text(doc))
+
+    def test_a_clean_document_has_no_note(self):
+        doc = report.to_document([{"host": "a.example.com", "verdict": "claimed"}], {})
+        self.assertNotIn("not checked", report.render_text(doc))
+
+
 class CleanRunSentenceTests(unittest.TestCase):
     def test_a_run_where_nothing_resolved_does_not_call_itself_clean(self):
         text = _text(_summary(unresolved=1))
