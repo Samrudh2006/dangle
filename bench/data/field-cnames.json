@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T01:36:46Z",
+ "measured_at": "2026-12-28T01:42:28Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -220,29 +220,135 @@
  ],
  "examples": [
   {
-   "host": "cdn1-origin.hubspot.com",
+   "host": "api.appexchange.salesforce.com",
    "targets": [
-    "d8fk70yj6xfhx.cloudfront.net"
+    "api.appexchange.salesforce.com.00d3u000003xonleaw.live.siteforce.com",
+    "j.sni.global.fastly.net"
+   ],
+   "provider": "fastly",
+   "answered": true
+  },
+  {
+   "host": "api.docs.salesforce.com",
+   "targets": [
+    "d18ab3jea8g7s5.cloudfront.net"
    ],
    "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "integrate.hubspot.com",
+   "host": "api.trailhead.salesforce.com",
    "targets": [
-    "mjmao93648.lithium.com",
-    "dvvl5y4hsgybk.cloudfront.net"
+    "j.sni.global.fastly.net"
    ],
-   "provider": "cloudfront",
+   "provider": "fastly",
+   "answered": true
+  },
+  {
+   "host": "appexchange.salesforce.com",
+   "targets": [
+    "appexchange.salesforce.com.00d3u000003xonleaw.live.siteforce.com",
+    "j.sni.global.fastly.net"
+   ],
+   "provider": "fastly",
+   "answered": true
+  },
+  {
+   "host": "appexchangejp.salesforce.com",
+   "targets": [
+    "appexchangejp.salesforce.com.00d3u000003xonleaw.live.siteforce.com",
+    "j.sni.global.fastly.net"
+   ],
+   "provider": "fastly",
    "answered": true
   }
  ],
- "seconds": 21.5,
+ "seconds": 31.6,
  "scan": {
-  "hosts": 18,
+  "hosts": 19,
   "verdicts": {
-   "claimed": 18
+   "claimed": 12,
+   "not_a_candidate": 1,
+   "unverifiable": 6
   },
+  "rows": [
+   {
+    "host": "api.appexchange.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "api.docs.salesforce.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "api.trailhead.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "appexchange.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "appexchangejp.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "bloom.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "connect.docs.salesforce.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "dev-api.docs.salesforce.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "docs.developer.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "jss.corp.salesforce.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "qa-api.docs.salesforce.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "qa5.developer.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "staging.admin.salesforce.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "staging.bloom.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "staging.startups.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "success.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "test.developer.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "trailblazer.salesforce.com",
+    "verdict": "claimed"
+   },
+   {
+    "host": "trustacademy.salesforce.com",
+    "verdict": "unverifiable"
+   }
+  ],
   "findings": []
  }
 }
