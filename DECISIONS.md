@@ -137,3 +137,36 @@ the control that catches it is certificate transparency, which refused (403)
 for the whole measured run. The apex of the provider's zone is recorded as a
 weak anchor rather than acted on, because on a provider whose own apex is not a
 site (herokuapp.com is not an app) it legitimately gets the same not-found page.
+
+## D-8 - A record holds the best evidence per key, never the last run
+
+Five overwrite defects in one night, all the same defect, each fixed where it
+last bit: a refused enumeration wrote zeros over a measured run; a scan with
+nothing to scan wrote over a precision block; a re-run that found fewer names
+replaced a fuller block and moved the rate from 36.8 to 42.6 per thousand; a
+two-candidate scan replaced an eighteen-candidate one. The sites differ because
+each record was written by its own script, trusting that a run's output is at
+least as good as the last run's. A throttled certificate source makes that
+false, in a different way each time.
+
+**The rule.** A record that holds only the last run is wrong whenever a run is
+thinner than the one before. Records merge by keeping the best evidence per
+key: `bench/records.py` holds the rule, and each caller states what "best"
+means for its own fields - more hosts for an enumeration, a newer verdict for a
+host that was re-checked. What the helper will not do is decide by arrival
+order, and a block that states counts without the rows behind them is not
+mergeable evidence at all: it cannot be combined with anything, so the caller
+keeps whichever covered more.
+
+**Where it does not fit, and why.** Three records are deliberately not merged.
+`bench/data/discover.json` is a snapshot of one measurement of the corpus, and
+the page dates it; merging two runs would produce a record of neither.
+`bench/data/scan-run.json` is one run of the command the README tells you to
+run, and its value is that it is exactly that run - it is protected by refusing
+to be written at all when nothing was enumerated. `bench/metrics.json` is
+derived, rebuilt from the other records, so it inherits their rules rather than
+having one of its own.
+
+**The cost.** A record now says more than "what happened last time", which is
+also a claim about when it was last fully measured: the page states the date of
+each record it cites, and `check_page_claims.py` fails a page that does not.

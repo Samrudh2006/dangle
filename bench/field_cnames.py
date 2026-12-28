@@ -27,6 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from dangle import dns, engine, enumerate as enum_mod  # noqa: E402
+import records  # noqa: E402  (bench/records.py, the merge rule)
 
 
 def cname_of(host, fpdb, timeout):
@@ -39,51 +40,30 @@ def cname_of(host, fpdb, timeout):
 
 
 def merge_scans(previous, fresh):
-    """Every candidate ever scanned, with this run's verdict winning for a host.
-
-    The precision block had the same overwrite problem as the totals: a run over two
-    candidates replaced a run over eighteen, and the number a reader would find went from
-    "18 scanned, none flagged" to "2 scanned". Rows are kept now, so the block grows.
-    """
-    if not (previous or {}).get("rows") and (previous or {}).get("hosts", 0) > (fresh or {}).get("hosts", 0):
-        # An older block may carry counts without rows, from before this function existed.
-        # It cannot be merged row by row, so keep whichever covered more hosts.
-        return previous
-    rows = {}
-    for row in list((previous or {}).get("rows") or []) + list((fresh or {}).get("rows") or []):
-        if row.get("host"):
-            rows[row["host"]] = row
+    """Every candidate ever scanned, this run's verdict winning for a host it re-checked."""
+    previous = previous or {}
+    if records.is_count_only(previous):
+        # Counts without rows cannot be merged without inventing evidence; keep the fuller.
+        return records.fuller_first(previous, fresh)
+    rows = records.merge_by_key(previous.get("rows"), (fresh or {}).get("rows"), key="host")
     if not rows:
         return fresh or previous
     verdicts = {}
-    for row in rows.values():
-        verdicts[row["verdict"]] = verdicts.get(row["verdict"], 0) + 1
-    findings = [f for f in list((previous or {}).get("findings") or []) + list((fresh or {}).get("findings") or [])
-                if f.get("host") in rows and rows[f["host"]]["verdict"] == "dangling"]
-    return {"hosts": len(rows), "verdicts": verdicts,
-            "rows": sorted(rows.values(), key=lambda r: r["host"]),
-            "findings": findings}
+    for row in rows:
+        verdicts[row.get("verdict")] = verdicts.get(row.get("verdict"), 0) + 1
+    findings = [f for f in list(previous.get("findings") or []) + list((fresh or {}).get("findings") or [])
+                if f.get("host") in {r["host"] for r in rows}
+                and next(r for r in rows if r["host"] == f["host"]).get("verdict") == "dangling"]
+    return {"hosts": len(rows), "verdicts": verdicts, "rows": rows, "findings": findings}
 
 
 def merge_blocks(previous, fresh):
-    """Every domain ever measured, with the fuller enumeration winning.
+    """Every domain ever measured, the fuller enumeration winning.
 
-    Three overwrite defects in one night, all in this file: a refused run replacing the
-    totals with zeros, a scan with nothing to scan replacing the precision block, and a
-    re-run that enumerated fewer names replacing a fuller block and moving the rate. A
-    record that holds only the last run makes the number follow whichever sources answered;
-    this keeps the best evidence per domain instead.
+    A record that holds only the last run makes the rate follow whichever sources answered.
     """
-    merged = {}
-    for block in list(previous or []) + list(fresh or []):
-        domain = block.get("domain")
-        if not domain:
-            continue
-        old = merged.get(domain)
-        if old and old.get("hosts", 0) > block.get("hosts", 0):
-            continue
-        merged[domain] = block
-    return [merged[name] for name in sorted(merged)]
+    return records.merge_by_key(previous, fresh, key="domain",
+                                better=lambda new, old: new.get("hosts", 0) > old.get("hosts", 0))
 
 
 def main(argv=None):
