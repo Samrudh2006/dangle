@@ -271,6 +271,10 @@ def _page(fetch, name: str, timeout: float, names) -> dict:
     page = fetch(name, timeout)
     return {"name": name, "status": page.get("status"), "bytes": page.get("body_bytes"),
             "body_sha256": page.get("body_sha256"), "error": page.get("error"),
+            # A short head of the body, so a caller can ask what the provider's page
+            # actually says - the fingerprint table already knows which string each
+            # provider's unclaimed page carries, and the differential did not look.
+            "head": (page.get("body") or "")[:400],
             "words": _words(page.get("body"), names)}
 
 

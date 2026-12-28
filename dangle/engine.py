@@ -55,6 +55,35 @@ def _first_match(value: str, fpdb: dict, skip_shared: bool = False) -> dict | No
     return None
 
 
+def _marker_missing(provider, measured, fpdb=None):
+    """The provider string its unclaimed page must contain, when the page did not contain it.
+
+    None means "cannot tell": no provider entry, no marker, or the page was not captured -
+    and an uncaptured page must never be treated as evidence against a finding.
+    """
+    if not provider:
+        return None
+    match = provider.get("match") or {}
+    if not match and fpdb is not None:
+        # The provider dict handed around carries the fields the verdict needs, not the
+        # whole table entry - the markers live in the table, so ask it by id.
+        for entry in fpdb.get("entries") or []:
+            if entry.get("id") == provider.get("id"):
+                match = entry.get("match") or {}
+                break
+    markers = list(match.get("body_all") or []) + list(match.get("body_any") or [])
+    if not markers:
+        return None
+    pages = measured.get("unregistered") or []
+    if not pages or pages[0].get("head") is None:
+        return None
+    head = pages[0]["head"].lower()
+    for marker in markers:
+        if marker.lower() in head:
+            return None
+    return markers[0]
+
+
 def match_provider(chain: dict, fpdb: dict) -> dict | None:
     """Find the provider entry whose suffix a CNAME target belongs to.
 
@@ -252,6 +281,19 @@ def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.
     measured = discover_mod.measure(record["host"], target, timeout=timeout, fetch=discover_fetch)
     record["evidence"]["discovery"] = measured
     record["evidence"]["table_answer"] = {"verdict": record["verdict"], "reason": record["reason"]}
+    if measured["decision"] == discover_mod.MATCH and _marker_missing(record.get("provider"), measured, fpdb):
+        # The provider's own fingerprint says what its unclaimed page contains. If the
+        # page this zone serves an unregistered name does not contain that string, the
+        # zone is not serving the page the table describes, so a match here is a page
+        # two names happen to share - a server default - and not a missing resource.
+        # Measured on 2026-12-28: the case that prompted this is
+        # connect.docs.salesforce.com, whose zone serves "404 page not found" while the
+        # heroku entry requires "No such app".
+        record["reason"] = ("the provider's unregistered-name page does not contain %r, the string "
+                            "its fingerprint requires, so this is a shared default page rather "
+                            "than a missing resource" % _marker_missing(record.get("provider"), measured, fpdb))
+        record["verdict"] = NOT_A_CANDIDATE
+        return record
     if measured["decision"] == discover_mod.MATCH:
         record["verdict"] = FINDING
         record["decided_by"] = "differential"
