@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T15:58:41Z",
+ "built_at": "2026-12-28T16:14:02Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,7 +41,7 @@
   },
   "claim_sources": {
    "path": "bench/data/claim-sources.json",
-   "sha256": "1ec287154f44077cdd6516b7479eae571c154c25f65dab43d4bbd97c3e570a9f"
+   "sha256": "7ebbf63180551cb7f3c7e467782628a3031593ce3e639672653377a83b64c9e3"
   },
   "console": {
    "path": "bench/data/console-inputs.json",
@@ -61,11 +61,11 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "822d011ed8841dd03bcbd7c313595ad2473a0b1a8daae174e635889be3b4aa40"
+   "sha256": "4f2db41b81e044a36454bb0916252bce812c8b9e98fe0b4e7c17ebfdc9732373"
   },
   "host_distribution": {
    "path": "bench/data/host-distribution.json",
-   "sha256": "649da8f4d6b23352273913ab868a8d201ad336d60f6f060f9a74f2a482dfa82f"
+   "sha256": "6b9daaea511cda9c018c005741119fe1c7d882389583a72269f1c966f17428d1"
   },
   "finding_verification": {
    "path": "bench/data/finding-verification.json",
@@ -118,11 +118,11 @@
    "undecided": 6
   },
   "field_cnames": {
-   "domains": 74,
-   "hosts": 13765,
+   "domains": 76,
+   "hosts": 13783,
    "into_a_provider": 788,
    "per_thousand": 57.2,
-   "with_a_cname": 3393,
+   "with_a_cname": 3400,
    "scan_scanned": 810,
    "scan_candidates": 810,
    "scan_unscanned": 0,
@@ -15262,7 +15262,7 @@
    "entries": 66,
    "list_rows": 76,
    "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
-   "measured_at": "2026-12-28T15:57:24Z",
+   "measured_at": "2026-12-28T16:13:00Z",
    "open_disputes": 0,
    "rows": [
     {
@@ -16626,7 +16626,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T15:57:16Z",
+   "measured_at": "2026-12-28T16:12:55Z",
    "domains": [
     {
      "domain": "54ads.com",
@@ -16945,6 +16945,37 @@
      "enumerated": 2
     },
     {
+     "domain": "bitmango.com",
+     "hosts": 8,
+     "hosts_with_a_cname": 5,
+     "hosts_into_a_provider": 0,
+     "providers": [],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 8,
+       "seconds": 0.3,
+       "unique": 8,
+       "shared": 0
+      },
+      {
+       "source": "crt.sh",
+       "ok": false,
+       "status": null,
+       "error": "TimeoutError: The read operation timed out",
+       "count": 0,
+       "seconds": 45.3,
+       "unique": 0,
+       "shared": 0
+      }
+     ],
+     "enumerated": 8,
+     "at": "2026-12-28T16:12:55Z"
+    },
+    {
      "domain": "booking.com",
      "hosts": 971,
      "hosts_with_a_cname": 120,
@@ -16979,6 +17010,37 @@
        "shared": 0
       }
      ]
+    },
+    {
+     "domain": "carapax.net",
+     "hosts": 10,
+     "hosts_with_a_cname": 2,
+     "hosts_into_a_provider": 0,
+     "providers": [],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 7,
+       "seconds": 0.9,
+       "unique": 1,
+       "shared": 6
+      },
+      {
+       "source": "crt.sh",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 9,
+       "seconds": 19.1,
+       "unique": 3,
+       "shared": 6
+      }
+     ],
+     "enumerated": 10,
+     "at": "2026-12-28T16:12:08Z"
     },
     {
      "domain": "cesium.com",
@@ -18946,8 +19008,8 @@
      "enumerated": 6
     }
    ],
-   "hosts": 13765,
-   "hosts_with_a_cname": 3393,
+   "hosts": 13783,
+   "hosts_with_a_cname": 3400,
    "hosts_into_a_provider": 788,
    "per_thousand": 57.2,
    "providers": [
@@ -19027,7 +19089,7 @@
      ]
     }
    ],
-   "seconds": 64.0,
+   "seconds": 65.5,
    "scan": {
     "hosts": 810,
     "verdicts": {
@@ -22462,20 +22524,20 @@
    }
   },
   "host_distribution": {
-   "companies": 74,
-   "hosts": 13765,
+   "companies": 76,
+   "hosts": 13783,
    "hosts_into_a_provider": 788,
-   "hosts_median": 16,
+   "hosts_median": 13,
    "hosts_quartile_1": 5,
    "hosts_quartile_3": 116,
    "hosts_decile_1": 1,
    "hosts_decile_9": 443,
-   "companies_under_10_hosts": 28,
+   "companies_under_10_hosts": 29,
    "hosts_min": 0,
    "hosts_max": 2540,
    "companies_with_no_cname": 22,
-   "companies_with_no_candidate": 41,
-   "top3_share_of_hosts": 36.4,
+   "companies_with_no_candidate": 43,
+   "top3_share_of_hosts": 36.3,
    "top3_share_of_candidates": 20.8,
    "top3": [
     {
@@ -22495,8 +22557,8 @@
     }
    ],
    "ten_plus": {
-    "companies": 46,
-    "hosts": 13676,
+    "companies": 47,
+    "hosts": 13686,
     "hosts_into_a_provider": 777,
     "per_thousand": 56.8
    },
@@ -22529,13 +22591,13 @@
    "leave_one_out": {
     "domain": "rakuten.co.jp",
     "candidates": 166,
-    "per_thousand_without": 49.2,
+    "per_thousand_without": 49.1,
     "per_thousand": 57.2,
-    "points": 8.0
+    "points": 8.1
    },
    "single_source": {
-    "companies": 32,
-    "hosts": 7235
+    "companies": 33,
+    "hosts": 7243
    },
    "truncated_enumerated": 0,
    "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"

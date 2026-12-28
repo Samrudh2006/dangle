@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T15:57:16Z",
+ "measured_at": "2026-12-28T16:12:55Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -318,6 +318,37 @@
    "enumerated": 2
   },
   {
+   "domain": "bitmango.com",
+   "hosts": 8,
+   "hosts_with_a_cname": 5,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 8,
+     "seconds": 0.3,
+     "unique": 8,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "TimeoutError: The read operation timed out",
+     "count": 0,
+     "seconds": 45.3,
+     "unique": 0,
+     "shared": 0
+    }
+   ],
+   "enumerated": 8,
+   "at": "2026-12-28T16:12:55Z"
+  },
+  {
    "domain": "booking.com",
    "hosts": 971,
    "hosts_with_a_cname": 120,
@@ -352,6 +383,37 @@
      "shared": 0
     }
    ]
+  },
+  {
+   "domain": "carapax.net",
+   "hosts": 10,
+   "hosts_with_a_cname": 2,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 7,
+     "seconds": 0.9,
+     "unique": 1,
+     "shared": 6
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 9,
+     "seconds": 19.1,
+     "unique": 3,
+     "shared": 6
+    }
+   ],
+   "enumerated": 10,
+   "at": "2026-12-28T16:12:08Z"
   },
   {
    "domain": "cesium.com",
@@ -2319,8 +2381,8 @@
    "enumerated": 6
   }
  ],
- "hosts": 13765,
- "hosts_with_a_cname": 3393,
+ "hosts": 13783,
+ "hosts_with_a_cname": 3400,
  "hosts_into_a_provider": 788,
  "per_thousand": 57.2,
  "providers": [
@@ -2400,7 +2462,7 @@
    ]
   }
  ],
- "seconds": 64.0,
+ "seconds": 65.5,
  "scan": {
   "hosts": 810,
   "verdicts": {
