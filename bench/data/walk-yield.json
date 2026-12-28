@@ -1,8 +1,8 @@
 {
  "corpus_size": 200,
- "walked": 35,
- "companies_in_record": 47,
- "remaining": 165,
+ "walked": 37,
+ "companies_in_record": 49,
+ "remaining": 163,
  "refused": [
   "amzndns.com",
   "boerse.de",
@@ -17,8 +17,8 @@
  },
  "last_window": {
   "companies": 10,
-  "hosts": 114,
-  "hosts_into_a_provider": 0
+  "hosts": 272,
+  "hosts_into_a_provider": 4
  },
  "rule": "walked domains in Tranco rank order, taken from bench/data/corpus.json; the first and last windows are the first and last N walked companies in that order"
 }

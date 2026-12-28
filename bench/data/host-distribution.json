@@ -1,19 +1,19 @@
 {
- "companies": 47,
- "hosts": 11553,
- "hosts_into_a_provider": 632,
+ "companies": 49,
+ "hosts": 11723,
+ "hosts_into_a_provider": 636,
  "hosts_median": 18,
- "hosts_quartile_1": 3,
- "hosts_quartile_3": 313,
+ "hosts_quartile_1": 4,
+ "hosts_quartile_3": 305,
  "hosts_decile_1": 1,
  "hosts_decile_9": 971,
- "companies_under_10_hosts": 19,
+ "companies_under_10_hosts": 20,
  "hosts_min": 0,
  "hosts_max": 2540,
  "companies_with_no_cname": 15,
- "companies_with_no_candidate": 24,
- "top3_share_of_hosts": 43.3,
- "top3_share_of_candidates": 25.9,
+ "companies_with_no_candidate": 25,
+ "top3_share_of_hosts": 42.7,
+ "top3_share_of_candidates": 25.8,
  "top3": [
   {
    "domain": "adobe.com",
@@ -32,10 +32,10 @@
   }
  ],
  "ten_plus": {
-  "companies": 28,
-  "hosts": 11496,
-  "hosts_into_a_provider": 626,
-  "per_thousand": 54.5
+  "companies": 29,
+  "hosts": 11658,
+  "hosts_into_a_provider": 630,
+  "per_thousand": 54.0
  },
  "truncated_domains": [],
  "attempted": [

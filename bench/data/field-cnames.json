@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T11:05:12Z",
+ "measured_at": "2026-12-28T11:29:16Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -287,6 +287,36 @@
      "shared": 7
     }
    ]
+  },
+  {
+   "domain": "delpher.nl",
+   "hosts": 8,
+   "hosts_with_a_cname": 2,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 8,
+     "seconds": 0.3,
+     "unique": 0,
+     "shared": 8
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 8,
+     "seconds": 29.9,
+     "unique": 0,
+     "shared": 8
+    }
+   ],
+   "enumerated": 8
   },
   {
    "domain": "dir.bg",
@@ -1122,6 +1152,40 @@
    ]
   },
   {
+   "domain": "ship.edu",
+   "hosts": 162,
+   "hosts_with_a_cname": 34,
+   "hosts_into_a_provider": 4,
+   "providers": [
+    "cloudfront",
+    "elb",
+    "smugmug"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 90,
+     "seconds": 1.9,
+     "unique": 0,
+     "shared": 90
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 162,
+     "seconds": 39.6,
+     "unique": 72,
+     "shared": 90
+    }
+   ],
+   "enumerated": 162
+  },
+  {
    "domain": "shopify.com",
    "hosts": 305,
    "hosts_with_a_cname": 234,
@@ -1466,10 +1530,10 @@
    ]
   }
  ],
- "hosts": 11553,
- "hosts_with_a_cname": 2703,
- "hosts_into_a_provider": 632,
- "per_thousand": 54.7,
+ "hosts": 11723,
+ "hosts_with_a_cname": 2739,
+ "hosts_into_a_provider": 636,
+ "per_thousand": 54.3,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -1486,6 +1550,7 @@
   "railway",
   "readme",
   "shopify",
+  "smugmug",
   "tumblr",
   "vercel",
   "wpengine",
@@ -1493,11 +1558,39 @@
  ],
  "examples": [
   {
-   "host": "inside.adpushup.com",
+   "host": "cdn-career.ship.edu",
    "targets": [
-    "domains.tumblr.com"
+    "ship.cdn.hosting.gouconnect.com",
+    "uctcdn.gouconnect.com",
+    "d245is9e8oimbu.cloudfront.net"
    ],
-   "provider": "tumblr",
+   "provider": "cloudfront",
+   "answered": true
+  },
+  {
+   "host": "jss.ship.edu",
+   "targets": [
+    "shippensburg.jamfcloud.com",
+    "atlas-6da8bf4f97314c03b527462949-520143338.us-east-2.elb.amazonaws.com"
+   ],
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "photos.ship.edu",
+   "targets": [
+    "domains.smugmug.com"
+   ],
+   "provider": "smugmug",
+   "answered": true
+  },
+  {
+   "host": "prepare.ship.edu",
+   "targets": [
+    "passheshippv.destinyone.moderncampus.net",
+    "d36orotzhci019.cloudfront.net"
+   ],
+   "provider": "cloudfront",
    "answered": true
   }
  ],
@@ -1526,13 +1619,13 @@
   }
  ],
  "enumerated_empty": [],
- "seconds": 14.7,
+ "seconds": 74.5,
  "scan": {
-  "hosts": 654,
+  "hosts": 658,
   "verdicts": {
-   "claimed": 381,
+   "claimed": 382,
    "dead_cname": 63,
-   "not_a_candidate": 178,
+   "not_a_candidate": 181,
    "unverifiable": 31,
    "dangling": 1
   },
@@ -2015,6 +2108,10 @@
    },
    {
     "host": "cbt.mercadolibre.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "cdn-career.ship.edu",
     "verdict": "not_a_candidate"
    },
    {
@@ -2802,6 +2899,10 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "jss.ship.edu",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "jss.wayfair.com",
     "verdict": "not_a_candidate"
    },
@@ -3290,6 +3391,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "photos.ship.edu",
+    "verdict": "claimed"
+   },
+   {
     "host": "playable.cwi.re",
     "verdict": "not_a_candidate"
    },
@@ -3327,6 +3432,10 @@
    },
    {
     "host": "pppi-stg.mercadolibre.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "prepare.ship.edu",
     "verdict": "not_a_candidate"
    },
    {
@@ -4172,7 +4281,7 @@
    "confirmed": 1,
    "downgraded": 1
   },
-  "candidates": 654,
+  "candidates": 658,
   "unscanned": 0,
   "redacted": [
    {

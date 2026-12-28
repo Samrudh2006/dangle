@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-28T11:06:15Z",
- "record_measured_at": "2026-12-28T11:05:12Z",
+ "measured_at": "2026-12-28T11:30:43Z",
+ "record_measured_at": "2026-12-28T11:29:16Z",
  "sampled": 20,
  "agreed": 13,
  "disagreed": 7,
@@ -15,8 +15,7 @@
  "disagreement_classes": {
   "a_resource_answers_now": 1,
   "provider_answers_every_name": 4,
-  "the_network_did_not_answer": 1,
-  "the_record_no_longer_has_a_cname": 1
+  "the_network_did_not_answer": 2
  },
  "rule": "the first N hosts of each decided verdict in the record's own order; dangling is never sampled because the record holds a withheld host there",
  "rows": [
@@ -39,10 +38,10 @@
   {
    "host": "abra.api.dev.nytimes.com",
    "recorded": "claimed",
-   "now": "not_a_candidate",
+   "now": "unverifiable",
    "agrees": false,
-   "why": "no_cname_into_a_takeover_prone_provider",
-   "class": "the_record_no_longer_has_a_cname"
+   "why": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+   "class": "the_network_did_not_answer"
   },
   {
    "host": "acc-learn-cdn.adobe.com",
