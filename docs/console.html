@@ -223,6 +223,13 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
     if (host.indexOf("..") >= 0) return "a hostname cannot have two dots in a row";
     if (host.indexOf(".") < 0) return "a hostname needs a dot, like blog.example.com";
     if (host.length > 253) return "a hostname cannot be longer than 253 characters";
+    // A label may not begin or end with a hyphen. The command line refuses it and the console
+    // accepted it until 2026-12-28: two validators, one rule apart, which is the kind of
+    // disagreement a visitor would never see and never report.
+    var labels = host.replace(/^\.+|\.+$/g, "").split(".");
+    for (var i = 0; i < labels.length; i++) {
+      if (/^-|-$/.test(labels[i])) return "a hostname label cannot begin or end with a hyphen";
+    }
     return null;
   }
   runBtn.addEventListener("click", function(){
