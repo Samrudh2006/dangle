@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T05:47:36Z",
+ "measured_at": "2026-12-28T05:50:47Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -597,13 +597,13 @@
    "answered": true
   }
  ],
- "seconds": 52.8,
+ "seconds": 26.3,
  "scan": {
-  "hosts": 528,
+  "hosts": 544,
   "verdicts": {
-   "claimed": 369,
-   "not_a_candidate": 79,
-   "unverifiable": 39,
+   "claimed": 371,
+   "not_a_candidate": 89,
+   "unverifiable": 43,
    "dead_cname": 40,
    "dangling": 1
   },
@@ -1769,6 +1769,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "link.sg.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "links.e1.nytimes.com",
     "verdict": "claimed"
    },
@@ -1787,6 +1791,10 @@
    {
     "host": "m.arcade.rakuten.co.jp",
     "verdict": "claimed"
+   },
+   {
+    "host": "m.booking.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "m.messages.adobe.com",
@@ -1885,6 +1893,14 @@
     "verdict": "claimed"
    },
    {
+    "host": "mobile-apps.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "mobile.api.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "mobile.yelp.com",
     "verdict": "claimed"
    },
@@ -1969,12 +1985,24 @@
     "verdict": "unverifiable"
    },
    {
+    "host": "noramchains.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "o.ssl.shopify.com",
     "verdict": "claimed"
    },
    {
+    "host": "oag.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "olscore.adobe.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "ondemandtaxi-support.booking.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "op-scim.mercadolibre.com",
@@ -2009,6 +2037,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "panic.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "partner-api.yelp.com",
     "verdict": "claimed"
    },
@@ -2023,6 +2055,14 @@
    {
     "host": "partners.wayfair.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "partnerships.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
+    "host": "passport.booking.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "pay.adobe.com",
@@ -2117,6 +2157,10 @@
     "verdict": "not_a_candidate"
    },
    {
+    "host": "productions.booking.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "projects.nytimes.com",
     "verdict": "claimed"
    },
@@ -2129,12 +2173,20 @@
     "verdict": "claimed"
    },
    {
+    "host": "ps-services.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "pt.afl.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
     "host": "publicnotices.washingtonpost.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "pulse.api.booking.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "px.wayfair.com",
@@ -2233,6 +2285,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "relocatewith.booking.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "res.messages.adobe.com",
     "verdict": "claimed"
    },
@@ -2253,6 +2309,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "risk.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
     "host": "rmail.rms.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -2267,6 +2327,10 @@
    {
     "host": "s.partners.wayfair.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "s.sg.booking.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "s.ssl.shopify.com",
@@ -2729,22 +2793,6 @@
    }
   ],
   "queue": [
-   "link.sg.booking.com",
-   "m.booking.com",
-   "mobile-apps.booking.com",
-   "mobile.api.booking.com",
-   "noramchains.booking.com",
-   "oag.booking.com",
-   "ondemandtaxi-support.booking.com",
-   "panic.booking.com",
-   "partnerships.booking.com",
-   "passport.booking.com",
-   "productions.booking.com",
-   "ps-services.booking.com",
-   "pulse.api.booking.com",
-   "relocatewith.booking.com",
-   "risk.booking.com",
-   "s.sg.booking.com",
    "secure-admin.booking.com",
    "secure-distribution-xml.booking.com",
    "secure-iphone-xml.booking.com",
@@ -2775,7 +2823,7 @@
    "downgraded": []
   },
   "candidates": 567,
-  "unscanned": 39,
+  "unscanned": 23,
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",
