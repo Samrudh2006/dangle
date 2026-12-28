@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T08:49:11Z",
+ "measured_at": "2026-12-28T08:57:16Z",
  "domains": [
   {
    "domain": "aacrjournals.org",
@@ -193,6 +193,35 @@
      "seconds": 45.3,
      "unique": 11,
      "shared": 7
+    }
+   ]
+  },
+  {
+   "domain": "erepublik.com",
+   "hosts": 5,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 3,
+     "seconds": 0.4,
+     "unique": 0,
+     "shared": 3
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 5,
+     "seconds": 24.0,
+     "unique": 2,
+     "shared": 3
     }
    ]
   },
@@ -895,7 +924,7 @@
    ]
   }
  ],
- "hosts": 10891,
+ "hosts": 10896,
  "hosts_with_a_cname": 2585,
  "hosts_into_a_provider": 631,
  "per_thousand": 57.9,
@@ -946,7 +975,7 @@
    "answered": true
   }
  ],
- "seconds": 3.8,
+ "seconds": 24.1,
  "scan": {
   "hosts": 653,
   "verdicts": {
