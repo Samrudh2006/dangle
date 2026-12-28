@@ -214,6 +214,10 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
     var v = (text.match(/^verdict\s+(\S+)/m) || [])[1] || "-";
     var p = (text.match(/^provider\s+(\S+)/m) || [])[1] || "-";
     var bad = /dangling/i.test(v);
+    // The raw output prints Python's None when no provider matched; the card said "None", which
+    // reads like a provider called None rather than the absence of one. Set before the markup is
+    // built, because building it first is how the first version of this fix did nothing.
+    if (p === "None") p = "none";
     var html = '<div class="' + (bad ? "bad" : "good") + '"><span class="lab">verdict</span><b>' + esc(v) + "</b></div>";
     html += '<div><span class="lab">provider</span><b>' + esc(p) + "</b></div>";
     var z = (text.match(/^zone\s+(\S+)/m) || [])[1];
