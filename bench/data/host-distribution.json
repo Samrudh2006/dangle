@@ -1,18 +1,18 @@
 {
- "companies": 98,
- "hosts": 15216,
- "hosts_into_a_provider": 829,
- "hosts_median": 13,
+ "companies": 101,
+ "hosts": 15274,
+ "hosts_into_a_provider": 830,
+ "hosts_median": 15,
  "hosts_quartile_1": 5,
- "hosts_quartile_3": 112,
+ "hosts_quartile_3": 90,
  "hosts_decile_1": 1,
- "hosts_decile_9": 433,
+ "hosts_decile_9": 432,
  "companies_under_10_hosts": 37,
  "hosts_min": 0,
  "hosts_max": 2540,
- "companies_with_no_cname": 31,
- "companies_with_no_candidate": 59,
- "top3_share_of_hosts": 32.9,
+ "companies_with_no_cname": 32,
+ "companies_with_no_candidate": 61,
+ "top3_share_of_hosts": 32.8,
  "top3_share_of_candidates": 19.8,
  "top3": [
   {
@@ -32,10 +32,10 @@
   }
  ],
  "ten_plus": {
-  "companies": 61,
-  "hosts": 15092,
-  "hosts_into_a_provider": 818,
-  "per_thousand": 54.2
+  "companies": 64,
+  "hosts": 15150,
+  "hosts_into_a_provider": 819,
+  "per_thousand": 54.1
  },
  "truncated_domains": [],
  "attempted": [
@@ -60,6 +60,11 @@
    "at": "2026-12-28T17:26:50Z"
   },
   {
+   "domain": "matador.com.bd",
+   "why": "every certificate source refused: certspotter http_429, crt.sh http_502",
+   "at": "2026-12-28T17:39:22Z"
+  },
+  {
    "domain": "ngrok-free.dev",
    "why": "every certificate source refused: certspotter http_403, crt.sh http_502",
    "at": "2026-12-28T09:04:26Z"
@@ -76,13 +81,13 @@
  "leave_one_out": {
   "domain": "rakuten.co.jp",
   "candidates": 166,
-  "per_thousand_without": 47.0,
-  "per_thousand": 54.5,
-  "points": 7.5
+  "per_thousand_without": 46.9,
+  "per_thousand": 54.3,
+  "points": 7.4
  },
  "single_source": {
-  "companies": 44,
-  "hosts": 7594
+  "companies": 47,
+  "hosts": 7652
  },
  "truncated_enumerated": 0,
  "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"

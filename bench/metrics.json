@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T17:35:51Z",
+ "built_at": "2026-12-28T17:40:58Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,7 +41,7 @@
   },
   "claim_sources": {
    "path": "bench/data/claim-sources.json",
-   "sha256": "e89446be6fd87fb7daa73dd3cee3b037ce643996bb447d2ce1788d10d2757c87"
+   "sha256": "e23d339e573312e308eb07ac5d98422aaf9d7357c612776ea4bdb8c4eea09883"
   },
   "console": {
    "path": "bench/data/console-inputs.json",
@@ -61,11 +61,11 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "164aa88e09f439af04770a18e25a4632e3101c1614cdbdb7729785cd3e340fd5"
+   "sha256": "20264dd0b066092c6e6975bca88880db9030974f6b54e4f4720c1a58f800c513"
   },
   "host_distribution": {
    "path": "bench/data/host-distribution.json",
-   "sha256": "38ad0974fbd2524b565de68b785521c769920610785a85058d29f765ad7606e4"
+   "sha256": "ab1330c5932fe883c9fde36dd09e2b5481288ed094278bab767ec7bf86c3ef17"
   },
   "finding_verification": {
    "path": "bench/data/finding-verification.json",
@@ -118,19 +118,19 @@
    "undecided": 6
   },
   "field_cnames": {
-   "domains": 98,
-   "hosts": 15216,
-   "into_a_provider": 829,
-   "per_thousand": 54.5,
-   "with_a_cname": 3589,
-   "scan_scanned": 844,
-   "scan_candidates": 851,
-   "scan_unscanned": 7,
-   "scan_claimed": 486,
+   "domains": 101,
+   "hosts": 15274,
+   "into_a_provider": 830,
+   "per_thousand": 54.3,
+   "with_a_cname": 3603,
+   "scan_scanned": 852,
+   "scan_candidates": 852,
+   "scan_unscanned": 0,
+   "scan_claimed": 490,
    "scan_dead": 69,
    "scan_unverifiable": 85,
    "scan_dangling": 1,
-   "scan_not_a_candidate": 203,
+   "scan_not_a_candidate": 207,
    "scan_findings": 1
   },
   "finding_verification": {
@@ -15262,7 +15262,7 @@
    "entries": 66,
    "list_rows": 76,
    "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
-   "measured_at": "2026-12-28T17:34:33Z",
+   "measured_at": "2026-12-28T17:39:40Z",
    "open_disputes": 0,
    "rows": [
     {
@@ -16626,7 +16626,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T17:33:23Z",
+   "measured_at": "2026-12-28T17:39:35Z",
    "domains": [
     {
      "domain": "399vvu3uu7.com",
@@ -17168,6 +17168,39 @@
      ],
      "enumerated": 52,
      "at": "2026-12-28T15:51:23Z"
+    },
+    {
+     "domain": "chacos.com",
+     "hosts": 15,
+     "hosts_with_a_cname": 8,
+     "hosts_into_a_provider": 1,
+     "providers": [
+      "cloudfront"
+     ],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": false,
+       "status": null,
+       "error": "http_429",
+       "count": 0,
+       "seconds": 12.6,
+       "unique": 0,
+       "shared": 0
+      },
+      {
+       "source": "crt.sh",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 15,
+       "seconds": 1.7,
+       "unique": 15,
+       "shared": 0
+      }
+     ],
+     "enumerated": 15,
+     "at": "2026-12-28T17:39:35Z"
     },
     {
      "domain": "claudpath.com",
@@ -18922,6 +18955,37 @@
      ]
     },
     {
+     "domain": "sateraito.jp",
+     "hosts": 18,
+     "hosts_with_a_cname": 6,
+     "hosts_into_a_provider": 0,
+     "providers": [],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": false,
+       "status": null,
+       "error": "http_429",
+       "count": 0,
+       "seconds": 12.6,
+       "unique": 0,
+       "shared": 0
+      },
+      {
+       "source": "crt.sh",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 18,
+       "seconds": 39.6,
+       "unique": 18,
+       "shared": 0
+      }
+     ],
+     "enumerated": 18,
+     "at": "2026-12-28T17:39:05Z"
+    },
+    {
      "domain": "select-flow.net",
      "hosts": 1,
      "hosts_with_a_cname": 0,
@@ -19016,6 +19080,37 @@
        "shared": 0
       }
      ]
+    },
+    {
+     "domain": "sistemacorban.com.br",
+     "hosts": 25,
+     "hosts_with_a_cname": 0,
+     "hosts_into_a_provider": 0,
+     "providers": [],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": null,
+       "error": "http_429",
+       "count": 25,
+       "seconds": 13.8,
+       "unique": 25,
+       "shared": 0
+      },
+      {
+       "source": "crt.sh",
+       "ok": false,
+       "status": null,
+       "error": "TimeoutError: The read operation timed out",
+       "count": 0,
+       "seconds": 45.3,
+       "unique": 0,
+       "shared": 0
+      }
+     ],
+     "enumerated": 25,
+     "at": "2026-12-28T17:38:23Z"
     },
     {
      "domain": "sitelike.org",
@@ -19709,10 +19804,10 @@
      "enumerated": 6
     }
    ],
-   "hosts": 15216,
-   "hosts_with_a_cname": 3589,
-   "hosts_into_a_provider": 829,
-   "per_thousand": 54.5,
+   "hosts": 15274,
+   "hosts_with_a_cname": 3603,
+   "hosts_into_a_provider": 830,
+   "per_thousand": 54.3,
    "providers": [
     "azure-app-service",
     "azure-cloudapp",
@@ -19740,43 +19835,12 @@
    ],
    "examples": [
     {
-     "host": "platform.cert.heinemann.com",
+     "host": "image.email.chacos.com",
      "targets": [
-      "dh2lp5v1dsdcl.cloudfront.net"
+      "tln6b2w4-4h7jk1xf8xx77zlvc94.image-sap.sfmc-content.com",
+      "d33rfzh3b1oeyz.cloudfront.net"
      ],
      "provider": "cloudfront",
-     "answered": true
-    },
-    {
-     "host": "platform.heinemann.com",
-     "targets": [
-      "d2k3yqsidc7nyw.cloudfront.net"
-     ],
-     "provider": "cloudfront",
-     "answered": true
-    },
-    {
-     "host": "sample-v1.dev.webnp.heinemann.com",
-     "targets": [
-      "webnp01-hc-dev-nginx-proxy-lb-787333371.us-east-1.elb.amazonaws.com"
-     ],
-     "provider": "elb",
-     "answered": true
-    },
-    {
-     "host": "test.fpdms.heinemann.com",
-     "targets": [
-      "hmn-odms-production-alb-1480942079.us-east-1.elb.amazonaws.com"
-     ],
-     "provider": "elb",
-     "answered": true
-    },
-    {
-     "host": "test.iplms.heinemann.com",
-     "targets": [
-      "hmn-odms-production-alb-1480942079.us-east-1.elb.amazonaws.com"
-     ],
-     "provider": "elb",
      "answered": true
     }
    ],
@@ -19804,6 +19868,11 @@
      "why": "every certificate source refused: certspotter http_429, crt.sh http_502"
     },
     {
+     "domain": "matador.com.bd",
+     "at": "2026-12-28T17:39:22Z",
+     "why": "every certificate source refused: certspotter http_429, crt.sh http_502"
+    },
+    {
      "domain": "ngrok-free.dev",
      "at": "2026-12-28T09:04:26Z",
      "why": "every certificate source refused: certspotter http_403, crt.sh http_502"
@@ -19825,13 +19894,13 @@
      ]
     }
    ],
-   "seconds": 37.9,
+   "seconds": 12.9,
    "scan": {
-    "hosts": 844,
+    "hosts": 852,
     "verdicts": {
-     "claimed": 486,
+     "claimed": 490,
      "dead_cname": 69,
-     "not_a_candidate": 203,
+     "not_a_candidate": 207,
      "unverifiable": 85,
      "dangling": 1
     },
@@ -21433,6 +21502,11 @@
      {
       "host": "image.eg.expedia.com",
       "verdict": "not_a_candidate"
+     },
+     {
+      "host": "image.email.chacos.com",
+      "verdict": "not_a_candidate",
+      "at": "2026-12-28T17:39:35Z"
      },
      {
       "host": "image.email.huntington.com",
@@ -23301,6 +23375,41 @@
       "at": "2026-12-28T17:33:44Z"
      },
      {
+      "host": "writecf-submissions.platform.flight.heinemann.com",
+      "verdict": "not_a_candidate",
+      "at": "2026-12-28T17:38:24Z"
+     },
+     {
+      "host": "writechat-media.platform.cert.flight.heinemann.com",
+      "verdict": "not_a_candidate",
+      "at": "2026-12-28T17:38:24Z"
+     },
+     {
+      "host": "writechat-media.platform.flight.heinemann.com",
+      "verdict": "not_a_candidate",
+      "at": "2026-12-28T17:38:24Z"
+     },
+     {
+      "host": "writechat.platform.cert.flight.heinemann.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T17:38:24Z"
+     },
+     {
+      "host": "writechat.platform.flight.heinemann.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T17:38:24Z"
+     },
+     {
+      "host": "writestatic.platform.cert.flight.heinemann.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T17:38:24Z"
+     },
+     {
+      "host": "writestatic.platform.flight.heinemann.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T17:38:24Z"
+     },
+     {
       "host": "ws-staging.smartkarma.com",
       "verdict": "claimed",
       "at": "2026-12-28T17:26:24Z"
@@ -23402,15 +23511,7 @@
       "decided_by": "fingerprint"
      }
     ],
-    "queue": [
-     "writecf-submissions.platform.flight.heinemann.com",
-     "writechat-media.platform.cert.flight.heinemann.com",
-     "writechat-media.platform.flight.heinemann.com",
-     "writechat.platform.cert.flight.heinemann.com",
-     "writechat.platform.flight.heinemann.com",
-     "writestatic.platform.cert.flight.heinemann.com",
-     "writestatic.platform.flight.heinemann.com"
-    ],
+    "queue": [],
     "second_opinion": {
      "checked": 0,
      "confirmed": 0,
@@ -23421,8 +23522,8 @@
      "confirmed": 1,
      "downgraded": 3
     },
-    "candidates": 851,
-    "unscanned": 7,
+    "candidates": 852,
+    "unscanned": 0,
     "redacted": [
      {
       "what": "one dangling record found on 2026-12-28, host withheld",
@@ -23438,20 +23539,20 @@
    }
   },
   "host_distribution": {
-   "companies": 98,
-   "hosts": 15216,
-   "hosts_into_a_provider": 829,
-   "hosts_median": 13,
+   "companies": 101,
+   "hosts": 15274,
+   "hosts_into_a_provider": 830,
+   "hosts_median": 15,
    "hosts_quartile_1": 5,
-   "hosts_quartile_3": 112,
+   "hosts_quartile_3": 90,
    "hosts_decile_1": 1,
-   "hosts_decile_9": 433,
+   "hosts_decile_9": 432,
    "companies_under_10_hosts": 37,
    "hosts_min": 0,
    "hosts_max": 2540,
-   "companies_with_no_cname": 31,
-   "companies_with_no_candidate": 59,
-   "top3_share_of_hosts": 32.9,
+   "companies_with_no_cname": 32,
+   "companies_with_no_candidate": 61,
+   "top3_share_of_hosts": 32.8,
    "top3_share_of_candidates": 19.8,
    "top3": [
     {
@@ -23471,10 +23572,10 @@
     }
    ],
    "ten_plus": {
-    "companies": 61,
-    "hosts": 15092,
-    "hosts_into_a_provider": 818,
-    "per_thousand": 54.2
+    "companies": 64,
+    "hosts": 15150,
+    "hosts_into_a_provider": 819,
+    "per_thousand": 54.1
    },
    "truncated_domains": [],
    "attempted": [
@@ -23499,6 +23600,11 @@
      "at": "2026-12-28T17:26:50Z"
     },
     {
+     "domain": "matador.com.bd",
+     "why": "every certificate source refused: certspotter http_429, crt.sh http_502",
+     "at": "2026-12-28T17:39:22Z"
+    },
+    {
      "domain": "ngrok-free.dev",
      "why": "every certificate source refused: certspotter http_403, crt.sh http_502",
      "at": "2026-12-28T09:04:26Z"
@@ -23515,13 +23621,13 @@
    "leave_one_out": {
     "domain": "rakuten.co.jp",
     "candidates": 166,
-    "per_thousand_without": 47.0,
-    "per_thousand": 54.5,
-    "points": 7.5
+    "per_thousand_without": 46.9,
+    "per_thousand": 54.3,
+    "points": 7.4
    },
    "single_source": {
-    "companies": 44,
-    "hosts": 7594
+    "companies": 47,
+    "hosts": 7652
    },
    "truncated_enumerated": 0,
    "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"

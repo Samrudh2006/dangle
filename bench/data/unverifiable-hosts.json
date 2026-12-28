@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T17:34:49Z",
+ "measured_at": "2026-12-28T17:39:56Z",
  "not_measured": {
   "providers": [
    "None",
@@ -29,11 +29,6 @@
  },
  "disagrees_with_the_scan": [
   {
-   "host": "api.dev.nytimes.com",
-   "scan_verdict": "unverifiable",
-   "rewalk_verdict": "claimed"
-  },
-  {
    "host": "find.uniplaces.com",
    "scan_verdict": "unverifiable",
    "rewalk_verdict": "candidate"
@@ -41,12 +36,12 @@
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "claimed"
+   "rewalk_verdict": "not_a_candidate"
   },
   {
    "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
+   "rewalk_verdict": "claimed"
   },
   {
    "host": "partnerships.uniplaces.com",
@@ -89,9 +84,9 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
    "address_would_decide": false
   },
   {
@@ -504,6 +499,18 @@
   },
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
+   "provider": null,
+   "class": null,
+   "target": "kraken-event-processor.auth.dev.nytimes.com",
+   "target_status": "NXDOMAIN",
+   "target_addresses": 0,
+   "page_status": null,
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
+   "address_would_decide": false
+  },
+  {
+   "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
    "provider": "fastly",
    "class": "nxdomain",
    "target": "nytimes.map.fastly.net",
@@ -512,18 +519,6 @@
    "page_status": 403,
    "verdict": "claimed",
    "reason": "the provider resolved the name, so the resource exists",
-   "address_would_decide": false
-  },
-  {
-   "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "kraken-lire-ui-bff.auth.dev.nytimes.com",
-   "target_status": "NXDOMAIN",
-   "target_addresses": 0,
-   "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
    "address_would_decide": false
   },
   {

@@ -1,21 +1,22 @@
 {
  "pace": {
-  "companies": 33,
+  "companies": 36,
   "from": "2026-12-28T14:49:18Z",
-  "to": "2026-12-28T17:33:23Z",
-  "minutes": 164.1,
-  "per_hour": 12.1,
-  "projected_hours": 9.3
+  "to": "2026-12-28T17:39:35Z",
+  "minutes": 170.3,
+  "per_hour": 12.7,
+  "projected_hours": 8.5
  },
  "corpus_size": 200,
- "walked": 88,
- "companies_in_record": 98,
- "remaining": 112,
+ "walked": 92,
+ "companies_in_record": 101,
+ "remaining": 108,
  "refused": [
   "amzndns.com",
   "boerse.de",
   "cuponomia.com.br",
   "esilnet.com",
+  "matador.com.bd",
   "ngrok-free.dev",
   "yrterzku.com"
  ],

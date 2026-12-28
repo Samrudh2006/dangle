@@ -1,14 +1,14 @@
 {
- "measured_at": "2026-12-28T17:35:50Z",
- "record_measured_at": "2026-12-28T17:33:23Z",
+ "measured_at": "2026-12-28T17:40:57Z",
+ "record_measured_at": "2026-12-28T17:39:35Z",
  "verdicts_drawn": {
   "oldest": "2026-12-28T12:46:49Z",
   "newest": "2026-12-28T15:31:23Z",
   "unstamped": 26
  },
  "sampled": 32,
- "agreed": 22,
- "disagreed": 10,
+ "agreed": 24,
+ "disagreed": 8,
  "per_verdict": 8,
  "verdicts_sampled": [
   "claimed",
@@ -16,11 +16,10 @@
   "not_a_candidate",
   "unverifiable"
  ],
- "seconds": 60.9,
+ "seconds": 60.8,
  "disagreement_classes": {
-  "a_resource_answers_now": 1,
   "provider_answers_every_name": 6,
-  "the_network_did_not_answer": 3
+  "the_network_did_not_answer": 2
  },
  "rule": "the first N hosts of each decided verdict in the record's own order; dangling is never sampled because the record holds a withheld host there",
  "rows": [
@@ -43,10 +42,10 @@
   {
    "host": "abra.api.dev.nytimes.com",
    "recorded": "claimed",
-   "now": "unverifiable",
-   "agrees": false,
-   "why": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
-   "class": "the_network_did_not_answer"
+   "now": "claimed",
+   "agrees": true,
+   "why": "the provider resolved the name, so the resource exists",
+   "class": null
   },
   {
    "host": "acc-learn-cdn.adobe.com",
@@ -227,10 +226,10 @@
   {
    "host": "api.dev.nytimes.com",
    "recorded": "unverifiable",
-   "now": "claimed",
-   "agrees": false,
-   "why": "the provider resolved the name, so the resource exists",
-   "class": "a_resource_answers_now"
+   "now": "unverifiable",
+   "agrees": true,
+   "why": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+   "class": null
   },
   {
    "host": "backupsfcrnd2we5.bu.testclusters.dev.m-files.com",
