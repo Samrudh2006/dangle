@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T07:13:11Z",
+ "measured_at": "2026-12-28T07:22:29Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -134,6 +134,35 @@
      "seconds": 11.4,
      "unique": 1193,
      "shared": 60
+    }
+   ]
+  },
+  {
+   "domain": "fdating.com",
+   "hosts": 1,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 0.2,
+     "unique": 1,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0,
+     "seconds": 37.5,
+     "unique": 0,
+     "shared": 0
     }
    ]
   },
@@ -654,7 +683,7 @@
    ]
   }
  ],
- "hosts": 10797,
+ "hosts": 10798,
  "hosts_with_a_cname": 2568,
  "hosts_into_a_provider": 621,
  "per_thousand": 57.5,
@@ -705,7 +734,7 @@
    "answered": true
   }
  ],
- "seconds": 14.4,
+ "seconds": 37.5,
  "scan": {
   "hosts": 643,
   "verdicts": {
