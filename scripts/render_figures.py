@@ -26,6 +26,7 @@ FLAT = "bench/data/flattened-scan.json"
 CONSOLE = "bench/data/console-inputs.json"
 RESULTS = "bench/results.json"
 RUNNER = "bench/results/runner.json"
+RETAKE = "bench/data/positive-retake.json"
 
 # name, file, keys, op, note. op is how several keys become one value:
 #   value  one key, printed as it is      ratio  two keys, "a/b"      range  two keys, "low-high"
@@ -94,6 +95,12 @@ FIGURES = [
      "Real subdomains flagged"),
     ("Fingerprint entries live", VERIFY, ["summary", "entries"], "value",
      "the provider entries re-probed against their live providers", "Fingerprint entries live"),
+    ("Labelled positives still dangling on the re-take", RETAKE, ["dangling"], "value",
+     "of the 66 labels that were dangling on 2026-12-24, how many still read dangling on the "
+     "re-take; the labels decay and the table stays a snapshot of the day it was taken"),
+    ("Labelled positives that changed verdict", RETAKE, ["changed"], "count",
+     "how many of the 66 no longer read the same way, most of them because the provider answers "
+     "differently now"),
     ("Tests in the suite", RUNNER, ["tests"], "value",
      "collected and run by scripts/check_all.py, which writes this record after a green run"),
     ("Guards in the runner", RUNNER, ["guards"], "value",

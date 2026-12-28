@@ -429,3 +429,25 @@ Two rules make it reusable rather than a number:
 Measured 2026-12-29: 2 canaries found, github.io by differential, Heroku by fingerprint, 5.6 seconds
 for both. Pointed at a name that is not dangling it fails, so the canary can fail.
 
+## D-21 - The positive set decays, and the re-take is a snapshot with a margin
+
+The four-tool table on the page was measured on 2026-12-24 over 66 labels that were dangling then.
+Re-checked on 2026-12-29 with bench/positive_retake.py, dangle reports 28 dangling, 6 candidates,
+31 not_a_candidate and 1 unverifiable: 46 of the 66 no longer read the same way, and 22 that were
+found dangling now read not_a_candidate because the provider answers differently. Squarespace, for
+one, answers the unregistered name with an address instead of a CNAME, so there is no chain to
+follow; elasticbeanstalk answers NXDOMAIN at the name itself.
+
+So the labels decay, and the headline "37 of 66" is a snapshot of a set that has since decayed
+rather than a rate the detector can be held to today. The re-take does not replace the four-tool
+table: the baselines were measured with all four tools on the same names on the same day, and only
+that whole comparison is comparable.
+
+The re-take is also not exact to the host: two passes eighty seconds apart read 27 and 28 dangling.
+The script records its passes and the range, and --repeat takes more than one, because a snapshot
+with no margin is a number pretending to be exact.
+
+Not measured: why 22 providers changed their answer in five days, beyond the two shapes named above.
+That is provider behaviour, not this repository's, and the canaries in D-20 are what keep the
+detector honest while the labels decay.
+
