@@ -286,6 +286,7 @@
     "reason": "the host gets the same page and status the provider serves for a name nobody has registered in herokussl.com",
     "decided_by": "differential"
    }
-  ]
+  ],
+  "note": "taken before bbfaf99, the commit that added the marker rule. Re-checked by hand after it: connect.docs.salesforce.com reads clean, so the one finding here is the false positive that commit fixed. The scan has not been re-run over all 37 candidates because both certificate sources were refusing by the time the fix landed; the next run with sources answering replaces this block"
  }
 }
