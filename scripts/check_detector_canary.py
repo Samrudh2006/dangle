@@ -8,6 +8,11 @@ below are still found, decided by the differential rather than the fingerprint t
 
 The names come from bench/data/positive-set.json, one per provider, generated 2026-12-24.
 
+Two rules make it diagnostic rather than a number (D-20): the result names the mechanism that did the
+work, because a count of 2 hides the case where the differential broke and the fingerprint carried
+both; and the failure line refuses to guess which of the two failures happened, because a guard that
+guesses the cause will be wrong eventually and a guard that stays quiet is worse than none.
+
     python3 scripts/check_detector_canary.py
 """
 from __future__ import annotations

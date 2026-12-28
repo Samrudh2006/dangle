@@ -408,3 +408,24 @@ Both directions are covered: the figures guard fails when the published value le
 the runner rewrites the record when the record leaves the run - a hand-edited runner.json is
 corrected by the next green run, and the stale published figure then fails.
 
+## D-20 - One canary per mechanism, and it says which mechanism answered
+
+Every guard in this repository checks that the tool does not say something false. None checked that
+it still says the true thing, so a detector could stop detecting while every negative test passed.
+scripts/check_detector_canary.py takes one name nobody has registered at each of two providers and
+requires each to come back dangling on every pass.
+
+Two rules make it reusable rather than a number:
+
+1. The canary names the mechanism that did the work. "2 canaries still found dangling" is a count;
+   "(github.io by differential, Heroku by fingerprint)" is a diagnosis. If the differential broke and
+   the fingerprint carried both, the count would still read 2 and the record would not say so, which
+   is the failure this guard exists to prevent one level down.
+2. It refuses to stay quiet and it does not guess the cause. The failure line says "either the
+   provider stopped serving its unregistered-name page, or the detector regressed - the record cannot
+   tell you which, and bench/positive-detection.json is where to look". A guard that guesses the
+   cause will be wrong eventually, and a guard that stays silent is worse than none.
+
+Measured 2026-12-29: 2 canaries found, github.io by differential, Heroku by fingerprint, 5.6 seconds
+for both. Pointed at a name that is not dangling it fails, so the canary can fail.
+

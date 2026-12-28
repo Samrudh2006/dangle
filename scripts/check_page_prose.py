@@ -20,11 +20,13 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_PAGE = os.path.join(ROOT, "docs", "index.html")
+DEFAULT_PAGES = [os.path.join(ROOT, "docs", "index.html"), os.path.join(ROOT, "docs", "facts.html")]
 
 DISCOVER = "bench/data/discover.json"
 COST = "bench/data/discover-cost.json"
 WITH_TABLE = "bench/data/discover-with-table.json"
+YIELD = "bench/data/walk-yield.json"
+FOLDED = "bench/data/folded-estimate.json"
 
 # (record, [(name, key path)], sentence with {name} in it, what it means)
 CLAIMS = [
@@ -51,11 +53,26 @@ CLAIMS = [
      "{total} together",
      "the same 66 hosts re-checked three days later, when the chains had moved",
      {"total": ("sum", "by_table", "by_measurement")}),
+    (FOLDED, [("corpus", ["corpus_size"])],
+     "what the {corpus} corpus domains would yield",
+     "the corpus size the folded estimate is projected onto"),
+    (YIELD, [("window", ["window"]), ("first_hosts", ["first_window", "hosts"]),
+             ("first_candidates", ["first_window", "hosts_into_a_provider"]),
+             ("last_hosts", ["last_window", "hosts"]),
+             ("last_candidates", ["last_window", "hosts_into_a_provider"])],
+     "the first {window} companies walked contributed {first_hosts} hostnames and {first_candidates} "
+     "candidates, the last {window} contributed {last_hosts} and {last_candidates}",
+     "the yield at the top and the bottom of the walk, which is what the walk was worth",
+     {}),
     (WITH_TABLE, [("when", ["measured_at"])],
      "On the same 66 hosts re-checked on {when}, three days after they were generated",
      "the date of the re-check; a date is a claim about when a measurement was taken",
      {"when": ("date", "when")}),
 ]
+
+
+def read_pages(paths):
+    return " ".join(read_page(path) for path in paths)
 
 
 def read_page(path):
@@ -81,9 +98,9 @@ def resolve(doc, keys):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--page", default=DEFAULT_PAGE)
+    ap.add_argument("--page", action="append", default=None)
     args = ap.parse_args(argv)
-    text = read_page(args.page)
+    text = read_pages(args.page or DEFAULT_PAGES)
     problems = []
     checked = 0
     for claim in CLAIMS:

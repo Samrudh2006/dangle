@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T23:46:41Z",
+ "measured_at": "2026-12-28T23:48:30Z",
  "note": "names nobody has registered at their provider; a detector that stops finding them is broken even if every negative test still passes",
  "canaries": [
   {
