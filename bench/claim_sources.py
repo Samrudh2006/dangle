@@ -104,16 +104,23 @@ def main(argv=None):
     counts = {}
     for row in rows:
         counts[row["agreement"]] = counts.get(row["agreement"], 0) + 1
+    # How many entries still carry a dispute note. The page used to say the disagreements
+    # were "stated rather than resolved", which stopped being true once each of the eight
+    # was checked against the provider's own documentation on 2026-12-28: six closed in the
+    # list's favour, two in the table's. The count is measured so the sentence can be too.
+    open_disputes = len([e for e in fpdb["entries"] if e.get("claim_disputed")])
     record = {"measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "list_url": args.list_url, "list_rows": len(listed),
               "entries": len(fpdb["entries"]), "counts": counts,
+              "open_disputes": open_disputes,
               "cites_the_list": len([r for r in rows if r["cites_the_list"]]), "rows": rows}
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(record, fh, indent=2, sort_keys=True)
         fh.write("\n")
     print(json.dumps({"entries": record["entries"], "list_rows": record["list_rows"],
-                      "counts": counts, "cites_the_list": record["cites_the_list"]}, indent=1))
+                      "counts": counts, "open_disputes": open_disputes,
+                      "cites_the_list": record["cites_the_list"]}, indent=1))
     for row in rows:
         if row["agreement"] != "agree":
             print("  %-24s %-34s list=%s" % (row["id"], row["agreement"], row["list_status"]))

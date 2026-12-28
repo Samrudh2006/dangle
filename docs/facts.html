@@ -73,9 +73,11 @@ fingerprint table already, so this is the labelled corpus's shape, not a gap in 
 66 entries, 49 agree with
 <a href="https://github.com/EdOverflow/can-i-take-over-xyz">can-i-take-over-xyz</a>,
 2 are marked claimable here and <em>not vulnerable</em> there,
-1 the other way round, and 14 are not on the list at all. The
-disagreements are stated rather than resolved: the table's fingerprint is measured, its claimable
-flag is a judgement, and the list is a third opinion with its own evidence. A finding at one of
+1 the other way round, and 14 are not on the list at all. Each
+disagreement is checked one at a time against the provider's own documentation rather than left
+standing, and the table records the outcome: 0 of
+66 entries still carry an open dispute note, and where the table and the list still differ, the entry's
+<code>claim_note</code> names the first-party source the table's reading rests on. A finding at one of
 those providers is a dangling record, and whether a stranger can claim it is the question this
 table and that list disagree about. <code>bench/claim_sources.py</code> re-takes it.</p>
 <p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME

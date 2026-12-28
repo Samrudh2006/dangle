@@ -780,9 +780,11 @@ fingerprint table already, so this is the labelled corpus's shape, not a gap in 
 """ + str(_claim_sources().get("entries") or 0) + """ entries, """ + str(_claim_sources().get("agree") or 0) + """ agree with
 <a href="https://github.com/EdOverflow/can-i-take-over-xyz">can-i-take-over-xyz</a>,
 """ + str(_claim_sources().get("table_claims_claimable_list_says_no") or 0) + """ are marked claimable here and <em>not vulnerable</em> there,
-""" + str(_claim_sources().get("table_refuses_list_says_yes") or 0) + """ the other way round, and """ + str(_claim_sources().get("not_on_the_list") or 0) + """ are not on the list at all. The
-disagreements are stated rather than resolved: the table's fingerprint is measured, its claimable
-flag is a judgement, and the list is a third opinion with its own evidence. A finding at one of
+""" + str(_claim_sources().get("table_refuses_list_says_yes") or 0) + """ the other way round, and """ + str(_claim_sources().get("not_on_the_list") or 0) + """ are not on the list at all. Each
+disagreement is checked one at a time against the provider's own documentation rather than left
+standing, and the table records the outcome: """ + str(_claim_sources().get("open_disputes") or 0) + """ of
+""" + str(_claim_sources().get("entries") or 0) + """ entries still carry an open dispute note, and where the table and the list still differ, the entry's
+<code>claim_note</code> names the first-party source the table's reading rests on. A finding at one of
 those providers is a dangling record, and whether a stranger can claim it is the question this
 table and that list disagree about. <code>bench/claim_sources.py</code> re-takes it.</p>
 <p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME

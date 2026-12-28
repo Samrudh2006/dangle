@@ -31,6 +31,13 @@ class ClaimSourcesTest(unittest.TestCase):
         self.assertEqual(len(ids), self.record["entries"])
         self.assertEqual(len(ids), len(set(ids)))
 
+    def test_open_disputes_is_the_count_of_entries_still_carrying_a_note(self):
+        """The page's sentence is generated from this, so it is measured against the table."""
+        with open(os.path.join(ROOT, "dangle", "fingerprints.json"), encoding="utf-8") as fh:
+            entries = json.load(fh)["entries"]
+        self.assertEqual(self.record["open_disputes"],
+                         len([e for e in entries if e.get("claim_disputed")]))
+
     def test_a_disagreement_names_the_status_it_disagrees_with(self):
         for row in self.record["rows"]:
             if row["agreement"] == "table_claims_claimable_list_says_no":
