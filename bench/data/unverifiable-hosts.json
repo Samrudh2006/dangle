@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T12:48:15Z",
+ "measured_at": "2026-12-28T15:12:31Z",
  "not_measured": {
   "providers": [
    "None",
@@ -7,6 +7,7 @@
    "elasticbeanstalk",
    "fastly",
    "firebase",
+   "unbounce",
    "zendesk"
   ],
   "measured_for": [
@@ -16,33 +17,44 @@
   "why_it_matters": "every target in this record answers with an address today, which is a fact about the target and not a verdict on the name: at a provider whose name-release rule is unmeasured, an address cannot be read as 'live'. Applying the CloudFront rule here would be the same defect as the generic Apache not-found page withdrawn from the Unbounce entry - a claim carried by a signal that does not mean what the claim needs it to mean"
  },
  "what": "each host the field scan could not decide, re-walked: where its CNAME lands, whether that target answered with an address, and whether the address signal measured in bench/data/empty-answer-signal.json covers that provider",
- "hosts": 83,
+ "hosts": 85,
  "by_provider": {
   "zendesk": 23,
-  "fastly": 3,
+  "fastly": 4,
   "azure-cloudapp": 51,
   "elasticbeanstalk": 2,
-  "None": 3,
-  "firebase": 1
+  "unbounce": 2,
+  "firebase": 1,
+  "None": 2
  },
  "disagrees_with_the_scan": [
   {
-   "host": "api.dev.nytimes.com",
+   "host": "find.uniplaces.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "claimed"
+   "rewalk_verdict": "candidate"
   },
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
+   "rewalk_verdict": "claimed"
   },
   {
    "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "not_a_candidate"
+   "rewalk_verdict": "claimed"
+  },
+  {
+   "host": "partnerships.uniplaces.com",
+   "scan_verdict": "unverifiable",
+   "rewalk_verdict": "candidate"
   },
   {
    "host": "www.messaging-custom-newsletters.dev.nytimes.com",
+   "scan_verdict": "unverifiable",
+   "rewalk_verdict": "not_a_candidate"
+  },
+  {
+   "host": "www.messaging-sub.api.dev.nytimes.com",
    "scan_verdict": "unverifiable",
    "rewalk_verdict": "not_a_candidate"
   }
@@ -51,7 +63,7 @@
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 77,
+ "with_an_address": 80,
  "rows": [
   {
    "host": "agencywise.booking.com",
@@ -72,9 +84,9 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
    "address_would_decide": false
   },
   {
@@ -414,6 +426,18 @@
    "address_would_decide": false
   },
   {
+   "host": "find.uniplaces.com",
+   "provider": "unbounce",
+   "class": "ambiguous",
+   "target": "unbouncepages.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 404,
+   "verdict": "candidate",
+   "reason": "only a generic not-found page matched; a live site with a missing page looks the same",
+   "address_would_decide": false
+  },
+  {
    "host": "freelance.booking.com",
    "provider": "zendesk",
    "class": "blocked",
@@ -475,26 +499,26 @@
   },
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "kraken-event-processor.auth.dev.nytimes.com",
-   "target_status": "NXDOMAIN",
-   "target_addresses": 0,
-   "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
+   "target_status": "NOERROR",
+   "target_addresses": 4,
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   },
   {
    "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
-   "provider": null,
-   "class": null,
-   "target": "kraken-lire-ui-bff.auth.dev.nytimes.com",
-   "target_status": "NXDOMAIN",
-   "target_addresses": 0,
-   "page_status": null,
-   "verdict": "not_a_candidate",
-   "reason": "no_cname_into_a_takeover_prone_provider",
+   "provider": "fastly",
+   "class": "nxdomain",
+   "target": "nytimes.map.fastly.net",
+   "target_status": "NOERROR",
+   "target_addresses": 4,
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   },
   {
@@ -567,6 +591,18 @@
    "page_status": null,
    "verdict": "unverifiable",
    "reason": "the CNAME target does not exist, but nobody has measured whether a deleted resource's name goes back to that state at this provider, so this is one observation and not a finding",
+   "address_would_decide": false
+  },
+  {
+   "host": "partnerships.uniplaces.com",
+   "provider": "unbounce",
+   "class": "ambiguous",
+   "target": "6de348d4903240ed9ead8b5104605653.unbouncepages.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": 404,
+   "verdict": "candidate",
+   "reason": "only a generic not-found page matched; a live site with a missing page looks the same",
    "address_would_decide": false
   },
   {
@@ -1039,14 +1075,14 @@
   },
   {
    "host": "www.messaging-sub.api.dev.nytimes.com",
-   "provider": "fastly",
-   "class": "nxdomain",
-   "target": "nytimes.map.fastly.net",
-   "target_status": "NOERROR",
-   "target_addresses": 4,
+   "provider": null,
+   "class": null,
+   "target": "www.messaging-sub.api.dev.nytimes.com",
+   "target_status": "NXDOMAIN",
+   "target_addresses": 0,
    "page_status": null,
-   "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
    "address_would_decide": false
   }
  ]

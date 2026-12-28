@@ -265,10 +265,10 @@ def _walk_yield_sentence() -> str:
             "the corpus rather than for the next few companies, and that is measured here rather "
             "than assumed. %d of the record's companies are not corpus entries at all - they were "
             "added for reasons of their own - so the corpus walk and the record's company count are "
-            "two different numbers and both are stated.</p>"
+            "two different numbers and both are stated.%s</p>"
             % (rec["corpus_size"] - rec["remaining"], rec["corpus_size"], rec["remaining"],
                n, first["hosts"], first["hosts_into_a_provider"], n,
-               last["hosts"], last["hosts_into_a_provider"], elsewhere))
+               last["hosts"], last["hosts_into_a_provider"], elsewhere, _pace_clause(rec)))
 
 
 def _record(name: str) -> dict:
@@ -302,6 +302,23 @@ def _reproduction_paragraph() -> str:
                rec["agreed"], rec["disagreed"],
                (" - " + why) if why else "",
                _drawn_clause(rec)))
+
+
+def _pace_clause(rec: dict) -> str:
+    """The walk's rate over the stamped window, with the projection labelled as one."""
+    pace = rec.get("pace") or {}
+    if not pace.get("companies"):
+        return ""
+    if not pace.get("projected_hours"):
+        return (" The record stamps when a company was measured, and %d companies carry a stamp, "
+                "between %s and %s - too few to call a rate." % (pace["companies"], pace["from"],
+                                                                pace["to"]))
+    return (" The record stamps when a company was measured, so the walk has a rate and not only a "
+            "position: %d companies between %s and %s, %.1f minutes apart, which is %.1f companies "
+            "an hour. At that rate the %d left would take about %.1f hours - an extrapolation from "
+            "a short window, not a promise, and the window is stated so a reader can weigh it."
+            % (pace["companies"], pace["from"], pace["to"], pace["minutes"], pace["per_hour"],
+               rec["remaining"], pace["projected_hours"]))
 
 
 def _drawn_clause(rec: dict) -> str:

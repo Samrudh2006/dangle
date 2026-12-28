@@ -51,7 +51,23 @@ def main() -> int:
               for d in order]
     n = min(10, len(walked) // 2) or 1
     first, last = _tally(walked[:n]), _tally(walked[-n:])
+    # The pace, from the blocks that carry when they were measured. A position ("55 of 200")
+    # says nothing about when the rest happens; this does, over the window the stamps cover,
+    # and the projection is labelled as an extrapolation because that is all it is.
+    stamped = sorted((b.get("at"), b.get("domain")) for b in walked if b.get("at"))
+    pace = {}
+    if len(stamped) >= 2:
+        import datetime
+        t0 = datetime.datetime.strptime(stamped[0][0], "%Y-%m-%dT%H:%M:%SZ")
+        t1 = datetime.datetime.strptime(stamped[-1][0], "%Y-%m-%dT%H:%M:%SZ")
+        minutes = max(1.0, (t1 - t0).total_seconds() / 60.0)
+        rate = len(stamped) / minutes * 60.0
+        left = max(0, len(corpus_order()) - len(order))
+        pace = {"companies": len(stamped), "from": stamped[0][0], "to": stamped[-1][0],
+                "minutes": round(minutes, 1), "per_hour": round(rate, 1),
+                "projected_hours": round(left / rate, 1) if rate else None}
     out = {
+        "pace": pace,
         "corpus_size": len(corpus_order()),
         "walked": len(order),
         # The record's own company count, which is not the same number: companies added for

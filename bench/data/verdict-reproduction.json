@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-28T14:51:07Z",
- "record_measured_at": "2026-12-28T14:49:59Z",
+ "measured_at": "2026-12-28T15:13:32Z",
+ "record_measured_at": "2026-12-28T15:10:51Z",
  "verdicts_drawn": {
   "oldest": "2026-12-28T12:46:49Z",
   "newest": "2026-12-28T12:47:27Z",
@@ -16,7 +16,7 @@
   "not_a_candidate",
   "unverifiable"
  ],
- "seconds": 61.0,
+ "seconds": 60.9,
  "disagreement_classes": {
   "provider_answers_every_name": 6,
   "the_network_did_not_answer": 2,

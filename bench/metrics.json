@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-28T14:51:08Z",
+ "built_at": "2026-12-28T15:13:32Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -41,7 +41,7 @@
   },
   "claim_sources": {
    "path": "bench/data/claim-sources.json",
-   "sha256": "fe321cf5ded09ea9f0fb7678bb8729fc7370e447c103d5b6aa2544ecc62d1170"
+   "sha256": "91031ffd6fc64e37956345ed0b0f67effbd338171517ccd0a83e7d7c8cd99a02"
   },
   "console": {
    "path": "bench/data/console-inputs.json",
@@ -61,11 +61,11 @@
   },
   "field_cnames": {
    "path": "bench/data/field-cnames.json",
-   "sha256": "067d4827881b72b4e917348325bae1a3fc4db374a588343509d23569d0c74c9d"
+   "sha256": "ce60def753a36d42b9cf2cc297e5f79c214280e04280a6070d9d9b1c68ea2697"
   },
   "host_distribution": {
    "path": "bench/data/host-distribution.json",
-   "sha256": "4b97b3b51181b20c2845e91dddea9a561661fa3cf78488bbdcacd33ec9fde631"
+   "sha256": "07bbbd995d0002c7d17e882ff536b761c2721071289f393e1327a7654d0fe01e"
   },
   "finding_verification": {
    "path": "bench/data/finding-verification.json",
@@ -118,19 +118,19 @@
    "undecided": 6
   },
   "field_cnames": {
-   "domains": 67,
-   "hosts": 12692,
-   "into_a_provider": 763,
-   "per_thousand": 60.1,
-   "with_a_cname": 3048,
-   "scan_scanned": 785,
-   "scan_candidates": 785,
+   "domains": 69,
+   "hosts": 12764,
+   "into_a_provider": 770,
+   "per_thousand": 60.3,
+   "with_a_cname": 3059,
+   "scan_scanned": 792,
+   "scan_candidates": 792,
    "scan_unscanned": 0,
-   "scan_claimed": 456,
+   "scan_claimed": 458,
    "scan_dead": 63,
-   "scan_unverifiable": 83,
+   "scan_unverifiable": 85,
    "scan_dangling": 1,
-   "scan_not_a_candidate": 182,
+   "scan_not_a_candidate": 185,
    "scan_findings": 1
   },
   "finding_verification": {
@@ -15262,7 +15262,7 @@
    "entries": 66,
    "list_rows": 76,
    "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
-   "measured_at": "2026-12-28T14:50:06Z",
+   "measured_at": "2026-12-28T15:12:16Z",
    "open_disputes": 0,
    "rows": [
     {
@@ -16626,7 +16626,7 @@
    ]
   },
   "field_cnames": {
-   "measured_at": "2026-12-28T14:49:59Z",
+   "measured_at": "2026-12-28T15:10:51Z",
    "domains": [
     {
      "domain": "54ads.com",
@@ -18000,6 +18000,39 @@
      ]
     },
     {
+     "domain": "playablefactory.app",
+     "hosts": 5,
+     "hosts_with_a_cname": 4,
+     "hosts_into_a_provider": 3,
+     "providers": [
+      "cloudfront"
+     ],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 5,
+       "seconds": 0.3,
+       "unique": 5,
+       "shared": 0
+      },
+      {
+       "source": "crt.sh",
+       "ok": false,
+       "status": null,
+       "error": "http_502",
+       "count": 0,
+       "seconds": 13.4,
+       "unique": 0,
+       "shared": 0
+      }
+     ],
+     "enumerated": 5,
+     "at": "2026-12-28T15:10:51Z"
+    },
+    {
      "domain": "pornoperso.com",
      "hosts": 5,
      "hosts_with_a_cname": 1,
@@ -18462,6 +18495,39 @@
      "enumerated": 391
     },
     {
+     "domain": "uniplaces.com",
+     "hosts": 67,
+     "hosts_with_a_cname": 7,
+     "hosts_into_a_provider": 4,
+     "providers": [
+      "unbounce"
+     ],
+     "sources": [
+      {
+       "source": "certspotter",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 13,
+       "seconds": 0.7,
+       "unique": 0,
+       "shared": 13
+      },
+      {
+       "source": "crt.sh",
+       "ok": true,
+       "status": 200,
+       "error": null,
+       "count": 67,
+       "seconds": 43.6,
+       "unique": 54,
+       "shared": 13
+      }
+     ],
+     "enumerated": 67,
+     "at": "2026-12-28T15:10:37Z"
+    },
+    {
      "domain": "utiqcontent.com",
      "hosts": 1,
      "hosts_with_a_cname": 0,
@@ -18716,10 +18782,10 @@
      "enumerated": 6
     }
    ],
-   "hosts": 12692,
-   "hosts_with_a_cname": 3048,
-   "hosts_into_a_provider": 763,
-   "per_thousand": 60.1,
+   "hosts": 12764,
+   "hosts_with_a_cname": 3059,
+   "hosts_into_a_provider": 770,
+   "per_thousand": 60.3,
    "providers": [
     "azure-app-service",
     "azure-cloudapp",
@@ -18740,39 +18806,66 @@
     "shopify",
     "smugmug",
     "tumblr",
+    "unbounce",
     "vercel",
     "wpengine",
     "zendesk"
    ],
    "examples": [
     {
-     "host": "auth.mychart.org",
+     "host": "campaigns.uniplaces.com",
      "targets": [
-      "epicproxy.et4084.epichosted.com",
-      "epicproxy-et4084-epichosted-com.trafficmanager.net",
-      "d1-epicproxy.et4084.epichosted.com"
+      "unbouncepages.com"
      ],
-     "provider": "azure-traffic-manager",
+     "provider": "unbounce",
      "answered": true
     },
     {
-     "host": "central.mychart.org",
+     "host": "find.uniplaces.com",
      "targets": [
-      "mychart.et4084.epichosted.com",
-      "mychart-et4084-epichosted-com.trafficmanager.net",
-      "d1-mychart.et4084.epichosted.com"
+      "unbouncepages.com"
      ],
-     "provider": "azure-traffic-manager",
+     "provider": "unbounce",
      "answered": true
     },
     {
-     "host": "tst-auth.mychart.org",
+     "host": "partnerships.uniplaces.com",
      "targets": [
-      "epicproxy-np.et4084.epichosted.com",
-      "epicproxy-np-et4084-epichosted-com.trafficmanager.net",
-      "d1-epicproxy-np.et4084.epichosted.com"
+      "6de348d4903240ed9ead8b5104605653.unbouncepages.com"
      ],
-     "provider": "azure-traffic-manager",
+     "provider": "unbounce",
+     "answered": true
+    },
+    {
+     "host": "room.uniplaces.com",
+     "targets": [
+      "unbouncepages.com"
+     ],
+     "provider": "unbounce",
+     "answered": true
+    },
+    {
+     "host": "cdn.export.playablefactory.app",
+     "targets": [
+      "d1t9xdn8tgx8zd.cloudfront.net"
+     ],
+     "provider": "cloudfront",
+     "answered": true
+    },
+    {
+     "host": "cdn.playablefactory.app",
+     "targets": [
+      "d1zyemcopc5d66.cloudfront.net"
+     ],
+     "provider": "cloudfront",
+     "answered": true
+    },
+    {
+     "host": "playables-cdn.playablefactory.app",
+     "targets": [
+      "djul827evpxxn.cloudfront.net"
+     ],
+     "provider": "cloudfront",
      "answered": true
     }
    ],
@@ -18801,14 +18894,14 @@
     }
    ],
    "enumerated_empty": [],
-   "seconds": 44.2,
+   "seconds": 57.8,
    "scan": {
-    "hosts": 785,
+    "hosts": 792,
     "verdicts": {
-     "claimed": 456,
+     "claimed": 458,
      "dead_cname": 63,
-     "not_a_candidate": 182,
-     "unverifiable": 83,
+     "not_a_candidate": 185,
+     "unverifiable": 85,
      "dangling": 1
     },
     "rows": [
@@ -19463,6 +19556,11 @@
       "verdict": "not_a_candidate"
      },
      {
+      "host": "campaigns.uniplaces.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T15:10:52Z"
+     },
+     {
       "host": "canada.expedia.com",
       "verdict": "not_a_candidate"
      },
@@ -19511,12 +19609,22 @@
       "verdict": "not_a_candidate"
      },
      {
+      "host": "cdn.export.playablefactory.app",
+      "verdict": "not_a_candidate",
+      "at": "2026-12-28T15:10:52Z"
+     },
+     {
       "host": "cdn.jsuol.com.br",
       "verdict": "not_a_candidate"
      },
      {
       "host": "cdn.notifications.campaign.adobe.com",
       "verdict": "not_a_candidate"
+     },
+     {
+      "host": "cdn.playablefactory.app",
+      "verdict": "not_a_candidate",
+      "at": "2026-12-28T15:10:52Z"
      },
      {
       "host": "cdn.santandertesting.test.ajo.adobe.com",
@@ -20047,6 +20155,11 @@
      {
       "host": "finbase.booking.com",
       "verdict": "unverifiable"
+     },
+     {
+      "host": "find.uniplaces.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T15:10:52Z"
      },
      {
       "host": "findyourflorida.expedia.com",
@@ -20913,6 +21026,11 @@
       "verdict": "not_a_candidate"
      },
      {
+      "host": "partnerships.uniplaces.com",
+      "verdict": "unverifiable",
+      "at": "2026-12-28T15:10:52Z"
+     },
+     {
       "host": "passport.booking.com",
       "verdict": "not_a_candidate"
      },
@@ -20955,6 +21073,11 @@
      {
       "host": "playable.cwi.re",
       "verdict": "not_a_candidate"
+     },
+     {
+      "host": "playables-cdn.playablefactory.app",
+      "verdict": "not_a_candidate",
+      "at": "2026-12-28T15:10:52Z"
      },
      {
       "host": "plaza.rakuten.co.jp",
@@ -21199,6 +21322,11 @@
      {
       "host": "rmail.rms.rakuten.co.jp",
       "verdict": "claimed"
+     },
+     {
+      "host": "room.uniplaces.com",
+      "verdict": "claimed",
+      "at": "2026-12-28T15:10:52Z"
      },
      {
       "host": "rsad-my-ec.collabo.rakuten.co.jp",
@@ -22085,16 +22213,25 @@
     ],
     "queue": [],
     "second_opinion": {
-     "checked": 0,
+     "checked": 2,
      "confirmed": 0,
-     "downgraded": []
+     "downgraded": [
+      {
+       "host": "find.uniplaces.com",
+       "why": "two public resolvers were asked and did not agree: not_confirmed"
+      },
+      {
+       "host": "partnerships.uniplaces.com",
+       "why": "two public resolvers were asked and did not agree: not_confirmed"
+      }
+     ]
     },
     "second_opinion_totals": {
-     "checked": 2,
+     "checked": 4,
      "confirmed": 1,
-     "downgraded": 1
+     "downgraded": 3
     },
-    "candidates": 785,
+    "candidates": 792,
     "unscanned": 0,
     "redacted": [
      {
@@ -22111,21 +22248,21 @@
    }
   },
   "host_distribution": {
-   "companies": 67,
-   "hosts": 12692,
-   "hosts_into_a_provider": 763,
+   "companies": 69,
+   "hosts": 12764,
+   "hosts_into_a_provider": 770,
    "hosts_median": 15,
-   "hosts_quartile_1": 3,
-   "hosts_quartile_3": 162,
+   "hosts_quartile_1": 4,
+   "hosts_quartile_3": 112,
    "hosts_decile_1": 1,
    "hosts_decile_9": 443,
-   "companies_under_10_hosts": 26,
+   "companies_under_10_hosts": 27,
    "hosts_min": 0,
    "hosts_max": 2540,
    "companies_with_no_cname": 22,
    "companies_with_no_candidate": 39,
-   "top3_share_of_hosts": 39.4,
-   "top3_share_of_candidates": 21.5,
+   "top3_share_of_hosts": 39.2,
+   "top3_share_of_candidates": 21.3,
    "top3": [
     {
      "domain": "adobe.com",
@@ -22144,9 +22281,9 @@
     }
    ],
    "ten_plus": {
-    "companies": 41,
-    "hosts": 12616,
-    "hosts_into_a_provider": 757,
+    "companies": 42,
+    "hosts": 12683,
+    "hosts_into_a_provider": 761,
     "per_thousand": 60.0
    },
    "truncated_domains": [],
@@ -22176,13 +22313,13 @@
    "leave_one_out": {
     "domain": "rakuten.co.jp",
     "candidates": 166,
-    "per_thousand_without": 51.6,
-    "per_thousand": 60.1,
-    "points": 8.5
+    "per_thousand_without": 51.9,
+    "per_thousand": 60.3,
+    "points": 8.4
    },
    "single_source": {
-    "companies": 30,
-    "hosts": 7114
+    "companies": 31,
+    "hosts": 7119
    },
    "truncated_enumerated": 0,
    "rule": "every figure is computed from the record's per-domain blocks in bench/data/field-cnames.json; ten_plus is the same figure over companies with ten or more hostnames, reported beside the total rather than instead of it"
