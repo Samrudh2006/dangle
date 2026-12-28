@@ -81,18 +81,19 @@ standing, and the table records the outcome: 0 of
 those providers is a dangling record, and whether a stranger can claim it is the question this
 table and that list disagree about. <code>bench/claim_sources.py</code> re-takes it.</p>
 <p><strong>Which providers have a measured name-release rule, and which do not.</strong> The address rule above is measured for CloudFront and for nothing else. Of the 19 hosts the field scan could not decide, 9 point at ELB load balancers, 3 at Fastly, 2 at Elastic Beanstalk environments, 1 at Zendesk and 1 at Firebase, and 3 no longer point into a provider at all - for them the re-walk disagrees with the scan's verdict, and the record says so rather than overwriting either. Nobody has watched a deleted resource's name go at any of the providers named here, and closing that needs a credential this project has no route to, so they stay unverifiable rather than being decided by a rule taken somewhere else. 16 of the 19 targets answer with an address today and the rest do not resolve at all, which is a fact about the target and not a verdict on the name: an address can be read as 'still live' only where a deleted name was measured to lose its address. <code>bench/unverifiable_hosts.py</code> re-takes it and names the provider each host sits at.</p>
-<p><strong>How much of the field corpus has actually been decided.</strong> Of 6348 hostnames enumerated
-from certificate transparency across 9 domains, 268 point into a
+<p><strong>How much of the field corpus has actually been decided.</strong> Of 7337 hostnames enumerated
+from certificate transparency across 11 domains, 420 point into a
 provider that has a fingerprint here - that is the rate for a single run, over these companies and
 not over the web. The rate is a property of the domains chosen as much as of the web:
 yelp.com sends 55 of its 90 enumerated hostnames into a
-provider, while the corpus as a whole is 42.2 per thousand. Across every enumeration
-this record has kept, 288 candidate names have been found and 288 decided: 185 claimed,
-33 dead, 50 not a candidate, 19 undecidable and 1 withheld until
+provider, while the corpus as a whole is 57.2 per thousand. Across every enumeration
+this record has kept, 440 candidate names have been found and 299 decided: 195 claimed,
+33 dead, 51 not a candidate, 19 undecidable and 1 withheld until
 its owner is told. The union is larger than any one run's count because each enumeration returns a
 slightly different set of names; a coverage number taken from the last run alone would undercount
 what has been decided, and one taken from a run that was wide and never kept would overcount it.
-<code>bench/field_cnames.py</code> re-takes it.</p>
+141 names are still queued, which D-10 keeps so a
+wide hour is not lost. <code>bench/field_cnames.py</code> re-takes it.</p>
 <p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME
 target that answers NOERROR with no address is treated as a dead record. Of 3 distribution names behind hosts that serve a real
 site, 3 answer with an address; 2 deleted distributions and 2 names nobody registered answer with

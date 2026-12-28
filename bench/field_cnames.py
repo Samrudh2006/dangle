@@ -329,8 +329,6 @@ def main(argv=None):
         # across runs and a single run's count undercounts them: measured 2026-12-28, three
         # nytimes.com runs took the record to 203 decided while the block said 185 candidates,
         # which reads as more scanned than exists. Names still queued are the rest.
-        doc["scan"]["candidates"] = len(doc["scan"].get("rows") or []) + len(doc["scan"].get("queue") or [])
-        doc["scan"]["unscanned"] = len(doc["scan"].get("queue") or [])
         # What has not been scanned yet, by name, so the next run can reach it even when its
         # enumeration is thinner than the one that found these.
         doc["scan"]["queue"] = scan_queue(previous_scan, candidates,
@@ -341,7 +339,13 @@ def main(argv=None):
         doc["scan"], rewritten = redact_known_findings(doc["scan"], withheld_hashes())
         if rewritten:
             print("redacted %d re-discovered withheld host name(s)" % rewritten)
-        doc["scan"]["unscanned"] = max(0, total_into - len(doc["scan"].get("rows") or []))
+        # The denominator is the union of candidate names this record has ever seen, not one
+        # run's count: rows accumulate across runs and a single run's count undercounts them.
+        # Measured 2026-12-28, when three nytimes.com runs took the record to 203 decided while
+        # the block still said 185 candidates, which reads as more scanned than exists. What is
+        # still queued is the rest, so the two always add up to the record.
+        doc["scan"]["candidates"] = len(doc["scan"].get("rows") or []) + len(doc["scan"].get("queue") or [])
+        doc["scan"]["unscanned"] = len(doc["scan"].get("queue") or [])
         if previous_scan.get("redacted"):
             # Why a host is missing from a record is part of the record. A scan rewrites the
             # block, and dropping the note would leave a withheld row with no explanation -
