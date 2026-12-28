@@ -213,7 +213,18 @@ def _scan(args) -> int:
             # the whole field when the field was 900.
             truncated = {"checked": len(hosts), "given": given}
     if not hosts:
-        print("no hosts to check: give a domain, --from-file or a host", file=sys.stderr)
+        # "give a domain" is the wrong sentence when a domain was given and the
+        # certificate sources answered nothing: it sends the reader to fix an input
+        # that was fine.
+        asked = [i["value"] for i in inputs if i.get("type") == "domain"]
+        if asked:
+            print("no hosts to check: the certificate sources returned no names for %s"
+                  % ", ".join(asked), file=sys.stderr)
+        elif inputs:
+            print("no hosts to check: %s produced no valid hostnames"
+                  % ", ".join(i["value"] for i in inputs), file=sys.stderr)
+        else:
+            print("no hosts to check: give a domain, --from-file or a host", file=sys.stderr)
         return 2
 
     results = engine.scan(hosts, fpdb, concurrency=args.concurrency, timeout=args.timeout,

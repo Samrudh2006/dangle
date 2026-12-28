@@ -80,6 +80,25 @@ class EveryCommandRuns(unittest.TestCase):
         finally:
             os.unlink(path)
 
+    def test_a_domain_that_yields_no_names_says_so(self):
+        # "give a domain" was the sentence even when one was given and the sources
+        # answered nothing, which sends the reader to fix an input that was fine.
+        with mock.patch.object(enum_mod, "enumerate_domain",
+                               lambda domain, sources, timeout=None: {"hosts": [], "sources": []}):
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), redirect_stderr(err):
+                code = cli.main(["scan", "empty.example", "--quiet"])
+        self.assertEqual(code, 2)
+        self.assertIn("the certificate sources returned no names for empty.example", err.getvalue())
+        self.assertNotIn("give a domain", err.getvalue())
+
+    def test_no_input_at_all_still_asks_for_one(self):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = cli.main(["scan", "--quiet"])
+        self.assertEqual(code, 2)
+        self.assertIn("give a domain", err.getvalue())
+
     def test_scan_a_domain(self):
         code, out, err = self.run_cli(["scan", "example.com", "--quiet", "--json"])
         self.assertEqual(code, 0, err)
