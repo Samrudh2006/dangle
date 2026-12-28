@@ -230,7 +230,7 @@ def _distribution_paragraph():
                rec["companies_under_10_hosts"])
             + _ten_plus_sentence(rec) + _leave_one_out_note(rec) + _truncation_note(rec)
             + _single_source_note(rec)
-            + _refused_note(rec) + _reproduction_paragraph()
+            + _refused_note(rec) + _sample_paragraph() + _reproduction_paragraph()
             + _walk_yield_sentence())
 
 
@@ -277,6 +277,48 @@ def _record(name: str) -> dict:
         return {}
     with open(path, encoding="utf-8") as fh:
         return json.load(fh) or {}
+
+
+def _walked_rate() -> float:
+    """The rate over the whole record, computed here rather than read from a key that is absent.
+
+    The first version of the sample paragraph read per_thousand off host-distribution.json,
+    which does not carry it, and printed "against 0.0 over the walked corpus" - a comparison
+    with nothing, in a sentence about a rate.
+    """
+    rec = _host_distribution()
+    hosts = rec.get("hosts") or 0
+    into = rec.get("hosts_into_a_provider") or 0
+    return round(1000.0 * into / hosts, 1) if hosts else 0.0
+
+
+def _sample_paragraph() -> str:
+    """Why the walk stopped where it did, and what the sample of the rest found.
+
+    The walk stopped at company 82 because four companies in a row added no candidate. The
+    remaining corpus was then sampled at even spacing rather than walked, and the sample
+    found candidates at a rate the four-company plateau said would be zero. Both facts are
+    stated: a decision taken on a run of four was wrong about the tail, and the record says
+    so rather than presenting the stopping point as a conclusion the data supported.
+    """
+    rec = _record("walk-sample.json")
+    if not rec.get("sampled_measured"):
+        return ""
+    return ("<p><strong>The walk stopped at company %d, and the rest was sampled.</strong> Four "
+            "companies in a row added no candidate and the undecidable count did not move, so the "
+            "remaining %d corpus domains were not walked one by one: %d were sampled at even "
+            "spacing in rank order (every %dth), a systematic sample rather than a random one. %d of "
+            "them were measured and %d refused enumeration. The %d measured contributed %d "
+            "hostnames and %d candidates - %.1f per thousand, against %.1f over the walked corpus. "
+            "So the plateau was a property of four companies and not of the tail: the tail yields "
+            "candidates at roughly a third of the walked rate, and the decision to stop was taken on "
+            "a run too short to support it. That is stated here because the alternative is a page "
+            "that reads as though the walk ended when the candidates ran out. "
+            "<code>bench/walk_sample.py</code> re-takes the sample's figures from the record.</p>"
+            % (rec["walked_exhaustively"], rec["remaining"], rec["sample_size"], rec["step"],
+               rec["sampled_measured"], len(rec.get("sampled_refused") or []),
+               rec["sampled_measured"], rec["sampled_hosts"], rec["sampled_candidates"],
+               rec["sampled_per_thousand"], _walked_rate()))
 
 
 def _reproduction_paragraph() -> str:

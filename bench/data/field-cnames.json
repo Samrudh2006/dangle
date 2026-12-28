@@ -1,6 +1,37 @@
 {
- "measured_at": "2026-12-28T17:14:13Z",
+ "measured_at": "2026-12-28T17:28:16Z",
  "domains": [
+  {
+   "domain": "399vvu3uu7.com",
+   "hosts": 2,
+   "hosts_with_a_cname": 2,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 2,
+     "seconds": 0.3,
+     "unique": 1,
+     "shared": 1
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 8.8,
+     "unique": 0,
+     "shared": 1
+    }
+   ],
+   "enumerated": 2,
+   "at": "2026-12-28T17:17:21Z"
+  },
   {
    "domain": "54ads.com",
    "hosts": 12,
@@ -539,6 +570,37 @@
      "shared": 1
     }
    ]
+  },
+  {
+   "domain": "cognitivemarketresearch.com",
+   "hosts": 12,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 3,
+     "seconds": 0.3,
+     "unique": 0,
+     "shared": 3
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 12,
+     "seconds": 2.7,
+     "unique": 9,
+     "shared": 3
+    }
+   ],
+   "enumerated": 12,
+   "at": "2026-12-28T17:17:08Z"
   },
   {
    "domain": "converse.co.jp",
@@ -1156,6 +1218,37 @@
    ]
   },
   {
+   "domain": "imgpv.com",
+   "hosts": 3,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0,
+     "seconds": 12.6,
+     "unique": 0,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 3,
+     "seconds": 11.6,
+     "unique": 3,
+     "shared": 0
+    }
+   ],
+   "enumerated": 3,
+   "at": "2026-12-28T17:27:38Z"
+  },
+  {
    "domain": "insider.com",
    "hosts": 15,
    "hosts_with_a_cname": 10,
@@ -1222,6 +1315,37 @@
    "enumerated": 59
   },
   {
+   "domain": "intercom.com.sv",
+   "hosts": 12,
+   "hosts_with_a_cname": 1,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0,
+     "seconds": 12.6,
+     "unique": 0,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 12,
+     "seconds": 33.2,
+     "unique": 12,
+     "shared": 0
+    }
+   ],
+   "enumerated": 12,
+   "at": "2026-12-28T17:28:16Z"
+  },
+  {
    "domain": "iplocation.net",
    "hosts": 7,
    "hosts_with_a_cname": 1,
@@ -1250,6 +1374,68 @@
     }
    ],
    "enumerated": 7
+  },
+  {
+   "domain": "israelnightclub.com",
+   "hosts": 9,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0,
+     "seconds": 12.6,
+     "unique": 0,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 9,
+     "seconds": 17.6,
+     "unique": 9,
+     "shared": 0
+    }
+   ],
+   "enumerated": 9,
+   "at": "2026-12-28T17:20:52Z"
+  },
+  {
+   "domain": "jaydenha.uk",
+   "hosts": 132,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 73,
+     "seconds": 1.7,
+     "unique": 9,
+     "shared": 64
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 123,
+     "seconds": 16.7,
+     "unique": 59,
+     "shared": 64
+    }
+   ],
+   "enumerated": 132,
+   "at": "2026-12-28T17:17:04Z"
   },
   {
    "domain": "joyreels.com",
@@ -1311,6 +1497,39 @@
      "shared": 7
     }
    ]
+  },
+  {
+   "domain": "jysk.ee",
+   "hosts": 11,
+   "hosts_with_a_cname": 4,
+   "hosts_into_a_provider": 2,
+   "providers": [
+    "cloudfront"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0,
+     "seconds": 12.7,
+     "unique": 0,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 11,
+     "seconds": 4.0,
+     "unique": 11,
+     "shared": 0
+    }
+   ],
+   "enumerated": 11,
+   "at": "2026-12-28T17:20:34Z"
   },
   {
    "domain": "keyx0.net",
@@ -1757,6 +1976,40 @@
    "at": "2026-12-28T17:13:55Z"
   },
   {
+   "domain": "park.edu",
+   "hosts": 153,
+   "hosts_with_a_cname": 19,
+   "hosts_into_a_provider": 2,
+   "providers": [
+    "elb",
+    "freshdesk"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0,
+     "seconds": 12.6,
+     "unique": 0,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 153,
+     "seconds": 45.2,
+     "unique": 153,
+     "shared": 0
+    }
+   ],
+   "enumerated": 153,
+   "at": "2026-12-28T17:21:44Z"
+  },
+  {
    "domain": "playablefactory.app",
    "hosts": 5,
    "hosts_with_a_cname": 4,
@@ -2008,6 +2261,37 @@
    ]
   },
   {
+   "domain": "select-flow.net",
+   "hosts": 1,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0,
+     "seconds": 12.6,
+     "unique": 0,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 0.5,
+     "unique": 1,
+     "shared": 0
+    }
+   ],
+   "enumerated": 1,
+   "at": "2026-12-28T17:25:30Z"
+  },
+  {
    "domain": "ship.edu",
    "hosts": 162,
    "hosts_with_a_cname": 34,
@@ -2133,6 +2417,76 @@
    "enumerated": 12
   },
   {
+   "domain": "smartkarma.com",
+   "hosts": 42,
+   "hosts_with_a_cname": 27,
+   "hosts_into_a_provider": 12,
+   "providers": [
+    "cloudfront",
+    "elb",
+    "railway"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0,
+     "seconds": 12.6,
+     "unique": 0,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 42,
+     "seconds": 7.2,
+     "unique": 42,
+     "shared": 0
+    }
+   ],
+   "enumerated": 42,
+   "at": "2026-12-28T17:25:44Z"
+  },
+  {
+   "domain": "sparrow.org",
+   "hosts": 35,
+   "hosts_with_a_cname": 6,
+   "hosts_into_a_provider": 3,
+   "providers": [
+    "azure-traffic-manager",
+    "cloudfront",
+    "elb"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 35,
+     "seconds": 0.6,
+     "unique": 35,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0,
+     "seconds": 13.5,
+     "unique": 0,
+     "shared": 0
+    }
+   ],
+   "enumerated": 35,
+   "at": "2026-12-28T17:24:18Z"
+  },
+  {
    "domain": "tapc.art",
    "hosts": 1,
    "hosts_with_a_cname": 0,
@@ -2253,6 +2607,37 @@
    "at": "2026-12-28T16:32:27Z"
   },
   {
+   "domain": "turnkeywebspace.com",
+   "hosts": 445,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 154,
+     "seconds": 2.7,
+     "unique": 117,
+     "shared": 37
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 328,
+     "seconds": 23.8,
+     "unique": 291,
+     "shared": 37
+    }
+   ],
+   "enumerated": 445,
+   "at": "2026-12-28T17:17:49Z"
+  },
+  {
    "domain": "ufz.de",
    "hosts": 391,
    "hosts_with_a_cname": 9,
@@ -2281,6 +2666,37 @@
     }
    ],
    "enumerated": 391
+  },
+  {
+   "domain": "umons.ac.be",
+   "hosts": 281,
+   "hosts_with_a_cname": 25,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 124,
+     "seconds": 1.5,
+     "unique": 2,
+     "shared": 122
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 279,
+     "seconds": 24.9,
+     "unique": 157,
+     "shared": 122
+    }
+   ],
+   "enumerated": 281,
+   "at": "2026-12-28T17:18:20Z"
   },
   {
    "domain": "uniplaces.com",
@@ -2475,6 +2891,37 @@
    ]
   },
   {
+   "domain": "xhnews.live",
+   "hosts": 2,
+   "hosts_with_a_cname": 1,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 2,
+     "seconds": 0.3,
+     "unique": 0,
+     "shared": 2
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 2,
+     "seconds": 1.1,
+     "unique": 0,
+     "shared": 2
+    }
+   ],
+   "enumerated": 2,
+   "at": "2026-12-28T17:17:05Z"
+  },
+  {
    "domain": "yelp.com",
    "hosts": 90,
    "hosts_with_a_cname": 59,
@@ -2507,6 +2954,37 @@
      "shared": 0
     }
    ]
+  },
+  {
+   "domain": "ympa4nv2ql.ru",
+   "hosts": 1,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0,
+     "seconds": 12.6,
+     "unique": 0,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 3.4,
+     "unique": 1,
+     "shared": 0
+    }
+   ],
+   "enumerated": 1,
+   "at": "2026-12-28T17:26:12Z"
   },
   {
    "domain": "zalando.de",
@@ -2570,10 +3048,10 @@
    "enumerated": 6
   }
  ],
- "hosts": 13915,
- "hosts_with_a_cname": 3447,
- "hosts_into_a_provider": 791,
- "per_thousand": 56.8,
+ "hosts": 15056,
+ "hosts_with_a_cname": 3532,
+ "hosts_into_a_provider": 810,
+ "per_thousand": 53.8,
  "providers": [
   "azure-app-service",
   "azure-cloudapp",
@@ -2601,36 +3079,44 @@
  ],
  "examples": [
   {
-   "host": "intranet.bcentral.cl",
+   "host": "api-production.smartkarma.com",
    "targets": [
-    "intranet-bcentral.msappproxy.net",
-    "d1bf4087-52c2-42b9-913e-a262f9f83199.tenant.runtime.msappproxy.net",
-    "cwap-nam1-runtime.routing.msappproxy.net",
-    "nam.proxy-3.appproxy.msidentity.com",
-    "www.tm.nam.proxy-3.appproxy.trafficmanager.net"
+    "sk-production-623796477.ap-southeast-1.elb.amazonaws.com"
    ],
-   "provider": "azure-traffic-manager",
+   "provider": "elb",
    "answered": true
   },
   {
-   "host": "revistadigital.bcentral.cl",
+   "host": "api-staging.smartkarma.com",
    "targets": [
-    "revistadigital-bcentral.msappproxy.net",
-    "d1bf4087-52c2-42b9-913e-a262f9f83199.tenant.runtime.msappproxy.net",
-    "cwap-nam1-runtime.routing.msappproxy.net",
-    "nam.proxy-3.appproxy.msidentity.com",
-    "www.tm.nam.proxy-3.appproxy.trafficmanager.net"
+    "sk-web-staging-288690416.ap-southeast-1.elb.amazonaws.com"
    ],
-   "provider": "azure-traffic-manager",
+   "provider": "elb",
    "answered": true
   },
   {
-   "host": "sistemacontactocentral.bcentral.cl",
+   "host": "api.smartkarma.com",
    "targets": [
-    "sgcw-zpp.azurewebsites.net",
-    "ssl.sgcw-zpp.azurewebsites.net"
+    "sk-production-623796477.ap-southeast-1.elb.amazonaws.com"
    ],
-   "provider": "azure-app-service",
+   "provider": "elb",
+   "answered": true
+  },
+  {
+   "host": "bounce.send.smartkarma.com",
+   "targets": [
+    "links2.resend-dns.com",
+    "d36ii0tzkiz19l.cloudfront.net"
+   ],
+   "provider": "cloudfront",
+   "answered": true
+  },
+  {
+   "host": "datacloud.smartkarma.com",
+   "targets": [
+    "sk-production-623796477.ap-southeast-1.elb.amazonaws.com"
+   ],
+   "provider": "elb",
    "answered": true
   }
  ],
@@ -2653,9 +3139,25 @@
    "why": "every certificate source refused: certspotter http_429, crt.sh http_502"
   },
   {
+   "domain": "esilnet.com",
+   "at": "2026-12-28T17:26:50Z",
+   "why": "every certificate source refused: certspotter http_429, crt.sh http_502"
+  },
+  {
+   "domain": "heinemann.com",
+   "at": "2026-12-28T17:28:51Z",
+   "why": "every certificate source refused: certspotter http_429, crt.sh http_502"
+  },
+  {
    "domain": "ngrok-free.dev",
    "at": "2026-12-28T09:04:26Z",
    "why": "every certificate source refused: certspotter http_403, crt.sh http_502"
+  },
+  {
+   "domain": "yrterzku.com",
+   "at": "2026-12-28T17:24:37Z",
+   "why": "every certificate source refused: certspotter http_429",
+   "first_at": "2026-12-28T17:22:13Z"
   }
  ],
  "enumerated_empty": [
@@ -2668,13 +3170,13 @@
    ]
   }
  ],
- "seconds": 63.9,
+ "seconds": 13.4,
  "scan": {
-  "hosts": 813,
+  "hosts": 832,
   "verdicts": {
-   "claimed": 466,
-   "dead_cname": 68,
-   "not_a_candidate": 193,
+   "claimed": 480,
+   "dead_cname": 69,
+   "not_a_candidate": 197,
    "unverifiable": 85,
    "dangling": 1
   },
@@ -2873,6 +3375,16 @@
     "at": "2026-12-28T15:31:23Z"
    },
    {
+    "host": "api-production.smartkarma.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:25:45Z"
+   },
+   {
+    "host": "api-staging.smartkarma.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:25:45Z"
+   },
+   {
     "host": "api.accounts.id.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -2959,6 +3471,11 @@
     "host": "api.sdc.integration.test.m-files.com",
     "verdict": "claimed",
     "at": "2026-12-28T12:46:49Z"
+   },
+   {
+    "host": "api.smartkarma.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:25:45Z"
    },
    {
     "host": "api.toolbar.rakuten.co.jp",
@@ -3199,8 +3716,18 @@
     "verdict": "claimed"
    },
    {
+    "host": "bounce.send.smartkarma.com",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T17:25:45Z"
+   },
+   {
     "host": "brand.washingtonpost.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "brandcenter.sparrow.org",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:24:18Z"
    },
    {
     "host": "brands-old.yelp.com",
@@ -3356,6 +3883,11 @@
    {
     "host": "capi.dev.nytimes.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "careers.sparrow.org",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T17:24:18Z"
    },
    {
     "host": "catalog.mobile.helium.io",
@@ -3717,6 +4249,16 @@
     "verdict": "claimed"
    },
    {
+    "host": "datacloud.smartkarma.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:25:45Z"
+   },
+   {
+    "host": "datacloud1.smartkarma.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:25:45Z"
+   },
+   {
     "host": "datatool.rms.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -3817,6 +4359,11 @@
    {
     "host": "dpsapps.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "dreamcatcher.smartkarma.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:25:45Z"
    },
    {
     "host": "drmtest2.adobe.com",
@@ -3962,6 +4509,11 @@
     "verdict": "claimed"
    },
    {
+    "host": "feeds.smartkarma.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:25:45Z"
+   },
+   {
     "host": "finbase.booking.com",
     "verdict": "unverifiable"
    },
@@ -3981,6 +4533,11 @@
    {
     "host": "flights.expedia.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "flow.crew.park.edu",
+    "verdict": "dead_cname",
+    "at": "2026-12-28T17:22:30Z"
    },
    {
     "host": "fooddeliverywebapp.mercadolibre.com",
@@ -4029,6 +4586,11 @@
    {
     "host": "g01.pt.afl.rakuten.co.jp",
     "verdict": "claimed"
+   },
+   {
+    "host": "game.jysk.ee",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T17:20:52Z"
    },
    {
     "host": "genuine.adobe.com",
@@ -4305,6 +4867,11 @@
     "host": "jaaant.testauth.dev.m-files.com",
     "verdict": "claimed",
     "at": "2026-12-28T12:47:27Z"
+   },
+   {
+    "host": "jamf.sparrow.org",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:24:18Z"
    },
    {
     "host": "jobs.mercadolibre.com",
@@ -4900,6 +5467,11 @@
     "verdict": "claimed"
    },
    {
+    "host": "play.jysk.ee",
+    "verdict": "not_a_candidate",
+    "at": "2026-12-28T17:20:52Z"
+   },
+   {
     "host": "playable.cwi.re",
     "verdict": "not_a_candidate"
    },
@@ -5431,6 +6003,11 @@
     "verdict": "dead_cname"
    },
    {
+    "host": "silat-staging.smartkarma.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:26:24Z"
+   },
+   {
     "host": "simulator-partner-api.yelp.com",
     "verdict": "claimed"
    },
@@ -5442,6 +6019,11 @@
    {
     "host": "sli.washingtonpost.com",
     "verdict": "not_a_candidate"
+   },
+   {
+    "host": "smartscripts.smartkarma.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:26:24Z"
    },
    {
     "host": "snreq.kofc.org",
@@ -5626,6 +6208,11 @@
     "verdict": "claimed"
    },
    {
+    "host": "support.park.edu",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:22:30Z"
+   },
+   {
     "host": "surveycustomer.dev.nytimes.com",
     "verdict": "claimed"
    },
@@ -5766,6 +6353,11 @@
    {
     "host": "top.rms.rakuten.co.jp",
     "verdict": "claimed"
+   },
+   {
+    "host": "tracker.smartkarma.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:26:24Z"
    },
    {
     "host": "tracking.intentsify.io",
@@ -5994,6 +6586,11 @@
     "at": "2026-12-28T12:47:54Z"
    },
    {
+    "host": "ws-staging.smartkarma.com",
+    "verdict": "claimed",
+    "at": "2026-12-28T17:26:24Z"
+   },
+   {
     "host": "ww.expedia.com",
     "verdict": "not_a_candidate"
    },
@@ -6101,7 +6698,7 @@
    "confirmed": 1,
    "downgraded": 3
   },
-  "candidates": 813,
+  "candidates": 832,
   "unscanned": 0,
   "redacted": [
    {

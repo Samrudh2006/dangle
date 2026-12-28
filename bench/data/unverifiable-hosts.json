@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T16:53:26Z",
+ "measured_at": "2026-12-28T17:29:35Z",
  "not_measured": {
   "providers": [
    "None",
@@ -20,28 +20,28 @@
  "hosts": 85,
  "by_provider": {
   "zendesk": 23,
-  "fastly": 4,
+  "fastly": 2,
   "azure-cloudapp": 51,
   "elasticbeanstalk": 2,
   "unbounce": 2,
-  "firebase": 1,
-  "None": 2
+  "None": 4,
+  "firebase": 1
  },
  "disagrees_with_the_scan": [
-  {
-   "host": "api.dev.nytimes.com",
-   "scan_verdict": "unverifiable",
-   "rewalk_verdict": "claimed"
-  },
   {
    "host": "find.uniplaces.com",
    "scan_verdict": "unverifiable",
    "rewalk_verdict": "candidate"
   },
   {
+   "host": "kraken-event-processor.auth.dev.nytimes.com",
+   "scan_verdict": "unverifiable",
+   "rewalk_verdict": "not_a_candidate"
+  },
+  {
    "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "claimed"
+   "rewalk_verdict": "not_a_candidate"
   },
   {
    "host": "partnerships.uniplaces.com",
@@ -63,7 +63,7 @@
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 80,
+ "with_an_address": 78,
  "rows": [
   {
    "host": "agencywise.booking.com",
@@ -84,9 +84,9 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
    "address_would_decide": false
   },
   {
@@ -499,26 +499,26 @@
   },
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
-   "provider": "fastly",
-   "class": "nxdomain",
-   "target": "nytimes.map.fastly.net",
-   "target_status": "NOERROR",
-   "target_addresses": 4,
+   "provider": null,
+   "class": null,
+   "target": "kraken-event-processor.auth.dev.nytimes.com",
+   "target_status": "NXDOMAIN",
+   "target_addresses": 0,
    "page_status": null,
-   "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
    "address_would_decide": false
   },
   {
    "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
-   "provider": "fastly",
-   "class": "nxdomain",
-   "target": "nytimes.map.fastly.net",
-   "target_status": "NOERROR",
-   "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "provider": null,
+   "class": null,
+   "target": "kraken-lire-ui-bff.auth.dev.nytimes.com",
+   "target_status": "NXDOMAIN",
+   "target_addresses": 0,
+   "page_status": null,
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
    "address_would_decide": false
   },
   {

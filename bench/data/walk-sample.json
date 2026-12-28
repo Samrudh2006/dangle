@@ -1,0 +1,118 @@
+{
+ "decided_at": "2026-12-28",
+ "rule": "the walk stopped at company 82. Of the 129 remaining corpus domains, 18 are sampled at even spacing in rank order (every 7th) - a systematic sample, not a random one, and stated as such.",
+ "walked_exhaustively": 82,
+ "corpus_size": 200,
+ "remaining": 129,
+ "sample_size": 18,
+ "step": 7,
+ "sample": [
+  "jaydenha.uk",
+  "xhnews.live",
+  "399vvu3uu7.com",
+  "cognitivemarketresearch.com",
+  "turnkeywebspace.com",
+  "umons.ac.be",
+  "jysk.ee",
+  "israelnightclub.com",
+  "park.edu",
+  "yrterzku.com",
+  "heinemann.com",
+  "ympa4nv2ql.ru",
+  "sparrow.org",
+  "select-flow.net",
+  "smartkarma.com",
+  "esilnet.com",
+  "intercom.com.sv",
+  "imgpv.com"
+ ],
+ "sampled_done": [],
+ "why": "four companies running added no candidate and the undecidable count did not move; the plateau is the finding, and confirming it company by company for another 17 hours is not worth the time it costs",
+ "sampled_measured": 15,
+ "sampled_refused": [
+  "yrterzku.com",
+  "heinemann.com",
+  "esilnet.com"
+ ],
+ "sampled_hosts": 1141,
+ "sampled_candidates": 19,
+ "sampled_per_thousand": 16.7,
+ "measured": [
+  {
+   "domain": "jaydenha.uk",
+   "hosts": 132,
+   "hosts_into_a_provider": 0
+  },
+  {
+   "domain": "xhnews.live",
+   "hosts": 2,
+   "hosts_into_a_provider": 0
+  },
+  {
+   "domain": "399vvu3uu7.com",
+   "hosts": 2,
+   "hosts_into_a_provider": 0
+  },
+  {
+   "domain": "cognitivemarketresearch.com",
+   "hosts": 12,
+   "hosts_into_a_provider": 0
+  },
+  {
+   "domain": "turnkeywebspace.com",
+   "hosts": 445,
+   "hosts_into_a_provider": 0
+  },
+  {
+   "domain": "umons.ac.be",
+   "hosts": 281,
+   "hosts_into_a_provider": 0
+  },
+  {
+   "domain": "jysk.ee",
+   "hosts": 11,
+   "hosts_into_a_provider": 2
+  },
+  {
+   "domain": "israelnightclub.com",
+   "hosts": 9,
+   "hosts_into_a_provider": 0
+  },
+  {
+   "domain": "park.edu",
+   "hosts": 153,
+   "hosts_into_a_provider": 2
+  },
+  {
+   "domain": "ympa4nv2ql.ru",
+   "hosts": 1,
+   "hosts_into_a_provider": 0
+  },
+  {
+   "domain": "sparrow.org",
+   "hosts": 35,
+   "hosts_into_a_provider": 3
+  },
+  {
+   "domain": "select-flow.net",
+   "hosts": 1,
+   "hosts_into_a_provider": 0
+  },
+  {
+   "domain": "smartkarma.com",
+   "hosts": 42,
+   "hosts_into_a_provider": 12
+  },
+  {
+   "domain": "intercom.com.sv",
+   "hosts": 12,
+   "hosts_into_a_provider": 0
+  },
+  {
+   "domain": "imgpv.com",
+   "hosts": 3,
+   "hosts_into_a_provider": 0
+  }
+ ],
+ "result": "the sample added 19 candidates over 1141 hostnames in 15 companies - the plateau the last four walked companies showed did not survive the sample"
+}
