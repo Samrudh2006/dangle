@@ -69,14 +69,14 @@ jobs:
             ok=0
             for attempt in 1 2 3; do
               echo "step: apt attempt $attempt"
-              if pkg update -y >/tmp/apt.log 2>&1 && pkg install -y python >>/tmp/apt.log 2>&1; then
+              if pkg update -y >"$HOME/apt.log" 2>&1 && pkg install -y python >>"$HOME/apt.log" 2>&1; then
                 ok=1; break
               fi
               echo "apt attempt $attempt failed; retrying"; sleep 10
             done
             if [ "$ok" != 1 ]; then
               echo "::error::pkg install python failed three times; the log is above"
-              tail -40 /tmp/apt.log
+              tail -40 "$HOME/apt.log"
               exit 1
             fi
             python --version

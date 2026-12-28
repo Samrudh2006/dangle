@@ -38,6 +38,16 @@ class WorkflowTimeoutTest(unittest.TestCase):
         missing = sorted(name for name, has in jobs.items() if not has)
         self.assertEqual(missing, [], "jobs with no timeout-minutes: %s" % ", ".join(missing))
 
+    def test_the_termux_step_does_not_write_to_tmp(self):
+        # /tmp does not exist inside the termux container: a redirect there fails before the
+        # command runs, and the retry loop reads the redirect failure as a failed install.
+        # Measured 2026-12-28, on a fix that turned a real apt failure into a fake one.
+        with open(WORKFLOW, encoding="utf-8") as fh:
+            text = fh.read()
+        start = text.index("  termux:")
+        end = text.index("  fingerprints:", start)
+        self.assertNotIn("/tmp/", text[start:end])
+
     def test_the_limit_is_a_number_of_minutes(self):
         with open(WORKFLOW, encoding="utf-8") as fh:
             for line in fh:
