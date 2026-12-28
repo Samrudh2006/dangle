@@ -179,6 +179,54 @@ def redact_known_findings(block, hashes):
     return block, changed
 
 
+def second_opinion(block, hashes, timeout=8.0, random_labels=("alpha", "beta")):
+    """A dangling verdict is not a finding until a public resolver agrees with it.
+
+    The scan decides by its own chain and one page fetch. On 2026-12-28 a booking.com host came
+    back dangling from the scan while both public resolvers found an address for its target - the
+    tool's own resolver had answered oddly, and the record was about to carry a stranger's host as
+    a takeover finding. So every dangling verdict the scan produces is now asked again of Google
+    and Cloudflare, and one that is not confirmed is downgraded to unverifiable and said to be.
+
+    Returns (block, report). A row that survives keeps its verdict and must then be withheld: its
+    hash has to be in bench/data/finding-verification.json before the record is written, and the
+    caller refuses to write otherwise.
+    """
+    import verify_finding  # bench/verify_finding.py
+    report = {"checked": 0, "confirmed": 0, "downgraded": []}
+    for row in block.get("rows") or []:
+        if row.get("verdict") != engine.FINDING:
+            continue
+        if row.get("host") == PLACEHOLDER:
+            # A row that has already been withheld carries a label, not a hostname: asking a
+            # resolver about the label gets "no such name" and would downgrade the one finding
+            # this record is protecting. Its verification is the hash entry, not this pass.
+            continue
+        if _host_hash(row["host"]) in hashes:
+            continue
+        report["checked"] += 1
+        try:
+            out = verify_finding.verify(row["host"], PLACEHOLDER, timeout, list(random_labels))
+        except Exception as exc:  # a resolver that cannot be asked is not an agreement
+            out = {"verdict": "unavailable", "error": str(exc)}
+        if out.get("verdict") == "dangling_confirmed":
+            report["confirmed"] += 1
+            continue
+        row["verdict"] = engine.UNVERIFIABLE
+        report["downgraded"].append({"host": row["host"],
+                                     "why": "two public resolvers were asked and did not agree: %s"
+                                            % out.get("verdict")})
+    if report["downgraded"]:
+        counts = {}
+        for row in block.get("rows") or []:
+            counts[row.get("verdict")] = counts.get(row.get("verdict"), 0) + 1
+        block["verdicts"] = counts
+        block["findings"] = [f for f in block.get("findings") or []
+                             if f.get("host") not in {d["host"] for d in report["downgraded"]}]
+    block["second_opinion"] = report
+    return block, report
+
+
 def scan_queue(previous_scan, candidates, rows):
     """The names an earlier run found and this one has not decided yet.
 
@@ -336,7 +384,22 @@ def main(argv=None):
         # A scan that re-discovers a withheld host writes its real name; redact it here, by
         # hash, so the record is never committed with it. Duplicates collapse too, because a
         # re-discovered host already has a row.
-        doc["scan"], rewritten = redact_known_findings(doc["scan"], withheld_hashes())
+        known = withheld_hashes()
+        doc["scan"], opinion = second_opinion(doc["scan"], known)
+        if opinion["downgraded"]:
+            print("downgraded %d dangling verdict(s) a public resolver did not confirm"
+                  % len(opinion["downgraded"]))
+        doc["scan"], rewritten = redact_known_findings(doc["scan"], known)
+        # A finding that survived the second opinion is somebody else's dangling record and its
+        # name must not reach the repository until its hash is in the verification record. Refuse
+        # to write the record rather than publish it.
+        unheld = [row["host"] for row in doc["scan"]["rows"]
+                  if row.get("verdict") == engine.FINDING and _host_hash(row["host"]) not in known]
+        if unheld:
+            print("refusing to write: %d confirmed finding(s) have no hash in "
+                  "bench/data/finding-verification.json - run bench/verify_finding.py --host <name> "
+                  "for each, then re-run this scan" % len(unheld))
+            return 1
         if rewritten:
             print("redacted %d re-discovered withheld host name(s)" % rewritten)
         # The denominator is the union of candidate names this record has ever seen, not one

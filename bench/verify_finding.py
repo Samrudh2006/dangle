@@ -119,8 +119,15 @@ def main(argv=None):
                 existing = json.load(fh).get("findings") or []
         except (OSError, ValueError):
             existing = []
-    # One entry per host hash: re-running verifies again rather than stacking duplicates.
-    existing = [e for e in existing if e.get("host_hash") != record["host_hash"]] + [record]
+    # Only a confirmed finding goes into the record. On 2026-12-28 a host that both resolvers
+    # refused to confirm was written here anyway, and the next scan then treated it as an
+    # already-verified finding and skipped the check - a record that said "verified" about the one
+    # thing it had just failed to verify. An unconfirmed answer is printed and exits 1.
+    if record["verdict"] == "dangling_confirmed":
+        # One entry per host hash: re-running verifies again rather than stacking duplicates.
+        existing = [e for e in existing if e.get("host_hash") != record["host_hash"]] + [record]
+    else:
+        existing = [e for e in existing if e.get("host_hash") != record["host_hash"]]
     doc = {"measured_at": record["asked_at"], "resolvers": sorted(RESOLVERS),
            "findings": existing}
     os.makedirs(os.path.dirname(args.out), exist_ok=True)

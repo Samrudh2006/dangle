@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T05:30:48Z",
+ "measured_at": "2026-12-28T05:36:18Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -66,6 +66,42 @@
      "seconds": 7.9,
      "unique": 281,
      "shared": 14
+    }
+   ]
+  },
+  {
+   "domain": "booking.com",
+   "hosts": 971,
+   "hosts_with_a_cname": 120,
+   "hosts_into_a_provider": 65,
+   "providers": [
+    "azure-cloudapp",
+    "cloudfront",
+    "elb",
+    "fastly",
+    "wpengine",
+    "zendesk"
+   ],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": false,
+     "status": null,
+     "error": "http_429",
+     "count": 0,
+     "seconds": 12.5,
+     "unique": 0,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 971,
+     "seconds": 22.4,
+     "unique": 971,
+     "shared": 0
     }
    ]
   },
@@ -398,9 +434,9 @@
   },
   {
    "domain": "wayfair.com",
-   "hosts": 317,
-   "hosts_with_a_cname": 33,
-   "hosts_into_a_provider": 16,
+   "hosts": 351,
+   "hosts_with_a_cname": 37,
+   "hosts_into_a_provider": 17,
    "providers": [
     "elb",
     "fastly"
@@ -408,13 +444,13 @@
    "sources": [
     {
      "source": "certspotter",
-     "ok": false,
+     "ok": true,
      "status": null,
      "error": "http_429",
-     "count": 0,
-     "seconds": 12.6,
-     "unique": 0,
-     "shared": 0
+     "count": 160,
+     "seconds": 14.1,
+     "unique": 34,
+     "shared": 126
     },
     {
      "source": "crt.sh",
@@ -422,9 +458,9 @@
      "status": 200,
      "error": null,
      "count": 317,
-     "seconds": 32.1,
-     "unique": 317,
-     "shared": 0
+     "seconds": 40.8,
+     "unique": 191,
+     "shared": 126
     }
    ]
   },
@@ -494,10 +530,10 @@
    ]
   }
  ],
- "hosts": 8416,
- "hosts_with_a_cname": 2228,
- "hosts_into_a_provider": 479,
- "per_thousand": 56.9,
+ "hosts": 9421,
+ "hosts_with_a_cname": 2352,
+ "hosts_into_a_provider": 545,
+ "per_thousand": 57.8,
  "providers": [
   "azure-cloudapp",
   "cloudfront",
@@ -519,54 +555,55 @@
  ],
  "examples": [
   {
-   "host": "api.wayfair.com",
+   "host": "admin.booking.com",
    "targets": [
-    "csnzoo.wayfair.map.fastly.net"
+    "d2tnkvy3u7j3cp.cloudfront.net"
    ],
-   "provider": "fastly",
+   "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "jss.wayfair.com",
+   "host": "affiliates.booking.com",
    "targets": [
-    "wayfair1.jamfcloud.com",
-    "atlas-d504548c39674ce9a3bc5c2305-1651391177.us-east-2.elb.amazonaws.com"
+    "www.booking.com",
+    "d1of1hbywxxm65.cloudfront.net"
    ],
-   "provider": "elb",
+   "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "partners.wayfair.com",
+   "host": "agencywise.booking.com",
    "targets": [
-    "www.wayfair.map.fastly.net"
+    "bookingcom-agencywise.zendesk.com"
    ],
-   "provider": "fastly",
+   "provider": "zendesk",
    "answered": true
   },
   {
-   "host": "prx.wayfair.com",
+   "host": "api.booking.com",
    "targets": [
-    "www.wayfair.map.fastly.net"
+    "pulse.api.booking.com",
+    "dw351zbeu9t8w.cloudfront.net"
    ],
-   "provider": "fastly",
+   "provider": "cloudfront",
    "answered": true
   },
   {
-   "host": "px.wayfair.com",
+   "host": "auth.booking.com",
    "targets": [
-    "www.wayfair.map.fastly.net"
+    "d3dvmfw5xkjizd.cloudfront.net"
    ],
-   "provider": "fastly",
+   "provider": "cloudfront",
    "answered": true
   }
  ],
- "seconds": 34.1,
+ "seconds": 38.1,
  "scan": {
-  "hosts": 501,
+  "hosts": 514,
   "verdicts": {
-   "claimed": 368,
-   "not_a_candidate": 66,
-   "unverifiable": 27,
+   "claimed": 369,
+   "not_a_candidate": 74,
+   "unverifiable": 31,
    "dead_cname": 39,
    "dangling": 1
   },
@@ -612,6 +649,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "admin.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "admin.stageg.yelp.com",
     "verdict": "claimed"
    },
@@ -644,12 +685,20 @@
     "verdict": "claimed"
    },
    {
+    "host": "affiliates.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "afl.rms.rakuten.co.jp",
     "verdict": "claimed"
    },
    {
     "host": "agc.adobe.com",
     "verdict": "dead_cname"
+   },
+   {
+    "host": "agencywise.booking.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "ams-dev.adobe.com",
@@ -690,6 +739,10 @@
    {
     "host": "api.appexchange.salesforce.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "api.booking.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "api.books.step.rakuten.co.jp",
@@ -804,6 +857,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "auth.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "author.agc.adobe.com",
     "verdict": "dead_cname"
    },
@@ -884,6 +941,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "blog.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "blog.developer.atlassian.com",
     "verdict": "claimed"
    },
@@ -902,6 +963,14 @@
    {
     "host": "bloom.salesforce.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "bookingmecm.itspublic.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "bookitbutton.booking.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "bookmark.rakuten.co.jp",
@@ -1028,6 +1097,14 @@
     "verdict": "claimed"
    },
    {
+    "host": "chainssupport.booking.com",
+    "verdict": "unverifiable"
+   },
+   {
+    "host": "chat.booking.com",
+    "verdict": "not_a_candidate"
+   },
+   {
     "host": "chat.ichiba.faq.rakuten.co.jp",
     "verdict": "claimed"
    },
@@ -1050,6 +1127,10 @@
    {
     "host": "ckraken-lire-ui-bff.auth.dev.nytimes.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "clicks.booking.com",
+    "verdict": "not_a_candidate"
    },
    {
     "host": "clicks.notify.yelp.com",
@@ -1154,6 +1235,10 @@
    {
     "host": "crosswalker.washingtonpost.com",
     "verdict": "claimed"
+   },
+   {
+    "host": "cs-internal.booking.com",
+    "verdict": "unverifiable"
    },
    {
     "host": "customerchat.dev.nytimes.com",
@@ -2340,6 +2425,10 @@
     "verdict": "claimed"
    },
    {
+    "host": "t.auth.wayfair.com",
+    "verdict": "claimed"
+   },
+   {
     "host": "t.messages.adobe.com",
     "verdict": "claimed"
    },
@@ -2584,10 +2673,62 @@
    }
   ],
   "queue": [
-   "t.auth.wayfair.com"
+   "cschangeteam.booking.com",
+   "cseps-support.booking.com",
+   "cslearning-support.booking.com",
+   "customer-service.transport.booking.com",
+   "distribution-xml.booking.com",
+   "finbase.booking.com",
+   "freelance.booking.com",
+   "freelancejobs.booking.com",
+   "globalguru.booking.com",
+   "help.business.booking.com",
+   "hero.booking.com",
+   "insights.booking.com",
+   "iphone-xml-aws.booking.com",
+   "iphone-xml.booking.com",
+   "link.sg.booking.com",
+   "m.booking.com",
+   "mobile-apps.booking.com",
+   "mobile.api.booking.com",
+   "noramchains.booking.com",
+   "oag.booking.com",
+   "ondemandtaxi-support.booking.com",
+   "panic.booking.com",
+   "partnerships.booking.com",
+   "passport.booking.com",
+   "productions.booking.com",
+   "ps-services.booking.com",
+   "pulse.api.booking.com",
+   "relocatewith.booking.com",
+   "risk.booking.com",
+   "s.sg.booking.com",
+   "secure-admin.booking.com",
+   "secure-distribution-xml.booking.com",
+   "secure-iphone-xml.booking.com",
+   "secure-supply-xml.booking.com",
+   "secure.booking.com",
+   "security.booking.com",
+   "suite.booking.com",
+   "supply-xml.booking.com",
+   "taxi-support.booking.com",
+   "taxi-webform.booking.com",
+   "taxi.sg.booking.com",
+   "taxisuppliers-support.booking.com",
+   "test.partner.booking.com",
+   "ticketedtransport-support.booking.com",
+   "travelagents.booking.com",
+   "travelcommunities.booking.com",
+   "uat.partner.booking.com",
+   "updates-xml.booking.com",
+   "visitors.booking.com",
+   "wfm.booking.com",
+   "www.booking.com",
+   "www.join.booking.com",
+   "your.booking.com"
   ],
-  "candidates": 502,
-  "unscanned": 1,
+  "candidates": 567,
+  "unscanned": 53,
   "redacted": [
    {
     "what": "one dangling record found on 2026-12-28, host withheld",
@@ -2599,6 +2740,16 @@
     "held": "privately, reported to the owner of this repository",
     "re_scan_note": "A later scan re-discovers this host from certificate transparency and writes its real name again. Any run that scans a domain containing it must redact it again before committing; tests/test_field_scan_record.py fails if it is missed."
    }
-  ]
+  ],
+  "second_opinion": {
+   "checked": 1,
+   "confirmed": 0,
+   "downgraded": [
+    {
+     "host": "bookingmecm.itspublic.booking.com",
+     "why": "two public resolvers were asked and did not agree: not_confirmed"
+    }
+   ]
+  }
  }
 }
