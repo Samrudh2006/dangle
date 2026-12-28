@@ -1,0 +1,158 @@
+{
+ "measured_at": "2026-12-28T07:51:12Z",
+ "record_measured_at": "2026-12-28T07:43:53Z",
+ "sampled": 20,
+ "agreed": 13,
+ "disagreed": 7,
+ "per_verdict": 5,
+ "verdicts_sampled": [
+  "claimed",
+  "dead_cname",
+  "not_a_candidate",
+  "unverifiable"
+ ],
+ "seconds": 60.3,
+ "rule": "the first N hosts of each decided verdict in the record's own order; dangling is never sampled because the record holds a withheld host there",
+ "rows": [
+  {
+   "host": "24x7-test.app.rakuten.co.jp",
+   "recorded": "claimed",
+   "now": "claimed",
+   "agrees": true,
+   "why": "the provider resolved the name, so the resource exists"
+  },
+  {
+   "host": "352789.notify.yelp.com",
+   "recorded": "claimed",
+   "now": "claimed",
+   "agrees": true,
+   "why": "the provider resolved the name, so the resource exists"
+  },
+  {
+   "host": "abra.api.dev.nytimes.com",
+   "recorded": "claimed",
+   "now": "unverifiable",
+   "agrees": false,
+   "why": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+   "host": "acc-learn-cdn.adobe.com",
+   "recorded": "claimed",
+   "now": "claimed",
+   "agrees": true,
+   "why": "the provider resolved the name, so the resource exists"
+  },
+  {
+   "host": "accounts.id.rakuten.co.jp",
+   "recorded": "claimed",
+   "now": "claimed",
+   "agrees": true,
+   "why": "the provider resolved the name, so the resource exists"
+  },
+  {
+   "host": "65543.bac-event-notification-service.us-west-2.int.expedia.com",
+   "recorded": "dead_cname",
+   "now": "dead_cname",
+   "agrees": true,
+   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name"
+  },
+  {
+   "host": "adaptive-alerting-int.test.monitoring.expedia.com",
+   "recorded": "dead_cname",
+   "now": "dead_cname",
+   "agrees": true,
+   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name"
+  },
+  {
+   "host": "adaptive-alerting-test.test.monitoring.expedia.com",
+   "recorded": "dead_cname",
+   "now": "dead_cname",
+   "agrees": true,
+   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name"
+  },
+  {
+   "host": "adaptive-alerting.prod.monitoring.expedia.com",
+   "recorded": "dead_cname",
+   "now": "dead_cname",
+   "agrees": true,
+   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name"
+  },
+  {
+   "host": "agc.adobe.com",
+   "recorded": "dead_cname",
+   "now": "dead_cname",
+   "agrees": true,
+   "why": "cname_target_missing_but_a_stranger_cannot_claim_that_name"
+  },
+  {
+   "host": "acrobatplus.adobe.com",
+   "recorded": "not_a_candidate",
+   "now": "unverifiable",
+   "agrees": false,
+   "why": "provider answers every name with a wildcard; the resource state cannot be read"
+  },
+  {
+   "host": "activate.stage.adobe.com",
+   "recorded": "not_a_candidate",
+   "now": "unverifiable",
+   "agrees": false,
+   "why": "no_http_answer: URLError: <urlopen error timed out>"
+  },
+  {
+   "host": "admin.booking.com",
+   "recorded": "not_a_candidate",
+   "now": "unverifiable",
+   "agrees": false,
+   "why": "provider answers every name with a wildcard; the resource state cannot be read"
+  },
+  {
+   "host": "affiliates.booking.com",
+   "recorded": "not_a_candidate",
+   "now": "unverifiable",
+   "agrees": false,
+   "why": "provider answers every name with a wildcard; the resource state cannot be read"
+  },
+  {
+   "host": "allinclusivehilton.expedia.com",
+   "recorded": "not_a_candidate",
+   "now": "unverifiable",
+   "agrees": false,
+   "why": "provider answers every name with a wildcard; the resource state cannot be read"
+  },
+  {
+   "host": "agencywise.booking.com",
+   "recorded": "unverifiable",
+   "now": "unverifiable",
+   "agrees": true,
+   "why": "provider answered with a bot challenge; nothing can be concluded"
+  },
+  {
+   "host": "api.dev.nytimes.com",
+   "recorded": "unverifiable",
+   "now": "unverifiable",
+   "agrees": true,
+   "why": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>"
+  },
+  {
+   "host": "withheld-pending-owner",
+   "recorded": "unverifiable",
+   "now": "dangling",
+   "agrees": false,
+   "why": "the re-check reached a finding; the name is in the private file, not here"
+  },
+  {
+   "host": "chainssupport.booking.com",
+   "recorded": "unverifiable",
+   "now": "unverifiable",
+   "agrees": true,
+   "why": "provider answered with a bot challenge; nothing can be concluded"
+  },
+  {
+   "host": "cs-internal.booking.com",
+   "recorded": "unverifiable",
+   "now": "unverifiable",
+   "agrees": true,
+   "why": "provider answered with a bot challenge; nothing can be concluded"
+  }
+ ]
+}
