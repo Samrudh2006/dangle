@@ -1,7 +1,8 @@
 {
- "measured_at": "2026-12-28T05:54:34Z",
+ "measured_at": "2026-12-28T05:58:07Z",
  "not_measured": {
   "providers": [
+   "None",
    "azure-cloudapp",
    "elasticbeanstalk",
    "elb",
@@ -16,16 +17,22 @@
   "why_it_matters": "every target in this record answers with an address today, which is a fact about the target and not a verdict on the name: at a provider whose name-release rule is unmeasured, an address cannot be read as 'live'. Applying the CloudFront rule here would be the same defect as the generic Apache not-found page withdrawn from the Unbounce entry - a claim carried by a signal that does not mean what the claim needs it to mean"
  },
  "what": "each host the field scan could not decide, re-walked: where its CNAME lands, whether that target answered with an address, and whether the address signal measured in bench/data/empty-answer-signal.json covers that provider",
- "hosts": 50,
+ "hosts": 57,
  "by_provider": {
-  "elb": 17,
+  "elb": 24,
   "zendesk": 23,
-  "fastly": 6,
+  "fastly": 5,
   "elasticbeanstalk": 2,
   "azure-cloudapp": 1,
+  "None": 1,
   "firebase": 1
  },
  "disagrees_with_the_scan": [
+  {
+   "host": "api.dev.nytimes.com",
+   "scan_verdict": "unverifiable",
+   "rewalk_verdict": "claimed"
+  },
   {
    "host": "bookingmecm.itspublic.booking.com",
    "scan_verdict": "unverifiable",
@@ -34,15 +41,10 @@
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
    "scan_verdict": "unverifiable",
-   "rewalk_verdict": "claimed"
+   "rewalk_verdict": "not_a_candidate"
   },
   {
-   "host": "kraken-lire-ui-bff.auth.dev.nytimes.com",
-   "scan_verdict": "unverifiable",
-   "rewalk_verdict": "claimed"
-  },
-  {
-   "host": "www.messaging-custom-newsletters.dev.nytimes.com",
+   "host": "www.messaging-sub.api.dev.nytimes.com",
    "scan_verdict": "unverifiable",
    "rewalk_verdict": "claimed"
   }
@@ -51,7 +53,7 @@
   "cloudfront"
  ],
  "address_would_decide": 0,
- "with_an_address": 49,
+ "with_an_address": 55,
  "rows": [
   {
    "host": "activate.stage.adobe.com",
@@ -78,15 +80,39 @@
    "address_would_decide": false
   },
   {
+   "host": "api-ext-shadow.fspdecaf.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "fsp-ko-exter-2ynij83wpyhm-2015685429.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 3,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
    "host": "api.dev.nytimes.com",
    "provider": "fastly",
    "class": "nxdomain",
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
+   "address_would_decide": false
+  },
+  {
+   "host": "authoring.cgs.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "cgs-tt-service-p-160jzdh6qxz-d1a-2129277820.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
    "page_status": null,
    "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
    "address_would_decide": false
   },
   {
@@ -135,6 +161,66 @@
    "page_status": null,
    "verdict": "dangling",
    "reason": "cname_target_missing_and_name_is_claimable",
+   "address_would_decide": false
+  },
+  {
+   "host": "cgs-tt-service-authoring.us-west-2.prod.lodgingshared.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "cgs-tt-service-p-160jzdh6qxz-d1a-2129277820.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "cgs-tt-service-dev.us-west-2.test.lodgingshared.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "cgs-tt-service-t-j126gdgub3j-d1a-1447034720.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "cgs-tt-service-int.us-west-2.test.lodgingshared.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "cgs-tt-service-t-alw8s3dps3p-d1a-639234433.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "cgs-tt-service-prod.us-west-2.prod.lodgingshared.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "cgs-tt-service-p-9hw2w10qlxo-d1a-1100006637.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
+   "address_would_decide": false
+  },
+  {
+   "host": "cgs-tt-service-test.us-west-2.test.lodgingshared.expedia.com",
+   "provider": "elb",
+   "class": "nxdomain",
+   "target": "cgs-tt-service-t-mjiq36vgm7a-d1a-196361334.us-west-2.elb.amazonaws.com",
+   "target_status": "NOERROR",
+   "target_addresses": 2,
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error timed out>",
    "address_would_decide": false
   },
   {
@@ -355,14 +441,14 @@
   },
   {
    "host": "kraken-event-processor.auth.dev.nytimes.com",
-   "provider": "fastly",
-   "class": "nxdomain",
-   "target": "nytimes.map.fastly.net",
-   "target_status": "NOERROR",
-   "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "provider": null,
+   "class": null,
+   "target": "kraken-event-processor.auth.dev.nytimes.com",
+   "target_status": "NXDOMAIN",
+   "target_addresses": 0,
+   "page_status": null,
+   "verdict": "not_a_candidate",
+   "reason": "no_cname_into_a_takeover_prone_provider",
    "address_would_decide": false
   },
   {
@@ -372,9 +458,9 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
    "address_would_decide": false
   },
   {
@@ -636,9 +722,9 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": 403,
-   "verdict": "claimed",
-   "reason": "the provider resolved the name, so the resource exists",
+   "page_status": null,
+   "verdict": "unverifiable",
+   "reason": "no_http_answer: URLError: <urlopen error [Errno -2] Name or service not known>",
    "address_would_decide": false
   },
   {
@@ -648,9 +734,9 @@
    "target": "nytimes.map.fastly.net",
    "target_status": "NOERROR",
    "target_addresses": 4,
-   "page_status": null,
-   "verdict": "unverifiable",
-   "reason": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
+   "page_status": 403,
+   "verdict": "claimed",
+   "reason": "the provider resolved the name, so the resource exists",
    "address_would_decide": false
   }
  ]
