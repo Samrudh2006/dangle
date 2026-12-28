@@ -83,8 +83,25 @@ def main(argv=None):
     counts = {}
     for row in rows:
         counts[str(row["provider"])] = counts.get(str(row["provider"]), 0) + 1
+    unmeasured = {
+        "providers": sorted({str(r["provider"]) for r in rows} - decidable),
+        "measured_for": sorted(decidable),
+        "not_measured_because": "no resource at these providers has been created and deleted to "
+                                "watch its name go, and that needs a credential the project has "
+                                "no route to; the CloudFront measurement in "
+                                "bench/data/empty-answer-signal.json is the only name-release "
+                                "rule taken",
+        "why_it_matters": "every target in this record answers with an address today, which is a "
+                          "fact about the target and not a verdict on the name: at a provider "
+                          "whose name-release rule is unmeasured, an address cannot be read as "
+                          "'live'. Applying the CloudFront rule here would be the same defect as "
+                          "the generic Apache not-found page withdrawn from the Unbounce entry - "
+                          "a claim carried by a signal that does not mean what the claim needs "
+                          "it to mean",
+    }
     record = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "not_measured": unmeasured,
         "what": "each host the field scan could not decide, re-walked: where its CNAME lands, "
                 "whether that target answered with an address, and whether the address signal "
                 "measured in bench/data/empty-answer-signal.json covers that provider",

@@ -80,6 +80,15 @@ standing, and the table records the outcome: 0 of
 <code>claim_note</code> names the first-party source the table's reading rests on. A finding at one of
 those providers is a dangling record, and whether a stranger can claim it is the question this
 table and that list disagree about. <code>bench/claim_sources.py</code> re-takes it.</p>
+<p><strong>Which providers have a measured name-release rule, and which do not.</strong> The
+address rule above is measured for CloudFront and for nothing else. Of the 10 hosts the field
+scan could not decide, 7 point at ELB load balancers, 2 at Elastic
+Beanstalk environments and 1 at Fastly. Nobody has watched a deleted resource's name go at any of those three,
+and closing that needs a credential this project has no route to, so they stay unverifiable
+rather than being decided by a rule taken somewhere else. Every one of those 10 targets answers with an address
+today, which is a fact about the target and not a verdict on the name: an address can be read as
+"still live" only where a deleted name was measured to lose its address.
+<code>bench/unverifiable_hosts.py</code> re-takes it and names the provider each host sits at.</p>
 <p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME
 target that answers NOERROR with no address is treated as a dead record. Of 3 distribution names behind hosts that serve a real
 site, 3 answer with an address; 2 deleted distributions and 2 names nobody registered answer with

@@ -147,6 +147,15 @@ def _empty_answer():
     return (built.get("figures") or built).get("empty_answer") or {}
 
 
+def _unverifiable():
+    """Which providers have a measured name-release rule, and where the undecided hosts sit."""
+    path = os.path.join(HERE, "data", "unverifiable-hosts.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh) or {}
+
+
 def _positive_shape():
     """How many labelled positives carry a CNAME, and how many of each shape confirmed."""
     path = os.path.join(HERE, "metrics.json")
@@ -787,6 +796,15 @@ standing, and the table records the outcome: """ + str(_claim_sources().get("ope
 <code>claim_note</code> names the first-party source the table's reading rests on. A finding at one of
 those providers is a dangling record, and whether a stranger can claim it is the question this
 table and that list disagree about. <code>bench/claim_sources.py</code> re-takes it.</p>
+<p><strong>Which providers have a measured name-release rule, and which do not.</strong> The
+address rule above is measured for CloudFront and for nothing else. Of the """ + str(_unverifiable().get("hosts") or 0) + """ hosts the field
+scan could not decide, """ + str((_unverifiable().get("by_provider") or {}).get("elb") or 0) + """ point at ELB load balancers, """ + str((_unverifiable().get("by_provider") or {}).get("elasticbeanstalk") or 0) + """ at Elastic
+Beanstalk environments and """ + str((_unverifiable().get("by_provider") or {}).get("fastly") or 0) + """ at Fastly. Nobody has watched a deleted resource's name go at any of those three,
+and closing that needs a credential this project has no route to, so they stay unverifiable
+rather than being decided by a rule taken somewhere else. Every one of those """ + str(_unverifiable().get("with_an_address") or 0) + """ targets answers with an address
+today, which is a fact about the target and not a verdict on the name: an address can be read as
+"still live" only where a deleted name was measured to lose its address.
+<code>bench/unverifiable_hosts.py</code> re-takes it and names the provider each host sits at.</p>
 <p><strong>An empty answer means the name is absent, and that is measured rather than assumed.</strong> A CNAME
 target that answers NOERROR with no address is treated as a dead record. Of """ + str(_empty_answer().get("live_names") or 0) + """ distribution names behind hosts that serve a real
 site, """ + str(_empty_answer().get("live_with_an_address") or 0) + """ answer with an address; """ + str(_empty_answer().get("deleted_names") or 0) + """ deleted distributions and """ + str(_empty_answer().get("random_names") or 0) + """ names nobody registered answer with
