@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T14:11:54Z",
+ "measured_at": "2026-12-28T14:29:11Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -91,6 +91,36 @@
      "shared": 19
     }
    ]
+  },
+  {
+   "domain": "acibadem.com.tr",
+   "hosts": 20,
+   "hosts_with_a_cname": 4,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 20,
+     "seconds": 0.5,
+     "unique": 20,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0,
+     "seconds": 13.4,
+     "unique": 0,
+     "shared": 0
+    }
+   ],
+   "enumerated": 20
   },
   {
    "domain": "adobe.com",
@@ -620,6 +650,36 @@
      "shared": 17
     }
    ]
+  },
+  {
+   "domain": "hermesping.com",
+   "hosts": 1,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 0.2,
+     "unique": 1,
+     "shared": 0
+    },
+    {
+     "source": "crt.sh",
+     "ok": false,
+     "status": null,
+     "error": "http_502",
+     "count": 0,
+     "seconds": 13.4,
+     "unique": 0,
+     "shared": 0
+    }
+   ],
+   "enumerated": 1
   },
   {
    "domain": "host-vision.com",
@@ -1967,10 +2027,10 @@
    "enumerated": 6
   }
  ],
- "hosts": 12627,
- "hosts_with_a_cname": 3042,
+ "hosts": 12648,
+ "hosts_with_a_cname": 3046,
  "hosts_into_a_provider": 763,
- "per_thousand": 60.4,
+ "per_thousand": 60.3,
  "providers": [
   "azure-app-service",
   "azure-cloudapp",
@@ -2052,7 +2112,7 @@
   }
  ],
  "enumerated_empty": [],
- "seconds": 31.5,
+ "seconds": 27.7,
  "scan": {
   "hosts": 785,
   "verdicts": {

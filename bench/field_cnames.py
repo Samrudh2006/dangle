@@ -374,6 +374,10 @@ def main(argv=None):
             "providers": sorted({r["provider"] for r in into_provider}),
             "sources": found["sources"],
             "enumerated": len(enumerated),
+            # When this company was last measured. Without it the walk has no pace: 51 of 200
+            # domains is a position, not a rate, and "how long until the corpus is walked"
+            # cannot be answered from a position.
+            "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
         if len(enumerated) > len(hosts):
             # A floor, labelled as one. hosts is what was measured; enumerated is what the
