@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-28T14:30:38Z",
- "record_measured_at": "2026-12-28T14:29:11Z",
+ "measured_at": "2026-12-28T14:51:07Z",
+ "record_measured_at": "2026-12-28T14:49:59Z",
  "verdicts_drawn": {
   "oldest": "2026-12-28T12:46:49Z",
   "newest": "2026-12-28T12:47:27Z",
@@ -16,7 +16,7 @@
   "not_a_candidate",
   "unverifiable"
  ],
- "seconds": 60.6,
+ "seconds": 61.0,
  "disagreement_classes": {
   "provider_answers_every_name": 6,
   "the_network_did_not_answer": 2,
@@ -43,10 +43,10 @@
   {
    "host": "abra.api.dev.nytimes.com",
    "recorded": "claimed",
-   "now": "not_a_candidate",
-   "agrees": false,
-   "why": "no_cname_into_a_takeover_prone_provider",
-   "class": "the_record_no_longer_has_a_cname"
+   "now": "claimed",
+   "agrees": true,
+   "why": "the provider resolved the name, so the resource exists",
+   "class": null
   },
   {
    "host": "acc-learn-cdn.adobe.com",
@@ -227,10 +227,10 @@
   {
    "host": "api.dev.nytimes.com",
    "recorded": "unverifiable",
-   "now": "unverifiable",
-   "agrees": true,
-   "why": "no_http_answer: URLError: <urlopen error [Errno -5] No address associated with hostname>",
-   "class": null
+   "now": "not_a_candidate",
+   "agrees": false,
+   "why": "no_cname_into_a_takeover_prone_provider",
+   "class": "the_record_no_longer_has_a_cname"
   },
   {
    "host": "backupsfcrnd2we5.bu.testclusters.dev.m-files.com",

@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T14:29:11Z",
+ "measured_at": "2026-12-28T14:49:59Z",
  "domains": [
   {
    "domain": "54ads.com",
@@ -437,6 +437,37 @@
     }
    ],
    "enumerated": 59
+  },
+  {
+   "domain": "dragonforms.com",
+   "hosts": 1,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 0.2,
+     "unique": 0,
+     "shared": 1
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 41.0,
+     "unique": 0,
+     "shared": 1
+    }
+   ],
+   "enumerated": 1,
+   "at": "2026-12-28T14:49:59Z"
   },
   {
    "domain": "edpsciences.org",
@@ -1435,6 +1466,37 @@
    ]
   },
   {
+   "domain": "repl.it",
+   "hosts": 43,
+   "hosts_with_a_cname": 2,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 17,
+     "seconds": 0.6,
+     "unique": 5,
+     "shared": 12
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 38,
+     "seconds": 2.6,
+     "unique": 26,
+     "shared": 12
+    }
+   ],
+   "enumerated": 43,
+   "at": "2026-12-28T14:49:18Z"
+  },
+  {
    "domain": "rirki.com",
    "hosts": 2,
    "hosts_with_a_cname": 0,
@@ -2027,10 +2089,10 @@
    "enumerated": 6
   }
  ],
- "hosts": 12648,
- "hosts_with_a_cname": 3046,
+ "hosts": 12692,
+ "hosts_with_a_cname": 3048,
  "hosts_into_a_provider": 763,
- "per_thousand": 60.3,
+ "per_thousand": 60.1,
  "providers": [
   "azure-app-service",
   "azure-cloudapp",
@@ -2112,7 +2174,7 @@
   }
  ],
  "enumerated_empty": [],
- "seconds": 27.7,
+ "seconds": 44.2,
  "scan": {
   "hosts": 785,
   "verdicts": {
