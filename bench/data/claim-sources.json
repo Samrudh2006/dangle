@@ -1,15 +1,15 @@
 {
   "cites_the_list": 3,
   "counts": {
-    "agree": 48,
+    "agree": 49,
     "not_on_the_list": 14,
-    "table_claims_claimable_list_says_no": 3,
+    "table_claims_claimable_list_says_no": 2,
     "table_refuses_list_says_yes": 1
   },
   "entries": 66,
   "list_rows": 76,
   "list_url": "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/README.md",
-  "measured_at": "2026-12-28T04:00:15Z",
+  "measured_at": "2026-12-28T04:01:10Z",
   "rows": [
     {
       "agreement": "agree",
@@ -395,9 +395,9 @@
       ]
     },
     {
-      "agreement": "table_claims_claimable_list_says_no",
+      "agreement": "agree",
       "cites_the_list": false,
-      "claimable": true,
+      "claimable": false,
       "id": "unbounce",
       "list_provider": "Unbounce",
       "list_status": "not vulnerable",

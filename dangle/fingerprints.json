@@ -757,15 +757,10 @@
      "The requested URL was not found on this server."
     ]
    },
-   "claimable": true,
-   "claim_note": "generic server not-found body",
-   "reference": "https://help.unbounce.com/",
-   "probe_status": 404,
-   "claim_disputed": {
-    "list_status": "not vulnerable",
-    "list": "https://github.com/EdOverflow/can-i-take-over-xyz/blob/master/README.md",
-    "note": "this table marks the provider claimable and the community list marks it not vulnerable; the disagreement is recorded rather than resolved, so treat claimability here as open"
-   }
+   "claimable": false,
+   "claim_note": "nothing first-party says a removed domain's unique CNAME id can be claimed by a stranger, and the response this entry matches is Apache's default not-found page that any server returns, so the table withdraws the claim and agrees with the community list",
+   "reference": "https://documentation.unbounce.com/hc/en-us/articles/203661044-Connecting-Your-Domain-to-Unbounce",
+   "probe_status": 404
   },
   {
    "id": "smugmug",
