@@ -38,7 +38,30 @@
    "type": "number"
   },
   "truncated": {
-   "type": "boolean"
+   "description": "null when the run was not capped. A scan run stopped by --limit carries {checked, given} instead of a boolean, so a caller can say how much of the host list it actually covered - measured 2026-12-29 on `dangle scan --limit 3` over a 7-host list, which printed {\"checked\": 3, \"given\": 7}. This key was described as a boolean until that run was taken.",
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "boolean"
+    },
+    {
+     "type": "object",
+     "required": [
+      "checked",
+      "given"
+     ],
+     "properties": {
+      "checked": {
+       "type": "number"
+      },
+      "given": {
+       "type": "number"
+      }
+     }
+    }
+   ]
   },
   "inputs": {
    "type": "array",

@@ -62,6 +62,24 @@ class JsonSchemaTest(unittest.TestCase):
         required = set(schema()["required"])
         self.assertEqual(set(sample_doc([])), required)
 
+    def test_truncated_carries_both_shapes_the_tool_prints(self):
+        """A capped scan prints {checked, given}; an uncapped run prints null.
+
+        The schema called this key a boolean until a real `dangle scan --limit 3` was run against it
+        on 2026-12-29 and printed {"checked": 3, "given": 7}. A contract that describes one shape
+        and ships another is worse than none, because a caller builds against it.
+        """
+        prop = schema()["properties"]["truncated"]
+        shapes = prop["oneOf"]
+        self.assertTrue(any(s.get("type") == "null" for s in shapes))
+        obj = [s for s in shapes if s.get("type") == "object"][0]
+        self.assertEqual(set(obj["required"]), {"checked", "given"})
+        # An uncapped check prints null; the synthetic document carries False. Both mean "not capped".
+        self.assertIn(sample_doc([])["truncated"], (None, False))
+        capped = sample_doc([])
+        capped["truncated"] = {"checked": 3, "given": 7}
+        self.assertEqual(set(capped["truncated"]), set(obj["required"]))
+
     def test_a_value_that_does_not_apply_is_null_not_missing(self):
         row = result("not_a_candidate")
         self.assertIn("provider", row)
