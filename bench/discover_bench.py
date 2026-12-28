@@ -57,7 +57,13 @@ def row_for(host, table=None):
         "decided_by": record.get("decided_by"),
         "discovery": measured.get("decision"),
         "zone": measured.get("zone"),
-        "reason": measured.get("reason"),
+        # The verdict's own reason, and the discovery outcome beside it. These used to be
+        # one field, so 380 rows of the field corpus read "no ancestor zone of the target
+        # answered a name nobody registered" as the reason for a verdict the fingerprint
+        # table had reached before discovery ran - the right verdict with the wrong reason
+        # attached to it in the record a reader inspects.
+        "reason": record.get("reason"),
+        "discovery_reason": measured.get("reason"),
         "unregistered_status": [p.get("status") for p in measured.get("unregistered", [])],
         "control": {k: v for k, v in (measured.get("control") or {}).items() if k != "checked"},
         "host_status": (measured.get("host_response") or {}).get("status"),
