@@ -91,7 +91,7 @@ The positives figure moves by one host between runs, and on the volatile half ra
 
 The field row splits the same way: 380 of those 388 hosts got no page to compare, and of the 8 the channel could decide it flagged 0.
 
-A corpus with candidates in it is buildable rather than hypothetical: of the 10814 real hosts enumerated under 22 companies, 621 point into a takeover-prone provider (57.4 per thousand). At that rate a hundred candidates costs about 1742 hosts, which is one or two companies rather than a survey.
+A corpus with candidates in it is buildable rather than hypothetical: of the 10815 real hosts enumerated under 23 companies, 621 point into a takeover-prone provider (57.4 per thousand). At that rate a hundred candidates costs about 1742 hosts, which is one or two companies rather than a survey.
 
 The candidates have been through the tool, not only counted: 643 scanned so far, which is 376 claimed by a live resource, 63 dead records pointing at nothing, 172 not a candidate because the provider's name resolves and only resolves while the resource exists, 31 refused as unverifiable, and 1 dangling. That last one is a real finding on a live company domain - the record points at a name in a provider zone that has no wildcard and answers that one name with no address. It was put to two public resolvers over HTTPS, google and cloudflare, and both answered the same way, which is the evidence `bench/data/finding-verification.json` holds - the statuses, the counts and a hash of the host, never the name. Its host is withheld from this repository until its owner has been told, and no claim was attempted.
 

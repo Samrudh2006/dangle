@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-28T07:43:53Z",
+ "measured_at": "2026-12-28T08:13:02Z",
  "domains": [
   {
    "domain": "adobe.com",
@@ -102,6 +102,35 @@
      "seconds": 22.4,
      "unique": 971,
      "shared": 0
+    }
+   ]
+  },
+  {
+   "domain": "claudpath.com",
+   "hosts": 1,
+   "hosts_with_a_cname": 0,
+   "hosts_into_a_provider": 0,
+   "providers": [],
+   "sources": [
+    {
+     "source": "certspotter",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 0.2,
+     "unique": 0,
+     "shared": 1
+    },
+    {
+     "source": "crt.sh",
+     "ok": true,
+     "status": 200,
+     "error": null,
+     "count": 1,
+     "seconds": 20.0,
+     "unique": 0,
+     "shared": 1
     }
    ]
   },
@@ -712,7 +741,7 @@
    ]
   }
  ],
- "hosts": 10814,
+ "hosts": 10815,
  "hosts_with_a_cname": 2568,
  "hosts_into_a_provider": 621,
  "per_thousand": 57.4,
@@ -763,7 +792,7 @@
    "answered": true
   }
  ],
- "seconds": 3.0,
+ "seconds": 20.1,
  "scan": {
   "hosts": 643,
   "verdicts": {
