@@ -1,0 +1,55 @@
+{
+ "measured_at": "2026-12-28T23:23:59Z",
+ "method": "file sizes of what this repository serves; the Pyodide runtime the console fetches from a CDN is not counted, because it is not ours to shrink",
+ "rows": [
+  {
+   "what": "landing page",
+   "path": "docs/index.html",
+   "files": 1,
+   "bytes": 32049,
+   "budget": 40000,
+   "within_budget": true
+  },
+  {
+   "what": "console page",
+   "path": "docs/console.html",
+   "files": 1,
+   "bytes": 22838,
+   "budget": 30000,
+   "within_budget": true
+  },
+  {
+   "what": "facts page",
+   "path": "docs/facts.html",
+   "files": 1,
+   "bytes": 29203,
+   "budget": 40000,
+   "within_budget": true
+  },
+  {
+   "what": "site page",
+   "path": "site/index.html",
+   "files": 1,
+   "bytes": 29203,
+   "budget": 40000,
+   "within_budget": true
+  },
+  {
+   "what": "stylesheet",
+   "path": "docs/theme.css",
+   "files": 1,
+   "bytes": 7038,
+   "budget": 12000,
+   "within_budget": true
+  },
+  {
+   "what": "engine shipped with the console",
+   "path": "docs/engine/*.py",
+   "files": 10,
+   "bytes": 131905,
+   "budget": 200000,
+   "within_budget": true
+  }
+ ],
+ "total_bytes": 252236
+}
