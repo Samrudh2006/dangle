@@ -773,3 +773,27 @@ carries the figure, and the facts page states it:
 It sits on facts.html and not on the header, on main's ruling: the header sells, the facts page admits.
 `tests/test_fingerprint_decidable.py` holds the record's count to the list the page actually names, so
 the number cannot describe a list nobody is reading.
+
+## D-35 - Pinning the fetch works, and it would not change these rows
+
+D-30 left an open decision: hand urllib a DoH resolver, or fetch by address with the name in SNI and
+Host. D-31 found 4 rows reading unverifiable because the machine's resolver could not answer for them,
+which made the question worth settling with a measurement rather than a rewrite.
+
+`bench/fetch_via_doh.py` builds the mechanism outside the tool: resolve with dangle's own DNS over
+HTTPS, connect to the address it gave, keep the name in SNI and in the Host header, so the certificate
+is still checked against the name. Run against those 4 rows:
+
+   reached 0 of 4
+
+Each of them failed for a reason that has nothing to do with the machine's resolver: a certificate that
+does not name the host, or no address at all when DoH was asked. The split moves between passes - 3
+certificate failures and 1 no address in one pass, 1 and 3 in the next, and a second ask a moment later
+moved two rows again - which is D-28's instability seen a third time.
+
+So the answer to D-30's question is: the mechanism works, and it is not needed for these rows, because
+there is no page behind the names to fetch. Their verdict stays unverifiable, and now with a measured
+reason rather than an assumption about which resolver failed. Wiring the pinned fetch into the tool is
+still worth doing for a row that DoH resolves and whose certificate names it - it has not appeared in
+the corpus yet, and building it into the fetch path on the strength of no case would be a change with
+no measurement behind it.

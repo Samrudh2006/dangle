@@ -33,6 +33,7 @@ PRESENTED = "bench/data/tls-presented.json"
 UNREACHED = "bench/data/unreached-targets.json"
 RESOLUTION = "bench/data/resolution-stability.json"
 DECIDABLE = "bench/data/fingerprint-decidable.json"
+PINNED = "bench/data/fetch-via-doh.json"
 
 # (record, [(name, key path)], sentence with {name} in it, what it means)
 CLAIMS = [
@@ -121,6 +122,13 @@ CLAIMS = [
      "{undecidable} of the {entries} entries cannot be decided by the measured channel",
      "a third of the fingerprint table is inconclusive, which is a number worth stating on the page "
      "that admits things"),
+    (PINNED, [("reached", ["reached"]), ("rows", ["row_count"])],
+     "{reached} of the {rows} could be reached",
+     "the fetch pinned to the address DoH gave, with the name kept in SNI and Host"),
+    (PINNED, [("cert", ["certificate_failures"]), ("none", ["no_address_at_all"])],
+     "they split into {cert} that presented a certificate not naming the host and {none} with no "
+     "address at all",
+     "what stopped each of those fetches; the split is this pass's, because the names flap"),
     (RETAKE, [("measured", ["measured_at"]), ("dangling", ["dangling"]), ("changed", ["changed"])],
      "Measured on 2026-12-24 over 66 names; re-checked on {when} (UTC), {dangling} still read the "
      "same way and {changed} have moved",

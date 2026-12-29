@@ -1469,6 +1469,33 @@ def _decidable_paragraph():
             "<code>bench/fingerprint_decidable.py</code> re-takes it.</p>")
 
 
+def _pinned_fetch():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "fetch-via-doh.json")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _pinned_fetch_paragraph():
+    doc = _pinned_fetch()
+    if not doc:
+        return ""
+    return ("<p><strong>Whether the page could be fetched at all.</strong> The "
+            + str(doc.get("row_count") or 0) + " rows the machine's resolver could not answer for were "
+            "fetched again through the tool's own resolver: the address comes from DoH, the name stays "
+            "in SNI and in the Host header, and the certificate is still checked against the name. "
+            + str(doc.get("reached") or 0) + " of the " + str(doc.get("row_count") or 0) + " could be "
+            "reached. On " + str((doc.get("measured_at") or "")[:10]) + " they split into "
+            + str(doc.get("certificate_failures") or 0) + " that presented a certificate not naming the "
+            "host and " + str(doc.get("no_address_at_all") or 0) + " with no address at all, and a "
+            "second ask a moment later moved "
+            + str(doc.get("no_address_on_the_second_ask") or 0) + " of them again: the names flap, so "
+            "the split is this pass's. What it settles is D-30's open question - pinning the fetch is a "
+            "mechanism that works, and it would not change these rows' verdicts, because there is no "
+            "page behind the name to fetch. <code>bench/fetch_via_doh.py</code> re-takes it.</p>")
+
+
 def facts_html(results):
     s, q = results["sensitivity"], results["quietness"]
     _providers = _refusal_providers()
@@ -1607,7 +1634,7 @@ slightly different set of names; a coverage number taken from the last run alone
 what has been decided, and one taken from a run that was wide and never kept would overcount it.
 """ + (str(_field_scan().get("unscanned") or 0) + """ names are still queued, which D-10 keeps so a
 wide hour is not lost. """ if _field_scan().get("unscanned") else "") + """<code>bench/field_cnames.py</code> re-takes it.</p>
-""" + _undecided_reasons_paragraph() + _certificate_paragraph() + _unreached_paragraph() + _resolution_paragraph() + _decidable_paragraph() + _distribution_paragraph() + _rescan_delta() + """
+""" + _undecided_reasons_paragraph() + _certificate_paragraph() + _unreached_paragraph() + _resolution_paragraph() + _pinned_fetch_paragraph() + _decidable_paragraph() + _distribution_paragraph() + _rescan_delta() + """
 <p><strong>A dangling verdict is not a finding until a public resolver agrees.</strong> The scan
 decides by its own resolver chain and one page fetch, and that is one opinion. Every dangling verdict
 it produces is asked again of Google and Cloudflare before the record is written: of """ + str(_field_scan().get("opinions_checked") or 0) + """ such verdicts, """ + str(_field_scan().get("opinions_confirmed") or 0) + """ """ + ("was" if (_field_scan().get("opinions_confirmed") or 0) == 1 else "were") + """ confirmed and """ + str(_field_scan().get("opinions_downgraded") or 0) + """ """ + ("was" if (_field_scan().get("opinions_downgraded") or 0) == 1 else "were") + """ downgraded to

@@ -1,0 +1,72 @@
+{
+ "certificate_failures": 1,
+ "measured_at": "2026-12-29T03:10:07Z",
+ "no_address_at_all": 3,
+ "no_address_on_the_second_ask": 1,
+ "note": "the connection goes to the address DoH gave and the name is kept in SNI and Host, so the certificate is still checked against the name. Redirects are not followed here: the question is whether the page can be reached at all.",
+ "question": "can the page be fetched through the resolver the tool trusts, when the machine's own resolver cannot answer for the name",
+ "reached": 0,
+ "row_count": 4,
+ "rows": [
+  {
+   "doh_addresses": [],
+   "doh_again": {
+    "addresses": [
+     "151.101.129.164",
+     "151.101.193.164",
+     "151.101.1.164",
+     "151.101.65.164"
+    ],
+    "status": "NOERROR"
+   },
+   "doh_status": "NXDOMAIN",
+   "host": "ckraken-event-processor.auth.dev.nytimes.com"
+  },
+  {
+   "doh_addresses": [
+    "151.101.1.164",
+    "151.101.65.164",
+    "151.101.129.164",
+    "151.101.193.164"
+   ],
+   "doh_again": {
+    "addresses": [
+     "151.101.193.164",
+     "151.101.1.164",
+     "151.101.65.164",
+     "151.101.129.164"
+    ],
+    "status": "NOERROR"
+   },
+   "doh_status": "NOERROR",
+   "host": "ckraken-lire-ui-bff.auth.dev.nytimes.com",
+   "pinned": {
+    "error": "SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'ckraken-lir",
+    "status": null
+   }
+  },
+  {
+   "doh_addresses": [],
+   "doh_again": {
+    "addresses": [
+     "151.101.1.164",
+     "151.101.65.164",
+     "151.101.129.164",
+     "151.101.193.164"
+    ],
+    "status": "NOERROR"
+   },
+   "doh_status": "NXDOMAIN",
+   "host": "www.messaging-custom-newsletters.dev.nytimes.com"
+  },
+  {
+   "doh_addresses": [],
+   "doh_again": {
+    "addresses": [],
+    "status": "NXDOMAIN"
+   },
+   "doh_status": "NXDOMAIN",
+   "host": "www.story-portrait-api.dev.nytimes.com"
+  }
+ ]
+}
