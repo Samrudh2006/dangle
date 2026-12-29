@@ -108,8 +108,25 @@ def verify_entry(entry: dict, timeout: float = 12.0) -> dict:
         "error": chosen["error"],
     }
     if klass == "blocked":
-        # A blocked entry is verified when the provider still refuses to answer.
-        result["result"] = "match" if chosen["status"] in (401, 403, 429, 503) else "drift"
+        # A blocked entry asserts that this provider will not answer an unregistered label with a page
+        # of its own. The engine takes that at face value - for a blocked provider the verdict is
+        # unverifiable whatever comes back - so no response here can mislead it.
+        # On 2026-12-29 three of them answered 302 from a GitHub runner where they answer 403 from a
+        # laptop: agilecrm redirected to my.agilecrm.com, wordpress to wordpress.com, strikingly to a
+        # mystrikingly subdomain. A redirect away from the probed name still serves no claimable page,
+        # so it is the same refusal in different clothes, and calling it drift made the nightly red for
+        # a provider changing how it says no. A 200 is the real thing: then the provider is answering
+        # with a page, and this entry's classification is what has gone stale.
+        status = chosen["status"]
+        if status in (401, 403, 429, 503):
+            result["result"] = "match"
+        elif status is not None and 300 <= status < 400:
+            result["result"] = "match"
+            result["detail"]["why"] = ("answered %d instead of the recorded refusal: a redirect away "
+                                       "from the probed name, which still serves no claimable page"
+                                       % status)
+        else:
+            result["result"] = "drift"
         return result
     if chosen["status"] is not None and chosen["status"] in expected_status and missing:
         # A second look is not always enough: on 2026-12-27 freshdesk served a

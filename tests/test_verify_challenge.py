@@ -70,3 +70,35 @@ class ChallengeIsNotDrift(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+BLOCKED = {"id": "agilecrm", "service": "Agile CRM", "suffixes": ["agilecrm.com"], "class": "blocked",
+           "match": {"status": [403], "body_all": ["Just a moment..."]}}
+
+
+class ABlockedEntryChangingHowItSaysNo(unittest.TestCase):
+    """A provider that redirects instead of challenging has not drifted.
+
+    The engine's rule for a blocked provider is unverifiable whatever comes back, so the response
+    cannot mislead a scan. On 2026-12-29 the nightly went red on three of them answering 302 from a
+    GitHub runner where they answer 403 from a laptop - a refusal in different clothes.
+    """
+
+    def result_for(self, status, body="<html>moved</html>"):
+        with mock.patch.object(verify.http, "fetch_site", return_value=page(status, body)):
+            return verify.verify_entry(dict(BLOCKED))
+
+    def test_the_recorded_refusal_still_matches(self):
+        self.assertEqual(self.result_for(403)["result"], "match")
+
+    def test_a_redirect_away_is_a_match_and_says_what_it_saw(self):
+        result = self.result_for(302)
+        self.assertEqual(result["result"], "match")
+        self.assertIn("302", result["detail"]["why"])
+        self.assertIn("no claimable page", result["detail"]["why"])
+
+    def test_a_page_where_a_block_was_recorded_is_drift(self):
+        self.assertEqual(self.result_for(200, "<html>Welcome to the site</html>")["result"], "drift")
+
+    def test_a_server_error_is_drift_because_the_entry_no_longer_describes_it(self):
+        self.assertEqual(self.result_for(500)["result"], "drift")
