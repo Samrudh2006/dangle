@@ -54,10 +54,11 @@ def main(argv=None) -> int:
 
     # Do the housekeeping now, while nothing else is reading, instead of letting git start it in the
     # background behind the commit and race the push.
-    # gc.autoDetach=false: auto maintenance detaches by default, so "synchronous" was a lie - the
-    # repack went to the background anyway and the push read it half written. On 2026-12-29 the same
-    # "not a GIT packfile" line came back with the detached repack still running, which is the evidence.
-    run(["git", "-c", "gc.autoDetach=false", "gc", "--auto", "--quiet"])
+    # No maintenance here at all. Two attempts to run it "synchronously" still raced the push: the
+    # repack this repository triggers is over 100 MB and takes long enough that the push read the pack
+    # while it was being written, which prints "not a GIT packfile" over a store whose pack verifies
+    # clean. gc.auto and maintenance.auto are off for the commit and the push below, so nothing repacks
+    # during a landing; housekeeping is a separate, deliberate act when the tree is idle.
 
     with open(args.message_file, encoding="utf-8") as fh:
         message = fh.read().strip()
