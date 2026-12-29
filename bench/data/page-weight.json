@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-29T06:20:48Z",
+ "measured_at": "2026-12-29T06:25:44Z",
  "method": "file sizes of what this repository serves; the Pyodide runtime the console fetches from a CDN is not counted, because it is not ours to shrink",
  "rows": [
   {
