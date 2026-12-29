@@ -234,6 +234,12 @@ jobs:
   guards:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # check_nightly_freshness.py asks this repository's Actions API whether the scheduled run actually
+    # fired; without actions:read the token cannot answer and the guard would fail on a permission error
+    # rather than on a stale nightly.
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:

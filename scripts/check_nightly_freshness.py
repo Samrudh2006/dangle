@@ -1,23 +1,22 @@
 #!/usr/bin/env python3
-"""Fail when the runner-vantage record is more than 26 hours old.
+"""Fail when the nightly has not fired for more than 26 hours, or when the record is that old.
 
 The nightly re-probes all 66 fingerprints from a GitHub runner, and the page publishes what that run
 found. A scheduled fire that never happened leaves a gap that looks exactly like a night where nothing
-changed - on 29 December the fire due at 03:41Z created no run at all and nothing anywhere said so. It
-was found by going and looking, three hours late.
+changed - on 29 December the fire due at 03:41Z created no run at all, and it was found by going to the
+API and looking, three hours late.
 
-So this states the age of the record on every run and refuses when it is older than a night and a
-morning:
+Two things can be stale, and they are not the same thing, so this says which one it examined:
 
-  ok   the record was verified 2 hours ago (2026-12-29T06:34:22Z), inside the 26-hour window
-  FAIL the record was verified 29 hours ago (2026-12-28T01:00:00Z): the nightly has not fired since,
-       so the runner-vantage numbers on the page are a day and a quarter old
-
-It is a statement about freshness, not about breakage: a stale record means the page's nightly claim
-is old, and the fix is to run the verification and commit the record, or to make the nightly fire.
+  with a token   asks the API for the newest scheduled run and fails when it is more than 26 hours old.
+                 This is the question the guard exists to answer: did the fire happen?
+  without one    falls back to the age of bench/data/fingerprints-verify.json, the committed record of
+                 the last verification. That file is only rewritten when someone runs the verification
+                 and commits it, so an old record means the numbers on the page are old - it does not
+                 by itself mean the nightly is broken, and the message says so.
 
     python3 scripts/check_nightly_freshness.py
-    python3 scripts/check_nightly_freshness.py --record /tmp/old.json --now 2026-12-29T12:00:00Z
+    python3 scripts/check_nightly_freshness.py --runs-json /tmp/runs.json --now 2026-12-29T12:00:00Z
 """
 from __future__ import annotations
 
@@ -27,6 +26,7 @@ import json
 import os
 import sys
 import time
+import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECORD = os.path.join(ROOT, "bench", "data", "fingerprints-verify.json")
@@ -34,42 +34,93 @@ WINDOW_HOURS = 26
 
 
 def parse(ts: str):
-    """Seconds since the epoch for a UTC timestamp. The record writes UTC, and mktime would read it
-    as local time - on a machine in IST that is five and a half hours of phantom staleness."""
+    """Seconds since the epoch for a UTC timestamp. The record and the API both write UTC, and mktime
+    would read that as local time - on a machine in IST that is five and a half hours of phantom
+    staleness, which the first draft of this guard reported."""
     return calendar.timegm(time.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S"))
 
 
-def age_hours(record_path: str, now: float):
-    with open(record_path, encoding="utf-8") as fh:
+def newest_scheduled_run(repo: str, token: str):
+    """(created_at, id) of the newest run that the schedule started, or (None, None)."""
+    url = ("https://api.github.com/repos/%s/actions/workflows/ci.yml/runs"
+           "?event=schedule&per_page=1" % repo)
+    request = urllib.request.Request(url, headers={
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "dangle-nightly-freshness"})
+    with urllib.request.urlopen(request, timeout=20) as fh:
+        doc = json.load(fh)
+    runs = doc.get("workflow_runs") or []
+    if not runs:
+        return None, None
+    return runs[0].get("created_at"), runs[0].get("id")
+
+
+def report_schedule(started, run_id, now):
+    if not started:
+        print("  FAIL the schedule has never started a run of this workflow, so the runner-vantage "
+              "numbers on the page come from a manual run and nothing keeps them fresh")
+        return 1
+    age = (now - parse(started)) / 3600.0
+    if age > WINDOW_HOURS:
+        print("  FAIL the newest scheduled run is from %s, %.0f hours ago: the nightly has not fired "
+              "since then, so the runner-vantage record is %.0f hours stale (a dropped fire, not a "
+              "quiet night)" % (started, age, age))
+        return 1
+    print("ok   the newest scheduled run is from %s, %.0f hours ago (run %s), inside the %d-hour window"
+          % (started, age, run_id, WINDOW_HOURS))
+    return 0
+
+
+def report_record(path, now):
+    if not os.path.exists(path):
+        print("  FAIL no verification record at %s" % os.path.relpath(path, ROOT))
+        return 1
+    with open(path, encoding="utf-8") as fh:
         doc = json.load(fh)
     started = doc.get("started_at")
     if not started:
-        return None, None
-    return (now - parse(started)) / 3600.0, started
+        print("  FAIL the record carries no started_at, so its freshness cannot be stated")
+        return 1
+    age = (now - parse(started)) / 3600.0
+    if age > WINDOW_HOURS:
+        print("  FAIL the record was verified %.0f hours ago (%s): the numbers on the page are that "
+              "old, and nothing here can say whether the nightly fired" % (age, started))
+        print("  run python3 -m dangle fingerprints --verify --json > bench/data/fingerprints-verify.json "
+              "and commit it, or find out why the scheduled fire did not happen")
+        return 1
+    print("ok   the record was verified %.0f hours ago (%s), inside the %d-hour window (no token here, "
+          "so this examined the record's age, not whether the scheduled run fired)"
+          % (age, started, WINDOW_HOURS))
+    return 0
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--record", default=RECORD)
+    ap.add_argument("--runs-json", default=None,
+                    help="a saved runs response, so the schedule check can be exercised without a token")
     ap.add_argument("--now", default=None, help="ISO timestamp to measure from, for the self-test")
     args = ap.parse_args(argv)
     now = parse(args.now) if args.now else time.time()
-    if not os.path.exists(args.record):
-        print("  FAIL no verification record at %s" % os.path.relpath(args.record, ROOT))
-        return 1
-    age, started = age_hours(args.record, now)
-    if age is None:
-        print("  FAIL the record carries no started_at, so its freshness cannot be stated")
-        return 1
-    if age > WINDOW_HOURS:
-        print("  FAIL the record was verified %.0f hours ago (%s): the nightly has not fired since, so "
-              "the runner-vantage numbers on the page are that old" % (age, started))
-        print("  run python3 -m dangle fingerprints --verify --json > bench/data/fingerprints-verify.json "
-              "and commit it, or find out why the scheduled fire did not happen")
-        return 1
-    print("ok   the record was verified %.0f hours ago (%s), inside the %d-hour window"
-          % (age, started, WINDOW_HOURS))
-    return 0
+
+    if args.runs_json:
+        with open(args.runs_json, encoding="utf-8") as fh:
+            runs = (json.load(fh).get("workflow_runs") or [])
+        started, run_id = (runs[0].get("created_at"), runs[0].get("id")) if runs else (None, None)
+        return report_schedule(started, run_id, now)
+
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if token and repo:
+        try:
+            started, run_id = newest_scheduled_run(repo, token)
+        except Exception as exc:  # a network or permission failure is not a pass
+            print("  FAIL could not read the schedule's runs from %s: %s" % (repo, exc))
+            return 1
+        return report_schedule(started, run_id, now)
+
+    return report_record(args.record, now)
 
 
 if __name__ == "__main__":
