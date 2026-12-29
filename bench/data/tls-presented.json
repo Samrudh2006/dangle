@@ -1,0 +1,1638 @@
+{
+ "elapsed_s": 20.2,
+ "groups": {
+  "the certificate does not name the host": {
+   "count": 49,
+   "examples": [
+    "backupsfcrnd2we5.bu.testclusters.dev.m-files.com",
+    "busfcaue3.buclusters.m-files.com",
+    "busfccac3.buclusters.m-files.com"
+   ],
+   "providers": {
+    "azure-cloudapp": 46,
+    "fastly": 2,
+    "firebase": 1
+   }
+  },
+  "the chain verifies in this pass; the obstacle is something else": {
+   "count": 25,
+   "examples": [
+    "agencywise.booking.com",
+    "api.dev.nytimes.com",
+    "chainssupport.booking.com"
+   ],
+   "providers": {
+    "not_in_the_table": 1,
+    "unbounce": 1,
+    "zendesk": 23
+   }
+  },
+  "the provider did not complete a handshake": {
+   "count": 10,
+   "examples": [
+    "bookingmecm.itspublic.booking.com",
+    "cooking-preview.dev.nytimes.com",
+    "data-quality.internal.intentsify.io"
+   ],
+   "providers": {
+    "azure-cloudapp": 5,
+    "elasticbeanstalk": 2,
+    "fastly": 3
+   }
+  }
+ },
+ "hosts": {
+  "agencywise.booking.com": {
+   "certificate": {
+    "bytes": 1658,
+    "dns_name_count": 4,
+    "dns_names": [
+     "agencywise.booking.com",
+     "dsarequests.moderation.booking.com",
+     "notices.moderation.booking.com",
+     "trustedflaggers.moderation.booking.com"
+    ],
+    "issuer_cn": "YR2",
+    "not_after": "270218234031Z",
+    "subject_cn": "agencywise.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "api.dev.nytimes.com": {
+   "certificate": {
+    "bytes": 2092,
+    "dns_name_count": 29,
+    "dns_names": [
+     "nytimes.com",
+     "www.homedelivery.nytimes.com",
+     "*.api.dev.nytimes.com",
+     "*.api.nytimes.com",
+     "*.api.stg.nytimes.com",
+     "*.blogs.nytimes.com",
+     "*.blogs.stg.nytimes.com",
+     "*.dev.nyt.com",
+     "*.dev.nyt.net",
+     "*.dev.nytimes.com",
+     "*.newsdev.nyt.net",
+     "*.newsdev.nytimes.com",
+     "*.nyt.com",
+     "*.nyt.net",
+     "*.nytco.com",
+     "*.nytimes.com",
+     "*.payflow.sbx.nytimes.com",
+     "*.sbx.nytimes.com",
+     "*.stg.newsdev.nyt.net",
+     "*.stg.newsdev.nytimes.com",
+     "*.stg.nyt.com",
+     "*.stg.nyt.net",
+     "*.stg.nytimes.com",
+     "*.timestalks.com",
+     "nyt.com",
+     "nyt.net",
+     "nytco.com",
+     "timestalks.com",
+     "*.myaccount-preview.stg.nytimes.com"
+    ],
+    "issuer_cn": "Thawte TLS RSA CA G1",
+    "not_after": "270319235959Z",
+    "subject_cn": "nytimes.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "backupsfcrnd2we5.bu.testclusters.dev.m-files.com": {
+   "certificate": {
+    "bytes": 1613,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.testcloud.m-files.com",
+     "*.testwopi.m-files.com",
+     "testcloud.m-files.com",
+     "testwopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270407235959Z",
+    "subject_cn": "*.testcloud.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'backupsfcrnd2we5.bu.testclusters.dev.m-files.com'."
+  },
+  "bookingmecm.itspublic.booking.com": {
+   "error": "gaierror: [Errno -2] Name or service not known"
+  },
+  "busfcaue3.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcaue3.buclusters.m-files.com'."
+  },
+  "busfccac3.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfccac3.buclusters.m-files.com'."
+  },
+  "busfccin1.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfccin1.buclusters.m-files.com'."
+  },
+  "busfccus1.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfccus1.buclusters.m-files.com'."
+  },
+  "busfceus1.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfceus1.buclusters.m-files.com'."
+  },
+  "busfcfrc6.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcfrc6.buclusters.m-files.com'."
+  },
+  "busfcgewcn3.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcgewcn3.buclusters.m-files.com'."
+  },
+  "busfcje3.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcje3.buclusters.m-files.com'."
+  },
+  "busfcne1.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcne1.buclusters.m-files.com'."
+  },
+  "busfcnoe4.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcnoe4.buclusters.m-files.com'."
+  },
+  "busfcnuae3.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcnuae3.buclusters.m-files.com'."
+  },
+  "busfcsan5.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcsan5.buclusters.m-files.com'."
+  },
+  "busfcscus3.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcscus3.buclusters.m-files.com'."
+  },
+  "busfcsea3.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcsea3.buclusters.m-files.com'."
+  },
+  "busfcsn3.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcsn3.buclusters.m-files.com'."
+  },
+  "busfcswec1.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcswec1.buclusters.m-files.com'."
+  },
+  "busfcuks5.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcuks5.buclusters.m-files.com'."
+  },
+  "busfcwe5.buclusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'busfcwe5.buclusters.m-files.com'."
+  },
+  "chainssupport.booking.com": {
+   "certificate": {
+    "bytes": 1551,
+    "dns_name_count": 1,
+    "dns_names": [
+     "chainssupport.booking.com"
+    ],
+    "issuer_cn": "YR2",
+    "not_after": "270206233924Z",
+    "subject_cn": "chainssupport.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "cooking-preview.dev.nytimes.com": {
+   "error": "gaierror: [Errno -5] No address associated with hostname"
+  },
+  "cs-internal.booking.com": {
+   "certificate": {
+    "bytes": 1651,
+    "dns_name_count": 5,
+    "dns_names": [
+     "cs-internal.booking.com",
+     "cschangeteam.booking.com",
+     "cseps-support.booking.com",
+     "cslearning-support.booking.com",
+     "wfm.booking.com"
+    ],
+    "issuer_cn": "YR2",
+    "not_after": "270203234053Z",
+    "subject_cn": "cs-internal.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "cschangeteam.booking.com": {
+   "certificate": {
+    "bytes": 1651,
+    "dns_name_count": 5,
+    "dns_names": [
+     "cs-internal.booking.com",
+     "cschangeteam.booking.com",
+     "cseps-support.booking.com",
+     "cslearning-support.booking.com",
+     "wfm.booking.com"
+    ],
+    "issuer_cn": "YR2",
+    "not_after": "270203234053Z",
+    "subject_cn": "cs-internal.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "cseps-support.booking.com": {
+   "certificate": {
+    "bytes": 1651,
+    "dns_name_count": 5,
+    "dns_names": [
+     "cs-internal.booking.com",
+     "cschangeteam.booking.com",
+     "cseps-support.booking.com",
+     "cslearning-support.booking.com",
+     "wfm.booking.com"
+    ],
+    "issuer_cn": "YR2",
+    "not_after": "270203234053Z",
+    "subject_cn": "cs-internal.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "cslearning-support.booking.com": {
+   "certificate": {
+    "bytes": 1651,
+    "dns_name_count": 5,
+    "dns_names": [
+     "cs-internal.booking.com",
+     "cschangeteam.booking.com",
+     "cseps-support.booking.com",
+     "cslearning-support.booking.com",
+     "wfm.booking.com"
+    ],
+    "issuer_cn": "YR2",
+    "not_after": "270203234053Z",
+    "subject_cn": "cs-internal.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "data-quality.internal.intentsify.io": {
+   "error": "gaierror: [Errno -2] Name or service not known"
+  },
+  "ecpromfilesadmin.democloud.m-files.com": {
+   "error": "TimeoutError: timed out"
+  },
+  "finbase.booking.com": {
+   "certificate": {
+    "bytes": 1484,
+    "dns_name_count": 1,
+    "dns_names": [
+     "finbase.booking.com"
+    ],
+    "issuer_cn": "Amazon RSA 2048 M01",
+    "not_after": "270303235959Z",
+    "subject_cn": "finbase.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "freelance.booking.com": {
+   "certificate": {
+    "bytes": 1600,
+    "dns_name_count": 3,
+    "dns_names": [
+     "freelance.booking.com",
+     "freelancejobs.booking.com",
+     "travelcommunities.booking.com"
+    ],
+    "issuer_cn": "YR2",
+    "not_after": "270221234120Z",
+    "subject_cn": "freelance.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "freelancejobs.booking.com": {
+   "certificate": {
+    "bytes": 1600,
+    "dns_name_count": 3,
+    "dns_names": [
+     "freelance.booking.com",
+     "freelancejobs.booking.com",
+     "travelcommunities.booking.com"
+    ],
+    "issuer_cn": "YR2",
+    "not_after": "270221234120Z",
+    "subject_cn": "freelance.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "globalguru.booking.com": {
+   "certificate": {
+    "bytes": 1644,
+    "dns_name_count": 5,
+    "dns_names": [
+     "globalguru.booking.com",
+     "noramchains.booking.com",
+     "ps-services.booking.com",
+     "risk.booking.com",
+     "security.booking.com"
+    ],
+    "issuer_cn": "YR1",
+    "not_after": "270218234006Z",
+    "subject_cn": "globalguru.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "help.business.booking.com": {
+   "certificate": {
+    "bytes": 1552,
+    "dns_name_count": 1,
+    "dns_names": [
+     "help.business.booking.com"
+    ],
+    "issuer_cn": "YR1",
+    "not_after": "270221234057Z",
+    "subject_cn": "help.business.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "helpcenter.washingtonpost.com": {
+   "certificate": {
+    "bytes": 1504,
+    "dns_name_count": 1,
+    "dns_names": [
+     "helpcenter.washingtonpost.com"
+    ],
+    "issuer_cn": "Amazon RSA 2048 M01",
+    "not_after": "270316235959Z",
+    "subject_cn": "helpcenter.washingtonpost.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "kraken-event-processor.auth.dev.nytimes.com": {
+   "error": "gaierror: [Errno -5] No address associated with hostname"
+  },
+  "kraken-lire-ui-bff.auth.dev.nytimes.com": {
+   "error": "gaierror: [Errno -2] Name or service not known"
+  },
+  "mfilesunifi.m-files.com": {
+   "error": "TimeoutError: timed out"
+  },
+  "noramchains.booking.com": {
+   "certificate": {
+    "bytes": 1644,
+    "dns_name_count": 5,
+    "dns_names": [
+     "globalguru.booking.com",
+     "noramchains.booking.com",
+     "ps-services.booking.com",
+     "risk.booking.com",
+     "security.booking.com"
+    ],
+    "issuer_cn": "YR1",
+    "not_after": "270218234006Z",
+    "subject_cn": "globalguru.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "nunitsfc20261012.testclusters.dev.m-files.com": {
+   "certificate": {
+    "bytes": 1613,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.testcloud.m-files.com",
+     "*.testwopi.m-files.com",
+     "testcloud.m-files.com",
+     "testwopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270407235959Z",
+    "subject_cn": "*.testcloud.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'nunitsfc20261012.testclusters.dev.m-files.com'."
+  },
+  "ondemandtaxi-support.booking.com": {
+   "certificate": {
+    "bytes": 1632,
+    "dns_name_count": 5,
+    "dns_names": [
+     "taxi-support.booking.com",
+     "taxi-webform.booking.com",
+     "taxisuppliers-support.booking.com",
+     "ondemandtaxi-support.booking.com",
+     "ticketedtransport-support.booking.com"
+    ],
+    "issuer_cn": "Amazon RSA 2048 M01",
+    "not_after": "270304235959Z",
+    "subject_cn": "taxi-support.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "operations.m-files.com": {
+   "error": "TimeoutError: timed out"
+  },
+  "orbit.internal.intentsify.io": {
+   "error": "gaierror: [Errno -2] Name or service not known"
+  },
+  "partnerships.uniplaces.com": {
+   "certificate": {
+    "bytes": 974,
+    "dns_name_count": 1,
+    "dns_names": [
+     "partnerships.uniplaces.com"
+    ],
+    "issuer_cn": "YE1",
+    "not_after": "270315122801Z",
+    "subject_cn": "partnerships.uniplaces.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "pcm.nytimes.com": {
+   "certificate": {
+    "bytes": 1109,
+    "dns_name_count": 2,
+    "dns_names": [
+     "firebaseapp.com",
+     "*.firebaseapp.com"
+    ],
+    "issuer_cn": "WR3",
+    "not_after": "270325035023Z",
+    "subject_cn": "firebaseapp.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'pcm.nytimes.com'."
+  },
+  "ps-services.booking.com": {
+   "certificate": {
+    "bytes": 1644,
+    "dns_name_count": 5,
+    "dns_names": [
+     "globalguru.booking.com",
+     "noramchains.booking.com",
+     "ps-services.booking.com",
+     "risk.booking.com",
+     "security.booking.com"
+    ],
+    "issuer_cn": "YR1",
+    "not_after": "270218234006Z",
+    "subject_cn": "globalguru.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "risk.booking.com": {
+   "certificate": {
+    "bytes": 1644,
+    "dns_name_count": 5,
+    "dns_names": [
+     "globalguru.booking.com",
+     "noramchains.booking.com",
+     "ps-services.booking.com",
+     "risk.booking.com",
+     "security.booking.com"
+    ],
+    "issuer_cn": "YR1",
+    "not_after": "270218234006Z",
+    "subject_cn": "globalguru.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "security.booking.com": {
+   "certificate": {
+    "bytes": 1644,
+    "dns_name_count": 5,
+    "dns_names": [
+     "globalguru.booking.com",
+     "noramchains.booking.com",
+     "ps-services.booking.com",
+     "risk.booking.com",
+     "security.booking.com"
+    ],
+    "issuer_cn": "YR1",
+    "not_after": "270218234006Z",
+    "subject_cn": "globalguru.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "sfcautowe10.auto.testclusters.dev.m-files.com": {
+   "certificate": {
+    "bytes": 1613,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.testcloud.m-files.com",
+     "*.testwopi.m-files.com",
+     "testcloud.m-files.com",
+     "testwopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270407235959Z",
+    "subject_cn": "*.testcloud.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcautowe10.auto.testclusters.dev.m-files.com'."
+  },
+  "sfcprod8aue6.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8aue6.clusters.m-files.com'."
+  },
+  "sfcprod8ause6.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8ause6.clusters.m-files.com'."
+  },
+  "sfcprod8brs5.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8brs5.clusters.m-files.com'."
+  },
+  "sfcprod8cac6.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8cac6.clusters.m-files.com'."
+  },
+  "sfcprod8cin1.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8cin1.clusters.m-files.com'."
+  },
+  "sfcprod8cus6.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8cus6.clusters.m-files.com'."
+  },
+  "sfcprod8ea5.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8ea5.clusters.m-files.com'."
+  },
+  "sfcprod8eus8.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8eus8.clusters.m-files.com'."
+  },
+  "sfcprod8frc5.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8frc5.clusters.m-files.com'."
+  },
+  "sfcprod8gewc8.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8gewc8.clusters.m-files.com'."
+  },
+  "sfcprod8je5.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8je5.clusters.m-files.com'."
+  },
+  "sfcprod8ne7.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8ne7.clusters.m-files.com'."
+  },
+  "sfcprod8noe4.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8noe4.clusters.m-files.com'."
+  },
+  "sfcprod8san6.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8san6.clusters.m-files.com'."
+  },
+  "sfcprod8scus8.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8scus8.clusters.m-files.com'."
+  },
+  "sfcprod8sea9.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8sea9.clusters.m-files.com'."
+  },
+  "sfcprod8swec2.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8swec2.clusters.m-files.com'."
+  },
+  "sfcprod8swn5.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8swn5.clusters.m-files.com'."
+  },
+  "sfcprod8uaen8.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8uaen8.clusters.m-files.com'."
+  },
+  "sfcprod8uks8.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8uks8.clusters.m-files.com'."
+  },
+  "sfcprod8we12.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8we12.clusters.m-files.com'."
+  },
+  "sfcprod8wus7.clusters.m-files.com": {
+   "certificate": {
+    "bytes": 1608,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.cloudvault.m-files.com",
+     "*.wopi.m-files.com",
+     "cloudvault.m-files.com",
+     "wopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270612235959Z",
+    "subject_cn": "*.cloudvault.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcprod8wus7.clusters.m-files.com'."
+  },
+  "sfcrndwe12.testclusters.dev.m-files.com": {
+   "certificate": {
+    "bytes": 1613,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.testcloud.m-files.com",
+     "*.testwopi.m-files.com",
+     "testcloud.m-files.com",
+     "testwopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270407235959Z",
+    "subject_cn": "*.testcloud.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcrndwe12.testclusters.dev.m-files.com'."
+  },
+  "sfcuiwe10.testclusters.dev.m-files.com": {
+   "certificate": {
+    "bytes": 1613,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.testcloud.m-files.com",
+     "*.testwopi.m-files.com",
+     "testcloud.m-files.com",
+     "testwopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270407235959Z",
+    "subject_cn": "*.testcloud.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcuiwe10.testclusters.dev.m-files.com'."
+  },
+  "sfcuserstorywe11.testclusters.dev.m-files.com": {
+   "certificate": {
+    "bytes": 1613,
+    "dns_name_count": 4,
+    "dns_names": [
+     "*.testcloud.m-files.com",
+     "*.testwopi.m-files.com",
+     "testcloud.m-files.com",
+     "testwopi.m-files.com"
+    ],
+    "issuer_cn": "DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "not_after": "270407235959Z",
+    "subject_cn": "*.testcloud.m-files.com",
+    "subject_o": "M-Files Oy"
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'sfcuserstorywe11.testclusters.dev.m-files.com'."
+  },
+  "taxi-support.booking.com": {
+   "certificate": {
+    "bytes": 1632,
+    "dns_name_count": 5,
+    "dns_names": [
+     "taxi-support.booking.com",
+     "taxi-webform.booking.com",
+     "taxisuppliers-support.booking.com",
+     "ondemandtaxi-support.booking.com",
+     "ticketedtransport-support.booking.com"
+    ],
+    "issuer_cn": "Amazon RSA 2048 M01",
+    "not_after": "270304235959Z",
+    "subject_cn": "taxi-support.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "taxi-webform.booking.com": {
+   "certificate": {
+    "bytes": 1632,
+    "dns_name_count": 5,
+    "dns_names": [
+     "taxi-support.booking.com",
+     "taxi-webform.booking.com",
+     "taxisuppliers-support.booking.com",
+     "ondemandtaxi-support.booking.com",
+     "ticketedtransport-support.booking.com"
+    ],
+    "issuer_cn": "Amazon RSA 2048 M01",
+    "not_after": "270304235959Z",
+    "subject_cn": "taxi-support.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "taxisuppliers-support.booking.com": {
+   "certificate": {
+    "bytes": 1632,
+    "dns_name_count": 5,
+    "dns_names": [
+     "taxi-support.booking.com",
+     "taxi-webform.booking.com",
+     "taxisuppliers-support.booking.com",
+     "ondemandtaxi-support.booking.com",
+     "ticketedtransport-support.booking.com"
+    ],
+    "issuer_cn": "Amazon RSA 2048 M01",
+    "not_after": "270304235959Z",
+    "subject_cn": "taxi-support.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "ticketedtransport-support.booking.com": {
+   "certificate": {
+    "bytes": 1632,
+    "dns_name_count": 5,
+    "dns_names": [
+     "taxi-support.booking.com",
+     "taxi-webform.booking.com",
+     "taxisuppliers-support.booking.com",
+     "ondemandtaxi-support.booking.com",
+     "ticketedtransport-support.booking.com"
+    ],
+    "issuer_cn": "Amazon RSA 2048 M01",
+    "not_after": "270304235959Z",
+    "subject_cn": "taxi-support.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "travelcommunities.booking.com": {
+   "certificate": {
+    "bytes": 1600,
+    "dns_name_count": 3,
+    "dns_names": [
+     "freelance.booking.com",
+     "freelancejobs.booking.com",
+     "travelcommunities.booking.com"
+    ],
+    "issuer_cn": "YR2",
+    "not_after": "270221234120Z",
+    "subject_cn": "freelance.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "tunnelserver.mdmvpntest.dev.m-files.com": {
+   "error": "TimeoutError: timed out"
+  },
+  "wfm.booking.com": {
+   "certificate": {
+    "bytes": 1651,
+    "dns_name_count": 5,
+    "dns_names": [
+     "cs-internal.booking.com",
+     "cschangeteam.booking.com",
+     "cseps-support.booking.com",
+     "cslearning-support.booking.com",
+     "wfm.booking.com"
+    ],
+    "issuer_cn": "YR2",
+    "not_after": "270203234053Z",
+    "subject_cn": "cs-internal.booking.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": true,
+   "tls_version": "TLSv1.3",
+   "verify_code": null,
+   "verify_message": null
+  },
+  "www.asterix.sbx.nytimes.com": {
+   "certificate": {
+    "bytes": 2092,
+    "dns_name_count": 29,
+    "dns_names": [
+     "nytimes.com",
+     "www.homedelivery.nytimes.com",
+     "*.api.dev.nytimes.com",
+     "*.api.nytimes.com",
+     "*.api.stg.nytimes.com",
+     "*.blogs.nytimes.com",
+     "*.blogs.stg.nytimes.com",
+     "*.dev.nyt.com",
+     "*.dev.nyt.net",
+     "*.dev.nytimes.com",
+     "*.newsdev.nyt.net",
+     "*.newsdev.nytimes.com",
+     "*.nyt.com",
+     "*.nyt.net",
+     "*.nytco.com",
+     "*.nytimes.com",
+     "*.payflow.sbx.nytimes.com",
+     "*.sbx.nytimes.com",
+     "*.stg.newsdev.nyt.net",
+     "*.stg.newsdev.nytimes.com",
+     "*.stg.nyt.com",
+     "*.stg.nyt.net",
+     "*.stg.nytimes.com",
+     "*.timestalks.com",
+     "nyt.com",
+     "nyt.net",
+     "nytco.com",
+     "timestalks.com",
+     "*.myaccount-preview.stg.nytimes.com"
+    ],
+    "issuer_cn": "Thawte TLS RSA CA G1",
+    "not_after": "270319235959Z",
+    "subject_cn": "nytimes.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'www.asterix.sbx.nytimes.com'."
+  },
+  "www.messaging-sub.api.dev.nytimes.com": {
+   "certificate": {
+    "bytes": 2092,
+    "dns_name_count": 29,
+    "dns_names": [
+     "nytimes.com",
+     "www.homedelivery.nytimes.com",
+     "*.api.dev.nytimes.com",
+     "*.api.nytimes.com",
+     "*.api.stg.nytimes.com",
+     "*.blogs.nytimes.com",
+     "*.blogs.stg.nytimes.com",
+     "*.dev.nyt.com",
+     "*.dev.nyt.net",
+     "*.dev.nytimes.com",
+     "*.newsdev.nyt.net",
+     "*.newsdev.nytimes.com",
+     "*.nyt.com",
+     "*.nyt.net",
+     "*.nytco.com",
+     "*.nytimes.com",
+     "*.payflow.sbx.nytimes.com",
+     "*.sbx.nytimes.com",
+     "*.stg.newsdev.nyt.net",
+     "*.stg.newsdev.nytimes.com",
+     "*.stg.nyt.com",
+     "*.stg.nyt.net",
+     "*.stg.nytimes.com",
+     "*.timestalks.com",
+     "nyt.com",
+     "nyt.net",
+     "nytco.com",
+     "timestalks.com",
+     "*.myaccount-preview.stg.nytimes.com"
+    ],
+    "issuer_cn": "Thawte TLS RSA CA G1",
+    "not_after": "270319235959Z",
+    "subject_cn": "nytimes.com",
+    "subject_o": null
+   },
+   "host_named_by_the_certificate": false,
+   "tls_version": "TLSv1.3",
+   "verify_code": 62,
+   "verify_message": "Hostname mismatch, certificate is not valid for 'www.messaging-sub.api.dev.nytimes.com'."
+  }
+ },
+ "measured_at": "2026-12-29T01:32:53Z",
+ "no_handshake": 10,
+ "note": "the handshake is read without trusting it: the verdicts do not change, and the tool still refuses to read a page through a chain it cannot verify. A certificate that does not name the host says the provider is not configured for that name; it does not by itself say the name can be claimed.",
+ "presented_names": {
+  "*.cloudvault.m-files.com": 40,
+  "*.testcloud.m-files.com": 6,
+  "firebaseapp.com": 1,
+  "nytimes.com": 2
+ },
+ "question": "does the provider hold a certificate that names the host, for the rows whose TLS check failed",
+ "rows": 84,
+ "verifies_in_this_pass": 25
+}

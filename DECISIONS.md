@@ -494,3 +494,31 @@ Not measured: whether a failed certificate at a provider is itself a signal that
 unclaimed. It might be, and treating it as one before measuring it would be exactly the kind of
 unearned inference this repository's rules exist to stop.
 
+
+## D-24 - A failed certificate can be read without reading through it
+
+D-23 left one question open: whether a failed certificate at a provider is itself a signal that the
+name is unclaimed. Measured 2026-12-29 (`bench/tls_presented.py`) over the same 84 rows, reading the
+certificate the provider presents and trusting nothing in it:
+
+   49  the certificate does not name the host
+   25  the chain verifies in this pass, so the certificate is not what stops them
+   10  the provider did not complete a handshake
+
+Of the 49: 40 present `*.cloudvault.m-files.com` and 6 `*.testcloud.m-files.com` - the wildcard of the
+deployment the chain ends at, M-Files Oy in the certificate's own organisation field - 2 present
+`nytimes.com` and 1 `firebaseapp.com`. 46 of the 49 CNAME into azure-cloudapp.
+
+So D-23's open question has a narrow answer. A provider that presents a wildcard for something other
+than the name is not configured for that name, and that is consistent with the name having nothing
+behind it. It is not proof the name can be claimed: what this measures is the absence of a bound
+certificate, not the availability of the target. The verdict stays unverifiable and the tool still
+will not read through the chain. The handshake is read; the page is not.
+
+The wildcard rule nearly went wrong. With a leading dot in the suffix, `*.sbx.nytimes.com` looks like
+it covers `www.asterix.sbx.nytimes.com` if the dot count is off by one, and the first pass counted 4
+nytimes rows as named by a certificate that does not name them. The standard library's hostname check
+disagreed with that pass and was right. `tests/test_tls_presented.py` pins the rule.
+
+The 25 rows that verify in this pass are the other reason the causes are re-taken rather than assumed:
+a TLS failure is not a stable property of a row, so the page says which pass it measured.

@@ -29,6 +29,7 @@ YIELD = "bench/data/walk-yield.json"
 FOLDED = "bench/data/folded-estimate.json"
 RETAKE = "bench/data/positive-retake.json"
 UNDECIDED = "bench/data/undecided-reasons.json"
+PRESENTED = "bench/data/tls-presented.json"
 
 # (record, [(name, key path)], sentence with {name} in it, what it means)
 CLAIMS = [
@@ -76,6 +77,17 @@ CLAIMS = [
      "azure-cloudapp and {bot_provider} of the bot challenges are at zendesk",
      "two providers carry most of the undecidable block, which is a different statement from "
      "'the web is hard to read'"),
+    (PRESENTED, [("not_named", ["groups", "the certificate does not name the host", "count"]),
+                 ("rows", ["rows"]),
+                 ("cloudvault", ["presented_names", "*.cloudvault.m-files.com"]),
+                 ("testcloud", ["presented_names", "*.testcloud.m-files.com"])],
+     "{not_named} of the {rows} rows present a certificate that does not name the host: "
+     "{cloudvault} of them *.cloudvault.m-files.com and {testcloud} *.testcloud.m-files.com",
+     "what the certificate the provider presents actually names, read without trusting it"),
+    (PRESENTED, [("verifies", ["verifies_in_this_pass"]), ("no_handshake", ["no_handshake"])],
+     "{verifies} rows verify in this pass, so the certificate is not what stops them, and "
+     "{no_handshake} complete no handshake at all",
+     "a cause that is re-taken rather than assumed: the TLS failure is not stable across passes"),
     (RETAKE, [("measured", ["measured_at"]), ("dangling", ["dangling"]), ("changed", ["changed"])],
      "Measured on 2026-12-24 over 66 names; re-checked on {when} (UTC), {dangling} still read the "
      "same way and {changed} have moved",
