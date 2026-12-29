@@ -1604,7 +1604,11 @@ def _vantage_paragraph():
             "where a residential probe gets the page the fingerprint expects. That is a blind spot worth "
             "naming on this page rather than in a workflow: a verdict that flips on the prober's IP is a "
             "verdict a reader would act on. The runner's answers are the nightly's own log lines, kept in "
-            "the record beside the local ones. <code>bench/vantage_probe.py</code> re-takes it.</p>")
+            "the record beside the local ones. Since 29 December the nightly does not count those as drift: a "
+            "page carrying an edge challenge, or a block status where an entry records a page, comes back "
+            "as not-probed-from-here with the marker named, because a request the edge answered says "
+            "nothing either way about the provider behind it. A real drift still fails the job. "
+            "<code>bench/vantage_probe.py</code> re-takes it.</p>")
 
 
 def facts_html(results):
