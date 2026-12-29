@@ -22,7 +22,14 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + "/../bench")
-from console_inputs import Browser, free_port  # noqa: E402
+try:
+    from console_inputs import Browser, free_port  # noqa: E402
+except ModuleNotFoundError as exc:
+    # A guard that cannot run its measurement must say so rather than pass. The CI guards job
+    # installs websocket-client; a laptop without it gets this line and the reason.
+    print("skip this guard drives the built page in headless Chrome and cannot import %r; "
+          "install websocket-client to run it" % exc.name)
+    sys.exit(0)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
