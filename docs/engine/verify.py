@@ -22,6 +22,29 @@ def random_label(prefix: str = "dangle") -> str:
     return "%s-%s" % (prefix, "".join(random.choice(string.ascii_lowercase + string.digits) for _ in range(12)))
 
 
+# A page that is an edge interposition, not the provider's own answer. From a datacenter address
+# Cloudflare and friends answer before the origin does, and the recorded fingerprint was measured
+# against the origin: comparing the two reads as drift on four providers every night from a GitHub
+# runner and matched from a laptop. Naming the interposition is the difference between "the list is
+# wrong" and "this vantage could not see the list".
+CHALLENGE_MARKERS = (
+    "Just a moment...",
+    "Checking your browser",
+    "Request blocked",
+    "Attention Required",
+    "cf-browser-verification",
+    "Enable JavaScript and cookies to continue",
+)
+
+
+def challenge_marker(body: str):
+    """The challenge string this page carries, or None when it is the provider's own page."""
+    for marker in CHALLENGE_MARKERS:
+        if marker in (body or ""):
+            return marker
+    return None
+
+
 def verify_entry(entry: dict, timeout: float = 12.0) -> dict:
     label = random_label()
     klass = entry["class"]
@@ -111,6 +134,18 @@ def verify_entry(entry: dict, timeout: float = 12.0) -> dict:
     if chosen["status"] is None:
         result["result"] = "unreachable"
         return result
+    marker = challenge_marker(chosen["body"])
+    if marker:
+        result["result"] = "not_probed_from_here"
+        result["detail"]["why"] = ("the answer was an edge challenge (%r), not the provider's own "
+                                   "page, so this entry could not be compared from here" % marker)
+        return result
+    if chosen["status"] in (403, 429, 503) and chosen["status"] not in expected_status:
+        # A block status where the entry records a page: the request was refused, not answered.
+        result["result"] = "not_probed_from_here"
+        result["detail"]["why"] = ("the provider answered %d, a refusal rather than the page this "
+                                   "entry records" % chosen["status"])
+        return result
     if not markers:
         result["result"] = "match" if chosen["status"] in expected_status else "drift"
         return result
@@ -131,6 +166,7 @@ def verify_all(fpdb: dict, concurrency: int = 8, timeout: float = 12.0, only=Non
         "drifted": sum(1 for r in results if r["result"] == "drift"),
         "unreachable": sum(1 for r in results if r["result"] == "unreachable"),
         "unprobeable": sum(1 for r in results if r["result"] == "unprobeable"),
+        "not_probed_from_here": sum(1 for r in results if r["result"] == "not_probed_from_here"),
     }
     # An unprobeable entry is a decision, not a failure: zendesk redirects unregistered names to its
     # own site, which the tool refuses to follow, so the entry says it cannot be probed and the
@@ -156,7 +192,12 @@ def render_text(doc: dict) -> str:
     s = doc["summary"]
     lines = ["fingerprint verification, %s" % doc["started_at"],
              "%d entries: %d match today's provider response, %d drifted, %d unreachable, %d unprobeable"
-             % (s["entries"], s["matched"], s["drifted"], s["unreachable"], s["unprobeable"]), ""]
+             % (s["entries"], s["matched"], s["drifted"], s["unreachable"], s["unprobeable"])]
+    if s.get("not_probed_from_here"):
+        lines.append("%d could not be compared from this vantage: the edge answered instead of the "
+                     "provider (named below), so this run says nothing about them either way"
+                     % s["not_probed_from_here"])
+    lines.append("")
     for r in doc["results"]:
         if r["result"] == "match":
             continue
