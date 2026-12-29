@@ -592,3 +592,29 @@ Re-taken 2026-12-29T02:10Z over the same 84 rows: 84 checked, 80 still undecided
 after, with two rows shifting between causes in the undecided tail and no verdict moving. So this
 landing does not change a number on the page, and the record now carries the pass it replaced
 (`previous`) so the next re-take publishes a delta instead of only a total.
+
+## D-28 - The resolver that flaps is the tool's own, and two resolvers agreeing is not enough
+
+D-26 and D-27 measured resolution through the machine's resolver, and the page sentence that came out
+of them said a verdict taken from one lookup is the run's luck. That sentence was right about the
+risk and wrong about the path: the tool does not use the machine's resolver, it asks DNS over HTTPS.
+Asked through the tool's own path (`bench/resolution_stability.py`, cache cleared between attempts):
+
+   pass at 02:16Z   1 of the 84 undecidable rows gave a different status on a second attempt,
+                    and 1 control row did
+   pass at 02:23Z   0 of the 84 did, and 0 of the control
+   one row, asked five times through DoH in the 02:23Z pass: 1 NXDOMAIN, 4 NOERROR
+
+So the instability is in the resolver the tool uses, not only in the machine's, and it does not
+reproduce on demand. Two passes of the same script over the same 84 rows disagree with each other
+about how many rows disagree with themselves. That is why the page states the pass, the example row
+and the count from the pass before it: the phenomenon is stable, the number is not.
+
+D-27's change - a negative answer has to survive a second resolver - is right and it is not enough.
+Two resolvers can both answer NXDOMAIN in one attempt and both answer NOERROR in the next, which is
+exactly what the example row did. The change that follows is to put a negative that would decide a
+verdict to a second attempt in time as well, and to keep both attempts in the evidence.
+
+Not done in this pass: the attempt-level retry itself. Until it lands, the page says plainly that a
+negative verdict rests on one attempt and that the count of rows that would have changed moves between
+passes.

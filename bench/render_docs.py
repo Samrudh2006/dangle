@@ -1389,19 +1389,31 @@ def _resolution_paragraph():
     if not doc:
         return ""
     reasked = doc.get("reasked_above_the_target") or []
-    occasional = [r for r in reasked if not r["never_resolves"] and not r["resolves_every_time"]]
-    fewest = min((r["with_an_address"] for r in occasional), default=0)
+    example = doc.get("example") or {}
+    doh = doc.get("doh") or {}
+    previous = doc.get("previous") or {}
     return ("<p><strong>Whether a name answers at all is its own measurement.</strong> The "
             + str(len(reasked)) + " rows whose CNAME target answers but whose host never completed a "
-            "handshake were asked again, twenty times each: "
-            + str(doc.get("reasked_never_resolves") or 0) + " never give an address at all, and "
-            + str(len(occasional)) + " give one only sometimes (" + str(fewest) + " of 20). Five lookups "
-            "found no change across the " + str((doc.get("undecided") or {}).get("hosts") or 0)
-            + " undecidable rows or across the " + str((doc.get("control") or {}).get("hosts") or 0)
-            + " control rows; twenty found one. So a verdict taken from a single lookup is the run's luck "
-            "rather than a property of the host, and this tool takes one. The rows stay undecidable, and "
-            "the change that follows from this measurement is to ask again before a DNS failure is "
-            "recorded as a verdict. <code>bench/resolution_stability.py</code> re-takes it.</p>")
+            "handshake were asked again, twenty times each, through the machine's own resolver: "
+            + str(doc.get("reasked_never_resolves") or 0) + " never give an address at all. Asked "
+            "through the resolver this tool actually uses - DNS over HTTPS, both resolvers, the cache "
+            "cleared between attempts - " + str(example.get("nxdomain") or 0) + " of "
+            + str(example.get("attempts") or 0) + " attempts answered NXDOMAIN and the rest answered "
+            "NOERROR for one of those rows on " + str((doc.get("measured_at") or "")[:10]) + ", and "
+            + str(doh.get("undecided_that_disagree_between_attempts") or 0) + " of the "
+            + str((doc.get("undecided") or {}).get("hosts") or 0) + " undecidable rows gave a different "
+            "status on a second attempt, against "
+            + str(doh.get("control_that_disagree_between_attempts") or 0) + " in the matching control. "
+            "The count moves between passes - "
+            + str(previous.get("undecided_that_disagree_between_attempts") or 0) + " of "
+            + str((doc.get("undecided") or {}).get("hosts") or 0) + " and "
+            + str(previous.get("control_that_disagree_between_attempts") or 0) + " of the control in the "
+            "pass before this one - and the phenomenon does not: two resolvers can agree that a name "
+            "does not exist and agree on an address a moment later, so a verdict taken from one attempt "
+            "is the attempt's luck. The rows stay undecidable; the tool now puts every negative to a "
+            "second resolver (D-27), and the change that follows is to put a negative that would decide "
+            "a verdict to a second attempt as well. <code>bench/resolution_stability.py</code> re-takes "
+            "it.</p>")
 
 
 def facts_html(results):

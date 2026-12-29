@@ -99,17 +99,23 @@ CLAIMS = [
      "somewhere above the target",
      "one step past the host for the rows that never reach a certificate, which is what separates a "
      "chain ending at nothing from a machine that is there and not serving"),
-    (RESOLUTION, [("never", ["reasked_never_resolves"]),
-                  ("lookups", ["lookups_per_host"]),
-                  ("undecided", ["undecided", "hosts"]),
-                  ("control", ["control", "hosts"])],
+    (RESOLUTION, [("never", ["reasked_never_resolves"])],
      "{never} never give an address at all",
      "the names that do not answer at all when asked twenty times, not once"),
-    (RESOLUTION, [("lookups", ["lookups_per_host"]), ("undecided", ["undecided", "hosts"]),
-                  ("control", ["control", "hosts"])],
-     "Five lookups found no change across the {undecided} undecidable rows or across the {control} "
-     "control rows",
-     "how many lookups it took before the instability showed, against a control that showed none"),
+    (RESOLUTION, [("nxdomain", ["example", "nxdomain"]), ("attempts", ["example", "attempts"]),
+                  ("disagree", ["doh", "undecided_that_disagree_between_attempts"]),
+                  ("undecided", ["undecided", "hosts"]),
+                  ("control", ["doh", "control_that_disagree_between_attempts"])],
+     "{nxdomain} of {attempts} attempts answered NXDOMAIN and the rest answered NOERROR for one of "
+     "those rows on 2026-12-29, and {disagree} of the {undecided} undecidable rows gave a different "
+     "status on a second attempt, against {control} in the matching control",
+     "the same question put to the resolver the tool actually uses, which is not the machine's"),
+    (RESOLUTION, [("previous_disagree", ["previous", "undecided_that_disagree_between_attempts"]),
+                  ("undecided", ["undecided", "hosts"]),
+                  ("previous_control", ["previous", "control_that_disagree_between_attempts"])],
+     "The count moves between passes - {previous_disagree} of {undecided} and {previous_control} of "
+     "the control in the pass before this one",
+     "the numbers move between passes; a measurement that hid that would be the reason it exists"),
     (RETAKE, [("measured", ["measured_at"]), ("dangling", ["dangling"]), ("changed", ["changed"])],
      "Measured on 2026-12-24 over 66 names; re-checked on {when} (UTC), {dangling} still read the "
      "same way and {changed} have moved",
