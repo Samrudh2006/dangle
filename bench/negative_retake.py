@@ -40,6 +40,9 @@ def check(host, do_http=True):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--all-rows", action="store_true",
+                    help="every scan row, not only the ones a negative answer decided: the full "
+                         "re-take the page's lead numbers have not had since the resolver changes")
     ap.add_argument("--no-http", dest="do_http", action="store_false",
                     help="DNS only. Not comparable with the committed verdicts for rows whose "
                          "answer came from the page: a row that was not_a_candidate on HTTP "
@@ -54,7 +57,7 @@ def main() -> int:
     ap.add_argument("--out", default=OUT)
     args = ap.parse_args()
     scan = json.load(open(os.path.join(ROOT, "bench", "data", "field-cnames.json")))["scan"]["rows"]
-    rows = [r for r in scan if r.get("verdict") in RETAKEN]
+    rows = [r for r in scan if args.all_rows or r.get("verdict") in RETAKEN]
     if args.offset or args.limit:
         rows = rows[args.offset:(args.offset + args.limit) if args.limit else None]
     before = {}
@@ -87,8 +90,10 @@ def main() -> int:
                         "reason": now["reason"]})
     doc = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "question": "do the rows a negative answer decided still read the same way, now that a "
-                    "negative is asked twice (D-29)",
+        "question": ("do the scan's rows still read the same way under the current engine"
+                     if args.all_rows else
+                     "do the rows a negative answer decided still read the same way, now that a "
+                     "negative is asked twice (D-29)"),
         "note": ("The counts are over the re-asked subset only, not the whole scan, and every row was "
                  "re-asked with the fetch on so the comparison is like for like. A row that moved is a "
                  "row the earlier run had decided on evidence that has since changed - a resolver "
@@ -110,6 +115,8 @@ def main() -> int:
         json.dump(doc, fh, indent=1, sort_keys=True)
         fh.write("\n")
     print("%d rows re-asked, %d changed verdict" % (len(rows), len(changed)))
+    print("before", doc["before"])
+    print("after ", doc["after"])
     for row in changed:
         print("  %s: %s -> %s (%s)" % (row["host"], row["before"], row["after"], row["reason"]))
     print("%.1fs -> %s" % (doc["elapsed_s"], os.path.relpath(args.out, ROOT)))

@@ -28,7 +28,7 @@ html[data-theme="dark"]{--paper:#141210;--card:#1c1917;--ink:#f4efe2;--soft:#ded
 .hero{display:block;padding:40px 0 26px}
 .hero .panel{margin-top:24px}
 .chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:24px 0 6px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:14px 0}
-.node{flex:1 1 200px;padding:10px 18px;border-left:1px solid var(--line);position:relative}
+.node{flex:1 1 200px;min-width:0;overflow-wrap:anywhere;padding:10px 18px;border-left:1px solid var(--line);position:relative}
 .node:first-child{border-left:none}
 .node b{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .node span{display:block;font:12.5px/1.5 var(--mono);margin-top:6px;color:var(--ink);word-break:break-all}
@@ -45,6 +45,19 @@ section p{max-width:74ch}
 .stat:last-child{border-right:none}
 @media (max-width:820px){section{grid-template-columns:1fr;gap:6px}.chain{flex-direction:column}.node{flex:0 0 auto;border-left:none;border-top:1px solid var(--line);padding:10px 0}.node:first-child{border-top:none}.node:after{content:none}}
 html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none !important}
+/* A chart earns the right-hand half of a wide section, which was empty on a 1440 laptop. */
+.chart{float:right;width:340px;margin:2px 0 20px 30px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:3px}
+.chart figcaption{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.chart .row{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:8px;margin:6px 0;font-size:12px}
+.chart .bar{height:9px;background:var(--accent);border-radius:2px}
+.chart .bar.other{background:var(--line-strong,#c9c2b2)}
+.chart .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+@media (max-width:820px){.chart{float:none;width:auto;margin:16px 0}}
+/* The measured table overflowed its column by a few pixels and clipped the last RATE header. */
+#measured table{table-layout:fixed;font-size:13px}
+#measured table th,#measured table td{overflow-wrap:anywhere;padding-right:10px}
+#measured table th:last-child,#measured table td:last-child{padding-right:0}
+.node .mono,.node span{overflow-wrap:anywhere}
 </style>
 <style>/* shared motion */
 @media (prefers-reduced-motion: no-preference){
@@ -176,6 +189,13 @@ section.stats{display:flex;flex-wrap:wrap}
       <div><h2>How much it finds, and how much noise it makes.</h2>
       <p>Two numbers, kept apart, both from <span class="mono">bench/results.json</span> with the ground truth committed. Detection is measured on 66 labelled positives: one random unregistered label per provider entry, each a real dangling target that exists right now. False positives are measured on 388 real subdomains of real companies, none of which is a dangling record.</p></div>
     </div>
+    <figure class="chart" role="img" aria-label="Labelled dangling targets found, out of 66, by tool: dangle 37, subzy 17, subjack-a 11, nuclei http/takeovers 8.">
+      <figcaption>Labelled targets found, of 66</figcaption>
+      <div class="row"><span>dangle</span><span><span class="bar" style="display:block;width:100%"></span></span><span class="n">37</span></div>
+      <div class="row"><span>subzy</span><span><span class="bar other" style="display:block;width:46%"></span></span><span class="n">17</span></div>
+      <div class="row"><span>subjack-a</span><span><span class="bar other" style="display:block;width:30%"></span></span><span class="n">11</span></div>
+      <div class="row"><span>nuclei</span><span><span class="bar other" style="display:block;width:22%"></span></span><span class="n">8</span></div>
+    </figure>
     <p>Read the table above as the table's own measurement. The measured channel is separate and is reported the same way: with the fingerprint database emptied so nothing can be confirmed from a table, <span class="mono">--discover</span> confirmed 24 of the 66 labelled positives and 0 of the 388 field hosts it completed - every host in the field corpus is a real company subdomain and none is a dangling record, so a confirmation there would be a false positive. The measured channel is on by default, and what it costs is measured too: on 12 hosts - the first 6 positives and the first 6 field hosts - the table alone spent 3 HTTP requests and the measured channel spent 22, 19 more, and it changed 3 verdicts. The 6 field hosts cost nothing extra, because their chains end in their own zone and there is nothing to probe. On the same 66 hosts re-checked on 2026-12-27, three days after they were generated, the fingerprint table confirms 5 and the measured channel confirms 21, 26 together: the chains have moved (S3 now answers from <span class="mono">s3-w.us-east-1.amazonaws.com</span>, which no entry matches) and a fixed list stops working when they do, while a measurement does not care where the chain ends as long as the provider answers a name nobody registered.</p>
     <div class="tscroll fit">
       <table>
