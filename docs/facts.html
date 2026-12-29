@@ -125,7 +125,7 @@ because of the rule, and are named here so the two cannot be confused: ckraken-e
 <p><strong>851 of the 852 scan rows re-taken on 2026-12-29.</strong> 10 rows changed verdict under the resolver work of the two days before: <code>claimed</code> 481 to 484; <code>not_a_candidate</code> 217 to 212; <code>unverifiable</code> 84 to 83; <code>dead_cname</code> 69 unchanged; <code>dangling</code> 1 to 3; <code>candidate</code> is new at 1, a verdict the scan table above has no row for. Two of them moved to a dangling verdict on hosts that belong to a
 third party, and the rows are recorded as counts rather than names: which hosts are takeable is a
 disclosure to their owner, not a number for this page, so the names are held until that owner is
-told. The row the re-take did not reach keeps the verdict it was published with, so the counts above are measured-again except for that one row.
+told. The one row outside the sweep was re-taken on its own afterwards and kept the verdict it was published with, so the counts above are measured-again and the missing row would not move them; the assembler does not fold a separate re-take into the record, which is why it still says one short.
 <code>bench/negative_retake.py --all-rows</code> re-takes it.</p>
 
 <p><strong>A dangling verdict is not a finding until a public resolver agrees.</strong> The scan

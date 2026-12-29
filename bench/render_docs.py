@@ -250,8 +250,10 @@ def _retake_paragraph() -> str:
             + "; ".join(rows) + """. Two of them moved to a dangling verdict on hosts that belong to a
 third party, and the rows are recorded as counts rather than names: which hosts are takeable is a
 disclosure to their owner, not a number for this page, so the names are held until that owner is
-told. """ + (("The row the re-take did not reach keeps the verdict it was published with, so the "
-             "counts above are measured-again except for that one row.\n" if total - checked == 1 else
+told. """ + (("The one row outside the sweep was re-taken on its own afterwards and kept the verdict it "
+             "was published with, so the counts above are measured-again and the missing row would not "
+             "move them; the assembler does not fold a separate re-take into the record, which is why it "
+             "still says one short.\n" if total - checked == 1 else
              "The %d rows the re-take did not reach keep the verdicts they were published with, so "
              "the counts above are measured-again except for those rows.\n" % (total - checked))
             if checked < total else "") + """<code>bench/negative_retake.py --all-rows</code> re-takes it.</p>

@@ -22,7 +22,7 @@
    "host": "withheld-until-the-owner-is-told"
   }
  ],
- "measured_at": "2026-12-29T04:57:28Z",
+ "measured_at": "2026-12-29T05:06:57Z",
  "moved": [
   {
    "from": "claimed",
@@ -56,5 +56,5 @@
   }
  ],
  "moved_total": 10,
- "note": "the full 852-row re-take under the resolver changes of 28-29 December, recorded as counts. The rows that moved to a dangling verdict name hosts on a third party's infrastructure; which hosts are takeable is a disclosure, not a portfolio number, so the names are held back until their owner has been told and the record carries the counts only."
+ "note": "the full re-take of the scan rows under the resolver changes of 28-29 December, recorded as counts. The rows that moved to a dangling verdict sit on a third party's infrastructure; which hosts are takeable is a disclosure, not a portfolio number, so the names are held back until their owner has been told and this record carries the counts only."
 }
