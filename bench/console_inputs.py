@@ -237,7 +237,8 @@ REFUSAL_INPUTS = (("-dash.com", "a hostname label cannot begin or end with a hyp
                   ("localhost", "a hostname needs a dot, like blog.example.com"),
                   ("_dmarc.example.com", "a hostname cannot contain an underscore, like "
                                          "_dmarc.example.com"),
-                  ("a" * 64 + ".com", "a hostname label cannot be longer than 63 characters"))
+                  ("a" * 64 + ".com", "a hostname label cannot be longer than 63 characters"),
+                  ("127.0.0.1", "an IP address is not a hostname; dangle checks names, not addresses"))
 
 
 def check_with_the_cli(hosts, no_http=False):
@@ -315,6 +316,13 @@ NORMALIZATION_INPUTS = [
     ("https://blog.example.com/path?q=1", "dropped the scheme", "blog.example.com"),
     ("blog.example.com:8443", "dropped the port", "blog.example.com"),
     ("  example.org.  ", "dropped the trailing dot", "example.org"),
+    # Shapes a stranger actually pastes. A name copied out of a spreadsheet is often in capitals, a
+    # link copied out of a browser often carries credentials and a path, and a name in its own script
+    # has to be asked about in the form the DNS answers. Each one is a different way to answer a
+    # question nobody asked, so each one is recorded with the note the page prints beside it.
+    ("Example.COM", "lowercased", "example.com"),
+    ("http://user:pw@blog.example.com:8443/x", "dropped the user", "blog.example.com"),
+    ("\u4f8b\u5b50.com", "converted to punycode", "xn--fsqu00a.com"),
 ]
 
 
