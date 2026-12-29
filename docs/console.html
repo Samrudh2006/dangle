@@ -79,6 +79,17 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
   var verdictEl = document.getElementById("verdict"), cmdEl = document.getElementById("cmd"), timing = document.getElementById("timing");
   var pyodide = null;
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function bootFailed(what, err) {
+    // One sentence for the reader, the stack for whoever is debugging: what did not arrive or did not
+    // start, that nothing was sent, and where to go instead. Each stage below says its own thing, so
+    // the page cannot blame the checker's files for the runtime's package, which it did once.
+    var msg = String(err && err.message || err);
+    statusEl.textContent = what + ": " + msg + ". Nothing was sent anywhere and nothing was checked. "
+      + "The command line needs no download: pip install dangle, then dangle check <host>.";
+    statusEl.className = "status failed";
+    runBtn.disabled = true;
+    out.textContent = String(err && err.stack || msg);
+  }
   async function boot(){
     // The runtime comes from a CDN. On a locked-down network, behind a proxy, or offline, that fetch
     // fails and the page used to say "the engine did not load: loadPyodide is not defined" - true, and
@@ -96,7 +107,17 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
     }
     try {
       pyodide = await loadPyodide();
+    } catch (err) {
+      bootFailed("the browser runtime started to load but did not finish", err);
+      return;
+    }
+    try {
       await pyodide.loadPackage("ssl");
+    } catch (err) {
+      bootFailed("the runtime started, but the ssl package it fetches did not load", err);
+      return;
+    }
+    try {
       pyodide.FS.mkdirTree("/dangle"); pyodide.FS.mkdirTree("/work");
       // One round trip for the ten files instead of ten in a row. Measured on the
       // live page: boot was 1444/1494/3491 ms fetching them one after another and
@@ -144,21 +165,16 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
       }
     } catch (err) {
       var msg = String(err && err.message || err);
-      // A file that did not arrive is a different thing from an engine that arrived and then broke,
-      // and the first one is the visitor's problem to get around, not to read a stack trace about.
       if (msg.indexOf("cannot fetch") === 0 || /Failed to fetch|NetworkError/.test(msg)) {
-        statusEl.textContent = "the checker's own files did not arrive from this page: " + msg
-          + ". Nothing was sent anywhere and nothing was checked. Reload; if it keeps happening the "
-          + "command line needs no download: pip install dangle, then dangle check <host>.";
-        out.textContent = "This page ships the checker's files beside itself (./engine/) and fetches "
-          + "them on first open. If they cannot be fetched here, the same checker runs from a terminal "
-          + "with no download at all.";
+        bootFailed("the checker's own files did not arrive from this page", err);
       } else {
+        // The engine arrived and then broke: that is a bug in the checker, and its own words are the
+        // most useful thing to show.
         statusEl.textContent = "the engine did not load: " + msg;
+        statusEl.className = "status failed";
+        runBtn.disabled = true;
         out.textContent = String(err && err.stack || err);
       }
-      statusEl.className = "status failed";
-      runBtn.disabled = true;
     }
   }
   var SHIM = [

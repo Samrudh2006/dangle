@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-29T09:35:59Z",
+ "measured_at": "2026-12-29T09:46:28Z",
  "method": "file sizes of what this repository serves; the Pyodide runtime the console fetches from a CDN is not counted, because it is not ours to shrink",
  "rows": [
   {
@@ -16,7 +16,7 @@
    "path": "docs/console.html",
    "files": 1,
    "expected_files": 1,
-   "bytes": 25142,
+   "bytes": 25610,
    "budget": 30000,
    "within_budget": true
   },
@@ -57,5 +57,5 @@
    "within_budget": true
   }
  ],
- "total_bytes": 323994
+ "total_bytes": 324462
 }

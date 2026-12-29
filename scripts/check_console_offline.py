@@ -27,13 +27,18 @@ sys.path.insert(0, os.path.join(ROOT, "bench"))
 
 from console_inputs import Browser, free_port  # noqa: E402
 
+# (label, url pattern to block, what the status must name, what it must NOT blame). The last field is
+# the one that matters most: on 2026-12-29 the page blamed "the checker's own files" when it was
+# Pyodide's own package index that had failed, which is a verdict answering a question the run never
+# asked - the same fault this repository keeps finding, this time in its own error message.
 SCENARIOS = (
-    ("the browser runtime cannot be fetched", "*cdn.jsdelivr.net*", "cdn.jsdelivr.net"),
-    ("one of the checker's own files cannot be fetched", "*engine/engine.py*", "./engine/engine.py"),
+    ("the browser runtime cannot be fetched", "*cdn.jsdelivr.net*", "cdn.jsdelivr.net", "checker's own files"),
+    ("the runtime's own package index cannot be fetched", "*pyodide-lock*", "browser runtime", "checker's own files"),
+    ("one of the checker's own files cannot be fetched", "*engine/engine.py*", "./engine/engine.py", "browser runtime"),
 )
 
 
-def examine(browser, url, pattern, named):
+def examine(browser, url, pattern, named, not_named):
     browser.events = []
     browser.send("Network.setBlockedURLs", urls=[pattern])
     browser.goto(url)
@@ -50,6 +55,7 @@ def examine(browser, url, pattern, named):
         "out": (browser.evaluate("document.getElementById('out').textContent") or "").strip(),
         "disabled": browser.evaluate("document.getElementById('run').disabled"),
         "named": named,
+        "not_named": not_named,
     }
 
 
@@ -65,8 +71,8 @@ def main() -> int:
     failures = []
     checks = 0
     try:
-        for label, pattern, named in SCENARIOS:
-            seen = examine(b, url, pattern, named)
+        for label, pattern, named, not_named in SCENARIOS:
+            seen = examine(b, url, pattern, named, not_named)
             checks += 5
             if named not in seen["status"]:
                 failures.append("%s: the status does not name what failed: %r" % (label, seen["status"][:140]))
@@ -76,11 +82,14 @@ def main() -> int:
             if "pip install dangle" not in seen["status"]:
                 failures.append("%s: the status does not point at the command line: %r"
                                 % (label, seen["status"][:140]))
+            if not_named in seen["status"]:
+                failures.append("%s: the status blames something that did not fail (%r): %r"
+                                % (label, not_named, seen["status"][:140]))
             if seen["disabled"] is not True:
                 failures.append("%s: the run button is still enabled with nothing behind it" % label)
-            if "download" not in seen["out"]:
-                failures.append("%s: the output pane does not explain the fetch or point at the command "
-                                "line: %r" % (label, seen["out"][:140]))
+            if not seen["out"]:
+                failures.append("%s: the output pane is empty, so nothing is left for a reader to send on"
+                                % label)
     finally:
         srv.shutdown()
 
