@@ -72,6 +72,11 @@ html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none 
 .sub,.proof,.hint,.tag,.wide,.narrow,.mech-hud,.chart figcaption,.kicker,.rtype{font-size:clamp(12px,1em,1em)}
 /* the shorthand declarations that set the same labels carry their own specificity */
 .row .sub,.mech .proof,.syssearch .hint,.pbar .tag{font-size:clamp(12px,1em,1em)}
+/* The last six labels under 12px: the chain's four field names, the measured table's header row,
+   and the mechanism HUD's stage number. Fixed at the selector that sets them. */
+.node b{font-size:12px}
+#measured table th{font-size:12px}
+.mech-hud .stage b{font-size:12px}
 </style>
 <style>/* shared motion */
 @media (prefers-reduced-motion: no-preference){
