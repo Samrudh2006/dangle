@@ -80,6 +80,20 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
   var pyodide = null;
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   async function boot(){
+    // The runtime comes from a CDN. On a locked-down network, behind a proxy, or offline, that fetch
+    // fails and the page used to say "the engine did not load: loadPyodide is not defined" - true, and
+    // no use to anyone who did not write the page. Say what did not arrive, and what does not need it.
+    if (typeof loadPyodide !== "function") {
+      statusEl.textContent = "the browser runtime this page needs did not arrive from cdn.jsdelivr.net. "
+        + "Nothing was sent anywhere and nothing was checked. The command line needs no download: "
+        + "pip install dangle, then dangle check <host>.";
+      statusEl.className = "status failed";
+      runBtn.disabled = true;
+      out.textContent = "This page runs the checker in your browser, so it fetches the runtime from "
+        + "cdn.jsdelivr.net the first time it is opened. If that address is blocked here, the same "
+        + "checker runs from a terminal with no download at all.";
+      return;
+    }
     try {
       pyodide = await loadPyodide();
       await pyodide.loadPackage("ssl");
