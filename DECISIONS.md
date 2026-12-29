@@ -797,3 +797,19 @@ reason rather than an assumption about which resolver failed. Wiring the pinned 
 still worth doing for a row that DoH resolves and whose certificate names it - it has not appeared in
 the corpus yet, and building it into the fetch path on the strength of no case would be a change with
 no measurement behind it.
+
+## D-36 - Unbounce has no stronger marker, and the entry says so now
+
+D-33 stopped the measured channel promoting a match at an ambiguous provider. The other half of main's
+instruction was to give unbounce a stronger marker, or to say plainly that none exists.
+
+None exists, and the measurement says why. A page comparison at unbouncepages.com compares bytes, and
+the bytes are the same for every name that edge does not serve: the host, its CNAME target and a random
+24-character label all return 404 with the same body (sha cd8b79123a84) from the same Cloudflare
+addresses. There is nothing in the response that distinguishes "the page was deleted" from "this name
+is not one of ours". The entry already carried `claimable: false` with a claim note saying the matched
+line is Apache's default not-found page; it now also carries `page_cannot_decide: true` and the
+measurement, so the next reader finds the reason next to the rule instead of in a decision log.
+
+A row at this provider stays a candidate. That is the honest verdict when the evidence cannot separate
+the two cases, and it is what the engine now does (D-33).

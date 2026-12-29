@@ -760,7 +760,9 @@
    "claimable": false,
    "claim_note": "nothing first-party says a removed domain's unique CNAME id can be claimed by a stranger, and the response this entry matches is Apache's default not-found page that any server returns, so the table withdraws the claim and agrees with the community list",
    "reference": "https://documentation.unbounce.com/hc/en-us/articles/203661044-Connecting-Your-Domain-to-Unbounce",
-   "probe_status": 404
+   "probe_status": 404,
+   "page_cannot_decide": true,
+   "page_note": "measured 2026-12-29: the host, its CNAME target and a random 24-character label in this zone all return 404 with the same body, sha cd8b79123a84, from the same Cloudflare addresses, so a page comparison cannot tell an unclaimed page from a name this edge does not serve. No stronger marker was found; a row at this provider stays a candidate on the page comparison alone."
   },
   {
    "id": "smugmug",
