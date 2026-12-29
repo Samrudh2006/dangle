@@ -32,14 +32,14 @@ nav .src{border:1px solid var(--line2);padding:6px 13px;color:var(--ink)}
 .btn:hover{text-decoration:none}
 .inst{margin-top:20px;border:1px solid var(--line);background:var(--card);padding:12px 14px;font:12px/1.9 var(--mono);color:var(--soft)}
 .panel{border:1px solid var(--line2);background:var(--card)}
-.pbar{display:flex;align-items:center;gap:8px;padding:9px 13px;border-bottom:1px solid var(--line);font:10.5px/1 var(--mono);color:var(--muted);letter-spacing:.04em}
+.pbar{display:flex;align-items:center;gap:8px;padding:9px 13px;border-bottom:1px solid var(--line);font:12px/1 var(--mono);color:var(--muted);letter-spacing:.04em}
 .pbar .tag{margin-left:auto;color:var(--brick)}
 .score{padding:16px 15px 6px}
 .score .formula{font:12px/1.7 var(--mono);color:var(--soft);border-left:2px solid var(--accent);padding-left:12px;margin:0 0 16px}
 .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
 .row b{font-family:var(--mono);font-size:13px}
 .row .big{font:600 20px/1 var(--serif);letter-spacing:-.02em}
-.row .sub{color:var(--muted);font:11.5px/1.5 var(--mono)}
+.row .sub{color:var(--muted);font:12px/1.5 var(--mono)}
 .zero{color:var(--brick)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);background:var(--card);margin-bottom:8px}
 .stat{padding:20px 22px;border-right:1px solid var(--line)}

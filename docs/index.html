@@ -21,8 +21,8 @@
 .syssearch ul{list-style:none;margin:10px 0 0;padding:0;max-height:52vh;overflow:auto}
 .syssearch li a{display:block;padding:9px 10px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
 .syssearch li a b{display:block;font:500 13px/1.3 var(--sans)}
-.syssearch li a span{display:block;font:400 11.5px/1.4 var(--mono);color:var(--muted);margin-top:3px}
-.syssearch .hint{font:400 10.5px/1 var(--mono);color:var(--muted);letter-spacing:.06em;margin:10px 0 0}
+.syssearch li a span{display:block;font:400 12px/1.4 var(--mono);color:var(--muted);margin-top:3px}
+.syssearch .hint{font:400 12px/1 var(--mono);color:var(--muted);letter-spacing:.06em;margin:10px 0 0}
 html[data-theme="dark"]{--paper:#141210;--card:#1c1917;--ink:#f4efe2;--soft:#ded7c6;--muted:#a49c8b;--line:#2f2b27;--line2:#4a453f;--accent:#9DB6DE;--ochre:#D9A86F;--brick:#E08A5C}
 @media (max-width:720px){.sys-theme,.searchbtn{width:30px;height:30px;margin-left:6px}.syssearch{padding-top:9vh}}
 .hero{display:block;padding:40px 0 26px}
@@ -32,7 +32,7 @@ html[data-theme="dark"]{--paper:#141210;--card:#1c1917;--ink:#f4efe2;--soft:#ded
 .node:first-child{border-left:none}
 .node b{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .node span{display:block;font:12.5px/1.5 var(--mono);margin-top:6px;color:var(--ink);word-break:break-all}
-.node i{display:block;font:11px/1.5 var(--mono);color:var(--muted);margin-top:4px;font-style:normal}
+.node i{display:block;font:12px/1.5 var(--mono);color:var(--muted);margin-top:4px;font-style:normal}
 .node:after{content:"\2192";position:absolute;right:-7px;top:50%;transform:translateY(-50%);color:var(--line2);font-size:13px;background:var(--paper);padding:0 2px}
 .node:last-child:after{display:none}
 section{display:grid;grid-template-columns:132px minmax(0,1fr);gap:26px;padding:22px 0;border-top:1px solid var(--line)}
@@ -47,7 +47,7 @@ section p{max-width:74ch}
 html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none !important}
 /* A chart earns the right-hand half of a wide section, which was empty on a 1440 laptop. */
 .chart{float:right;width:340px;margin:2px 0 20px 30px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:3px}
-.chart figcaption{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+.chart figcaption{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
 .chart .row{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:8px;margin:6px 0;font-size:12px}
 .chart .bar{height:9px;background:var(--accent);border-radius:2px}
 .chart .bar.other{background:var(--line-strong,#c9c2b2)}
@@ -58,6 +58,20 @@ html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none 
 #measured table th,#measured table td{overflow-wrap:anywhere;padding-right:10px}
 #measured table th:last-child,#measured table td:last-child{padding-right:0}
 .node .mono,.node span{overflow-wrap:anywhere}
+/* One type scale. The page carried 23 font sizes, four of them within a pixel of each other
+   (10.5, 11, 11.5, 11.7) - the opposite of the discipline the reference has. Small labels move to
+   12px, captions to 13px, and nothing below 12px is left for a reader to squint at. */
+.rtype,.kicker,.chart figcaption,.note{font-size:12px}
+.mono,code,pre,.t th,.t td{font-size:12.5px}
+/* A real product visual in the two sections that had none. */
+.shot{margin:18px 0 6px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--card)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:9px 12px;font-size:12px;color:var(--ink-soft);border-top:1px solid var(--line)}
+/* No text below 12px: clamp(12px, 1em, 1em) keeps a label at its own size unless that size is
+   smaller than 12px, in which case it lands on 12px. The page had 10.5, 11 and 11.5px labels. */
+.sub,.proof,.hint,.tag,.wide,.narrow,.mech-hud,.chart figcaption,.kicker,.rtype{font-size:clamp(12px,1em,1em)}
+/* the shorthand declarations that set the same labels carry their own specificity */
+.row .sub,.mech .proof,.syssearch .hint,.pbar .tag{font-size:clamp(12px,1em,1em)}
 </style>
 <style>/* shared motion */
 @media (prefers-reduced-motion: no-preference){
@@ -101,7 +115,7 @@ section.stats{display:flex;flex-wrap:wrap}
   padding: 20px 0; border-bottom: 1px solid var(--line); }
 .mech h3 { font: 600 21px/1.2 var(--sans); letter-spacing: -.01em; margin: 0; color: var(--ink); }
 .mech p { margin: 8px 0 0; color: var(--soft); font-size: 14.5px; line-height: 1.6; }
-.mech .proof { font: 11.5px/1.7 var(--mono); color: var(--muted); text-align: right; align-self: center; }
+.mech .proof { font:12px/1.7 var(--mono); color: var(--muted); text-align: right; align-self: center; }
 /* A link inside the proof label keeps the label's colour: the browser default put a blue in a page
    that is rust and cream, which is the palette rule broken by a one-line change. */
 .mech .proof a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -115,7 +129,7 @@ section.stats{display:flex;flex-wrap:wrap}
   .mech .proof { text-align: left; align-self: start; }
 }
 @media (max-width: 480px) {
-  #mechanisms .mech-hud { font-size: 11px; letter-spacing: .06em; gap: 8px 12px; }
+  #mechanisms .mech-hud { font-size:12px; letter-spacing: .06em; gap: 8px 12px; }
   #mechanisms .mech-hud .seg i { width: 12px; height: 5px; }
   #mechanisms .mech-hud .wide { display: none; }
   #mechanisms .mech-hud .narrow { display: inline; }
@@ -137,7 +151,7 @@ section.stats{display:flex;flex-wrap:wrap}
 <div class="node"><b>provider</b><span>404 &middot; sha256 5f2c&hellip;a91</span><i>"There is nothing here, yet."</i></div>
 <div class="node"><b>verdict</b><span>DANGLING</span><i>both observations agree</i></div>
 </div>
-<p style="font:11px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 6px">The chain is the example verdict this page prints, drawn as a chain. A finding needs the CNAME into a provider and that provider saying the name is unclaimed; anything less is printed as a candidate with its evidence.</p>
+<p style="font:12px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 6px">The chain is the example verdict this page prints, drawn as a chain. A finding needs the CNAME into a provider and that provider saying the name is unclaimed; anything less is printed as a candidate with its evidence.</p>
 
   <section class="hero">
     <div>
@@ -257,6 +271,7 @@ section.stats{display:flex;flex-wrap:wrap}
       <div><h2>What this does not claim.</h2>
       <p>Kept as the measurement left it.</p></div>
     </div>
+    <figure class="shot"><img src="img/dg-measured-1440.png" width="1440" height="900" alt="The measured table on this page at 1440 pixels: four tools over the same 66 labelled names, with dangle finding 37 and the false-positive column at zero of 388."><figcaption>The measured table this section is about, at 1440: four tools over the same 66 labelled names.</figcaption></figure>
     <div class="limits"><ul>
       <li><b>The field corpus is 388 hosts, not a survey.</b> They come from the 25 corpus domains that completed before the free certificate-transparency source started answering HTTP 429. The sweep records that per domain in <span class="mono">bench/data/sweep-state.json</span>, and the CLI prints an incomplete host list rather than pretending it found zero subdomains.</li>
       <li><b>The 66 positives are constructed, not found.</b> One random unregistered label per provider entry: each is a real dangling target, which makes them useful for detection and useless for estimating how often takeovers occur in the wild.</li>

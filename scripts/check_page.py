@@ -59,6 +59,7 @@ ALLOWED = {
     "05": "section number",
     "06": "section number",
     "6": "the number of mechanism rows, which the HUD states as stage x / 6",
+    "1440": "the width the product screenshots on the page were taken at, stated in their alt text",
     "3.9": "the Python version the page says it needs",
     "3.12": "the Python version CI runs",
     "22.04": "the Ubuntu version CI runs",
