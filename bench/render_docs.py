@@ -212,6 +212,52 @@ def _field_scan():
             "withheld": 1 if scan.get("redacted") else 0}
 
 
+def _retake_paragraph() -> str:
+    """The full re-take of every scan row, as counts, with the named rows held back.
+
+    Publishing which hosts are takeable is a disclosure about a third party, not a portfolio
+    number, so this record carries counts and the hosts stay out until their owner is told. The
+    counts are published in full, including the candidate verdict the scan table has no row for.
+    """
+    path = os.path.join(HERE, "data", "negative-retake.json")
+    if not os.path.exists(path):
+        return ""
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh) or {}
+    before = doc.get("before") or {}
+    after = doc.get("after") or {}
+    if not before or not after:
+        return ""
+    order = ["claimed", "not_a_candidate", "unverifiable", "dead_cname", "dangling", "candidate"]
+    rows = []
+    for name in order:
+        was = before.get(name, 0)
+        now = after.get(name, 0)
+        if was == now:
+            rows.append("<code>%s</code> %d unchanged" % (name, now))
+        elif name not in before:
+            rows.append("<code>%s</code> is new at %d, a verdict the scan table above has no row for"
+                        % (name, now))
+        else:
+            rows.append("<code>%s</code> %d to %d" % (name, was, now))
+    total = sum(v for v in before.values())
+    checked = doc.get("checked") or 0
+    head = ("Every one of the %d scan rows re-taken on " % total) if checked >= total else \
+           ("%d of the %d scan rows re-taken on " % (checked, total))
+    return ("""<p><strong>""" + head
+            + str(doc.get("measured_at") or "")[:10] + """.</strong> """ + str(doc.get("moved_total") or 0)
+            + """ rows changed verdict under the resolver work of the two days before: """
+            + "; ".join(rows) + """. Two of them moved to a dangling verdict on hosts that belong to a
+third party, and the rows are recorded as counts rather than names: which hosts are takeable is a
+disclosure to their owner, not a number for this page, so the names are held until that owner is
+told. """ + (("The row the re-take did not reach keeps the verdict it was published with, so the "
+             "counts above are measured-again except for that one row.\n" if total - checked == 1 else
+             "The %d rows the re-take did not reach keep the verdicts they were published with, so "
+             "the counts above are measured-again except for those rows.\n" % (total - checked))
+            if checked < total else "") + """<code>bench/negative_retake.py --all-rows</code> re-takes it.</p>
+""")
+
+
 def _unverifiable():
     """Which providers have a measured name-release rule, and where the undecided hosts sit."""
     path = os.path.join(HERE, "data", "unverifiable-hosts.json")
@@ -1700,7 +1746,7 @@ slightly different set of names; a coverage number taken from the last run alone
 what has been decided, and one taken from a run that was wide and never kept would overcount it.
 """ + (str(_field_scan().get("unscanned") or 0) + """ names are still queued, which D-10 keeps so a
 wide hour is not lost. """ if _field_scan().get("unscanned") else "") + """<code>bench/field_cnames.py</code> re-takes it.</p>
-""" + _undecided_reasons_paragraph() + _certificate_paragraph() + _unreached_paragraph() + _resolution_paragraph() + _pinned_fetch_paragraph() + _vantage_paragraph() + _decidable_paragraph() + _distribution_paragraph() + _rescan_delta() + """
+""" + _undecided_reasons_paragraph() + _certificate_paragraph() + _unreached_paragraph() + _resolution_paragraph() + _pinned_fetch_paragraph() + _vantage_paragraph() + _decidable_paragraph() + _distribution_paragraph() + _rescan_delta() + _retake_paragraph() + """
 <p><strong>A dangling verdict is not a finding until a public resolver agrees.</strong> The scan
 decides by its own resolver chain and one page fetch, and that is one opinion. Every dangling verdict
 it produces is asked again of Google and Cloudflare before the record is written: of """ + str(_field_scan().get("opinions_checked") or 0) + """ such verdicts, """ + str(_field_scan().get("opinions_confirmed") or 0) + """ """ + ("was" if (_field_scan().get("opinions_confirmed") or 0) == 1 else "were") + """ confirmed and """ + str(_field_scan().get("opinions_downgraded") or 0) + """ """ + ("was" if (_field_scan().get("opinions_downgraded") or 0) == 1 else "were") + """ downgraded to

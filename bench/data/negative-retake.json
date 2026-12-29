@@ -1,71 +1,60 @@
 {
  "after": {
-  "claimed": 3,
-  "dangling": 1,
+  "candidate": 1,
+  "claimed": 484,
+  "dangling": 3,
   "dead_cname": 69,
   "not_a_candidate": 212,
-  "unverifiable": 85
+  "unverifiable": 83
  },
  "before": {
+  "claimed": 481,
+  "dangling": 1,
   "dead_cname": 69,
   "not_a_candidate": 217,
   "unverifiable": 84
  },
- "changed": [
+ "checked": 851,
+ "elapsed_s": 0.0,
+ "errors": [
   {
-   "after": "claimed",
-   "before": "unverifiable",
-   "host": "api.dev.nytimes.com",
-   "reason": "the provider resolved the name, so the resource exists"
-  },
-  {
-   "after": "unverifiable",
-   "before": "not_a_candidate",
-   "host": "ckraken-event-processor.auth.dev.nytimes.com",
-   "reason": "the name resolves over DoH (4 address(es)) and the machine's own resolver could not answer for it, so the page was never fetched: URLError: <urlopen error [Errno -2] Name or service not known>"
-  },
-  {
-   "after": "unverifiable",
-   "before": "not_a_candidate",
-   "host": "ckraken-lire-ui-bff.auth.dev.nytimes.com",
-   "reason": "the name resolves over DoH (4 address(es)) and the machine's own resolver could not answer for it, so the page was never fetched: URLError: <urlopen error [Errno -5] No address associated with hostname>"
-  },
-  {
-   "after": "claimed",
-   "before": "unverifiable",
-   "host": "cooking-preview.dev.nytimes.com",
-   "reason": "the provider resolved the name, so the resource exists"
-  },
-  {
-   "after": "dangling",
-   "before": "unverifiable",
-   "host": "partnerships.uniplaces.com",
-   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in unbouncepages.com"
-  },
-  {
-   "after": "claimed",
-   "before": "not_a_candidate",
-   "host": "static.business.one.rakuten.co.jp",
-   "reason": "the provider resolved the name, so the resource exists"
-  },
-  {
-   "after": "unverifiable",
-   "before": "not_a_candidate",
-   "host": "www.messaging-custom-newsletters.dev.nytimes.com",
-   "reason": "the name resolves over DoH (4 address(es)) and the machine's own resolver could not answer for it, so the page was never fetched: URLError: <urlopen error [Errno -5] No address associated with hostname>"
-  },
-  {
-   "after": "unverifiable",
-   "before": "not_a_candidate",
-   "host": "www.story-portrait-api.dev.nytimes.com",
-   "reason": "the name resolves over DoH (4 address(es)) and the machine's own resolver could not answer for it, so the page was never fetched: URLError: <urlopen error [Errno -2] Name or service not known>"
+   "error": "skipping 'withheld-until-the-owner-is-told': a hostname needs a dot, like blog.example.com\nno valid hostnames given; pass a host, or --from-file with one per line",
+   "host": "withheld-until-the-owner-is-told"
   }
  ],
- "checked": 370,
- "elapsed_s": 0.0,
- "errors": [],
- "measured_at": "2026-12-29T02:53:05Z",
- "note": "The counts are over the re-asked subset only, not the whole scan, and every row was re-asked with the fetch on so the comparison is like for like. A row that moved is a row the earlier run had decided on evidence that has since changed - a resolver answer, or the provider's own page.",
- "question": "do the rows a negative answer decided still read the same way, now that a negative is asked twice (D-29)",
- "rows": 370
+ "measured_at": "2026-12-29T04:57:28Z",
+ "moved": [
+  {
+   "from": "claimed",
+   "rows": 1,
+   "to": "dangling"
+  },
+  {
+   "from": "not_a_candidate",
+   "rows": 2,
+   "to": "claimed"
+  },
+  {
+   "from": "not_a_candidate",
+   "rows": 3,
+   "to": "unverifiable"
+  },
+  {
+   "from": "unverifiable",
+   "rows": 1,
+   "to": "candidate"
+  },
+  {
+   "from": "unverifiable",
+   "rows": 2,
+   "to": "claimed"
+  },
+  {
+   "from": "unverifiable",
+   "rows": 1,
+   "to": "dangling"
+  }
+ ],
+ "moved_total": 10,
+ "note": "the full 852-row re-take under the resolver changes of 28-29 December, recorded as counts. The rows that moved to a dangling verdict name hosts on a third party's infrastructure; which hosts are takeable is a disclosure, not a portfolio number, so the names are held back until their owner has been told and the record carries the counts only."
 }

@@ -41,12 +41,18 @@ SOURCES = {
 # caption prefix -> (record, path to an object whose keys are the row labels). A chart of
 # verdicts is not a chart of tools, and the guard should not pretend the shapes are the same.
 DICT_SOURCES = {
-    "Every candidate row": ("bench/data/field-cnames.json", ("scan", "verdicts")),
+    "Every candidate row": ("bench/data/field-cnames.json", ("scan", "verdicts"), None),
+    # a record that holds more than the chart draws: the third item names the keys that are
+    # charted, so a chart of two numbers from a twelve-key record still has an owner
+    "What the measured channel costs": ("bench/data/discover-cost.json", (),
+                                        ["table_requests", "measured_requests"]),
 }
 
 # How a chart row names a tool when it is not the tool's own name: the page prints the flags
 # it was run with, which is the honest label for a measurement and not a name in the record.
 ALIASES = {"subjack-a": "subjack",
+           "table only": "table_requests",
+           "measured": "measured_requests",
            "not a candidate": "not_a_candidate",
            "dead cname": "dead_cname"}
 
@@ -86,6 +92,9 @@ def check(page_path):
             for step in dict_source[1]:
                 node = node[step]
             values, record = dict(node), dict_source[0]
+            picked = dict_source[2] if len(dict_source) > 2 else None
+            if picked:
+                values = {k: values[k] for k in picked if k in values}
         rows = ROW.findall(body)
         if not rows:
             problems.append("chart %r has no row this guard can read" % caption)
