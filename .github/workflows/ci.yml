@@ -195,6 +195,15 @@ jobs:
       # record. It used to sit above the verification step, which meant the artifact the job exists
       # for was collected before there was anything to collect: a first run would have warned
       # "no files found" and passed, and the record would never have been kept.
+      # The job still fails on a drift: that is the rule and it stays. This says which of the
+      # drifts are the tool's own blind spot - entries that answer differently from a datacenter
+      # address than from a residential one, recorded in bench/data/vantage.json - and which need a
+      # person. It changes no exit code, and it runs on the red as well as the green.
+      - name: Say which drifts are the vantage blind spot
+        if: always()
+        run: |
+          python bench/vantage_annotate.py fingerprint-verify.json | tee vantage.txt
+          cat vantage.txt >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the verification record
         if: always()
         uses: actions/upload-artifact@v4
@@ -203,6 +212,7 @@ jobs:
           path: |
             fingerprint-verify.json
             fingerprint-verify.txt
+            vantage.txt
           if-no-files-found: warn
           retention-days: 30
 

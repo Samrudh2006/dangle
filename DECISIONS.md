@@ -901,3 +901,38 @@ Not done: the nightly still exits non-zero on this. Main's instruction is not to
 condition, and I have not: the honest end state is a job that reports the vantage count as a number
 beside the drift count, and that change needs the workflow to call this record, which is the next
 landing.
+
+## D-40 - The nightly's red says which drifts are its own blind spot
+
+D-39 made the vantage difference a result. This puts it where the red light is: a step after the
+verification, with `if: always()`, that reads tonight's record and the vantage record and prints
+
+    N drifted from this vantage; M of them are entries that answer differently by vantage
+    (id, id, ...); K unclassified
+
+The job still exits non-zero on a drift. The exit condition is untouched, which is the point: what
+changes is that the failure now names which of its drifts are the tool's blind spot and which need a
+person. `bench/vantage_annotate.py` does the reading and has three tests, including the case of a
+missing record, which prints why it cannot annotate rather than failing the job a second time for the
+same reason.
+
+Not yet exercised: the step has not run, because no scheduled run has fired since it landed. The first
+one that does is the proof, and until then it is a step with tests and no live run behind it.
+
+## D-41 - check_staged v4, and the mode that made the hook a no-op
+
+Four revisions of the shared staging check arrived in one morning, each fixing a defect found in a real
+repository. What is installed is v4 (sha256 ece77e72...), and both of its new cases are proved here:
+
+- a staged deletion passes: in a scratch clone, `git rm bench/data/page-weight.json` then a commit with
+  the hook on lands, and the pass line names the deletion. v3 refused every commit that deleted a file.
+- a mode-only change that is not staged is refused by name: `STAGING: docs/img/dangle-header.svg changed
+  mode only (100644 -> 100755) and that mode is not staged`. v3 compared hashes only and would have
+  passed it.
+
+That second case is not academic here. `.githooks/pre-commit` was mode 100644 in this repository's index
+until a minute ago: `chmod +x` followed by `git add` did not change it, because git's stat cache called
+the file unchanged - the very trap the check exists for. It took
+`git update-index --chmod=+x .githooks/pre-commit` to make the index carry 100755, which
+`git ls-files -s` now shows. A hook that is not executable in the index is a hook that never runs in a
+fresh clone, and this repository had one.
