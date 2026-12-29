@@ -1,7 +1,7 @@
 
-:root{--paper:#f4efe4;--card:#fffdf6;--ink:#17150f;--soft:#33322a;--muted:#6a675c;--line:#ded6c6;--line2:#bcb09a;--accent:#24543c;--ochre:#8a5a2b;--brick:#8a2f1d;
+:root{--paper:#f4efe4;--card:#fffdf6;--ink:#17150f;--soft:#33322a;--muted:#6a675c;--line:#ded6c6;--line2:#bcb09a;--accent:#24543c;--brick:#8a2f1d;
   --paper:#f7f4ec; --card:#fffdf8; --ink:#14140e; --soft:#33322a; --muted:#67665c;
-  --line:#ddd6c8; --line2:#b9ae98; --accent:#1b3a6b; --ochre:#8a5a2b; --brick:#8a2f1d;
+  --line:#ddd6c8; --line2:#b9ae98; --accent:#1b3a6b; --brick:#8a2f1d;
   --sans:'Archivo',system-ui,sans-serif; --serif:'Fraunces',Georgia,serif;
   --mono:'JetBrains Mono',ui-monospace,monospace; --te:'Gurajada',sans-serif;
 }
@@ -22,7 +22,7 @@ nav a{color:var(--soft)}
 nav .src{border:1px solid var(--line2);padding:6px 13px;color:var(--ink)}
 .mono{font-family:var(--mono);font-size:.9em}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:52px;align-items:start;padding:52px 0 40px}
-.kicker{font:500 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ochre);margin:0 0 14px}
+.kicker{font:500 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
 .hero h1{font:600 46px/1.04 var(--serif);letter-spacing:-.028em;margin:14px 0 16px}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .lede{color:var(--soft);font-size:16px;max-width:46ch;margin:0 0 22px}
@@ -54,7 +54,7 @@ h2{font:600 30px/1.12 var(--serif);letter-spacing:-.022em;margin:0 0 12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}  /* a card keeps its own height: stretched to a taller neighbour it draws a box around space nothing fills */
 .card{border:1px solid var(--line2);background:var(--card);padding:18px 18px 16px}
 .colstack{display:grid;gap:18px;align-content:start}  /* cards stack in their own column: laid out as grid rows beside a taller chart, the last row leaves a hole */
-.card h3{margin:0 0 10px;font:600 13px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ochre)}
+.card h3{margin:0 0 10px;font:600 13px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
 .card p{margin:0;color:var(--soft);font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 0 10px;border-bottom:1px solid var(--line2)}
@@ -99,7 +99,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);f
   .tscroll.fit td{display:flex;width:100%;align-items:baseline;justify-content:space-between;gap:16px;
     border:0;padding:2px 0;text-align:right;white-space:nowrap;overflow-wrap:normal;font-family:var(--mono);font-size:12px}
   .tscroll.fit td::before{content:attr(data-label);font:500 12px/1.6 var(--mono);letter-spacing:.14em;
-    text-transform:uppercase;color:var(--ochre);text-align:left;white-space:nowrap}
+    text-transform:uppercase;color:var(--muted);text-align:left;white-space:nowrap}
   .tscroll.fit td:first-child{display:block;font-family:var(--sans);font-size:16px;padding-bottom:4px}
   .tscroll.fit td:first-child::before{content:"";width:0}
   .tscroll.fit td.num{font-variant-numeric:tabular-nums}
