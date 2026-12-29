@@ -51,6 +51,18 @@ def main(argv=None) -> int:
         return 1
 
     run(["git", "add", "-A"], check=True)
+    # A same-size edit, or a restored file with an older mtime, can be skipped by `git add` while
+    # `git status` says the tree is clean. check_staged compares hash-object against HEAD's blob for
+    # every file this commit intends to change, so the check is on the bytes rather than on git's
+    # stat cache. Shared from soc-suite, 2026-12-29.
+    staged = run(["git", "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout.split()
+    if not staged:
+        print("nothing staged: refusing to create an empty commit")
+        return 1
+    check = run([sys.executable, "scripts/check_staged.py", "--intends"] + staged)
+    if check.returncode != 0:
+        print("\nthe staged set does not match the intended files: nothing committed, nothing pushed.")
+        return 1
     run(["git", "-c", "user.name=Venkata Satya Samrudh Dwivedula",
          "-c", "user.email=samrudhdwivedula12@gmail.com",
          "commit", "-q", "-F", args.message_file], check=True)

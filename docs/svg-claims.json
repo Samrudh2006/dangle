@@ -1,0 +1,10 @@
+{
+ "docs/img/dangle-header.svg": [
+  "Fingerprints matched",
+  "Fingerprints unprobeable",
+  "Fingerprints drifted",
+  "Noise hosts checked",
+  "Dangling"
+ ],
+ "note": "The header draws five numbers in three cards: 65 of 66 matched, 1 unprobeable, 0 drifted, 388 noise hosts checked, and 1 confirmed dangling. Each is the figure named here; scripts/check_svg_claims.py reads them out of the SVG text nodes and fails on a drawn number no claim names."
+}

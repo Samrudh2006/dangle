@@ -813,3 +813,26 @@ measurement, so the next reader finds the reason next to the rule instead of in 
 
 A row at this provider stays a candidate. That is the honest verdict when the evidence cannot separate
 the two cases, and it is what the engine now does (D-33).
+
+## D-37 - Two shared guards, and the one that is not wired yet
+
+soc-suite sent three guards that its lanes lost commits to. Two are in and green; the third is
+deliberately not in the runner yet.
+
+- `scripts/check_staged.py`, called by `scripts/land.py` with the exact list of files it is about to
+  commit, after `git add -A` and before the commit. It compares `git hash-object` against HEAD's blob
+  per file, so a same-size edit or a restored file with an older mtime cannot slip past git's stat
+  cache. Proved on this repository: asked about README.md, which is byte-identical to HEAD after a
+  re-render, it says exactly that instead of "staged".
+- `scripts/check_svg_claims.py` plus `docs/svg-claims.json`, which names the five figures the README
+  header draws. It reads the numbers out of the SVG text nodes, resolves each claim to a figure, and
+  fails on a drawn number no claim names. It reports 10 numbers checked across the two SVGs, 0 stale,
+  0 unowned, 0 unclaimed. It replaces nothing: `scripts/check_header_svg.py` stays, because it checks
+  one thing the shared guard does not - that the README's alt text says the same numbers the picture
+  draws - and that is where the typed 6 was hiding.
+- `scripts/check_readme_numbers.py` is NOT in the runner yet. It reads markdown tables whose header
+  says "read from" or "source", and this README has no such table: its numbers are guarded against
+  `bench/metrics.json` by `check_page.py` and `check_metrics.py`, in the page rather than in the
+  README. Run against this repository it says EXAMINED NOTHING, which by its own rule is not a pass.
+  The fix is a generated "what each number is read from" table in the README, from the same sources
+  `metrics.json` already carries. That is the next landing, not a reworded sentence.
