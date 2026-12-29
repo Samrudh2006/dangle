@@ -103,6 +103,14 @@ class Browser:
         with open(path, "wb") as fh:
             fh.write(base64.b64decode(data["data"]))
 
+    def phone_metrics(self, width: int = 390, height: int = 900):
+        """Switch the page to a phone layout viewport, or back with clear_phone_metrics()."""
+        self.send("Emulation.setDeviceMetricsOverride", width=width, height=height,
+                  deviceScaleFactor=1, mobile=True)
+
+    def clear_phone_metrics(self):
+        self.send("Emulation.clearDeviceMetricsOverride")
+
     def close(self):
         try:
             self.ws.close()
@@ -181,6 +189,24 @@ def run_host(browser, host, shot_path, ready_timeout=180, run_timeout=120):
     output = browser.evaluate("document.getElementById('out').textContent")
     timing = browser.evaluate("document.getElementById('timing').textContent")
     browser.screenshot(shot_path)
+    phone_path = shot_path[:-4] + "-390.png"
+    try:
+        # The same lookup again at a phone layout viewport: a capture taken at 1440 and
+        # rendered 352 wide on a phone is text at a quarter size, which loads, passes every
+        # check, and cannot be read.
+        browser.phone_metrics()
+        browser.goto(browser.url)
+        wait_for(browser, "document.getElementById('status').textContent.indexOf('engine ready') >= 0",
+                 ready_timeout, "the engine to load at phone width")
+        browser.evaluate("(function(){var el=document.getElementById('host');"
+                         "el.value=%s; el.dispatchEvent(new Event('input',{bubbles:true}));})()"
+                         % json.dumps(host))
+        browser.evaluate("document.getElementById('run').click()")
+        wait_for(browser, "document.getElementById('verdict').classList.contains('on')", run_timeout,
+                 "a verdict for " + host + " at phone width")
+        browser.screenshot(phone_path)
+    finally:
+        browser.clear_phone_metrics()
 
     def field(name):
         for line in (output or "").splitlines():
@@ -235,7 +261,7 @@ def check_with_the_cli(hosts, no_http=False):
             for r in (doc.get("results") or [])}
 
 
-def run_refusal(browser, text, ready_timeout=180):
+def run_refusal(browser, text, shot_path=None, ready_timeout=180):
     """Type an input the console should refuse before it asks anybody, and read the refusal.
 
     The verdict path above waits for the verdict element to turn on. A refused input never gets
@@ -261,6 +287,24 @@ def run_refusal(browser, text, ready_timeout=180):
     refused_with = (browser.evaluate("document.getElementById('status').textContent") or "").strip()
     asked = browser.evaluate(
         "document.getElementById('verdict').classList.contains('on')")
+    if shot_path:
+        browser.screenshot(shot_path)
+        try:
+            # The refusal again at phone width: the same reason, in the size a phone draws it.
+            browser.phone_metrics()
+            browser.goto(browser.url)
+            wait_for(browser, "document.getElementById('status').textContent.indexOf('engine ready') >= 0",
+                     ready_timeout, "the engine to load at phone width")
+            browser.evaluate("(function(){var el=document.getElementById('host');"
+                             "el.value=%s; el.dispatchEvent(new Event('input',{bubbles:true}));})()"
+                             % json.dumps(text))
+            browser.evaluate("document.getElementById('run').click()")
+            wait_for(browser, "(function(){var t=document.getElementById('status').textContent;"
+                              "return t.indexOf('engine ready') < 0 && t.indexOf('asking the resolver') < 0;})()",
+                     30, "the console to refuse " + repr(text) + " at phone width")
+            browser.screenshot(shot_path[:-4] + "-390.png")
+        finally:
+            browser.clear_phone_metrics()
     return {"input": text, "refused_with": refused_with, "asked_a_resolver": bool(asked),
             "page_errors": summarise_errors(browser.events)}
 
@@ -411,8 +455,9 @@ def main(argv=None):
             print("  read %-30r as %-24s %s" % (text, row["asked_about"],
                                                 "ok" if row["as_expected"] else "MISMATCH"),
                   flush=True)
-        for text, expected in REFUSAL_INPUTS:
-            row = run_refusal(browser, text)
+        for refusal_index, (text, expected) in enumerate(REFUSAL_INPUTS, start=1):
+            shot = os.path.join(args.shot_dir, "console-refusal-%d.png" % refusal_index)
+            row = run_refusal(browser, text, shot)
             row["expected"] = expected
             row["as_expected"] = row["refused_with"] == expected
             refusals.append(row)

@@ -60,13 +60,24 @@ JS = """(() => {
         if (r.bottom > last) last = r.bottom;
       });
       const empty = Math.round(kr.bottom - last);
+      // A box that paints nothing in the space it leaves is not a fault: a grid stretches
+      // every item in a row to the same height, and a transparent item whose text ends early
+      // reads as a column of text sharing a rule, which is the layout doing its job. Trailing
+      // emptiness counts only when the box itself paints there - its own background, different
+      // from its parent's, or a border - so the reader can see the empty space.
+      const kcs = getComputedStyle(kid);
+      const pcs = kid.parentElement ? getComputedStyle(kid.parentElement) : null;
+      const ownBg = kcs.backgroundColor && kcs.backgroundColor !== 'rgba(0, 0, 0, 0)'
+                    && (!pcs || kcs.backgroundColor !== pcs.backgroundColor);
+      const ownBorder = ['Top','Bottom','Left','Right'].some(sd => parseFloat(kcs['border'+sd+'Width']) > 0);
+      const paints = ownBg || ownBorder;
       // A label rail is a column whose whole content is one short word: the section's own
       // kicker sits at the top of a column as tall as the section, and that is the layout,
       // not a gap. Only a column with real content can be empty below it.
       const paintedKids = [...kid.querySelectorAll('*')].filter(painted);
       const textLen = (kid.textContent || '').trim().length;
       const isRail = paintedKids.length <= 1 && textLen < 40 && !kid.querySelector('img,svg,figure,table,pre');
-      if (isRail) return;
+      if (isRail || !paints) return;
       if (empty > %d) out.push({
         section: (kid.closest('section') || {}).id || '(none)',
         column: i, grid: grid.className || grid.tagName.toLowerCase(),
@@ -131,10 +142,65 @@ def measure(width: int, height: int) -> dict:
     return result
 
 
+def self_test() -> int:
+    """Make two boxes that must be treated differently, and require the measure to tell them apart.
+
+    A measure nobody has watched refuse is a script that prints zero. This stretches one card -
+    which paints its own background, so the space below its text is visible empty space - and one
+    transparent grid item, which is a row of text sharing a rule and must not be reported.
+    """
+    port = free_port()
+    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1",
+                            "--directory", DOCS], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(50):
+        try:
+            socket.create_connection(("127.0.0.1", port), timeout=0.3)
+            break
+        except OSError:
+            time.sleep(0.1)
+    b = Browser(1440, 1000)
+    ok = True
+    try:
+        b.goto("http://127.0.0.1:%d/index.html" % port)
+        time.sleep(2.0)
+        clean = b.evaluate(JS) or {}
+        if clean.get("offenders"):
+            print("self-test FAIL: the untouched page already reports %d offender(s)"
+                  % len(clean["offenders"]))
+            return 1
+        b.evaluate("(() => { const c = document.querySelector('.card'); c.style.minHeight = '520px'; return 1; })()")
+        time.sleep(0.3)
+        painted = (b.evaluate(JS) or {}).get("offenders") or []
+        if not painted:
+            print("self-test FAIL: a painted card stretched 300px past its text was not reported")
+            ok = False
+        else:
+            print("self-test ok: a painted box with 300px of visible empty space was reported")
+        b.evaluate("(() => { const c = document.querySelector('.card'); c.style.minHeight = ''; "
+                   "const t = document.querySelector('.grid2 > div'); if (t) { t.style.minHeight = '520px'; "
+                   "t.style.background = 'transparent'; t.style.border = '0'; } return 1; })()")
+        time.sleep(0.3)
+        transparent = (b.evaluate(JS) or {}).get("offenders") or []
+        if transparent:
+            print("self-test FAIL: a transparent stretched box was reported as a fault: %r"
+                  % transparent[0])
+            ok = False
+        else:
+            print("self-test ok: a transparent stretched box was not reported")
+    finally:
+        b.close()
+        srv.terminate()
+    return 0 if ok else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--self-test", action="store_true",
+                    help="prove both measures can refuse, and that a transparent stretched box is not a fault")
     args = ap.parse_args()
+    if args.self_test:
+        return self_test()
     record = {"threshold_px": THRESHOLD, "widths": {}}
     for width, height in ((1440, 1000), (390, 844)):
         record["widths"][str(width)] = measure(width, height)
