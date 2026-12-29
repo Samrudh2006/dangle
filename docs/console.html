@@ -108,6 +108,10 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
         return fetch(BASE + name).then(function (res) {
           if (!res.ok) throw new Error("cannot fetch " + BASE + name);
           return res.text();
+        }).catch(function (e) {
+          // fetch() rejects with a bare TypeError("Failed to fetch") on a network failure, which names
+          // neither the file nor the fact that it is this page's own engine. Name the file.
+          throw new Error("cannot fetch " + BASE + name + " (" + (e && e.message || e) + ")");
         });
       }));
       for (var i = 0; i < FILES.length; i++) {
@@ -139,9 +143,22 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
         runBtn.click();
       }
     } catch (err) {
-      statusEl.textContent = "the engine did not load: " + (err && err.message || err);
+      var msg = String(err && err.message || err);
+      // A file that did not arrive is a different thing from an engine that arrived and then broke,
+      // and the first one is the visitor's problem to get around, not to read a stack trace about.
+      if (msg.indexOf("cannot fetch") === 0 || /Failed to fetch|NetworkError/.test(msg)) {
+        statusEl.textContent = "the checker's own files did not arrive from this page: " + msg
+          + ". Nothing was sent anywhere and nothing was checked. Reload; if it keeps happening the "
+          + "command line needs no download: pip install dangle, then dangle check <host>.";
+        out.textContent = "This page ships the checker's files beside itself (./engine/) and fetches "
+          + "them on first open. If they cannot be fetched here, the same checker runs from a terminal "
+          + "with no download at all.";
+      } else {
+        statusEl.textContent = "the engine did not load: " + msg;
+        out.textContent = String(err && err.stack || err);
+      }
       statusEl.className = "status failed";
-      out.textContent = String(err && err.stack || err);
+      runBtn.disabled = true;
     }
   }
   var SHIM = [
