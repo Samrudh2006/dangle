@@ -421,7 +421,23 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
     }
     if chosen["status"] is None:
         record["verdict"] = UNVERIFIABLE
-        record["reason"] = "no_http_answer: %s" % (chosen.get("error") or "unknown")
+        error = chosen.get("error") or "unknown"
+        # The HTTP layer resolves through the machine's own resolver, which is not the resolver the
+        # verdicts rest on. Measured 2026-12-29 (D-30): 2 of the 84 undecidable rows have addresses
+        # over DoH and none from the machine, so the page was never fetched and the row would have
+        # been reported as a host that did not answer. Say which of the two failed.
+        if "Name or service not known" in error or "No address associated" in error or "gaierror" in error:
+            doh_addresses = chain.get("addresses") or []
+            record["evidence"]["local_resolution_failed"] = error
+            if doh_addresses:
+                record["reason"] = ("the name resolves over DoH (%d address(es)) and the machine's own "
+                                    "resolver could not answer for it, so the page was never fetched: %s"
+                                    % (len(doh_addresses), error))
+                return record
+            record["reason"] = ("the machine's own resolver could not answer for the host, so the page "
+                                "was never fetched: %s" % error)
+            return record
+        record["reason"] = "no_http_answer: %s" % error
         return record
 
     hit, missing = _body_markers(provider, chosen["body"])

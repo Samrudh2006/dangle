@@ -647,3 +647,28 @@ a verdict. The HTTP request ceiling is unchanged.
 The five existing engine tests that stub a chain and expect a negative to decide were given a second
 attempt that stands, because they test the verdict logic given a confirmed answer;
 tests/test_second_attempt.py covers what happens when the second attempt does not agree.
+
+## D-30 - The HTTP layer's resolver is not the resolver the verdicts rest on
+
+The engine decides by DNS over HTTPS and then fetches the page with urllib, which resolves through
+the machine's own resolver. The two disagree, and the disagreement was invisible in the verdict: a
+row whose name resolves over DoH and not on this machine came back as `no_http_answer`, which reads
+as a host that did not answer.
+
+Measured 2026-12-29 over the 84 undecidable rows, DoH against `getaddrinfo` on the same host:
+
+   2 of 84   have addresses over DoH and none from the machine's resolver
+
+Both are nytimes names that have flapped through this whole thread, which is the point: the flapping
+is in resolution, and it was reaching a verdict through a path that was supposed to be about HTTP.
+
+The change is narrow on purpose. When the fetch fails with a name-resolution error and the chain has
+DoH addresses, the reason now says the name resolves over DoH and the machine's own resolver could
+not answer for it, and both are kept in the evidence. When it fails with any other transport error,
+the old wording stands. A host with no DoH address never reaches the fetch, so there is no case to
+write for it: the empty answer decides the row first.
+
+Not changed: the fetch still resolves through the machine. Giving urllib a DoH resolver means either
+a custom opener with a patched socket layer or fetching by address with the name in SNI and Host,
+and both are large enough to be their own decision. Until then the reason says which resolver failed,
+which is the difference between a page nobody fetched and a host that said nothing.
