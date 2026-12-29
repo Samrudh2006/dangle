@@ -22,6 +22,14 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# Git runs auto maintenance in the background after a commit, and a push that starts while the repack
+# is still writing can read a pack that is half written. On 2026-12-29 that printed
+# "error: file .git/objects/pack/pack-4f7d...pack is not a GIT packfile" over a store whose pack
+# verifies clean, and the push succeeded anyway - an error line about a healthy repository, which is
+# the fault this repository keeps finding elsewhere. So maintenance happens once, synchronously,
+# before anything reads the object store, and is switched off for every command that follows.
+QUIET = ["-c", "gc.auto=0", "-c", "maintenance.auto=false"]
+
 
 def run(cmd, **kwargs):
     return subprocess.run(cmd, cwd=ROOT, **kwargs)
@@ -43,6 +51,10 @@ def main(argv=None) -> int:
     if args.dry_run:
         print("guards green; --dry-run, so nothing was committed")
         return 0
+
+    # Do the housekeeping now, while nothing else is reading, instead of letting git start it in the
+    # background behind the commit and race the push.
+    run(["git", "gc", "--auto", "--quiet"])
 
     with open(args.message_file, encoding="utf-8") as fh:
         message = fh.read().strip()
@@ -69,17 +81,24 @@ def main(argv=None) -> int:
     if check.returncode != 0:
         print("\nthe staged set does not match the intended files: nothing committed, nothing pushed.")
         return 1
-    run(["git", "-c", "user.name=Venkata Satya Samrudh Dwivedula",
-         "-c", "user.email=samrudhdwivedula12@gmail.com",
-         "commit", "-q", "-F", args.message_file], check=True)
-    push = run(["git", "push", "-q", "origin", "main"])
+    run(["git"] + QUIET + ["-c", "user.name=Venkata Satya Samrudh Dwivedula",
+                           "-c", "user.email=samrudhdwivedula12@gmail.com",
+                           "commit", "-q", "-F", args.message_file], check=True)
+    push = run(["git"] + QUIET + ["push", "-q", "origin", "main"])
     if push.returncode != 0:
         print("the commit exists but the push failed; do not re-commit, re-run the push",
               file=sys.stderr)
         return 1
-    sha = run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-    state = run(["git", "status", "-sb"], capture_output=True, text=True).stdout.strip().splitlines()
-    print("landed %s; %s" % (sha, state[0] if state else "status unknown"))
+    # git push's exit status is a status line; the remote's own ref is the blob. Ask it what it has.
+    sha = run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    remote = run(["git", "ls-remote", "origin", "refs/heads/main"], capture_output=True, text=True)
+    remote_sha = remote.stdout.split()[0] if remote.returncode == 0 and remote.stdout.strip() else ""
+    if remote_sha != sha:
+        print("push reported success, but origin/main is %s, not %s: check the remote before "
+              "anything else, and do not re-commit" % (remote_sha or "unreadable", sha[:7]),
+              file=sys.stderr)
+        return 1
+    print("landed %s; origin/main is %s" % (sha[:7], remote_sha[:7]))
     return 0
 
 
