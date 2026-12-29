@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Find empty space inside a grid column, which a page-wide gap measure cannot see.
+
+A blank-band detector that takes the union of every painted rectangle on the page answers
+"is anything painted at this height", not "is this column empty". Two columns side by side
+hide each other: the rule section's left card ends 340px above the chart beside it and the
+union is continuous the whole way down, so the page measured clean while a reader saw a card
+floating above nothing.
+
+This measures the other question. For every element laid out as a grid, it walks the grid's
+direct children, finds the last painted thing in each child, and reports how much of that
+child's own height is empty below it. Painted means the rule check_all uses: text, an image,
+an svg or canvas, a background that is not transparent, or a border.
+
+    python3 bench/column_gaps.py                 # both widths, top offenders
+    python3 bench/column_gaps.py --json          # the record
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from console_inputs import Browser, free_port  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS = os.path.join(ROOT, "docs")
+THRESHOLD = 120
+
+JS = """(() => {
+  const painted = el => {
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
+    const bg = cs.backgroundColor, bgi = cs.backgroundImage;
+    const hasBg = bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent';
+    const hasBorder = ['Top','Bottom','Left','Right'].some(s => parseFloat(cs['border'+s+'Width']) > 0);
+    const isMedia = ['IMG','SVG','CANVAS','HR','INPUT','BUTTON','VIDEO','TABLE','PRE'].includes(el.tagName);
+    const hasText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 0);
+    return hasBg || (bgi && bgi !== 'none') || hasBorder || isMedia || hasText;
+  };
+  const out = [];
+  document.querySelectorAll('*').forEach(grid => {
+    const cs = getComputedStyle(grid);
+    if (cs.display !== 'grid' && cs.display !== 'inline-grid') return;
+    const kids = [...grid.children];
+    if (kids.length < 2) return;
+    kids.forEach((kid, i) => {
+      const kr = kid.getBoundingClientRect();
+      if (kr.height < 1) return;
+      let last = kr.top;
+      kid.querySelectorAll('*').forEach(d => {
+        if (!painted(d)) return;
+        const r = d.getBoundingClientRect();
+        if (r.height < 1) return;
+        if (r.bottom > last) last = r.bottom;
+      });
+      const empty = Math.round(kr.bottom - last);
+      // A label rail is a column whose whole content is one short word: the section's own
+      // kicker sits at the top of a column as tall as the section, and that is the layout,
+      // not a gap. Only a column with real content can be empty below it.
+      const paintedKids = [...kid.querySelectorAll('*')].filter(painted);
+      const textLen = (kid.textContent || '').trim().length;
+      const isRail = paintedKids.length <= 1 && textLen < 40 && !kid.querySelector('img,svg,figure,table,pre');
+      if (isRail) return;
+      if (empty > %d) out.push({
+        section: (kid.closest('section') || {}).id || '(none)',
+        column: i, grid: grid.className || grid.tagName.toLowerCase(),
+        column_height: Math.round(kr.height), empty_px: empty,
+        label: (kid.textContent || '').trim().slice(0, 48)
+      });
+    });
+  });
+  return {offenders: out};
+})()""" % THRESHOLD
+
+
+def measure(width: int, height: int) -> dict:
+    port = free_port()
+    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1",
+                            "--directory", DOCS], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(50):
+        try:
+            socket.create_connection(("127.0.0.1", port), timeout=0.3)
+            break
+        except OSError:
+            time.sleep(0.1)
+    b = Browser(width, height)
+    try:
+        if width < 600:
+            b.send("Emulation.setDeviceMetricsOverride", width=width, height=height,
+                   deviceScaleFactor=1, mobile=True)
+        b.goto("http://127.0.0.1:%d/index.html" % port)
+        time.sleep(2.0)
+        result = b.evaluate(JS) or {"offenders": []}
+    finally:
+        b.close()
+        srv.terminate()
+    result["width"] = width
+    return result
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+    record = {"threshold_px": THRESHOLD, "widths": {}}
+    for width, height in ((1440, 1000), (390, 844)):
+        record["widths"][str(width)] = measure(width, height)
+    if args.json:
+        print(json.dumps(record, indent=1))
+        return 0
+    for width, data in record["widths"].items():
+        rows = sorted(data["offenders"], key=lambda r: -r["empty_px"])
+        print("%s: %d column(s) with more than %dpx empty below their last painted element"
+              % (width, len(rows), THRESHOLD))
+        for r in rows[:8]:
+            print("   %-11s col %d  %4dpx empty of %4d  %s"
+                  % (r["section"], r["column"], r["empty_px"], r["column_height"], r["label"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

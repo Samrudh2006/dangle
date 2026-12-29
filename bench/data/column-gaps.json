@@ -1,0 +1,13 @@
+{
+ "threshold_px": 120,
+ "widths": {
+  "1440": {
+   "offenders": [],
+   "width": 1440
+  },
+  "390": {
+   "offenders": [],
+   "width": 390
+  }
+ }
+}

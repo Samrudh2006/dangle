@@ -51,8 +51,9 @@ section{padding:52px 0;border-top:1px solid var(--line)}
 .shead .kicker{margin:0}
 h2{font:600 30px/1.12 var(--serif);letter-spacing:-.022em;margin:0 0 12px}
 .shead p{margin:0;color:var(--soft);max-width:60ch}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}  /* a card keeps its own height: stretched to a taller neighbour it draws a box around space nothing fills */
 .card{border:1px solid var(--line2);background:var(--card);padding:18px 18px 16px}
+.colstack{display:grid;gap:18px;align-content:start}  /* cards stack in their own column: laid out as grid rows beside a taller chart, the last row leaves a hole */
 .card h3{margin:0 0 10px;font:600 13px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ochre)}
 .card p{margin:0;color:var(--soft);font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px}

@@ -233,18 +233,17 @@ color: var(--ink); max-width: 34ch; }
 <div><h2>The false positives, named.</h2>
 <p>From the measured run, every one checkable in <span class="mono">bench/data/</span>.</p></div>
 </div>
-<div class="grid2">
+<div class="grid2"><div class="colstack">
 <div class="card"><h3>A live bank portal, reported as a takeover</h3>
 <p>subzy reported <span class="mono">connecteddeposits.huntington.com</span> as a Cargo Collective takeover. It is a working Huntington payments login page whose HTML happens to contain the string <span class="mono">404 Not Found</span> &mdash; the whole of Cargo's fingerprint.</p></div>
 <div class="card"><h3>An Azure gateway error, same verdict</h3>
 <p><span class="mono">devconnectedeposits.huntington.com</span> returns a 179-byte Azure Application Gateway 404. Same string, same verdict. dangle reads status and body together and does not treat an edge error page as a provider saying a name is free.</p></div>
 <div class="card"><h3>Providers that answer every name</h3>
 <p>Five providers &mdash; cloudfront, short.io, worksites, zoho, simplebooklet &mdash; resolve any label you ask for. A tool that reads NXDOMAIN as "claimable" reports them as free. dangle found this in its own first verification run and marks those hosts unverifiable.</p></div>
-<figure class="chart" role="img" aria-label="Real subdomains flagged as takeovers, out of 388 checked by hand and none of them dangling: dangle 0, subzy 2, subjack 0, nuclei 0."><figcaption>Real subdomains flagged, of 388</figcaption><div class="row"><span>dangle</span><span class="track"><span class="bar" style="display:block;width:0%"></span></span><span class="n">0</span></div><div class="row"><span>subzy</span><span class="track"><span class="bar other" style="display:block;width:100%"></span></span><span class="n">2</span></div><div class="row"><span>subjack</span><span class="track"><span class="bar other" style="display:block;width:0%"></span></span><span class="n">0</span></div><div class="row"><span>nuclei</span><span class="track"><span class="bar other" style="display:block;width:0%"></span></span><span class="n">0</span></div><p class="note" style="margin:10px 0 0">A zero here is the whole claim: the two subzy rows are live bank pages, opened and read by hand, and they are named above. The track is drawn so a zero reads as a measured zero rather than a missing bar.</p></figure>
+
 <div class="card"><h3>Fingerprints that drift</h3>
 <p>66 provider entries, every one written from a response dangle captured itself. <span class="mono">dangle fingerprints --verify</span> re-probes each provider with a random unregistered label and reports drift; CI runs it nightly. On the measured day: 65 of 66 matched, 0 drifted, 1 unprobeable &mdash; zendesk, whose unregistered names now redirect to its own site, which dangle refuses to follow rather than read as a free name, so the entry says it cannot be probed instead of reporting drift nobody can act on.</p></div>
-</div>
-</div></section>
+</div><figure class="chart" role="img" aria-label="Real subdomains flagged as takeovers, out of 388 checked by hand and none of them dangling: dangle 0, subzy 2, subjack 0, nuclei 0."><figcaption>Real subdomains flagged, of 388</figcaption><div class="row"><span>dangle</span><span class="track"><span class="bar" style="display:block;width:0%"></span></span><span class="n">0</span></div><div class="row"><span>subzy</span><span class="track"><span class="bar other" style="display:block;width:100%"></span></span><span class="n">2</span></div><div class="row"><span>subjack</span><span class="track"><span class="bar other" style="display:block;width:0%"></span></span><span class="n">0</span></div><div class="row"><span>nuclei</span><span class="track"><span class="bar other" style="display:block;width:0%"></span></span><span class="n">0</span></div><p class="note" style="margin:10px 0 0">A zero here is the whole claim: the two subzy rows are live bank pages, opened and read by hand, and they are named above. The track is drawn so a zero reads as a measured zero rather than a missing bar.</p></figure></div></section>
 
 <section id="mechanisms"><div class="rtype">MECHANISMS</div><div>
 <div class="shead">
