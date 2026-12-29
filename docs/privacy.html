@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme");if(t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#f7f4ec;--bg2:#efe9db;--panel:#fffdf8;--fg:#14140e;--soft:rgba(20,20,14,.78);--muted:rgba(20,20,14,.70);--rule:rgba(20,20,14,.13);--rule2:rgba(20,20,14,.26);

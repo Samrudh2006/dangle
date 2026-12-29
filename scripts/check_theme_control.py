@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Drive the landing page's theme control and check what it actually does.
+"""Drive every page that declares the dark palette, and check what its control actually does.
 
-On 2026-12-29 the landing page shipped a dark palette, a stored-preference read in the head, and a
-button wired in system.js to a container that did not exist: `.topbar .sys-wrap` matched nothing, the
-handler returned before it built anything, and the palette was reachable only from devtools. Every
-static check passed - the colours were in the file, the contrast numbers were measured, the code that
-flips them was there. None of them could see that no person could click it.
+Two faults this is here to catch, both of which shipped on 2026-12-29 and both invisible to every
+static check: a palette with no control anyone can click (the landing page's button was built for a
+container that did not exist), and a control that exists but ignores the system preference, so a
+visitor on a dark desktop gets a dark landing page and a white privacy page. The colours were in the
+files, the contrast numbers were measured, the code that flips them was there.
 
-So this loads the page in headless Chrome and asks the browser, not the source: does the control exist,
-does the operating system's preference reach the page when nothing is stored, does a click write the
-choice and move aria-pressed with it, and does a stored choice beat the system either way.
+So this loads each page in headless Chrome and asks the browser, not the source. Every page carrying
+`html[data-theme="dark"]` is examined, enumerated from the directory rather than listed, so a page
+that gains the palette gains the check with it.
 
     python3 scripts/check_theme_control.py
 """
@@ -25,6 +25,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+DOCS = os.path.join(ROOT, "docs")
 sys.path.insert(0, os.path.join(ROOT, "bench"))
 
 from console_inputs import Browser, free_port  # noqa: E402
@@ -35,16 +36,31 @@ pressed:b?b.getAttribute('aria-pressed'):null,label:b?b.getAttribute('aria-label
 stored:localStorage.getItem('theme')})})()"""
 
 
+def pages_with_palette():
+    out = []
+    for name in sorted(os.listdir(DOCS)):
+        if not name.endswith(".html"):
+            continue
+        with open(os.path.join(DOCS, name), encoding="utf-8") as fh:
+            if 'data-theme="dark"' in fh.read():
+                out.append(name)
+    return out
+
+
 def main() -> int:
+    pages = pages_with_palette()
+    if not pages:
+        print("  FAIL no page declares the dark palette, so this examined nothing")
+        return 1
+
     port = free_port()
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler,
-                                directory=os.path.join(ROOT, "docs"))
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=DOCS)
     handler.log_message = lambda *a, **k: None
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    url = "http://127.0.0.1:%d/index.html" % port
     b = Browser()
-    results = []
+    failures = []
+    behaviours = 0
 
     def media(scheme):
         b.send("Emulation.setEmulatedMedia", features=[{"name": "prefers-color-scheme", "value": scheme}])
@@ -52,52 +68,54 @@ def main() -> int:
     def state():
         return json.loads(b.evaluate(STATE))
 
-    def click():
-        b.evaluate("document.querySelector('.topbar .sys-theme').click()")
-        time.sleep(0.2)
-
-    def check(name, ok, seen):
-        results.append((name, ok, seen))
-
     try:
-        b.evaluate("localStorage.clear()")
-        media("dark")
-        b.goto(url)
-        s = state()
-        check("OS dark with nothing stored shows dark", s["btn"] and s["theme"] == "dark"
-              and s["pressed"] == "true", s)
-        click()
-        s = state()
-        check("one click shows light, writes the choice, moves aria-pressed",
-              s["theme"] == "none" and s["stored"] == "light" and s["pressed"] == "false"
-              and "dark" in (s["label"] or ""), s)
-        click()
-        s = state()
-        check("a second click shows dark again and rewrites the choice",
-              s["theme"] == "dark" and s["stored"] == "dark" and s["pressed"] == "true", s)
-        media("light")
-        b.goto(url)
-        s = state()
-        check("a stored dark choice beats a light system", s["theme"] == "dark"
-              and s["pressed"] == "true", s)
-        click()
-        media("dark")
-        b.goto(url)
-        s = state()
-        check("a stored light choice beats a dark system", s["theme"] == "none"
-              and s["pressed"] == "false", s)
+        for page in pages:
+            url = "http://127.0.0.1:%d/%s" % (port, page)
+            b.evaluate("localStorage.clear()")
+            media("dark")
+            b.goto(url)
+            s = state()
+            behaviours += 1
+            if not (s["btn"] and s["theme"] == "dark" and s["pressed"] == "true"):
+                failures.append((page, "OS dark with nothing stored shows dark", s))
+            b.evaluate("document.querySelector('.topbar .sys-theme').click()")
+            time.sleep(0.2)
+            s = state()
+            behaviours += 1
+            if not (s["theme"] == "none" and s["stored"] == "light" and s["pressed"] == "false"
+                    and "dark" in (s["label"] or "")):
+                failures.append((page, "one click shows light, writes the choice, moves aria-pressed", s))
+            b.evaluate("document.querySelector('.topbar .sys-theme').click()")
+            time.sleep(0.2)
+            s = state()
+            behaviours += 1
+            if not (s["theme"] == "dark" and s["stored"] == "dark" and s["pressed"] == "true"):
+                failures.append((page, "a second click shows dark again and rewrites the choice", s))
+            media("light")
+            b.goto(url)
+            s = state()
+            behaviours += 1
+            if not (s["theme"] == "dark" and s["pressed"] == "true"):
+                failures.append((page, "a stored dark choice beats a light system", s))
+            b.evaluate("document.querySelector('.topbar .sys-theme').click()")
+            time.sleep(0.2)
+            media("dark")
+            b.goto(url)
+            s = state()
+            behaviours += 1
+            if not (s["theme"] == "none" and s["pressed"] == "false"):
+                failures.append((page, "a stored light choice beats a dark system", s))
     finally:
         srv.shutdown()
 
-    failed = [r for r in results if not r[1]]
-    for name, ok, seen in results:
-        print("  %s %s  %s" % ("ok  " if ok else "FAIL", name, json.dumps(seen)))
-    if failed:
-        print("%d of %d theme behaviours failed; the control does not do what the page's palette needs"
-              % (len(failed), len(results)))
+    for page, what, seen in failures:
+        print("  FAIL %s: %s  %s" % (page, what, json.dumps(seen)))
+    if failures:
+        print("%d of %d theme behaviour(s) failed across %d page(s)"
+              % (len(failures), behaviours, len(pages)))
         return 1
-    print("ok   %d theme behaviour(s) driven in the browser: OS preference, stored choice, and the "
-          "button moving aria-pressed in step" % len(results))
+    print("ok   %d theme behaviour(s) driven in the browser across %d page(s) with the dark palette: %s"
+          % (behaviours, len(pages), ", ".join(pages)))
     return 0
 
 
