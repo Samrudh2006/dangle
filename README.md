@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dangle-header.svg" alt="dangle: 65 of 66 provider fingerprints matched on the 27 Dec re-probe, 388 quiet hosts checked, 6 providers that cannot be decided" width="940"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dangle-header.svg" alt="dangle: 65 of 66 provider fingerprints matched, 388 noise hosts checked, 1 confirmed dangling withheld until its owner is told" width="940"></p>
 
 # dangle
 

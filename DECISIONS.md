@@ -699,3 +699,30 @@ line, so a human has to look at the page before this is called a finding. It is 
 reported to main, and the page keeps the count it can defend.
 
 The counts above are over the re-asked subset, not the whole scan, and the record says so.
+
+## D-32 - The header drew numbers nothing checked, and one of them was wrong
+
+The README header said "66 of 66 PROVIDER FINGERPRINTS MATCHED" while `results/figures.json` said
+65 of 66 with 1 unprobeable. Found 2026-12-29 by main, on the first thing a reader sees. The cause was
+in the generator, not the picture: `bench/render_docs.py` wrote the alt text with a typed 6 and a
+typed date, and the SVG carried the numbers typed into it by hand. A number typed twice is a number
+with no owner, and these two had drifted from the record in different ways.
+
+What changed:
+
+- the SVG's first card reads 65 of 66, with "1 UNPROBEABLE, 0 DRIFTED" under it, both figures that
+  exist in `results/figures.json`; the "RE-PROBED 27 DEC" line is gone because no record carries that
+  date;
+- the third card drew "6 PROVIDERS CANNOT BE DECIDED", which no figure backed and which the measurement
+  does not support: the providers the measured channel cannot decide number 21, and the 6 was a number
+  somebody typed. It now draws "1 CONFIRMED DANGLING / WITHHELD UNTIL THE OWNER IS TOLD", which is the
+  `Dangling` figure and the withholding rule;
+- the alt text is generated from the same records (matched, entries, noise hosts, dangling), so it
+  cannot say a number the picture does not draw;
+- `scripts/check_header_svg.py` reads the picture the way a reader does - the big number in each card,
+  the label under it, the line under that - resolves each drawn number to a figure by its label, and
+  fails on a drawn number with no mapping and on an alt text that disagrees with the picture. Proved
+  by breaking the SVG back to "66 of 66" and watching it fail.
+
+The lesson is the one this repository keeps relearning: a guard on the page is not a guard on the
+picture of the page, and a number in two places is a number that will disagree in one of them.

@@ -835,13 +835,27 @@ def _drift():
     return (built.get("figures") or built).get("fingerprint_drift") or {}
 
 
+def _scan_verdicts():
+    """The scan's verdict counts, from the record the page states them from."""
+    try:
+        with open(os.path.join(HERE, "data", "field-cnames.json"), encoding="utf-8") as fh:
+            return (json.load(fh).get("scan") or {}).get("verdicts") or {}
+    except (OSError, ValueError):
+        return {}
+
+
 def readme(results):
     s, q = results["sensitivity"], results["quietness"]
     fp = results.get("fingerprint_liveness") or {}
     drift = _drift()
     lines = []
-    lines.append('<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dangle-header.svg" alt="dangle: %d of %d provider fingerprints matched on the 27 Dec re-probe, %d quiet hosts checked, %d providers that cannot be decided" width="940"></p>'
-                 % (fp.get("matched", 0), fp.get("entries", 0), q["hosts"], 6))
+    # The alt text is what a reader who cannot see the picture is told, so it carries the same three
+    # numbers the picture draws, from the same records. It used to carry a typed 6 and a typed date:
+    # the picture said "66 of 66" while the record said 65 of 66 with 1 unprobeable, and both were
+    # wrong for the same reason (D-32).
+    dangling = _scan_verdicts().get("dangling", 0)
+    lines.append('<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dangle-header.svg" alt="dangle: %d of %d provider fingerprints matched, %d noise hosts checked, %d confirmed dangling withheld until its owner is told" width="940"></p>'
+                 % (fp.get("matched", 0), fp.get("entries", 0), q["hosts"], dangling))
     lines.append("")
     lines.append("# dangle")
     lines.append("")
