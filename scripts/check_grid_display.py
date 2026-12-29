@@ -33,6 +33,11 @@ DOCS = os.path.join(ROOT, "docs")
 # fails here at the width where it happened.
 EXPECTED = {1440: {".hero": "grid", ".stats": "flex"}, 390: {".hero": "block", ".stats": "flex"}}
 
+# A floated figure narrows every row beside it. On 29 December the mechanisms chart floated right
+# and squeezed its rows to about 105px of text with a hole either side, and no column measure could
+# see it because every box was the size the grid said. So the measure is the row's text width.
+MIN_ROW_TEXT = {1440: ("#mechanisms .mech li div", 400)}
+
 JS = """(() => {
   const wanted = /grid|row|colstack|shead|btns/;
   const flat = [];
@@ -102,6 +107,22 @@ def main() -> int:
             if got.get(selector) != want:
                 problems.append("%s computes %r at %d, the page says %r"
                                 % (selector, got.get(selector), width, want))
+    for width, (selector, floor) in MIN_ROW_TEXT.items():
+        b = Browser(width, 900)
+        try:
+            b.goto("http://127.0.0.1:%d/index.html" % port)
+            time.sleep(1.5)
+            got = b.evaluate("""(() => {
+              const el = document.querySelector(%r);
+              return el ? Math.round(el.getBoundingClientRect().width) : null;
+            })()""" % selector)
+        finally:
+            b.close()
+        if got is None:
+            problems.append("%s was not found at %d, so this guard examined nothing" % (selector, width))
+        elif got < floor:
+            problems.append("%s is %dpx wide at %d, under the %dpx a row needs - something is floated "
+                            "beside it" % (selector, got, width, floor))
     srv.terminate()
     if problems:
         for p in problems:
