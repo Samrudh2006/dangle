@@ -60,14 +60,26 @@ def targets():
     return out
 
 
-def head_bytes(rel):
-    """The bytes HEAD holds for a path, or None when git cannot answer."""
+def head_bytes(rel, rev="HEAD"):
+    """The bytes a revision holds for a path, or None when git cannot answer."""
     try:
-        out = subprocess.run(["git", "-C", ROOT, "show", "HEAD:%s" % rel],
+        out = subprocess.run(["git", "-C", ROOT, "show", "%s:%s" % (rev, rel)],
                              capture_output=True)
         return out.stdout if out.returncode == 0 else None
     except Exception:
         return None
+
+
+def previous_bytes(rel):
+    """The bytes the commit before HEAD holds for a path.
+
+    A push and a deploy are not the same instant. Between them the site serves the build
+    before HEAD, and a guard that calls that a failure goes red on every page-changing
+    push - the cry-wolf the module docstring promises it will not do. Measured on
+    8e8c7aa: check_live failed for the 20 seconds Pages took to publish it, while the
+    served page was exactly 62585e8.
+    """
+    return head_bytes(rel, "HEAD~1")
 
 
 def superseded():
@@ -114,6 +126,11 @@ def compare():
             if in_head is not None and served.encode() == in_head:
                 unverified.append("%s serves what HEAD holds; this checkout has uncommitted "
                                   "changes to %s" % (url, rel))
+                continue
+            before = previous_bytes(rel)
+            if before is not None and served.encode() == before:
+                unverified.append("%s still serves the build before HEAD; the deploy of HEAD "
+                                  "has not landed yet" % url)
                 continue
             problems.append("%s differs from %s" % (url, rel))
     return problems, unverified

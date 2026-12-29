@@ -66,6 +66,7 @@ html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none 
 /* A real product visual in the two sections that had none. */
 .shot{margin:18px 0 6px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--card)}
 .shot img{display:block;width:100%;height:auto}
+.hero-shot{grid-column:1/-1;margin:8px 0 0}
 .shot figcaption{padding:9px 12px;font-size:12px;color:var(--ink-soft);border-top:1px solid var(--line)}
 /* No text below 12px: clamp(12px, 1em, 1em) keeps a label at its own size unless that size is
    smaller than 12px, in which case it lands on 12px. The page had 10.5, 11 and 11.5px labels. */
@@ -179,6 +180,7 @@ section.stats{display:flex;flex-wrap:wrap}
         <div class="row"><div><b>false positives</b><div class="sub">of 388 real hosts, none dangling</div></div><div class="big">0</div></div>
       </div>
     </div>
+    <figure class="shot hero-shot"><img src="img/dg-console-1440.png" width="1440" height="1000" alt="A real capture of the console in this repository at 1440 pixels, after checking dangle-nfott6n9oi1u.herokuapp.com: verdict candidate, provider heroku, zone probed herokuapp.com, resolver cloudflare, and the line &quot;489 ms in this tab&quot; above the chain it followed."><figcaption>The product, captured at 1440 on 29 December: the repository's own package running in the reader's tab, one lookup, the chain it followed and the verdict the chain alone supports. <a href="./console.html?run=1&amp;i=dangle-nfott6n9oi1u.herokuapp.com">Run this lookup yourself</a>.</figcaption></figure>
   </section>
 
   <section class="stats">
