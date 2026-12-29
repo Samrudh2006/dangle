@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Every element that is meant to lay its children side by side must actually do it at 1440.
+
+A stylesheet can force a grid to display:block outside any media query. The page then has no
+columns at all, every column measure returns zero for the honest reason that there are no
+columns to measure, and it looks fine on a phone - which is why the fault survives. It was found
+on another project in this set, on its desktop layout, after every other measure had passed.
+
+So this asks the layout itself. At 1440 it reads the computed display of every element whose
+class says grid, row, colstack or shead, and refuses any that computes to block while holding
+more than one element child - the signature of a row that has become a stack.
+
+    python3 scripts/check_grid_display.py
+"""
+from __future__ import annotations
+
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + "/../bench")
+from console_inputs import Browser, free_port  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS = os.path.join(ROOT, "docs")
+
+JS = """(() => {
+  const wanted = /grid|row|colstack|shead|btns/;
+  const flat = [];
+  let seen = 0, grids = 0;
+  document.querySelectorAll('*').forEach(el => {
+    const cs = getComputedStyle(el);
+    if (cs.display === 'grid' || cs.display === 'inline-grid') grids += 1;
+    const cls = (el.className || '').toString();
+    if (!wanted.test(cls)) return;
+    if (el.children.length < 2) return;
+    seen += 1;
+    if (cs.display === 'block') flat.push({cls: cls.slice(0, 30), children: el.children.length});
+  });
+  return {rows_checked: seen, grids, flat};
+})()"""
+
+
+def main() -> int:
+    port = free_port()
+    srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1",
+                            "--directory", DOCS], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(50):
+        try:
+            socket.create_connection(("127.0.0.1", port), timeout=0.3)
+            break
+        except OSError:
+            time.sleep(0.1)
+    b = Browser(1440, 1000)
+    try:
+        b.goto("http://127.0.0.1:%d/index.html" % port)
+        time.sleep(2.0)
+        out = b.evaluate(JS) or {}
+    finally:
+        b.close()
+        srv.terminate()
+    rows, grids, flat = out.get("rows_checked", 0), out.get("grids", 0), out.get("flat", [])
+    if grids == 0:
+        print("  FAIL no element computes to grid at 1440; the desktop layout is a single column")
+        return 1
+    if rows == 0:
+        print("  FAIL no grid or row container was found to check; this guard examined nothing")
+        return 1
+    if flat:
+        for f in flat:
+            print("  FAIL .%s computes to display:block with %d children at 1440" % (f["cls"], f["children"]))
+        return 1
+    print("ok   %d grid(s) and %d row container(s) laid out side by side at 1440, none flattened"
+          % (grids, rows))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

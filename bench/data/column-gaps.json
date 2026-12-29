@@ -4,11 +4,13 @@
   "1440": {
    "offenders": [],
    "imbalance": [],
+   "grids_seen": 38,
    "width": 1440
   },
   "390": {
    "offenders": [],
    "imbalance": [],
+   "grids_seen": 37,
    "width": 390
   }
  }

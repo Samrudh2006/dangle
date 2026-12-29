@@ -44,9 +44,11 @@ JS = """(() => {
     return hasBg || (bgi && bgi !== 'none') || hasBorder || isMedia || hasText;
   };
   const out = [];
+  let grids_seen = 0, grids_measured = 0;
   document.querySelectorAll('*').forEach(grid => {
     const cs = getComputedStyle(grid);
     if (cs.display !== 'grid' && cs.display !== 'inline-grid') return;
+    grids_seen += 1;
     const kids = [...grid.children];
     if (kids.length < 2) return;
     kids.forEach((kid, i) => {
@@ -113,7 +115,7 @@ JS = """(() => {
       });
     });
   });
-  return {offenders: out, imbalance: imbalance};
+  return {offenders: out, imbalance: imbalance, grids_seen: grids_seen};
 })()""" % (THRESHOLD, THRESHOLD)
 
 
@@ -209,8 +211,8 @@ def main() -> int:
         return 0
     for width, data in record["widths"].items():
         rows = sorted(data["offenders"], key=lambda r: -r["empty_px"])
-        print("%s: %d column(s) with more than %dpx empty below their last painted element"
-              % (width, len(rows), THRESHOLD))
+        print("%s: %d grid(s) laid out as grid; %d column(s) with more than %dpx empty below "
+              "their last painted element" % (width, data.get("grids_seen", 0), len(rows), THRESHOLD))
         for r in rows[:8]:
             print("   %-11s col %d  %4dpx empty of %4d  %s"
                   % (r["section"], r["column"], r["empty_px"], r["column_height"], r["label"]))
