@@ -27,6 +27,7 @@ CONSOLE = "bench/data/console-inputs.json"
 RESULTS = "bench/results.json"
 RUNNER = "bench/results/runner.json"
 RETAKE = "bench/data/positive-retake.json"
+DRIFT = "bench/data/verdict-drift.json"
 
 # name, file, keys, op, note. op is how several keys become one value:
 #   value  one key, printed as it is      ratio  two keys, "a/b"      range  two keys, "low-high"
@@ -101,6 +102,11 @@ FIGURES = [
     ("Labelled positives that changed verdict", RETAKE, ["changed"], "count",
      "how many of the 66 no longer read the same way, most of them because the provider answers "
      "differently now"),
+    ("Sampled corpus rows still reading the same way", DRIFT, ["totals", "same"], "value",
+     "of the rows the scan block decided on 2026-12-28, re-checked on a seeded sample; the block is "
+     "stable where the labelled positives decayed"),
+    ("Sampled corpus rows checked", DRIFT, ["totals", "checked"], "value",
+     "the denominator for the row above; the withheld host is not checked and not counted"),
     ("Tests in the suite", RUNNER, ["tests"], "value",
      "collected and run by scripts/check_all.py, which writes this record after a green run"),
     ("Guards in the runner", RUNNER, ["guards"], "value",

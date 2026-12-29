@@ -451,3 +451,21 @@ Not measured: why 22 providers changed their answer in five days, beyond the two
 That is provider behaviour, not this repository's, and the canaries in D-20 are what keep the
 detector honest while the labels decay.
 
+## D-22 - The scan block is stable where the labels decay
+
+D-21 measured the labelled positives decaying by half in five days. The obvious next question is
+whether the page's 852-row scan block has the same problem. Sampled 2026-12-29 with a fixed seed
+(bench/verdict_drift.py, 20 rows per verdict, 81 drawn, 80 checked): 79 of 80 still read the verdict
+they were given on 2026-12-28, and the one that moved went unverifiable -> dangling.
+
+So the block holds and the labels did not, and the difference is what each set is: a labelled positive
+is an unregistered name at a live provider, which a provider can take away by answering an address;
+a corpus row is a real subdomain of a real company, which changes only when that company changes it.
+
+The one row not checked is the withheld host: its row carries a placeholder instead of the name, and
+the command line refuses the placeholder rather than resolving it, which is the disclosure rule
+working rather than a gap in the measurement.
+
+A sample is not the block. This says how much the block moved, not that every row is unchanged, and
+the seed is fixed so the same hosts can be re-taken rather than re-drawn.
+
