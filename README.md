@@ -171,7 +171,7 @@ contains, and a row nothing can check is worse than a row that is not there.
 | Fingerprints unprobeable | 1 | `bench/data/fingerprints-verify.json` |
 | Fingerprints drifted | 0 | `bench/data/fingerprints-verify.json` |
 | Tests in the suite | 381 | `bench/results/runner.json` |
-| Guards in the runner | 35 | `bench/results/runner.json` |
+| Guards in the runner | 36 | `bench/results/runner.json` |
 
 ## Docs
 
