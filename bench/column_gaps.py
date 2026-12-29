@@ -82,7 +82,11 @@ JS = """(() => {
   document.querySelectorAll('*').forEach(grid => {
     const cs = getComputedStyle(grid);
     if (cs.display !== 'grid' && cs.display !== 'inline-grid') return;
+    const gw = grid.getBoundingClientRect().width;
     const kids = [...grid.children].filter(k => k.getBoundingClientRect().height > 1
+      // a child wider than two thirds of the grid spans its columns, so it is not a column
+      // beside anything and comparing it with one measures the layout's own arithmetic
+      && k.getBoundingClientRect().width < gw * 0.66
       && !(k.querySelectorAll('*').length <= 1 && (k.textContent || '').trim().length < 40
            && !k.querySelector('img,svg,figure,table,pre,button')));
     if (kids.length < 2) return;
