@@ -303,6 +303,8 @@ python3 -m dangle check --no-discover blog.example.com     # table only, no prov
 python3 -m dangle check --from-file hosts.txt              # a list you already have
 python3 -m dangle scan example.com --format json --out report.json
 python3 -m dangle fingerprints --verify                    # re-probe every provider</pre>
+
+    <figure class="shot"><img src="img/console-input-1.png" width="1440" height="1666" loading="lazy" alt="A real capture of the console at 1440 pixels after the input -dash.com: the box keeps the input and answers with the reason, a hostname label cannot begin or end with a hyphen, instead of guessing a hostname."><figcaption>Real capture, not a mock: the console given an input it cannot act on. It keeps what you typed and answers with the reason. The four refusal cases are captured by <span class="mono">bench/console_inputs.py</span> and guarded, so the picture cannot drift from the behaviour.</figcaption></figure>
   </div></section>
 
   <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
