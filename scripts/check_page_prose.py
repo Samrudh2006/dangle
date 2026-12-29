@@ -30,6 +30,7 @@ FOLDED = "bench/data/folded-estimate.json"
 RETAKE = "bench/data/positive-retake.json"
 UNDECIDED = "bench/data/undecided-reasons.json"
 PRESENTED = "bench/data/tls-presented.json"
+UNREACHED = "bench/data/unreached-targets.json"
 
 # (record, [(name, key path)], sentence with {name} in it, what it means)
 CLAIMS = [
@@ -88,6 +89,15 @@ CLAIMS = [
      "{verifies} rows verify in this pass, so the certificate is not what stops them, and "
      "{no_handshake} complete no handshake at all",
      "a cause that is re-taken rather than assumed: the TLS failure is not stable across passes"),
+    (UNREACHED, [("noresolve", ["groups", "the CNAME target does not resolve", "count"]),
+                 ("silent", ["groups", "the target resolves and nothing answers on 443", "count"]),
+                 ("above", ["groups", "the target resolves and answers; the failure is above it",
+                            "count"])],
+     "{noresolve} end at a CNAME target that does not resolve at all, {silent} at a target that "
+     "resolves and never answers on 443, and {above} at a target that answers, where the failure is "
+     "somewhere above the target",
+     "one step past the host for the rows that never reach a certificate, which is what separates a "
+     "chain ending at nothing from a machine that is there and not serving"),
     (RETAKE, [("measured", ["measured_at"]), ("dangling", ["dangling"]), ("changed", ["changed"])],
      "Measured on 2026-12-24 over 66 names; re-checked on {when} (UTC), {dangling} still read the "
      "same way and {changed} have moved",

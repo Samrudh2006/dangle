@@ -1340,6 +1340,41 @@ def _certificate_paragraph():
             "all. <code>bench/tls_presented.py</code> re-takes it.</p>")
 
 
+def _unreached():
+    """Where the rows that never reach a certificate stop, from bench/data/unreached-targets.json."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "unreached-targets.json")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _unreached_paragraph():
+    doc = _unreached()
+    if not doc:
+        return ""
+    groups = doc.get("groups") or {}
+
+    def count(label):
+        return (groups.get(label) or {}).get("count", 0)
+
+    return ("<p><strong>Where the rows that never reach a certificate stop.</strong> "
+            + str(doc.get("rows") or 0) + " rows fail before there is a certificate to read, which is not a "
+            "cause by itself: a name that does not resolve and a name that resolves to something which "
+            "never answers are different facts. Followed one step past the host on "
+            + str((doc.get("measured_at") or "")[:10]) + " (<code>bench/unreached_targets.py</code>): "
+            + str(count("the CNAME target does not resolve"))
+            + " end at a CNAME target that does not resolve at all, "
+            + str(count("the target resolves and nothing answers on 443"))
+            + " at a target that resolves and never answers on 443, and "
+            + str(count("the target resolves and answers; the failure is above it"))
+            + " at a target that answers, where the failure is somewhere above the target. The first group "
+            "ends at nothing, the second at a machine that is there and not serving; neither decides a "
+            "verdict, because a stopped machine and an unresolvable target are both consistent with a name "
+            "that has nothing behind it and neither proves the name can be claimed. "
+            "<code>bench/unreached_targets.py</code> re-takes it.</p>")
+
+
 def facts_html(results):
     s, q = results["sensitivity"], results["quietness"]
     _providers = _refusal_providers()
@@ -1478,7 +1513,7 @@ slightly different set of names; a coverage number taken from the last run alone
 what has been decided, and one taken from a run that was wide and never kept would overcount it.
 """ + (str(_field_scan().get("unscanned") or 0) + """ names are still queued, which D-10 keeps so a
 wide hour is not lost. """ if _field_scan().get("unscanned") else "") + """<code>bench/field_cnames.py</code> re-takes it.</p>
-""" + _undecided_reasons_paragraph() + _certificate_paragraph() + _distribution_paragraph() + _rescan_delta() + """
+""" + _undecided_reasons_paragraph() + _certificate_paragraph() + _unreached_paragraph() + _distribution_paragraph() + _rescan_delta() + """
 <p><strong>A dangling verdict is not a finding until a public resolver agrees.</strong> The scan
 decides by its own resolver chain and one page fetch, and that is one opinion. Every dangling verdict
 it produces is asked again of Google and Cloudflare before the record is written: of """ + str(_field_scan().get("opinions_checked") or 0) + """ such verdicts, """ + str(_field_scan().get("opinions_confirmed") or 0) + """ """ + ("was" if (_field_scan().get("opinions_confirmed") or 0) == 1 else "were") + """ confirmed and """ + str(_field_scan().get("opinions_downgraded") or 0) + """ """ + ("was" if (_field_scan().get("opinions_downgraded") or 0) == 1 else "were") + """ downgraded to

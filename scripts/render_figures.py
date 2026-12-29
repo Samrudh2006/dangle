@@ -30,6 +30,7 @@ RETAKE = "bench/data/positive-retake.json"
 DRIFT = "bench/data/verdict-drift.json"
 UNDECIDED = "bench/data/undecided-reasons.json"
 PRESENTED = "bench/data/tls-presented.json"
+UNREACHED = "bench/data/unreached-targets.json"
 
 # name, file, keys, op, note. op is how several keys become one value:
 #   value  one key, printed as it is      ratio  two keys, "a/b"      range  two keys, "low-high"
@@ -72,6 +73,9 @@ FIGURES = [
      "read from the handshake without trusting it; the verdict does not change"),
     ("Undecidable rows whose chain verifies now", PRESENTED, ["verifies_in_this_pass"], "value",
      "the certificate is not what stops these rows, which is why the reasons are re-taken rather than assumed"),
+    ("Rows that never reach a certificate, ending at a target that does not resolve", UNREACHED,
+     ["groups", "the CNAME target does not resolve", "count"], "value",
+     "the chain ends at nothing, which is not the same fact as a machine that does not answer"),
     ("Walked per thousand", FOLDED, ["walked_per_thousand"], "value",
      "the walked companies on their own; a walk, not a sample"),
     ("Sample per thousand", FOLDED, ["sample_per_thousand"], "value",

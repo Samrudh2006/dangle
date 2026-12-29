@@ -1,0 +1,141 @@
+{
+ "groups": {
+  "the CNAME target does not resolve": {
+   "count": 3,
+   "examples": [
+    "bookingmecm.itspublic.booking.com",
+    "data-quality.internal.intentsify.io",
+    "orbit.internal.intentsify.io"
+   ]
+  },
+  "the target resolves and answers; the failure is above it": {
+   "count": 3,
+   "examples": [
+    "cooking-preview.dev.nytimes.com",
+    "kraken-event-processor.auth.dev.nytimes.com",
+    "kraken-lire-ui-bff.auth.dev.nytimes.com"
+   ]
+  },
+  "the target resolves and nothing answers on 443": {
+   "count": 4,
+   "examples": [
+    "ecpromfilesadmin.democloud.m-files.com",
+    "mfilesunifi.m-files.com",
+    "operations.m-files.com"
+   ]
+  }
+ },
+ "hosts": {
+  "bookingmecm.itspublic.booking.com": {
+   "cause": "the CNAME target does not resolve",
+   "provider": "azure-cloudapp",
+   "target": "bookingmecm.westeurope.cloudapp.azure.com",
+   "target_addresses": [],
+   "target_resolve_error": "Name or service not known"
+  },
+  "cooking-preview.dev.nytimes.com": {
+   "cause": "the target resolves and answers; the failure is above it",
+   "provider": "fastly",
+   "target": "nytimes.map.fastly.net",
+   "target_addresses": [
+    "151.101.1.164",
+    "151.101.129.164",
+    "151.101.193.164",
+    "151.101.65.164"
+   ],
+   "target_answer_error": null,
+   "target_answers_on_443": true,
+   "target_resolve_error": null
+  },
+  "data-quality.internal.intentsify.io": {
+   "cause": "the CNAME target does not resolve",
+   "provider": "elasticbeanstalk",
+   "target": "ai-internal-data-quality-dashboard.eba-jtvi7sw4.us-east-1.elasticbeanstalk.com",
+   "target_addresses": [],
+   "target_resolve_error": "Name or service not known"
+  },
+  "ecpromfilesadmin.democloud.m-files.com": {
+   "cause": "the target resolves and nothing answers on 443",
+   "provider": "azure-cloudapp",
+   "target": "ecpromfilesadmin.westeurope.cloudapp.azure.com",
+   "target_addresses": [
+    "137.117.197.180"
+   ],
+   "target_answer_error": "TimeoutError: timed out",
+   "target_answers_on_443": false,
+   "target_resolve_error": null
+  },
+  "kraken-event-processor.auth.dev.nytimes.com": {
+   "cause": "the target resolves and answers; the failure is above it",
+   "provider": "fastly",
+   "target": "nytimes.map.fastly.net",
+   "target_addresses": [
+    "151.101.1.164",
+    "151.101.129.164",
+    "151.101.193.164",
+    "151.101.65.164"
+   ],
+   "target_answer_error": null,
+   "target_answers_on_443": true,
+   "target_resolve_error": null
+  },
+  "kraken-lire-ui-bff.auth.dev.nytimes.com": {
+   "cause": "the target resolves and answers; the failure is above it",
+   "provider": "fastly",
+   "target": "nytimes.map.fastly.net",
+   "target_addresses": [
+    "151.101.1.164",
+    "151.101.129.164",
+    "151.101.193.164",
+    "151.101.65.164"
+   ],
+   "target_answer_error": null,
+   "target_answers_on_443": true,
+   "target_resolve_error": null
+  },
+  "mfilesunifi.m-files.com": {
+   "cause": "the target resolves and nothing answers on 443",
+   "provider": "azure-cloudapp",
+   "target": "mfilesunifi.northeurope.cloudapp.azure.com",
+   "target_addresses": [
+    "13.69.136.14"
+   ],
+   "target_answer_error": "TimeoutError: timed out",
+   "target_answers_on_443": false,
+   "target_resolve_error": null
+  },
+  "operations.m-files.com": {
+   "cause": "the target resolves and nothing answers on 443",
+   "provider": "azure-cloudapp",
+   "target": "operationsaz01.westeurope.cloudapp.azure.com",
+   "target_addresses": [
+    "20.86.160.15"
+   ],
+   "target_answer_error": "TimeoutError: timed out",
+   "target_answers_on_443": false,
+   "target_resolve_error": null
+  },
+  "orbit.internal.intentsify.io": {
+   "cause": "the CNAME target does not resolve",
+   "provider": "elasticbeanstalk",
+   "target": "ai-internal-orbit-dashboard.eba-ernspdnm.us-east-1.elasticbeanstalk.com",
+   "target_addresses": [],
+   "target_resolve_error": "Name or service not known"
+  },
+  "tunnelserver.mdmvpntest.dev.m-files.com": {
+   "cause": "the target resolves and nothing answers on 443",
+   "provider": "azure-cloudapp",
+   "target": "tunnelserver.westeurope.cloudapp.azure.com",
+   "target_addresses": [
+    "20.160.213.51"
+   ],
+   "target_answer_error": "TimeoutError: timed out",
+   "target_answers_on_443": false,
+   "target_resolve_error": null
+  }
+ },
+ "measured_at": "2026-12-29T01:40:06Z",
+ "note": "one step past the host: the CNAME target, whether it resolves, whether anything answers on 443. No verdict is decided here; a target that does not resolve is not by itself proof that its name can be claimed.",
+ "question": "where the rows that never complete a handshake stop",
+ "rows": 10
+}

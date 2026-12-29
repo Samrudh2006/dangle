@@ -522,3 +522,23 @@ disagreed with that pass and was right. `tests/test_tls_presented.py` pins the r
 
 The 25 rows that verify in this pass are the other reason the causes are re-taken rather than assumed:
 a TLS failure is not a stable property of a row, so the page says which pass it measured.
+
+## D-25 - The rows that never reach a certificate are followed one step past the host
+
+Ten of the 84 undecidable rows never reach a certificate: the connection fails before there is one.
+D-23 counted that as "the provider did not answer", which is true and says nothing. Measured
+2026-12-29 (`bench/unreached_targets.py`), one step past the host:
+
+   3  the CNAME target does not resolve at all
+   4  the target resolves and nothing answers on 443
+   3  the target resolves and answers, so the failure is somewhere above it
+
+The three groups are different facts. The first ends at nothing. The second ends at a machine that
+is there and not serving: the four are Azure endpoints that still have an address while nothing
+listens, which is what a stopped resource looks like and is not the same as a name nobody holds. The
+third fails between the host and a target that answered, which is a routing or edge decision and not
+a statement about the name.
+
+None of them decides a verdict. A stopped machine and an unresolvable target are both consistent with
+a name that has nothing behind it, and neither proves the name can be claimed. The rows stay
+undecidable and the page says which of the three it is rather than calling all ten "did not answer".
