@@ -672,3 +672,30 @@ Not changed: the fetch still resolves through the machine. Giving urllib a DoH r
 a custom opener with a patched socket layer or fetching by address with the name in SNI and Host,
 and both are large enough to be their own decision. Until then the reason says which resolver failed,
 which is the difference between a page nobody fetched and a host that said nothing.
+
+## D-31 - The rows a negative decided, re-asked: 8 of 370 moved
+
+D-29 changed what a negative answer means, so the rows a negative decided are the rows to re-ask.
+`bench/negative_retake.py` re-runs the 370 rows whose committed verdict is not_a_candidate, dead_cname
+or unverifiable, with the fetch on so the comparison is like for like, and publishes the delta:
+
+   before   69 dead_cname, 217 not_a_candidate, 84 unverifiable
+   after    69 dead_cname, 212 not_a_candidate, 85 unverifiable, 3 claimed, 1 dangling
+
+Eight rows moved, in three groups:
+
+- 4 to unverifiable, all with the reason D-30 added: the name resolves over DoH and the machine's own
+  resolver could not answer, so the page was never fetched. Before this change those rows were decided
+  as not_a_candidate on evidence that was about this machine, not about the host.
+- 3 to claimed, because the provider resolved the name: the names exist now and did not when the scan
+  was taken. That is the internet moving, not the tool.
+- 1 to dangling: partnerships.uniplaces.com, on the unbounce fingerprint, 404 with the marker
+  "The requested URL was not found on this server." and the measured channel agreeing that a name
+  nobody registered at that provider serves the same page and status.
+
+That last one is not published and its name is not on the page. D-14 says withhold until the owner is
+told, and there is a second reason to be careful: the marker it matched is also a generic Apache 404
+line, so a human has to look at the page before this is called a finding. It is in the record, it is
+reported to main, and the page keeps the count it can defend.
+
+The counts above are over the re-asked subset, not the whole scan, and the record says so.

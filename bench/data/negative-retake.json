@@ -1,0 +1,71 @@
+{
+ "after": {
+  "claimed": 3,
+  "dangling": 1,
+  "dead_cname": 69,
+  "not_a_candidate": 212,
+  "unverifiable": 85
+ },
+ "before": {
+  "dead_cname": 69,
+  "not_a_candidate": 217,
+  "unverifiable": 84
+ },
+ "changed": [
+  {
+   "after": "claimed",
+   "before": "unverifiable",
+   "host": "api.dev.nytimes.com",
+   "reason": "the provider resolved the name, so the resource exists"
+  },
+  {
+   "after": "unverifiable",
+   "before": "not_a_candidate",
+   "host": "ckraken-event-processor.auth.dev.nytimes.com",
+   "reason": "the name resolves over DoH (4 address(es)) and the machine's own resolver could not answer for it, so the page was never fetched: URLError: <urlopen error [Errno -2] Name or service not known>"
+  },
+  {
+   "after": "unverifiable",
+   "before": "not_a_candidate",
+   "host": "ckraken-lire-ui-bff.auth.dev.nytimes.com",
+   "reason": "the name resolves over DoH (4 address(es)) and the machine's own resolver could not answer for it, so the page was never fetched: URLError: <urlopen error [Errno -5] No address associated with hostname>"
+  },
+  {
+   "after": "claimed",
+   "before": "unverifiable",
+   "host": "cooking-preview.dev.nytimes.com",
+   "reason": "the provider resolved the name, so the resource exists"
+  },
+  {
+   "after": "dangling",
+   "before": "unverifiable",
+   "host": "partnerships.uniplaces.com",
+   "reason": "the host gets the same page and status the provider serves for a name nobody has registered in unbouncepages.com"
+  },
+  {
+   "after": "claimed",
+   "before": "not_a_candidate",
+   "host": "static.business.one.rakuten.co.jp",
+   "reason": "the provider resolved the name, so the resource exists"
+  },
+  {
+   "after": "unverifiable",
+   "before": "not_a_candidate",
+   "host": "www.messaging-custom-newsletters.dev.nytimes.com",
+   "reason": "the name resolves over DoH (4 address(es)) and the machine's own resolver could not answer for it, so the page was never fetched: URLError: <urlopen error [Errno -5] No address associated with hostname>"
+  },
+  {
+   "after": "unverifiable",
+   "before": "not_a_candidate",
+   "host": "www.story-portrait-api.dev.nytimes.com",
+   "reason": "the name resolves over DoH (4 address(es)) and the machine's own resolver could not answer for it, so the page was never fetched: URLError: <urlopen error [Errno -2] Name or service not known>"
+  }
+ ],
+ "checked": 370,
+ "elapsed_s": 0.0,
+ "errors": [],
+ "measured_at": "2026-12-29T02:53:05Z",
+ "note": "The counts are over the re-asked subset only, not the whole scan, and every row was re-asked with the fetch on so the comparison is like for like. A row that moved is a row the earlier run had decided on evidence that has since changed - a resolver answer, or the provider's own page.",
+ "question": "do the rows a negative answer decided still read the same way, now that a negative is asked twice (D-29)",
+ "rows": 370
+}
