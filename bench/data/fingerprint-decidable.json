@@ -1,0 +1,36 @@
+{
+ "answers_any_name": [
+  "cloudfront.net",
+  "short.io",
+  "simplebooklet.com",
+  "worksites.net",
+  "zohopublic.in"
+ ],
+ "by_reason": {
+  "the zone answers a name nobody registered with nothing at all, at DNS as well": 16,
+  "the zone answers any name at DNS, so a name that resolves says nothing": 5
+ },
+ "entries": 66,
+ "measured_at": "2026-12-29T03:02:19Z",
+ "note": "read from the refusal census and the name-level signal: a zone that answers a name nobody registered with nothing at all, or one that answers any name at DNS, cannot be asked whether this name is free. The count is over the entries the census probed, not over every entry in fingerprints.json.",
+ "question": "how many fingerprint entries the measured channel cannot decide",
+ "silent_zone": [
+  "azurewebsites.net",
+  "brightcove.com",
+  "cargocollective.com",
+  "cloudapp.azure.com",
+  "digitaloceanspaces.com",
+  "elasticbeanstalk.com",
+  "elb.amazonaws.com",
+  "fastly.net",
+  "fly.dev",
+  "instapage.com",
+  "jetbrains.space",
+  "ondigitalocean.app",
+  "pingdom.com",
+  "tierranet.com",
+  "trafficmanager.net",
+  "trydiscourse.com"
+ ],
+ "undecidable": 21
+}

@@ -754,3 +754,22 @@ is about what the provider's page can distinguish.
 The row is not a finding, nothing about it is published, and the fingerprint for unbounce needs a
 stronger marker before anything at that provider can be called dangling on a page comparison alone.
 tests/test_ambiguous_no_promotion.py pins the rule.
+
+## D-34 - A third of the fingerprint table is inconclusive, and the facts page says so
+
+Main asked for the count the header's third card was pretending to: how many of the 66 fingerprint
+entries the measured channel cannot decide. It is 21 - 16 zones that answer a name nobody registered
+with nothing at all, and 5 that answer any name at DNS, so a name that resolves there says nothing.
+
+The count was derivable from two records that already existed (`refusal-census.json` and
+`name-level-signal.json`) and nothing counted it: the facts page named the providers one by one and a
+reader had to count the list. `bench/fingerprint_decidable.py` writes the record, `results/figures.json`
+carries the figure, and the facts page states it:
+
+    "21 of the 66 entries cannot be decided by the measured channel: 16 are zones that answer a name
+     nobody registered with nothing at all, and 5 answer any name at DNS, so a name that resolves
+     there says nothing."
+
+It sits on facts.html and not on the header, on main's ruling: the header sells, the facts page admits.
+`tests/test_fingerprint_decidable.py` holds the record's count to the list the page actually names, so
+the number cannot describe a list nobody is reading.

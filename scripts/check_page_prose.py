@@ -32,6 +32,7 @@ UNDECIDED = "bench/data/undecided-reasons.json"
 PRESENTED = "bench/data/tls-presented.json"
 UNREACHED = "bench/data/unreached-targets.json"
 RESOLUTION = "bench/data/resolution-stability.json"
+DECIDABLE = "bench/data/fingerprint-decidable.json"
 
 # (record, [(name, key path)], sentence with {name} in it, what it means)
 CLAIMS = [
@@ -116,6 +117,10 @@ CLAIMS = [
      "The count moves between passes - {previous_disagree} of {undecided} and {previous_control} of "
      "the control in the pass before this one",
      "the numbers move between passes; a measurement that hid that would be the reason it exists"),
+    (DECIDABLE, [("undecidable", ["undecidable"]), ("entries", ["entries"])],
+     "{undecidable} of the {entries} entries cannot be decided by the measured channel",
+     "a third of the fingerprint table is inconclusive, which is a number worth stating on the page "
+     "that admits things"),
     (RETAKE, [("measured", ["measured_at"]), ("dangling", ["dangling"]), ("changed", ["changed"])],
      "Measured on 2026-12-24 over 66 names; re-checked on {when} (UTC), {dangling} still read the "
      "same way and {changed} have moved",

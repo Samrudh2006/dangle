@@ -32,6 +32,7 @@ UNDECIDED = "bench/data/undecided-reasons.json"
 PRESENTED = "bench/data/tls-presented.json"
 UNREACHED = "bench/data/unreached-targets.json"
 RESOLUTION = "bench/data/resolution-stability.json"
+DECIDABLE = "bench/data/fingerprint-decidable.json"
 
 # name, file, keys, op, note. op is how several keys become one value:
 #   value  one key, printed as it is      ratio  two keys, "a/b"      range  two keys, "low-high"
@@ -80,6 +81,10 @@ FIGURES = [
     ("Undecidable rows that never give an address when asked twenty times", RESOLUTION,
      ["reasked_never_resolves"], "value",
      "asked again rather than once; a single lookup was deciding these verdicts"),
+    ("Fingerprint entries the measured channel cannot decide", DECIDABLE, ["undecidable"], "value",
+     "zones that answer a name nobody registered with nothing, or answer any name at all"),
+    ("Fingerprint entries probed", DECIDABLE, ["entries"], "value",
+     "the denominator the count above is over"),
     ("Walked per thousand", FOLDED, ["walked_per_thousand"], "value",
      "the walked companies on their own; a walk, not a sample"),
     ("Sample per thousand", FOLDED, ["sample_per_thousand"], "value",
