@@ -59,8 +59,9 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=12)
     args = ap.parse_args()
     rows = json.load(open(os.path.join(ROOT, "bench", "data", "field-cnames.json")))["scan"]["rows"]
+    providers = {r["host"]: r.get("provider") for r in rows}
     hosts = [r["host"] for r in rows if r.get("verdict") == "unverifiable"]
-    checked, errors, groups = {}, [], {}
+    checked, errors, groups, by_provider = {}, [], {}, {}
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         for host, row, error in pool.map(check, hosts):
             if error:
@@ -69,6 +70,8 @@ def main() -> int:
             checked[host] = {"verdict": row.get("verdict"), "reason": row.get("reason")}
             label = bucket(row.get("reason"))
             groups.setdefault(label, []).append(host)
+            by_provider.setdefault(label, {}).setdefault(providers.get(host) or "unknown", 0)
+            by_provider[label][providers.get(host) or "unknown"] += 1
     doc = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "question": "what the rows the scan block could not decide actually are",
@@ -78,7 +81,9 @@ def main() -> int:
         "still_undecided": sum(1 for row in checked.values() if row["verdict"] == "unverifiable"),
         "now_decided": {v: sum(1 for row in checked.values() if row["verdict"] == v)
                         for v in sorted({row["verdict"] for row in checked.values()})},
-        "groups": {label: {"count": len(hosts_), "examples": sorted(hosts_)[:3]}
+        "groups": {label: {"count": len(hosts_), "examples": sorted(hosts_)[:3],
+                           "providers": dict(sorted((by_provider.get(label) or {}).items(),
+                                                    key=lambda kv: -kv[1]))}
                    for label, hosts_ in sorted(groups.items(), key=lambda kv: -len(kv[1]))},
         "note": "the scan rows keep the verdict and not the reason, so the reasons here are what the "
                 "tool says now rather than what it said on 2026-12-28",
@@ -87,7 +92,9 @@ def main() -> int:
     open(OUT, "a").write("\n")
     print("%d rows, %d checked, %d still undecided" % (len(hosts), len(checked), doc["still_undecided"]))
     for label, group in doc["groups"].items():
-        print("  %3d  %s" % (group["count"], label))
+        top = list(group["providers"].items())[:3]
+        print("  %3d  %s%s" % (group["count"], label,
+                               ("  [" + ", ".join("%s %d" % kv for kv in top) + "]") if top else ""))
     return 0
 
 

@@ -1260,6 +1260,15 @@ def _undecided_reasons():
         return json.load(fh)
 
 
+def _top_provider(groups, label):
+    """(provider, count) for the provider behind most of a cause, or ("unknown", 0)."""
+    providers = ((groups.get(label) or {}).get("providers") or {})
+    if not providers:
+        return "unknown", 0
+    name = sorted(providers.items(), key=lambda kv: -kv[1])[0]
+    return name[0], name[1]
+
+
 def _undecided_reasons_paragraph():
     doc = _undecided_reasons()
     if not doc:
@@ -1280,7 +1289,14 @@ def _undecided_reasons_paragraph():
             + str(count("the provider did not answer in time")) + " timed out. Reading a page through a "
             "certificate that does not verify is the same class of shortcut as defeating a bot check, "
             "and this tool does neither, so those rows stay undecidable rather than being decided "
-            "through them. <code>bench/undecided_reasons.py</code> re-takes it.</p>")
+            "through them. The mass is not spread across the web: "
+            + str(_top_provider(groups, "TLS verification failed at the provider")[1])
+            + " of the TLS failures are at " + str(_top_provider(groups, "TLS verification failed at the provider")[0])
+            + " and " + str(_top_provider(groups, "provider answered with a bot challenge; nothing can be concluded")[1])
+            + " of the bot challenges are at "
+            + str(_top_provider(groups, "provider answered with a bot challenge; nothing can be concluded")[0])
+            + ", so two providers account for most of the undecidable block. "
+            "<code>bench/undecided_reasons.py</code> re-takes it.</p>")
 
 
 def facts_html(results):

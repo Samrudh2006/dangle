@@ -1,15 +1,14 @@
 {
- "measured_at": "2026-12-29T00:27:16Z",
+ "measured_at": "2026-12-29T01:27:00Z",
  "question": "what the rows the scan block could not decide actually are",
  "rows": 84,
  "checked": 84,
  "errors": [],
- "still_undecided": 79,
+ "still_undecided": 80,
  "now_decided": {
-  "claimed": 1,
-  "dangling": 1,
-  "not_a_candidate": 3,
-  "unverifiable": 79
+  "dangling": 2,
+  "not_a_candidate": 2,
+  "unverifiable": 80
  },
  "groups": {
   "TLS verification failed at the provider": {
@@ -18,7 +17,12 @@
     "backupsfcrnd2we5.bu.testclusters.dev.m-files.com",
     "busfcaue3.buclusters.m-files.com",
     "busfccac3.buclusters.m-files.com"
-   ]
+   ],
+   "providers": {
+    "azure-cloudapp": 46,
+    "firebase": 1,
+    "fastly": 1
+   }
   },
   "provider answered with a bot challenge; nothing can be concluded": {
    "count": 23,
@@ -26,7 +30,10 @@
     "agencywise.booking.com",
     "chainssupport.booking.com",
     "cs-internal.booking.com"
-   ]
+   ],
+   "providers": {
+    "zendesk": 23
+   }
   },
   "the provider did not answer in time": {
    "count": 4,
@@ -34,7 +41,10 @@
     "ecpromfilesadmin.democloud.m-files.com",
     "mfilesunifi.m-files.com",
     "operations.m-files.com"
-   ]
+   ],
+   "providers": {
+    "azure-cloudapp": 4
+   }
   },
   "the CNAME target does not exist, but nobody has measured whether a del": {
    "count": 3,
@@ -42,33 +52,51 @@
     "bookingmecm.itspublic.booking.com",
     "data-quality.internal.intentsify.io",
     "orbit.internal.intentsify.io"
-   ]
+   ],
+   "providers": {
+    "elasticbeanstalk": 2,
+    "azure-cloudapp": 1
+   }
   },
-  "host_does_not_exist": {
-   "count": 3,
+  "the provider's name does not resolve": {
+   "count": 2,
    "examples": [
-    "kraken-event-processor.auth.dev.nytimes.com",
-    "kraken-lire-ui-bff.auth.dev.nytimes.com",
+    "api.dev.nytimes.com",
+    "kraken-event-processor.auth.dev.nytimes.com"
+   ],
+   "providers": {
+    "not_in_the_table": 1,
+    "fastly": 1
+   }
+  },
+  "the host gets the same page and status the provider serves for a name ": {
+   "count": 2,
+   "examples": [
+    "partnerships.uniplaces.com",
     "www.messaging-sub.api.dev.nytimes.com"
-   ]
+   ],
+   "providers": {
+    "unbounce": 1,
+    "fastly": 1
+   }
   },
-  "the provider's name has no address": {
-   "count": 1,
-   "examples": [
-    "api.dev.nytimes.com"
-   ]
-  },
-  "the provider resolved the name, so the resource exists": {
+  "no_cname_into_a_takeover_prone_provider": {
    "count": 1,
    "examples": [
     "cooking-preview.dev.nytimes.com"
-   ]
+   ],
+   "providers": {
+    "fastly": 1
+   }
   },
-  "the host gets the same page and status the provider serves for a name ": {
+  "host_does_not_exist": {
    "count": 1,
    "examples": [
-    "partnerships.uniplaces.com"
-   ]
+    "kraken-lire-ui-bff.auth.dev.nytimes.com"
+   ],
+   "providers": {
+    "fastly": 1
+   }
   }
  },
  "note": "the scan rows keep the verdict and not the reason, so the reasons here are what the tool says now rather than what it said on 2026-12-28"

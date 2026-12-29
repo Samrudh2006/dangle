@@ -64,6 +64,18 @@ CLAIMS = [
      "collapse to a few causes: {tls} failed TLS verification at the provider, {bot} were answered "
      "with a bot challenge, and {timeout} timed out",
      "the causes behind the undecidable rows, which the page used to state as a bare count"),
+    (UNDECIDED, [("tls", ["groups", "TLS verification failed at the provider", "count"]),
+                 ("bot", ["groups", "provider answered with a bot challenge; nothing can be concluded",
+                          "count"]),
+                 ("tls_provider", ["groups", "TLS verification failed at the provider", "providers",
+                                   "azure-cloudapp"]),
+                 ("bot_provider", ["groups",
+                                   "provider answered with a bot challenge; nothing can be concluded",
+                                   "providers", "zendesk"])],
+     "The mass is not spread across the web: {tls_provider} of the TLS failures are at "
+     "azure-cloudapp and {bot_provider} of the bot challenges are at zendesk",
+     "two providers carry most of the undecidable block, which is a different statement from "
+     "'the web is hard to read'"),
     (RETAKE, [("measured", ["measured_at"]), ("dangling", ["dangling"]), ("changed", ["changed"])],
      "Measured on 2026-12-24 over 66 names; re-checked on {when} (UTC), {dangling} still read the "
      "same way and {changed} have moved",
