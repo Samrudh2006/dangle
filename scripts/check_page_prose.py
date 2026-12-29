@@ -28,6 +28,7 @@ WITH_TABLE = "bench/data/discover-with-table.json"
 YIELD = "bench/data/walk-yield.json"
 FOLDED = "bench/data/folded-estimate.json"
 RETAKE = "bench/data/positive-retake.json"
+UNDECIDED = "bench/data/undecided-reasons.json"
 
 # (record, [(name, key path)], sentence with {name} in it, what it means)
 CLAIMS = [
@@ -54,6 +55,15 @@ CLAIMS = [
      "{total} together",
      "the same 66 hosts re-checked three days later, when the chains had moved",
      {"total": ("sum", "by_table", "by_measurement")}),
+    (UNDECIDED, [("rows", ["rows"]), ("still", ["still_undecided"]),
+                 ("tls", ["groups", "TLS verification failed at the provider", "count"]),
+                 ("bot", ["groups", "provider answered with a bot challenge; nothing can be concluded",
+                          "count"]),
+                 ("timeout", ["groups", "the provider did not answer in time", "count"])],
+     "{rows} rows the block called undecidable are still undecidable in {still} cases, and the reasons "
+     "collapse to a few causes: {tls} failed TLS verification at the provider, {bot} were answered "
+     "with a bot challenge, and {timeout} timed out",
+     "the causes behind the undecidable rows, which the page used to state as a bare count"),
     (RETAKE, [("measured", ["measured_at"]), ("dangling", ["dangling"]), ("changed", ["changed"])],
      "Measured on 2026-12-24 over 66 names; re-checked on {when} (UTC), {dangling} still read the "
      "same way and {changed} have moved",
