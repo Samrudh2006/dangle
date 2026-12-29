@@ -70,6 +70,25 @@ def head_bytes(rel, rev="HEAD"):
         return None
 
 
+def older_bytes(rel, depth=10):
+    """(commits_behind, short_sha, bytes) for each commit back from HEAD~2 to HEAD~depth.
+
+    One push behind is not the only lag: on 29 December nineteen pushes went out inside an hour and
+    the site was several commits behind while Pages worked through them. Comparing only HEAD and
+    HEAD~1 called that a difference, which is the cry-wolf this guard is built to avoid. So it walks
+    back a bounded number of commits and names the one the served bytes match.
+    """
+    for back in range(2, depth + 1):
+        rev = "HEAD~%d" % back
+        out = subprocess.run(["git", "-C", ROOT, "rev-parse", "--verify", "--quiet", rev],
+                             capture_output=True, text=True)
+        if out.returncode != 0:
+            return
+        blob = head_bytes(rel, rev)
+        if blob is not None:
+            yield back, out.stdout.strip()[:7], blob
+
+
 def previous_bytes(rel):
     """The bytes the commit before HEAD holds for a path.
 
@@ -131,6 +150,15 @@ def compare():
             if before is not None and served.encode() == before:
                 unverified.append("%s still serves the build before HEAD; the deploy of HEAD "
                                   "has not landed yet" % url)
+                continue
+            matched = None
+            for back, sha, blob in older_bytes(rel):
+                if served.encode() == blob:
+                    matched = (back, sha)
+                    break
+            if matched:
+                unverified.append("%s serves the build at %s, %d commits behind HEAD; Pages has not "
+                                  "caught up yet" % (url, matched[1], matched[0]))
                 continue
             problems.append("%s differs from %s" % (url, rel))
     return problems, unverified
