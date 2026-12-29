@@ -60,8 +60,8 @@ html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none 
 #measured table th:last-child,#measured table td:last-child{padding-right:0}
 .node .mono,.node span{overflow-wrap:anywhere}
 /* One type scale. The page carried 23 font sizes, four of them within a pixel of each other
-   (10.5, 11, 11.5, 11.7) - the opposite of the discipline the reference has. Small labels move to
-   12px, captions to 13px, and nothing below 12px is left for a reader to squint at. */
+(10.5, 11, 11.5, 11.7) - the opposite of the discipline the reference has. Small labels move to
+12px, captions to 13px, and nothing below 12px is left for a reader to squint at. */
 .rtype,.kicker,.chart figcaption,.note{font-size:12px}
 .mono,code,pre,.t th,.t td{font-size:13px}
 /* A real product visual in the two sections that had none. */
@@ -70,46 +70,46 @@ html.mo-done .mo{opacity:1 !important;transform:none !important;transition:none 
 .hero-shot{grid-column:1/-1;margin:8px 0 0}
 .shot figcaption{padding:9px 12px;font-size:12px;color:var(--ink-soft);border-top:1px solid var(--line)}
 /* No text below 12px: clamp(12px, 1em, 1em) keeps a label at its own size unless that size is
-   smaller than 12px, in which case it lands on 12px. The page had 10.5, 11 and 11.5px labels. */
+smaller than 12px, in which case it lands on 12px. The page had 10.5, 11 and 11.5px labels. */
 .sub,.proof,.hint,.tag,.wide,.narrow,.mech-hud,.chart figcaption,.kicker,.rtype{font-size:clamp(12px,1em,1em)}
 /* the shorthand declarations that set the same labels carry their own specificity */
 .row .sub,.mech .proof,.syssearch .hint,.pbar .tag{font-size:clamp(12px,1em,1em)}
 /* The last six labels under 12px: the chain's four field names, the measured table's header row,
-   and the mechanism HUD's stage number. Fixed at the selector that sets them. */
+and the mechanism HUD's stage number. Fixed at the selector that sets them. */
 .node b{font-size:12px}
 #measured table th{font-size:12px}
 .mech-hud .stage b{font-size:12px}
 </style>
 <style>/* shared motion */
 @media (prefers-reduced-motion: no-preference){
-  .mo{opacity:1;transform:translateY(10px);transition:opacity .3s ease-out,transform .3s ease-out}
-  .mo.in{opacity:1;transform:none}
-  .mo-w{display:inline-block;opacity:1;transform:translateY(6px);transition:opacity .28s ease-out,transform .28s ease-out}
-  .mo-w.in{opacity:1;transform:none}
+.mo{opacity:1;transform:translateY(10px);transition:opacity .3s ease-out,transform .3s ease-out}
+.mo.in{opacity:1;transform:none}
+.mo-w{display:inline-block;opacity:1;transform:translateY(6px);transition:opacity .28s ease-out,transform .28s ease-out}
+.mo-w.in{opacity:1;transform:none}
 }
 </style>
 <style>
 /* Two faults of the same kind.
 
-   1. The hero. section.hero is display:block, so the claim and the verdict panel
-      stacked and the claim sat alone in a narrow left column with the right half of
-      the band empty. Claim left, panel right at the container edge, claim first in
-      the DOM.
-   2. The figures row. section.stats outranks .stats and sets display:block, so the
-      four figures stacked in a column instead of sitting in the row the stylesheet
-      asks for. */
+1. The hero. section.hero is display:block, so the claim and the verdict panel
+stacked and the claim sat alone in a narrow left column with the right half of
+the band empty. Claim left, panel right at the container edge, claim first in
+the DOM.
+2. The figures row. section.stats outranks .stats and sets display:block, so the
+four figures stacked in a column instead of sitting in the row the stylesheet
+asks for. */
 section.stats{display:flex;flex-wrap:wrap}
 @media(min-width:901px){
-  section.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,504px);gap:44px;
-    align-items:start;padding:52px 0 34px}
-  section.hero .panel{margin-top:0}
+section.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,504px);gap:44px;
+align-items:start;padding:52px 0 34px}
+section.hero .panel{margin-top:0}
 }
 </style><style>
 /* --- mechanisms: one technique, one consequence, one proof --- */
 #mechanisms .mech-hud { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
-  position: sticky; top: var(--hud-top, 0); z-index: 15; background: var(--paper);
-  margin: 0 0 18px; padding: 10px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
-  font: 500 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+position: sticky; top: var(--hud-top, 0); z-index: 15; background: var(--paper);
+margin: 0 0 18px; padding: 10px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
+font: 500 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 #mechanisms .mech-hud.hud-static { position: static; background: transparent; }
 #mechanisms .mech-hud .stage { color: var(--ink); white-space: nowrap; }
 #mechanisms .mech-hud .seg { display: flex; gap: 3px; }
@@ -119,36 +119,36 @@ section.stats{display:flex;flex-wrap:wrap}
 #mechanisms .mech-hud .narrow { display: none; }
 .mech { list-style: none; margin: 0; padding: 0; }
 .mech li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 6px 32px;
-  padding: 20px 0; border-bottom: 1px solid var(--line); }
+padding: 20px 0; border-bottom: 1px solid var(--line); }
 .mech h3 { font: 600 20px/1.2 var(--sans); letter-spacing: -.01em; margin: 0; color: var(--ink); }
 .mech p { margin: 8px 0 0; color: var(--soft); font-size:14px; line-height: 1.6; }
 .mech .proof { font:12px/1.7 var(--mono); color: var(--muted); text-align: right; align-self: center; }
 /* A link inside the proof label keeps the label's colour: the browser default put a blue in a page
-   that is rust and cream, which is the palette rule broken by a one-line change. */
+that is rust and cream, which is the palette rule broken by a one-line change. */
 .mech .proof a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .mech .proof a:hover { color: var(--accent); }
 .mech .beat { padding: 30px 0 26px; }
 .mech .beat p { margin: 0; font: 600 clamp(19.0px, 2.2vw, 24px)/1.3 var(--sans); letter-spacing: -.01em;
-  color: var(--ink); max-width: 34ch; }
+color: var(--ink); max-width: 34ch; }
 @media (max-width: 820px) {
-  .mech li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .mech h3 { font-size:20px; }
-  .mech .proof { text-align: left; align-self: start; }
+.mech li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.mech h3 { font-size:20px; }
+.mech .proof { text-align: left; align-self: start; }
 }
 @media (max-width: 480px) {
-  #mechanisms .mech-hud { font-size:12px; letter-spacing: .06em; gap: 8px 12px; }
-  #mechanisms .mech-hud .seg i { width: 12px; height: 5px; }
-  #mechanisms .mech-hud .wide { display: none; }
-  #mechanisms .mech-hud .narrow { display: inline; }
+#mechanisms .mech-hud { font-size:12px; letter-spacing: .06em; gap: 8px 12px; }
+#mechanisms .mech-hud .seg i { width: 12px; height: 5px; }
+#mechanisms .mech-hud .wide { display: none; }
+#mechanisms .mech-hud .narrow { display: inline; }
 }
 </style>
 </head>
 <body>
 <a class="sys-skip" href="#top">Skip to content</a>
 <header class="topbar"><div class="wrap sys-wrap">
-  <a class="brand" href="#top"><b>dangle</b></a>
-  <nav><a href="#rule">The rule</a><a href="#measured">Measured</a><a href="#limits">Limits</a><a href="facts.html">Facts</a>
-    <a class="src" href="https://github.com/Samrudh2006/dangle">Source</a></nav>
+<a class="brand" href="#top"><b>dangle</b></a>
+<nav><a href="#rule">The rule</a><a href="#measured">Measured</a><a href="#limits">Limits</a><a href="facts.html">Facts</a>
+<a class="src" href="https://github.com/Samrudh2006/dangle">Source</a></nav>
 </div></header>
 
 <main class="wrap" id="top" tabindex="-1">
@@ -160,151 +160,139 @@ section.stats{display:flex;flex-wrap:wrap}
 </div>
 <p style="font:12px/1.6 var(--mono);color:var(--muted);max-width:80ch;margin:0 0 6px">The chain is the example verdict this page prints, drawn as a chain. A finding needs the CNAME into a provider and that provider saying the name is unclaimed; anything less is printed as a candidate with its evidence.</p>
 
-  <section class="hero">
-    <div>
-      <p class="kicker">Subdomain takeover &middot; DNS only</p>
-      <h1>A takeover checker<br>that shows <em>why</em><br>it decided.</h1>
-      <p class="lede">Most tools call a host vulnerable the moment a CNAME points at a provider. dangle needs two independent observations before it reports a finding, and prints both of them: the CNAME chain with the resolver that answered, and the provider's own response saying the name is unclaimed.</p>
-      <div class="btns"><a class="btn" href="./console.html?run=1&amp;i=dangle-nfott6n9oi1u.herokuapp.com">Use now</a><a class="btn alt" href="#measured">See the measurement</a>
-        <a class="btn alt" href="https://github.com/Samrudh2006/dangle">Read the source</a></div>
-      <p class="note" style="margin:8px 0 0">Use now follows a CNAME chain in this tab and stops where a browser has to: it reports the chain, the provider it implicates and the verdict the chain alone supports.</p>
-      <div class="inst">python3 -m dangle check blog.example.com &nbsp;&middot;&nbsp; no dependencies</div>
-    </div>
-    <div class="panel">
-      <div class="pbar"><span>verdict</span><span>blog.example.com</span><span class="tag">2 observations</span></div>
-      <div class="score">
-        <p class="formula">finding = cname_into_provider(host)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;&amp; provider_says_unclaimed(host)<br>anything less is a candidate, printed with its evidence</p>
-        <div class="row"><div><b>cname</b><div class="sub">blog.example.com &rarr; vendor.herokuapp.com</div></div><div class="big">1</div></div>
-        <div class="row"><div><b>provider</b><div class="sub">404 &middot; sha256 5f2c&hellip;a91 &middot; "There is nothing here, yet."</div></div><div class="big">1</div></div>
-        <div class="row"><div><b>verdict</b><div class="sub">two observations agree</div></div><div class="big" style="color:var(--accent)">DANGLING</div></div>
-        <div class="row"><div><b>detection</b><div class="sub">of 66 labelled dangling targets, measured 2026-12-24</div></div><div class="big">37</div></div>
-        <div class="row"><div><b>false positives</b><div class="sub">of 388 real hosts, none dangling</div></div><div class="big">0</div></div>
-      </div>
-    </div>
-    <figure class="shot hero-shot"><img src="img/dg-console-1440.png" width="1440" height="1000" alt="A real capture of the console in this repository at 1440 pixels, after checking dangle-nfott6n9oi1u.herokuapp.com: verdict candidate, provider heroku, zone probed herokuapp.com, resolver cloudflare, and the line &quot;489 ms in this tab&quot; above the chain it followed."><figcaption>The product, captured at 1440 on 29 December: the repository's own package running in the reader's tab, one lookup, the chain it followed and the verdict the chain alone supports. <a href="./console.html?run=1&amp;i=dangle-nfott6n9oi1u.herokuapp.com">Run this lookup yourself</a>.</figcaption></figure>
-  </section>
+<section class="hero">
+<div>
+<p class="kicker">Subdomain takeover &middot; DNS only</p>
+<h1>A takeover checker<br>that shows <em>why</em><br>it decided.</h1>
+<p class="lede">Most tools call a host vulnerable the moment a CNAME points at a provider. dangle needs two independent observations before it reports a finding, and prints both of them: the CNAME chain with the resolver that answered, and the provider's own response saying the name is unclaimed.</p>
+<div class="btns"><a class="btn" href="./console.html?run=1&amp;i=dangle-nfott6n9oi1u.herokuapp.com">Use now</a><a class="btn alt" href="#measured">See the measurement</a>
+<a class="btn alt" href="https://github.com/Samrudh2006/dangle">Read the source</a></div>
+<p class="note" style="margin:8px 0 0">Use now follows a CNAME chain in this tab and stops where a browser has to: it reports the chain, the provider it implicates and the verdict the chain alone supports.</p>
+<div class="inst">python3 -m dangle check blog.example.com &nbsp;&middot;&nbsp; no dependencies</div>
+</div>
+<div class="panel">
+<div class="pbar"><span>verdict</span><span>blog.example.com</span><span class="tag">2 observations</span></div>
+<div class="score">
+<p class="formula">finding = cname_into_provider(host)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;&amp; provider_says_unclaimed(host)<br>anything less is a candidate, printed with its evidence</p>
+<div class="row"><div><b>cname</b><div class="sub">blog.example.com &rarr; vendor.herokuapp.com</div></div><div class="big">1</div></div>
+<div class="row"><div><b>provider</b><div class="sub">404 &middot; sha256 5f2c&hellip;a91 &middot; "There is nothing here, yet."</div></div><div class="big">1</div></div>
+<div class="row"><div><b>verdict</b><div class="sub">two observations agree</div></div><div class="big" style="color:var(--accent)">DANGLING</div></div>
+<div class="row"><div><b>detection</b><div class="sub">of 66 labelled dangling targets, measured 2026-12-24</div></div><div class="big">37</div></div>
+<div class="row"><div><b>false positives</b><div class="sub">of 388 real hosts, none dangling</div></div><div class="big">0</div></div>
+</div>
+</div>
+<figure class="shot hero-shot"><img src="img/dg-console-1440.png" width="1440" height="1000" alt="A real capture of the console in this repository at 1440 pixels, after checking dangle-nfott6n9oi1u.herokuapp.com: verdict candidate, provider heroku, zone probed herokuapp.com, resolver cloudflare, and the line &quot;489 ms in this tab&quot; above the chain it followed."><figcaption>The product, captured at 1440 on 29 December: the repository's own package running in the reader's tab, one lookup, the chain it followed and the verdict the chain alone supports. <a href="./console.html?run=1&amp;i=dangle-nfott6n9oi1u.herokuapp.com">Run this lookup yourself</a>.</figcaption></figure>
+</section>
 
-  <section class="stats">
-    <div class="stat"><b>37</b><span>of 66 labelled<br>targets found<br>2026-12-24</span></div>
-    <div class="stat"><b>0</b><span>of 388 real hosts<br>reported</span></div>
-    <div class="stat"><b>65/66</b><span>fingerprints matched<br>the live response</span></div>
-    <div class="stat"><b>13</b><span>more reported as<br>candidates, not findings</span></div>
-  </section>
+<section class="stats">
+<div class="stat"><b>37</b><span>of 66 labelled<br>targets found<br>2026-12-24</span></div>
+<div class="stat"><b>0</b><span>of 388 real hosts<br>reported</span></div>
+<div class="stat"><b>65/66</b><span>fingerprints matched<br>the live response</span></div>
+<div class="stat"><b>13</b><span>more reported as<br>candidates, not findings</span></div>
+</section>
 
-  <section id="rule"><div class="rtype">CNAME</div><div>
-    <div class="shead">
-      <p class="kicker">01 &mdash; The rule</p>
-      <div><h2>One observation is a guess. Two is a finding.</h2>
-      <p>A dangling CNAME proves the record exists. It does not prove the name is claimable: providers answer every label, WAFs answer instead of the origin, and a dead record can belong to a service nobody can register at any more. dangle asks the provider directly and keeps the reply.</p></div>
-    </div>
-    <div class="grid2">
-      <div class="card"><h3>What a finding carries</h3>
-        <p>The CNAME chain hop by hop with the resolver that answered, the HTTP status and a hash of the body, the fingerprint that matched and the exact string in the response, and the reason the provider's name is claimable. <span class="mono">dangle explain</span> prints all of it as JSON.</p></div>
-      <div class="card"><h3>What it refuses to call a finding</h3>
-        <p>A host behind a WAF that answers for everything, a record nobody can claim, a candidate whose provider response did not confirm the name is free, and a record whose missing target a second public resolver did not confirm. Those are reported as candidates or undecided, with the evidence attached, never as takeovers. The second opinion is not a promise: where only one resolver can be asked - in a browser tab, for instance - the verdict says single source rather than claiming a finding.</p></div>
-    </div>
-  </div></section>
+<section id="rule"><div class="rtype">CNAME</div><div>
+<div class="shead">
+<p class="kicker">01 &mdash; The rule</p>
+<div><h2>One observation is a guess. Two is a finding.</h2>
+<p>A dangling CNAME proves the record exists. It does not prove the name is claimable: providers answer every label, WAFs answer instead of the origin, and a dead record can belong to a service nobody can register at any more. dangle asks the provider directly and keeps the reply.</p></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>What a finding carries</h3>
+<p>The CNAME chain hop by hop with the resolver that answered, the HTTP status and a hash of the body, the fingerprint that matched and the exact string in the response, and the reason the provider's name is claimable. <span class="mono">dangle explain</span> prints all of it as JSON.</p></div>
+<div class="card"><h3>What it refuses to call a finding</h3>
+<p>A host behind a WAF that answers for everything, a record nobody can claim, a candidate whose provider response did not confirm the name is free, and a record whose missing target a second public resolver did not confirm. Those are reported as candidates or undecided, with the evidence attached, never as takeovers. The second opinion is not a promise: where only one resolver can be asked - in a browser tab, for instance - the verdict says single source rather than claiming a finding.</p></div>
+</div>
+<figure class="chart" role="img" aria-label="Every candidate row of the field scan, by verdict: claimed 481, not a candidate 217, unverifiable 84, dead cname 69, dangling 1."><figcaption>Every candidate row, by verdict</figcaption><div class="row"><span>claimed</span><span class="track"><span class="bar" style="display:block;width:100%"></span></span><span class="n">481</span></div><div class="row"><span>not a candidate</span><span class="track"><span class="bar other" style="display:block;width:45%"></span></span><span class="n">217</span></div><div class="row"><span>unverifiable</span><span class="track"><span class="bar other" style="display:block;width:17%"></span></span><span class="n">84</span></div><div class="row"><span>dead cname</span><span class="track"><span class="bar other" style="display:block;width:14%"></span></span><span class="n">69</span></div><div class="row"><span>dangling</span><span class="track"><span class="bar other" style="display:block;width:0%"></span></span><span class="n">1</span></div></figure>
+</div></section>
 
-  <section id="measured"><div class="rtype">MEASURED</div><div>
-    <div class="shead">
-      <p class="kicker">02 &mdash; Measured</p>
-      <div><h2>How much it finds, and how much noise it makes.</h2>
-      <p>Two numbers, kept apart, both from <span class="mono">bench/results.json</span> with the ground truth committed. Detection is measured on 66 labelled positives: one random unregistered label per provider entry, each a real dangling target that exists right now. False positives are measured on 388 real subdomains of real companies, none of which is a dangling record.</p></div>
-    </div>
-    <figure class="chart" role="img" aria-label="Labelled dangling targets found, out of 66, by tool: dangle 37, subzy 17, subjack-a 11, nuclei http/takeovers 8.">
-      <figcaption>Labelled targets found, of 66</figcaption>
-      <div class="row"><span>dangle</span><span><span class="bar" style="display:block;width:100%"></span></span><span class="n">37</span></div>
-      <div class="row"><span>subzy</span><span><span class="bar other" style="display:block;width:46%"></span></span><span class="n">17</span></div>
-      <div class="row"><span>subjack-a</span><span><span class="bar other" style="display:block;width:30%"></span></span><span class="n">11</span></div>
-      <div class="row"><span>nuclei</span><span><span class="bar other" style="display:block;width:22%"></span></span><span class="n">8</span></div>
-    </figure>
-    <p>Read the table above as the table's own measurement. The measured channel is separate and is reported the same way: with the fingerprint database emptied so nothing can be confirmed from a table, <span class="mono">--discover</span> confirmed 24 of the 66 labelled positives and 0 of the 388 field hosts it completed - every host in the field corpus is a real company subdomain and none is a dangling record, so a confirmation there would be a false positive. The measured channel is on by default, and what it costs is measured too: on 12 hosts - the first 6 positives and the first 6 field hosts - the table alone spent 3 HTTP requests and the measured channel spent 22, 19 more, and it changed 3 verdicts. The 6 field hosts cost nothing extra, because their chains end in their own zone and there is nothing to probe. On the same 66 hosts re-checked on 2026-12-27, three days after they were generated, the fingerprint table confirms 5 and the measured channel confirms 21, 26 together: the chains have moved (S3 now answers from <span class="mono">s3-w.us-east-1.amazonaws.com</span>, which no entry matches) and a fixed list stops working when they do, while a measurement does not care where the chain ends as long as the provider answers a name nobody registered.</p>
-    <div class="tscroll fit">
-      <table>
-        <tr><th>Tool</th><th class="num">Detected / 66</th><th class="num">Rate</th><th class="num">95% CI</th><th class="num">False pos. / 388</th><th class="num">Rate</th></tr>
-        <tr><td><b>dangle</b></td><td data-label="Detected / 66" class="num"><b>37</b></td><td data-label="Rate" class="num"><b>56.1%</b></td><td data-label="95% CI" class="num">44.1&ndash;67.4%</td><td data-label="False pos. / 388" class="num"><b>0</b></td><td data-label="Rate" class="num">0.0%</td></tr>
-        <tr><td>subzy</td><td data-label="Detected / 66" class="num">17</td><td data-label="Rate" class="num">25.8%</td><td data-label="95% CI" class="num">16.8&ndash;37.4%</td><td data-label="False pos. / 388" class="num">2</td><td data-label="Rate" class="num">0.5%</td></tr>
-        <tr><td>subjack <span class="mono">-a</span></td><td data-label="Detected / 66" class="num">11</td><td data-label="Rate" class="num">16.7%</td><td data-label="95% CI" class="num">9.6&ndash;27.4%</td><td data-label="False pos. / 388" class="num">0</td><td data-label="Rate" class="num">0.0%</td></tr>
-        <tr><td>nuclei <span class="mono">http/takeovers</span></td><td data-label="Detected / 66" class="num">8</td><td data-label="Rate" class="num">12.1%</td><td data-label="95% CI" class="num">6.3&ndash;22.1%</td><td data-label="False pos. / 388" class="num">0</td><td data-label="Rate" class="num">0.0%</td></tr>
-      </table>
-    </div>
-    <p class="note"><b>Measured on 2026-12-24 over 66 names; re-checked on 2026-12-28 (UTC), 28 still read the same way and 46 have moved.</b> The labels are unregistered names at live providers, so they decay: a provider that starts answering an address for a name nobody registered takes the chain away, and a name that was dangling on the day of the table is then not a dangling name any more. This table stays a same-day comparison - four tools over the same 66 names on one day - and it is not a claim about what those names look like today. The re-take is dangle alone, recorded in <span class="mono">bench/data/positive-retake.json</span>, and two passes eighty seconds apart read 27 and 28, so the number carries a margin of one host.</p>
-    <p class="note"><b>Read the two dangle columns together with the corpus in mind.</b> On the field corpus dangle had no candidates at all, so its zero there says the corpus holds no dangling records, not that dangle is precise. Its precision claim is the 37 confirmed findings on the labelled set, where every one was verified by hand and all 66 positives are genuinely unclaimed by construction.</p>
-  </div></section>
+<section id="measured"><div class="rtype">MEASURED</div><div>
+<div class="shead">
+<p class="kicker">02 &mdash; Measured</p>
+<div><h2>How much it finds, and how much noise it makes.</h2>
+<p>Two numbers, kept apart, both from <span class="mono">bench/results.json</span> with the ground truth committed. Detection is measured on 66 labelled positives: one random unregistered label per provider entry, each a real dangling target that exists right now. False positives are measured on 388 real subdomains of real companies, none of which is a dangling record.</p></div>
+</div>
+<figure class="chart" role="img" aria-label="Labelled dangling targets found, out of 66, by tool: dangle 37, subzy 17, subjack-a 11, nuclei http/takeovers 8."><figcaption>Labelled targets found, of 66</figcaption><div class="row"><span>dangle</span><span><span class="bar" style="display:block;width:100%"></span></span><span class="n">37</span></div><div class="row"><span>subzy</span><span><span class="bar other" style="display:block;width:46%"></span></span><span class="n">17</span></div><div class="row"><span>subjack-a</span><span><span class="bar other" style="display:block;width:30%"></span></span><span class="n">11</span></div><div class="row"><span>nuclei</span><span><span class="bar other" style="display:block;width:22%"></span></span><span class="n">8</span></div></figure>
+<p>Read the table above as the table's own measurement. The measured channel is separate and is reported the same way: with the fingerprint database emptied so nothing can be confirmed from a table, <span class="mono">--discover</span> confirmed 24 of the 66 labelled positives and 0 of the 388 field hosts it completed - every host in the field corpus is a real company subdomain and none is a dangling record, so a confirmation there would be a false positive. The measured channel is on by default, and what it costs is measured too: on 12 hosts - the first 6 positives and the first 6 field hosts - the table alone spent 3 HTTP requests and the measured channel spent 22, 19 more, and it changed 3 verdicts. The 6 field hosts cost nothing extra, because their chains end in their own zone and there is nothing to probe. On the same 66 hosts re-checked on 2026-12-27, three days after they were generated, the fingerprint table confirms 5 and the measured channel confirms 21, 26 together: the chains have moved (S3 now answers from <span class="mono">s3-w.us-east-1.amazonaws.com</span>, which no entry matches) and a fixed list stops working when they do, while a measurement does not care where the chain ends as long as the provider answers a name nobody registered.</p>
+<div class="tscroll fit">
+<table>
+<tr><th>Tool</th><th class="num">Detected / 66</th><th class="num">Rate</th><th class="num">95% CI</th><th class="num">False pos. / 388</th><th class="num">Rate</th></tr>
+<tr><td><b>dangle</b></td><td data-label="Detected / 66" class="num"><b>37</b></td><td data-label="Rate" class="num"><b>56.1%</b></td><td data-label="95% CI" class="num">44.1&ndash;67.4%</td><td data-label="False pos. / 388" class="num"><b>0</b></td><td data-label="Rate" class="num">0.0%</td></tr>
+<tr><td>subzy</td><td data-label="Detected / 66" class="num">17</td><td data-label="Rate" class="num">25.8%</td><td data-label="95% CI" class="num">16.8&ndash;37.4%</td><td data-label="False pos. / 388" class="num">2</td><td data-label="Rate" class="num">0.5%</td></tr>
+<tr><td>subjack <span class="mono">-a</span></td><td data-label="Detected / 66" class="num">11</td><td data-label="Rate" class="num">16.7%</td><td data-label="95% CI" class="num">9.6&ndash;27.4%</td><td data-label="False pos. / 388" class="num">0</td><td data-label="Rate" class="num">0.0%</td></tr>
+<tr><td>nuclei <span class="mono">http/takeovers</span></td><td data-label="Detected / 66" class="num">8</td><td data-label="Rate" class="num">12.1%</td><td data-label="95% CI" class="num">6.3&ndash;22.1%</td><td data-label="False pos. / 388" class="num">0</td><td data-label="Rate" class="num">0.0%</td></tr>
+</table>
+</div>
+<p class="note"><b>Measured on 2026-12-24 over 66 names; re-checked on 2026-12-28 (UTC), 28 still read the same way and 46 have moved.</b> The labels are unregistered names at live providers, so they decay: a provider that starts answering an address for a name nobody registered takes the chain away, and a name that was dangling on the day of the table is then not a dangling name any more. This table stays a same-day comparison - four tools over the same 66 names on one day - and it is not a claim about what those names look like today. The re-take is dangle alone, recorded in <span class="mono">bench/data/positive-retake.json</span>, and two passes eighty seconds apart read 27 and 28, so the number carries a margin of one host.</p>
+<p class="note"><b>Read the two dangle columns together with the corpus in mind.</b> On the field corpus dangle had no candidates at all, so its zero there says the corpus holds no dangling records, not that dangle is precise. Its precision claim is the 37 confirmed findings on the labelled set, where every one was verified by hand and all 66 positives are genuinely unclaimed by construction.</p>
+</div></section>
 
-  <section id="fp"><div class="rtype">FALSE POSITIVE</div><div>
-    <div class="shead">
-      <p class="kicker">03 &mdash; What it is built to avoid</p>
-      <div><h2>The false positives, named.</h2>
-      <p>From the measured run, every one checkable in <span class="mono">bench/data/</span>.</p></div>
-    </div>
-    <div class="grid2">
-      <div class="card"><h3>A live bank portal, reported as a takeover</h3>
-        <p>subzy reported <span class="mono">connecteddeposits.huntington.com</span> as a Cargo Collective takeover. It is a working Huntington payments login page whose HTML happens to contain the string <span class="mono">404 Not Found</span> &mdash; the whole of Cargo's fingerprint.</p></div>
-      <div class="card"><h3>An Azure gateway error, same verdict</h3>
-        <p><span class="mono">devconnectedeposits.huntington.com</span> returns a 179-byte Azure Application Gateway 404. Same string, same verdict. dangle reads status and body together and does not treat an edge error page as a provider saying a name is free.</p></div>
-      <div class="card"><h3>Providers that answer every name</h3>
-        <p>Five providers &mdash; cloudfront, short.io, worksites, zoho, simplebooklet &mdash; resolve any label you ask for. A tool that reads NXDOMAIN as "claimable" reports them as free. dangle found this in its own first verification run and marks those hosts unverifiable.</p></div>
-    <figure class="chart" role="img" aria-label="Real subdomains flagged as takeovers, out of 388 checked by hand and none of them dangling: dangle 0, subzy 2, subjack 0, nuclei 0.">
-      <figcaption>Real subdomains flagged, of 388</figcaption>
-      <div class="row"><span>dangle</span><span class="track"><span class="bar" style="display:block;width:0%"></span></span><span class="n">0</span></div>
-      <div class="row"><span>subzy</span><span class="track"><span class="bar other" style="display:block;width:100%"></span></span><span class="n">2</span></div>
-      <div class="row"><span>subjack</span><span class="track"><span class="bar other" style="display:block;width:0%"></span></span><span class="n">0</span></div>
-      <div class="row"><span>nuclei</span><span class="track"><span class="bar other" style="display:block;width:0%"></span></span><span class="n">0</span></div>
-      <p class="note" style="margin:10px 0 0">A zero here is the whole claim: the two subzy rows are live bank pages, opened and read by hand, and they are named above. The track is drawn so a zero reads as a measured zero rather than a missing bar.</p>
-    </figure>
-      <div class="card"><h3>Fingerprints that drift</h3>
-        <p>66 provider entries, every one written from a response dangle captured itself. <span class="mono">dangle fingerprints --verify</span> re-probes each provider with a random unregistered label and reports drift; CI runs it nightly. On the measured day: 65 of 66 matched, 0 drifted, 1 unprobeable &mdash; zendesk, whose unregistered names now redirect to its own site, which dangle refuses to follow rather than read as a free name, so the entry says it cannot be probed instead of reporting drift nobody can act on.</p></div>
-    </div>
-  </div></section>
+<section id="fp"><div class="rtype">FALSE POSITIVE</div><div>
+<div class="shead">
+<p class="kicker">03 &mdash; What it is built to avoid</p>
+<div><h2>The false positives, named.</h2>
+<p>From the measured run, every one checkable in <span class="mono">bench/data/</span>.</p></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>A live bank portal, reported as a takeover</h3>
+<p>subzy reported <span class="mono">connecteddeposits.huntington.com</span> as a Cargo Collective takeover. It is a working Huntington payments login page whose HTML happens to contain the string <span class="mono">404 Not Found</span> &mdash; the whole of Cargo's fingerprint.</p></div>
+<div class="card"><h3>An Azure gateway error, same verdict</h3>
+<p><span class="mono">devconnectedeposits.huntington.com</span> returns a 179-byte Azure Application Gateway 404. Same string, same verdict. dangle reads status and body together and does not treat an edge error page as a provider saying a name is free.</p></div>
+<div class="card"><h3>Providers that answer every name</h3>
+<p>Five providers &mdash; cloudfront, short.io, worksites, zoho, simplebooklet &mdash; resolve any label you ask for. A tool that reads NXDOMAIN as "claimable" reports them as free. dangle found this in its own first verification run and marks those hosts unverifiable.</p></div>
+<figure class="chart" role="img" aria-label="Real subdomains flagged as takeovers, out of 388 checked by hand and none of them dangling: dangle 0, subzy 2, subjack 0, nuclei 0."><figcaption>Real subdomains flagged, of 388</figcaption><div class="row"><span>dangle</span><span class="track"><span class="bar" style="display:block;width:0%"></span></span><span class="n">0</span></div><div class="row"><span>subzy</span><span class="track"><span class="bar other" style="display:block;width:100%"></span></span><span class="n">2</span></div><div class="row"><span>subjack</span><span class="track"><span class="bar other" style="display:block;width:0%"></span></span><span class="n">0</span></div><div class="row"><span>nuclei</span><span class="track"><span class="bar other" style="display:block;width:0%"></span></span><span class="n">0</span></div><p class="note" style="margin:10px 0 0">A zero here is the whole claim: the two subzy rows are live bank pages, opened and read by hand, and they are named above. The track is drawn so a zero reads as a measured zero rather than a missing bar.</p></figure>
+<div class="card"><h3>Fingerprints that drift</h3>
+<p>66 provider entries, every one written from a response dangle captured itself. <span class="mono">dangle fingerprints --verify</span> re-probes each provider with a random unregistered label and reports drift; CI runs it nightly. On the measured day: 65 of 66 matched, 0 drifted, 1 unprobeable &mdash; zendesk, whose unregistered names now redirect to its own site, which dangle refuses to follow rather than read as a free name, so the entry says it cannot be probed instead of reporting drift nobody can act on.</p></div>
+</div>
+</div></section>
 
-  <section id="mechanisms"><div class="rtype">MECHANISMS</div><div>
-    <div class="shead">
-      <p class="kicker">04 &mdash; The mechanisms</p>
-      <div><h2>Six things it does, and what each one costs it.</h2>
-      <p>Every figure is read from <span class="mono">bench/results.json</span>, the same file the measured section above uses.</p></div>
-    </div>
-    <div class="mech-hud" id="mech-hud">
-      <span class="stage">stage <b id="hud-stage">1</b> / 6</span>
-      <span class="seg" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="live"><span class="wide">37 of 66 confirmed</span><span class="narrow">37 of 66</span></span>
-    </div>
-    <ol class="mech">
-      <li><div><h3>Two observations, or it is not a finding</h3><p>the record has to point into a provider that hands out names, and the provider's own reply has to say the name is free. One without the other is a candidate, not a takeover.</p></div><div class="proof">37 confirmed &middot; 13 candidates</div></li>
-      <li><div><h3>Every verdict keeps the reply it came from</h3><p>the chain hop by hop with the resolver that answered, the status and a hash of the body, the fingerprint that matched and the exact string in the response.</p></div><div class="proof"><a href="./schema.json">dangle explain &middot; JSON &middot; schema</a></div></li>
-      <li><div><h3>The fingerprint list is re-probed, not trusted</h3><p>each of the 66 entries is re-probed with a random unregistered label, so a provider that changes its error page turns the build red instead of quietly breaking scans.</p></div><div class="proof">66 entries &middot; nightly --verify</div></li>
-      <li class="beat"><p>Now the part where it is measured against the tools people already run.</p></li>
-      <li><div><h3>Measured against subzy, subjack and nuclei</h3><p>on the same 66 labelled positives this tool confirms 37, subzy 17, subjack 11 and nuclei 8, each at the settings written down beside it.</p></div><div class="proof">37 &middot; 17 &middot; 11 &middot; 8 of 66</div></li>
-      <li><div><h3>False positives, named</h3><p>none of 388 real company subdomains came back as a finding, and the two hosts subzy flagged are printed on this page so the method can be checked rather than believed.</p></div><div class="proof">0 of 388</div></li>
-      <li class="beat"><p>And the zero that proves less than it looks.</p></li>
-      <li><div><h3>What it refuses to call a finding</h3><p>a host behind a WAF that answers for everything, a record nobody can claim, a missing target a second resolver did not confirm, and the six providers where no HTTP reply can decide it are reported as undecided, never as takeovers.</p></div><div class="proof">6 providers undecided</div></li>
-    </ol>
-  </div></section>
+<section id="mechanisms"><div class="rtype">MECHANISMS</div><div>
+<div class="shead">
+<p class="kicker">04 &mdash; The mechanisms</p>
+<div><h2>Six things it does, and what each one costs it.</h2>
+<p>Every figure is read from <span class="mono">bench/results.json</span>, the same file the measured section above uses.</p></div>
+</div>
+<div class="mech-hud" id="mech-hud">
+<span class="stage">stage <b id="hud-stage">1</b> / 6</span>
+<span class="seg" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+<span class="live"><span class="wide">37 of 66 confirmed</span><span class="narrow">37 of 66</span></span>
+</div>
+<ol class="mech">
+<li><div><h3>Two observations, or it is not a finding</h3><p>the record has to point into a provider that hands out names, and the provider's own reply has to say the name is free. One without the other is a candidate, not a takeover.</p></div><div class="proof">37 confirmed &middot; 13 candidates</div></li>
+<li><div><h3>Every verdict keeps the reply it came from</h3><p>the chain hop by hop with the resolver that answered, the status and a hash of the body, the fingerprint that matched and the exact string in the response.</p></div><div class="proof"><a href="./schema.json">dangle explain &middot; JSON &middot; schema</a></div></li>
+<li><div><h3>The fingerprint list is re-probed, not trusted</h3><p>each of the 66 entries is re-probed with a random unregistered label, so a provider that changes its error page turns the build red instead of quietly breaking scans.</p></div><div class="proof">66 entries &middot; nightly --verify</div></li>
+<li class="beat"><p>Now the part where it is measured against the tools people already run.</p></li>
+<li><div><h3>Measured against subzy, subjack and nuclei</h3><p>on the same 66 labelled positives this tool confirms 37, subzy 17, subjack 11 and nuclei 8, each at the settings written down beside it.</p></div><div class="proof">37 &middot; 17 &middot; 11 &middot; 8 of 66</div></li>
+<li><div><h3>False positives, named</h3><p>none of 388 real company subdomains came back as a finding, and the two hosts subzy flagged are printed on this page so the method can be checked rather than believed.</p></div><div class="proof">0 of 388</div></li>
+<li class="beat"><p>And the zero that proves less than it looks.</p></li>
+<li><div><h3>What it refuses to call a finding</h3><p>a host behind a WAF that answers for everything, a record nobody can claim, a missing target a second resolver did not confirm, and the six providers where no HTTP reply can decide it are reported as undecided, never as takeovers.</p></div><div class="proof">6 providers undecided</div></li>
+</ol>
+</div></section>
 
-  <section id="limits"><div class="rtype">LIMITS</div><div>
-    <div class="shead">
-      <p class="kicker">05 &mdash; Limits</p>
-      <div><h2>What this does not claim.</h2>
-      <p>Kept as the measurement left it.</p></div>
-    </div>
-    <figure class="shot"><img src="img/dg-measured-1440.png" width="1440" height="900" alt="The measured table on this page at 1440 pixels: four tools over the same 66 labelled names, with dangle finding 37 and the false-positive column at zero of 388."><figcaption>The measured table this section is about, at 1440: four tools over the same 66 labelled names.</figcaption></figure>
-    <div class="limits"><ul>
-      <li><b>The field corpus is 388 hosts, not a survey.</b> They come from the 25 corpus domains that completed before the free certificate-transparency source started answering HTTP 429. The sweep records that per domain in <span class="mono">bench/data/sweep-state.json</span>, and the CLI prints an incomplete host list rather than pretending it found zero subdomains.</li>
-      <li><b>The 66 positives are constructed, not found.</b> One random unregistered label per provider entry: each is a real dangling target, which makes them useful for detection and useless for estimating how often takeovers occur in the wild.</li>
-      <li><b>The measured channel needs the provider to answer a name nobody registered.</b> With the fingerprint table switched off, <span class="mono">--discover</span> confirmed 24 of the 66 labelled positives and 0 of the 388 field hosts it completed. 29 of the 66 providers answered no name at all over HTTP (S3, CloudFront, Fastly and the Azure families), 13 hosts served something other than the unregistered-name page, and one answered 200 for a name nobody had registered, which is refused because a provider that serves every name alike cannot be read. The record is <span class="mono">bench/data/discover.json</span>, one row per host.</li>
-      <li><b>The allocated-name control was tried, measured, and withdrawn.</b> The idea was to refuse a finding when names the provider has allocated get the same page as an unregistered one. The two certificate sources turned out not to be interchangeable: certspotter refuses private suffixes by plan (403, not a rate limit) while crt.sh answers them one at a time and returned nothing for any zone under a concurrent scan, so in a real run the control's names came from passive DNS. That is when the veto refused 3 hosts whose providers demonstrably do distinguish - github.io, vercel.app and web.app - because the names listed in those zones are mostly abandoned ones, so every sampled name matched. It is recorded in <span class="mono">bench/data/control-experiment.json</span> and it does not veto. What catches a provider that answers every name alike is the status rule: such a provider answers an unregistered name with a 200 page, not a 404, and that is refused outright.</li>
-      <li><b>It reads the DNS chain, so a host pointed at a provider's address instead of its name is invisible to it.</b> A record that answers with addresses and no CNAME never enters the chain the method reasons over. Asked about s3.amazonaws.com, the provider's own apex, the tool gets eight addresses, finds no CNAME and answers <span class="mono">not_a_candidate</span> with the reason <span class="mono">no_cname_into_a_takeover_prone_provider</span>; the same provider behind a CNAME that ends at a bucket nobody owns is a finding. Both probes are recorded in <span class="mono">bench/data/scope-probes.json</span>, taken together so the cost of the chain requirement can be read rather than assumed.</li>
-      <li><b>Six providers cannot be decided.</b> Where the provider answers any label, no HTTP response can tell a claimable name from a live one, and dangle says so instead of guessing.</li>
-      <li><b>Read-only and passive, with a stated request count.</b> Certificate transparency for names, DNS for records, one GET to a candidate host, and with the measured channel on - the default - two unregistered-name probes and up to six controls in the provider's own zone (its apex, www, and up to four names passive DNS lists): nine requests at most, none of them a write - in the measured run the worst host cost nine, two cost five, and every host whose chain ends in its own zone cost none. No brute force, no claim attempts, no exploitation. <span class="mono">--no-http</span> keeps it to DNS only, and then it reports candidates rather than findings; <span class="mono">--no-discover</span> keeps it to the single GET.</li>
-    </ul></div>
-  </div></section>
+<section id="limits"><div class="rtype">LIMITS</div><div>
+<div class="shead">
+<p class="kicker">05 &mdash; Limits</p>
+<div><h2>What this does not claim.</h2>
+<p>Kept as the measurement left it.</p></div>
+</div>
+<figure class="shot"><img src="img/dg-measured-1440.png" width="1440" height="900" alt="The measured table on this page at 1440 pixels: four tools over the same 66 labelled names, with dangle finding 37 and the false-positive column at zero of 388."><figcaption>The measured table this section is about, at 1440: four tools over the same 66 labelled names.</figcaption></figure>
+<div class="limits"><ul>
+<li><b>The field corpus is 388 hosts, not a survey.</b> They come from the 25 corpus domains that completed before the free certificate-transparency source started answering HTTP 429. The sweep records that per domain in <span class="mono">bench/data/sweep-state.json</span>, and the CLI prints an incomplete host list rather than pretending it found zero subdomains.</li>
+<li><b>The 66 positives are constructed, not found.</b> One random unregistered label per provider entry: each is a real dangling target, which makes them useful for detection and useless for estimating how often takeovers occur in the wild.</li>
+<li><b>The measured channel needs the provider to answer a name nobody registered.</b> With the fingerprint table switched off, <span class="mono">--discover</span> confirmed 24 of the 66 labelled positives and 0 of the 388 field hosts it completed. 29 of the 66 providers answered no name at all over HTTP (S3, CloudFront, Fastly and the Azure families), 13 hosts served something other than the unregistered-name page, and one answered 200 for a name nobody had registered, which is refused because a provider that serves every name alike cannot be read. The record is <span class="mono">bench/data/discover.json</span>, one row per host.</li>
+<li><b>The allocated-name control was tried, measured, and withdrawn.</b> The idea was to refuse a finding when names the provider has allocated get the same page as an unregistered one. The two certificate sources turned out not to be interchangeable: certspotter refuses private suffixes by plan (403, not a rate limit) while crt.sh answers them one at a time and returned nothing for any zone under a concurrent scan, so in a real run the control's names came from passive DNS. That is when the veto refused 3 hosts whose providers demonstrably do distinguish - github.io, vercel.app and web.app - because the names listed in those zones are mostly abandoned ones, so every sampled name matched. It is recorded in <span class="mono">bench/data/control-experiment.json</span> and it does not veto. What catches a provider that answers every name alike is the status rule: such a provider answers an unregistered name with a 200 page, not a 404, and that is refused outright.</li>
+<li><b>It reads the DNS chain, so a host pointed at a provider's address instead of its name is invisible to it.</b> A record that answers with addresses and no CNAME never enters the chain the method reasons over. Asked about s3.amazonaws.com, the provider's own apex, the tool gets eight addresses, finds no CNAME and answers <span class="mono">not_a_candidate</span> with the reason <span class="mono">no_cname_into_a_takeover_prone_provider</span>; the same provider behind a CNAME that ends at a bucket nobody owns is a finding. Both probes are recorded in <span class="mono">bench/data/scope-probes.json</span>, taken together so the cost of the chain requirement can be read rather than assumed.</li>
+<li><b>Six providers cannot be decided.</b> Where the provider answers any label, no HTTP response can tell a claimable name from a live one, and dangle says so instead of guessing.</li>
+<li><b>Read-only and passive, with a stated request count.</b> Certificate transparency for names, DNS for records, one GET to a candidate host, and with the measured channel on - the default - two unregistered-name probes and up to six controls in the provider's own zone (its apex, www, and up to four names passive DNS lists): nine requests at most, none of them a write - in the measured run the worst host cost nine, two cost five, and every host whose chain ends in its own zone cost none. No brute force, no claim attempts, no exploitation. <span class="mono">--no-http</span> keeps it to DNS only, and then it reports candidates rather than findings; <span class="mono">--no-discover</span> keeps it to the single GET.</li>
+</ul></div>
+</div></section>
 
-  <section id="run"><div class="rtype">RUN</div><div>
-    <div class="shead">
-      <p class="kicker">06 &mdash; Run it</p>
-      <div><h2>Python 3.9 or newer. No dependencies, no key, no config.</h2>
-      <p>Not on PyPI yet: install from source. CI runs the install and the CLI on ubuntu 22.04, windows-latest and macos-latest across Python 3.9 and 3.12, plus a Termux userland job that does <span class="mono">pkg install python</span> and <span class="mono">pip install .</span>.</p></div>
-    </div>
+<section id="run"><div class="rtype">RUN</div><div>
+<div class="shead">
+<p class="kicker">06 &mdash; Run it</p>
+<div><h2>Python 3.9 or newer. No dependencies, no key, no config.</h2>
+<p>Not on PyPI yet: install from source. CI runs the install and the CLI on ubuntu 22.04, windows-latest and macos-latest across Python 3.9 and 3.12, plus a Termux userland job that does <span class="mono">pkg install python</span> and <span class="mono">pip install .</span>.</p></div>
+</div>
     <pre>git clone https://github.com/Samrudh2006/dangle &amp;&amp; cd dangle
 
 python3 -m dangle check blog.example.com api.example.com   # explicit hostnames
@@ -315,62 +303,62 @@ python3 -m dangle check --from-file hosts.txt              # a list you already 
 python3 -m dangle scan example.com --format json --out report.json
 python3 -m dangle fingerprints --verify                    # re-probe every provider</pre>
 
-    <figure class="shot"><img src="img/console-input-1.png" width="1440" height="1666" loading="lazy" alt="A real capture of the console at 1440 pixels after the input -dash.com: the box keeps the input and answers with the reason, a hostname label cannot begin or end with a hyphen, instead of guessing a hostname."><figcaption>Real capture, not a mock: the console given an input it cannot act on. It keeps what you typed and answers with the reason. The four refusal cases are captured by <span class="mono">bench/console_inputs.py</span> and guarded, so the picture cannot drift from the behaviour.</figcaption></figure>
-  </div></section>
+<figure class="shot"><img src="img/console-input-1.png" width="1440" height="1666" loading="lazy" alt="A real capture of the console at 1440 pixels after the input -dash.com: the box keeps the input and answers with the reason, a hostname label cannot begin or end with a hyphen, instead of guessing a hostname."><figcaption>Real capture, not a mock: the console given an input it cannot act on. It keeps what you typed and answers with the reason. The four refusal cases are captured by <span class="mono">bench/console_inputs.py</span> and guarded, so the picture cannot drift from the behaviour.</figcaption></figure>
+</div></section>
 
-  <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
-    <p style="margin:0">dangle 1.0.0 &middot; MIT &middot; Python 3.9+ &middot; measured 2026-12-24</p>
-    <p style="margin:0"><a href="facts.html">facts.html</a> &middot; <a href="https://github.com/Samrudh2006/dangle">github.com/Samrudh2006/dangle</a> &middot; <a href="https://samrudh2006.github.io/dangle/build.json" title="the sha256 of every file this site is made of, so a checker can name the build it measured">build identity</a> &middot; corpus and ground truth committed</p>
-  </div></footer>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+<p style="margin:0">dangle 1.0.0 &middot; MIT &middot; Python 3.9+ &middot; measured 2026-12-24</p>
+<p style="margin:0"><a href="facts.html">facts.html</a> &middot; <a href="https://github.com/Samrudh2006/dangle">github.com/Samrudh2006/dangle</a> &middot; <a href="https://samrudh2006.github.io/dangle/build.json" title="the sha256 of every file this site is made of, so a checker can name the build it measured">build identity</a> &middot; corpus and ground truth committed</p>
+</div></footer>
 </main>
 <div class="syssearch" id="syssearch" role="dialog" aria-modal="true" aria-label="Search this page">
-  <div class="box">
-    <input type="search" id="sysq" placeholder="Search this page: cname, provider, false positives, limits..." aria-label="Search this page" autocomplete="off">
-    <ul id="syslist"></ul>
-    <p class="hint">ESC closes &middot; ENTER opens the first match &middot; / or Cmd-K opens this</p>
-  </div>
+<div class="box">
+<input type="search" id="sysq" placeholder="Search this page: cname, provider, false positives, limits..." aria-label="Search this page" autocomplete="off">
+<ul id="syslist"></ul>
+<p class="hint">ESC closes &middot; ENTER opens the first match &middot; / or Cmd-K opens this</p>
+</div>
 </div>
 <script>
 (function(){
-  var panel=document.getElementById('syssearch'),q=document.getElementById('sysq'),list=document.getElementById('syslist');
-  if(!panel||!q) return;
-  var items=[];
-  document.querySelectorAll('main section[id]').forEach(function(sec){
-    var h=sec.querySelector('h2'),p=sec.querySelector('p');
-    if(!h) return;
-    items.push({id:sec.id,title:h.textContent.trim().replace(/\s+/g,' '),
-      blurb:(p?p.textContent:'').trim().replace(/\s+/g,' ').slice(0,110),
-      hay:sec.textContent.toLowerCase().replace(/\s+/g,' ')});
-  });
-  var btn=document.createElement('button');
-  btn.type='button'; btn.className='searchbtn'; btn.setAttribute('aria-label','search this page');
-  btn.innerHTML='<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-  var bar=document.querySelector('.topbar .sys-wrap');
-  var nv=bar&&bar.querySelector('nav'); if(nv){bar.insertBefore(btn,nv.nextSibling);} else if(bar){bar.appendChild(btn);}
-  function render(v){
-    var t=v.trim().toLowerCase(); list.innerHTML='';
-    items.filter(function(it){return !t||it.title.toLowerCase().indexOf(t)>-1||it.hay.indexOf(t)>-1;})
-      .forEach(function(it){
-        var li=document.createElement('li'),a=document.createElement('a');
-        a.href='#'+it.id; var b=document.createElement('b'); b.textContent=it.title;
-        var sp=document.createElement('span'); sp.textContent=it.blurb;
-        a.appendChild(b); a.appendChild(sp); li.appendChild(a); list.appendChild(li);
-      });
-    if(!list.children.length){var li=document.createElement('li');li.innerHTML='<a><b>No section matches</b><span>try a word from a heading</span></a>';list.appendChild(li);}
-  }
-  function open(){panel.setAttribute('open','');render('');q.value='';q.focus();}
-  function close(){panel.removeAttribute('open');btn.focus();}
-  btn.addEventListener('click',open);
-  q.addEventListener('input',function(){render(q.value);});
-  q.addEventListener('keydown',function(e){
-    if(e.key==='Escape'){close();return;}
-    if(e.key==='Enter'){var a=list.querySelector('a');if(a){a.click();close();}}
-  });
-  panel.addEventListener('click',function(e){if(e.target===panel)close();});
-  list.addEventListener('click',function(e){var a=e.target.closest('a');if(a)close();});
-  document.addEventListener('keydown',function(e){
-    if((e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))&&!panel.hasAttribute('open')){e.preventDefault();open();}
-  });
+var panel=document.getElementById('syssearch'),q=document.getElementById('sysq'),list=document.getElementById('syslist');
+if(!panel||!q) return;
+var items=[];
+document.querySelectorAll('main section[id]').forEach(function(sec){
+var h=sec.querySelector('h2'),p=sec.querySelector('p');
+if(!h) return;
+items.push({id:sec.id,title:h.textContent.trim().replace(/\s+/g,' '),
+blurb:(p?p.textContent:'').trim().replace(/\s+/g,' ').slice(0,110),
+hay:sec.textContent.toLowerCase().replace(/\s+/g,' ')});
+});
+var btn=document.createElement('button');
+btn.type='button'; btn.className='searchbtn'; btn.setAttribute('aria-label','search this page');
+btn.innerHTML='<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+var bar=document.querySelector('.topbar .sys-wrap');
+var nv=bar&&bar.querySelector('nav'); if(nv){bar.insertBefore(btn,nv.nextSibling);} else if(bar){bar.appendChild(btn);}
+function render(v){
+var t=v.trim().toLowerCase(); list.innerHTML='';
+items.filter(function(it){return !t||it.title.toLowerCase().indexOf(t)>-1||it.hay.indexOf(t)>-1;})
+.forEach(function(it){
+var li=document.createElement('li'),a=document.createElement('a');
+a.href='#'+it.id; var b=document.createElement('b'); b.textContent=it.title;
+var sp=document.createElement('span'); sp.textContent=it.blurb;
+a.appendChild(b); a.appendChild(sp); li.appendChild(a); list.appendChild(li);
+});
+if(!list.children.length){var li=document.createElement('li');li.innerHTML='<a><b>No section matches</b><span>try a word from a heading</span></a>';list.appendChild(li);}
+}
+function open(){panel.setAttribute('open','');render('');q.value='';q.focus();}
+function close(){panel.removeAttribute('open');btn.focus();}
+btn.addEventListener('click',open);
+q.addEventListener('input',function(){render(q.value);});
+q.addEventListener('keydown',function(e){
+if(e.key==='Escape'){close();return;}
+if(e.key==='Enter'){var a=list.querySelector('a');if(a){a.click();close();}}
+});
+panel.addEventListener('click',function(e){if(e.target===panel)close();});
+list.addEventListener('click',function(e){var a=e.target.closest('a');if(a)close();});
+document.addEventListener('keydown',function(e){
+if((e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))&&!panel.hasAttribute('open')){e.preventDefault();open();}
+});
 })();
 </script>
 
@@ -378,6 +366,6 @@ python3 -m dangle fingerprints --verify                    # re-probe every prov
 <script>setTimeout(function(){document.documentElement.classList.add("mo-done")},600)</script>
 <script src="mech.js" defer></script>
 <script>/* An in-page jump has to clear the sticky header. Measure it rather than assume a
-   number: several of these pages wrap the header to two rows on a narrow screen. */
+number: several of these pages wrap the header to two rows on a narrow screen. */
 (function(){function f(){var b=0;document.querySelectorAll("body *").forEach(function(el){var c=getComputedStyle(el);if((c.position==="sticky"||c.position==="fixed")&&el.getBoundingClientRect().top<=2){var r=el.getBoundingClientRect();if(r.height>10&&r.bottom>b)b=r.bottom;}});document.documentElement.style.scrollPaddingTop=Math.round(b+12)+"px";}f();addEventListener("load",f);addEventListener("resize",f);})();</script>
 </body></html>

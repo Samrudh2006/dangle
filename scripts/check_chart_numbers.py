@@ -32,15 +32,23 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# caption prefix -> (record, path to the tool list, key inside each tool object)
+# caption prefix -> (record, path to a list of tool objects, key inside each object)
 SOURCES = {
     "Labelled targets found": ("bench/results.json", ("sensitivity", "tools"), "reported"),
     "Real subdomains flagged": ("bench/results.json", ("quietness", "tools"), "flagged"),
 }
 
+# caption prefix -> (record, path to an object whose keys are the row labels). A chart of
+# verdicts is not a chart of tools, and the guard should not pretend the shapes are the same.
+DICT_SOURCES = {
+    "Every candidate row": ("bench/data/field-cnames.json", ("scan", "verdicts")),
+}
+
 # How a chart row names a tool when it is not the tool's own name: the page prints the flags
 # it was run with, which is the honest label for a measurement and not a name in the record.
-ALIASES = {"subjack-a": "subjack"}
+ALIASES = {"subjack-a": "subjack",
+           "not a candidate": "not_a_candidate",
+           "dead cname": "dead_cname"}
 
 FIGURE = re.compile(r'<figure class="chart"[^>]*aria-label="([^"]*)"[^>]*>(.*?)</figure>', re.S)
 CAPTION = re.compile(r"<figcaption>(.*?)</figcaption>", re.S)
@@ -64,11 +72,20 @@ def check(page_path):
         charts += 1
         cap_match = CAPTION.search(body)
         caption = re.sub(r"<[^>]+>", "", cap_match.group(1)).strip() if cap_match else ""
-        source = next((v for k, v in SOURCES.items() if caption.startswith(k)), None)
-        if source is None:
+        list_source = next((v for k, v in SOURCES.items() if caption.startswith(k)), None)
+        dict_source = next((v for k, v in DICT_SOURCES.items() if caption.startswith(k)), None)
+        if list_source is None and dict_source is None:
             problems.append("chart %r names no record in SOURCES, so nothing checks it" % caption)
             continue
-        values = tools_for(*source)
+        if list_source:
+            values = tools_for(*list_source)
+            record = list_source[0]
+        else:
+            with open(os.path.join(ROOT, dict_source[0]), encoding="utf-8") as fh:
+                node = json.load(fh)
+            for step in dict_source[1]:
+                node = node[step]
+            values, record = dict(node), dict_source[0]
         rows = ROW.findall(body)
         if not rows:
             problems.append("chart %r has no row this guard can read" % caption)
@@ -76,27 +93,23 @@ def check(page_path):
         largest = max(values.values()) or 1
         for tool, width, printed in rows:
             rows_checked += 1
-            name = re.sub(r"<[^>]+>", "", tool).strip()
-            name = ALIASES.get(name, name)
-            if name not in values:
-                problems.append("chart %r row %r is not a tool in %s"
-                                % (caption, name, source[0]))
+            shown = re.sub(r"<[^>]+>", "", tool).strip()
+            key = ALIASES.get(shown, shown)
+            if key not in values:
+                problems.append("chart %r row %r is not in %s" % (caption, shown, record))
                 continue
-            want = values[name]
+            want = values[key]
             got = int(printed.replace(",", ""))
             if got != want:
                 problems.append("NUMBER chart %r row %r prints %d, %s says %d"
-                                % (caption, name, got, source[0], want))
+                                % (caption, shown, got, record, want))
             share = round(100.0 * want / largest, 0)
             if abs(float(width) - share) > 1.0:
                 problems.append("WIDTH chart %r row %r is %s%%, the share is %d%%"
-                                % (caption, name, width, round(share)))
-        for name, want in values.items():
-            if not any(ALIASES.get(re.sub(r"<[^>]+>", "", t).strip(), re.sub(r"<[^>]+>", "", t).strip()) == name for t, _, _ in rows):
-                continue
-            if re.search(r"\b%s\b[^0-9]{0,40}%d\b" % (re.escape(name), want), label) is None:
+                                % (caption, shown, width, round(share)))
+            if re.search(r"%s[^0-9]{0,40}%d\b" % (re.escape(shown), want), label) is None:
                 problems.append("LABEL chart %r does not restate %s as %d for a screen reader"
-                                % (caption, name, want))
+                                % (caption, shown, want))
     if charts == 0:
         problems.append("no chart found on the page; this guard would pass on nothing")
     return problems, charts, rows_checked
