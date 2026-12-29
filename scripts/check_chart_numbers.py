@@ -52,6 +52,7 @@ DICT_SOURCES = {
 # it was run with, which is the honest label for a measurement and not a name in the record.
 ALIASES = {"subjack-a": "subjack",
            "table only": "table_requests",
+           "table": "table_requests",
            "measured": "measured_requests",
            "not a candidate": "not_a_candidate",
            "dead cname": "dead_cname"}

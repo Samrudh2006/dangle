@@ -31,7 +31,7 @@ EXPECTED = {
     "rule": (1, "the scan by verdict"),
     "measured": (1, "the detection chart"),
     "fp": (1, "the false positives by tool"),
-    "mechanisms": (0, "rows and the HUD, no chart claimed"),
+    "mechanisms": (1, "what the measured channel costs"),
     "limits": (1, "the measured table capture"),
     "run": (1, "the console capture"),
 }
