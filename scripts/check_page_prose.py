@@ -130,11 +130,11 @@ CLAIMS = [
      "they split into {cert} that presented a certificate not naming the host and {none} with no "
      "address at all",
      "what stopped each of those fetches; the split is this pass's, because the names flap"),
-    (VANTAGE, [("differ", ["differ_by_vantage"]), ("table", ["entries_in_table"]),
-               ("matched", ["local_matched"]), ("unprobeable", ["local_unprobeable"])],
-     "{differ} of the {table} entries answered differently on the nightly's runner than they do from "
-     "here: {matched} match the fingerprint when probed from this machine and {unprobeable} cannot be "
-     "probed at all",
+    (VANTAGE, [("differ", ["differ_in_observation"]), ("table", ["entries_in_table"]),
+               ("here", ["here_matched_while_runner_differed"]), ("redirected", ["runner_redirected"])],
+     "{differ} of the {table} entries answered the nightly's runner and this machine differently: "
+     "{here} of those match the fingerprint when probed from here, and {redirected} of them answered "
+     "the runner with a redirect",
      "the same entries probed from two vantages; a verdict that flips on the prober's IP is one a "
      "reader would act on"),
     (RETAKE, [("measured", ["measured_at"]), ("dangling", ["dangling"]), ("changed", ["changed"])],

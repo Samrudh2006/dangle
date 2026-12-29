@@ -1607,21 +1607,28 @@ def _vantage_paragraph():
     doc = _vantage()
     if not doc:
         return ""
+    # Every number here is read from the record. The sentence used to say "the four that match" - a
+    # count typed into prose beside a count read from the record, which is a pair that disagrees in one
+    # of the two places as soon as either moves - and it named Cloudflare as the cause, which no probe
+    # here measures. What the record holds is what each vantage saw: the status, the markers, the
+    # verdict drawn from them.
+    differ = doc.get("differ_in_observation", doc.get("differ_by_vantage") or 0)
+    total = doc.get("entries_in_table") or 0
+    here_matched = doc.get("here_matched_while_runner_differed") or 0
+    redirected = doc.get("runner_redirected") or 0
     return ("<p><strong>The probe's vantage is part of the measurement.</strong> "
-            + str(doc.get("differ_by_vantage") or 0) + " of the " + str(doc.get("entries_in_table") or 0)
-            + " entries answered differently on the nightly's runner than they do from here: "
-            + str(doc.get("local_matched") or 0) + " match the fingerprint when probed from this machine "
-            "and " + str(doc.get("local_unprobeable") or 0) + " cannot be probed at all, so what differs "
-            "is where the probe stands and not what the provider now serves. The four that match are "
-            "Cloudflare-fronted providers answering a datacenter address with a redirect or a challenge "
-            "where a residential probe gets the page the fingerprint expects. That is a blind spot worth "
-            "naming on this page rather than in a workflow: a verdict that flips on the prober's IP is a "
-            "verdict a reader would act on. The runner's answers are the nightly's own log lines, kept in "
-            "the record beside the local ones. Since 29 December the nightly does not count those as drift: a "
-            "page carrying an edge challenge, or a block status where an entry records a page, comes back "
-            "as not-probed-from-here with the marker named, because a request the edge answered says "
-            "nothing either way about the provider behind it. A real drift still fails the job. "
-            "<code>bench/vantage_probe.py</code> re-takes it.</p>")
+            + str(differ) + " of the " + str(total) + " entries answered the nightly's runner and this "
+            "machine differently: " + str(here_matched) + " of those match the fingerprint when probed "
+            "from here, and " + str(redirected) + " of them answered the runner with a redirect where "
+            "this machine gets the status the entry records. What differs is where the probe stands, not "
+            "what the provider now serves, and neither probe can settle which answer is the provider's "
+            "own. That is a blind spot worth naming on this page rather than in a workflow: a verdict "
+            "that flips on the prober's IP is a verdict a reader would act on. The runner's answers are "
+            "taken from the run's own artifact, the local ones are taken when the record is made, and "
+            "both are in the record side by side. Since 29 December a blocked provider that redirects "
+            "instead of refusing is a match rather than drift, because the engine treats a blocked "
+            "provider as unverifiable whatever comes back; a real drift still fails the job. "
+            "<code>bench/vantage_probe.py --from-artifact</code> re-takes it.</p>")
 
 
 def facts_html(results):

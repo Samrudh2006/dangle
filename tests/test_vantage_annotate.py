@@ -15,17 +15,34 @@ sys.path.insert(0, os.path.join(ROOT, "bench"))
 sys.path.insert(0, ROOT)
 
 import vantage_annotate  # noqa: E402
+from unittest import mock  # noqa: E402
 
 
 class AnnotateTest(unittest.TestCase):
-    def run_it(self, results):
+    """The vantage list is passed in, not read from the record on disk: a test that asserts on the
+    live record starts failing when a provider changes its answer, which says nothing about whether
+    the annotation works. On 2026-12-29 a re-take moved zendesk from "differs" to "same" - both
+    vantages now see it as unprobeable - and this test failed for that reason alone.
+    """
+
+    def vantage_record(self, ids):
+        fh = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
+        json.dump({"entries": [{"id": i, "differs": True,
+                                "runner": {"result": "drift", "status": 302},
+                                "local": {"result": "match", "status": 403}} for i in ids]}, fh)
+        fh.close()
+        self.addCleanup(os.unlink, fh.name)
+        return fh.name
+
+    def run_it(self, results, vantage_ids=("zendesk", "thinkific")):
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
             json.dump({"results": results}, fh)
             path = fh.name
         out = io.StringIO()
         try:
-            with redirect_stdout(out):
-                vantage_annotate.main([path])
+            with mock.patch.object(vantage_annotate, "VANTAGE", self.vantage_record(list(vantage_ids))):
+                with redirect_stdout(out):
+                    vantage_annotate.main([path])
         finally:
             os.unlink(path)
         return out.getvalue()
@@ -39,7 +56,7 @@ class AnnotateTest(unittest.TestCase):
         self.assertIn("0 unclassified", text)
 
     def test_a_drift_off_the_list_is_named(self):
-        text = self.run_it([{"id": "heroku", "result": "drift"}])
+        text = self.run_it([{"id": "heroku", "result": "drift"}], vantage_ids=())
         self.assertIn("0 of them are entries that answer differently by vantage", text)
         self.assertIn("1 unclassified: heroku", text)
 

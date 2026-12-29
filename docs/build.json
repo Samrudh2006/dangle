@@ -2,7 +2,7 @@
  "note": "The sha256 of each file this site is made of, so a checker can name the build it measured without access to the repository: fetch build.json, hash the page you got, compare. This file does not hash itself.",
  "pages": {
   "console.html": "ca1a7f8e1a0b334ff54ba5902c52d0d23965047c680b1a4f15028475a331c2a6",
-  "facts.html": "9f8bc21656a8fba0f1009e83f12f20c0993d6702e8cdad864de36f0a003cea3f",
+  "facts.html": "6a6c3ae6a40280526d8a418b2d9d8a663d73e4c4e50d26e488c5498098ca2cba",
   "fonts/fonts.css": "ac05500df7915e71e67dc63a2692542a7946210023fc153ee6fcf01b4ce7219a",
   "index.html": "9cc3a0ff0922e4d2f5f502390b88151d249a1b66fb361d25e9857b62287e9779",
   "theme.css": "f07f5ae6332e0a795836b237b54b93cc05b6d54e8b9eaa9687b328d7d36c0607"

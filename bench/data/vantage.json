@@ -1,15 +1,18 @@
 {
- "differ_by_vantage": 5,
+ "differ_by_vantage": 4,
+ "differ_in_observation": 4,
+ "differ_in_result": 4,
  "entries": [
   {
    "differs": true,
    "id": "agilecrm",
    "local": {
     "error": null,
-    "missing": null,
+    "missing": [],
     "result": "match",
-    "status": null
+    "status": 403
    },
+   "result_differs": true,
    "runner": {
     "expected": [
      403
@@ -22,14 +25,891 @@
    }
   },
   {
-   "differs": true,
-   "id": "strikingly",
+   "differs": false,
+   "id": "anima",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 200
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     200
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 200
+   }
+  },
+  {
+   "differs": false,
+   "id": "aws-s3",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "aws-s3-website",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "azure-app-service",
    "local": {
     "error": null,
     "missing": null,
     "result": "match",
     "status": null
    },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "azure-cloudapp",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "azure-traffic-manager",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "bettermode",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "bigcartel",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "bitbucket",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "brightcove",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "canny",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "cargocollective",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "cloudfront",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "digitalocean-app",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "digitalocean-spaces",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "discourse",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "elasticbeanstalk",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "elb",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "fastly",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "firebase",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "fly",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "freshdesk",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "frontify",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "ghost",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "github-pages",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "hatenablog",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "helpjuice",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "helpscout",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "heroku",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "instapage",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "intercom",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "jetbrains-space",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "kayako",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 490
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     490
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 490
+   }
+  },
+  {
+   "differs": false,
+   "id": "launchrock",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "leadpages",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "mashery",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "netlify",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "ngrok",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "pantheon",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "pingdom",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "railway",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "readme",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "render",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "shopify",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "short-io",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "simplebooklet",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "smugmug",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "squarespace",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": true,
+   "id": "strikingly",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 403
+   },
+   "result_differs": true,
    "runner": {
     "expected": [
      403
@@ -42,21 +922,208 @@
    }
   },
   {
+   "differs": false,
+   "id": "surge",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
    "differs": true,
    "id": "thinkific",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": true,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "not_probed_from_here",
+    "status": 403
+   }
+  },
+  {
+   "differs": false,
+   "id": "tierranet",
    "local": {
     "error": null,
     "missing": null,
     "result": "match",
     "status": null
    },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "tilda",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
    "runner": {
     "expected": [
      404
     ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "tumblr",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "uberflip",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "unbounce",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "uservoice",
+   "local": {
+    "error": null,
     "missing": null,
-    "result": "drift",
-    "status": 403
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "vercel",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "webflow",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
+   "id": "wix",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
    }
   },
   {
@@ -64,10 +1131,11 @@
    "id": "wordpress",
    "local": {
     "error": null,
-    "missing": null,
+    "missing": [],
     "result": "match",
-    "status": null
+    "status": 403
    },
+   "result_differs": true,
    "runner": {
     "expected": [
      403
@@ -80,7 +1148,43 @@
    }
   },
   {
-   "differs": true,
+   "differs": false,
+   "id": "worksites",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "wpengine",
+   "local": {
+    "error": null,
+    "missing": [],
+    "result": "match",
+    "status": 404
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": [],
+    "result": "match",
+    "status": 404
+   }
+  },
+  {
+   "differs": false,
    "id": "zendesk",
    "local": {
     "error": null,
@@ -88,31 +1192,48 @@
     "result": "unprobeable",
     "status": null
    },
+   "result_differs": false,
    "runner": {
-    "expected": [
-     403
-    ],
-    "missing": [
-     "Just a moment..."
-    ],
-    "result": "drift",
-    "status": 301
+    "expected": null,
+    "missing": null,
+    "result": "unprobeable",
+    "status": null
+   }
+  },
+  {
+   "differs": false,
+   "id": "zoho-forms",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "result_differs": false,
+   "runner": {
+    "expected": null,
+    "missing": null,
+    "result": "match",
+    "status": null
    }
   }
  ],
- "entries_compared": 5,
+ "entries_compared": 66,
  "entries_in_table": 66,
  "error": null,
- "local_matched": 4,
+ "here_matched_while_runner_differed": 4,
+ "local_matched": 65,
  "local_unprobeable": 1,
- "measured_at": "2026-12-29T03:54:21Z",
+ "measured_at": "2026-12-29T12:06:45Z",
  "note": "the runner's answers are the nightly's own log lines, kept above; the local answers were taken now. An entry that disagrees is vantage-dependent: the provider is answering this probe differently because of where it comes from, which is not a provider changing its mind and not something a fingerprint can fix.",
  "question": "does a fingerprint entry answer the same way from a GitHub runner as from here",
  "runner": {
-  "at": "2026-12-28T12:20:31Z",
-  "job": "all 66 fingerprints re-probed (nightly and manual)",
-  "run_id": 52293674261,
+  "at": "2026-12-29T11:34:08Z",
+  "job": "all 66 fingerprints re-probed (nightly and manual runs; push runs check 8)",
+  "run_id": null,
   "step": "Every one of the 66 fingerprints is re-probed against its live provider",
-  "summary_line": "66 entries: 61 match today's provider response, 5 drifted, 0 unreachable, 0 unprobeable"
- }
+  "summary_line": "66 entries: 61 match today's provider response, 3 drifted, 0 unreachable, 1 unprobeable"
+ },
+ "runner_redirected": 3,
+ "runner_source": "a run's own artifact"
 }
