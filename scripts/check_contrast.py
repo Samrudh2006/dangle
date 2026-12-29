@@ -10,6 +10,9 @@ The ratio is computed from the declared custom properties, with an alpha colour 
 paper it sits on. Rule colours are not text and are named as such rather than quietly skipped.
 
     python3 scripts/check_contrast.py
+    This compares the committed record with a fresh measurement and fails when they differ; it
+    never rewrites the record. To re-record deliberately, run it with --write and commit the
+    result - a check that writes is a renderer, and this repository has been bitten by that.
 """
 from __future__ import annotations
 
@@ -19,6 +22,9 @@ import os
 import re
 import sys
 from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _record import settle  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECORD = os.path.join(ROOT, "bench", "data", "contrast.json")
@@ -76,7 +82,13 @@ def blocks(text):
             yield (selector[-1] if selector else ":root"), values
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--write", action="store_true",
+                    help="rewrite the committed record with this measurement, deliberately; the default "
+                         "is to compare the record against it and fail when they differ")
+    args = ap.parse_args(argv)
     problems, measured = [], []
     for rel, theme in SOURCES:
         path = os.path.join(ROOT, rel)
@@ -115,9 +127,9 @@ def main() -> int:
                   "over the paper it sits on, and rule and surface colours are named as not-text",
         "measured": measured,
     }
-    with open(RECORD, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=1)
-        fh.write("\n")
+    problem = settle(doc, RECORD, args.write, "scripts/check_contrast.py")
+    if problem:
+        problems.append(problem)
     for problem in problems:
         print("FAIL " + problem)
     if problems:

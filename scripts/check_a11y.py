@@ -6,6 +6,9 @@ outline of the page skipped a level, and no page declared a focus ring of its ow
 guard covers colour; this covers the shape.
 
     python3 scripts/check_a11y.py
+    This compares the committed record with a fresh measurement and fails when they differ; it
+    never rewrites the record. To re-record deliberately, run it with --write and commit the
+    result - a check that writes is a renderer, and this repository has been bitten by that.
 """
 from __future__ import annotations
 
@@ -14,6 +17,9 @@ import os
 import re
 import sys
 from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _record import settle  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECORD = os.path.join(ROOT, "bench", "data", "a11y.json")
@@ -44,7 +50,13 @@ def controls(html):
     return out
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--write", action="store_true",
+                    help="rewrite the committed record with this measurement, deliberately; the default "
+                         "is to compare the record against it and fail when they differ")
+    args = ap.parse_args(argv)
     problems, measured = [], []
     for rel in PAGES:
         path = os.path.join(ROOT, rel)
@@ -119,9 +131,9 @@ def main() -> int:
                   "on every form control, and a focus ring that is not removed",
         "pages": measured,
     }
-    with open(RECORD, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=1)
-        fh.write("\n")
+    problem = settle(doc, RECORD, args.write, "scripts/check_a11y.py")
+    if problem:
+        problems.append(problem)
     for problem in problems:
         print("FAIL " + problem)
     if problems:
