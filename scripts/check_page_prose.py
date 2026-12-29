@@ -27,6 +27,7 @@ COST = "bench/data/discover-cost.json"
 WITH_TABLE = "bench/data/discover-with-table.json"
 YIELD = "bench/data/walk-yield.json"
 FOLDED = "bench/data/folded-estimate.json"
+RETAKE = "bench/data/positive-retake.json"
 
 # (record, [(name, key path)], sentence with {name} in it, what it means)
 CLAIMS = [
@@ -53,6 +54,12 @@ CLAIMS = [
      "{total} together",
      "the same 66 hosts re-checked three days later, when the chains had moved",
      {"total": ("sum", "by_table", "by_measurement")}),
+    (RETAKE, [("measured", ["measured_at"]), ("dangling", ["dangling"]), ("changed", ["changed"])],
+     "Measured on 2026-12-24 over 66 names; re-checked on {when} (UTC), {dangling} still read the "
+     "same way and {changed} have moved",
+     "the positive set decays; the table is a same-day comparison, and this is how far the names "
+     "have moved since",
+     {"when": ("date", "measured"), "changed": ("count", "changed")}),
     (FOLDED, [("corpus", ["corpus_size"])],
      "what the {corpus} corpus domains would yield",
      "the corpus size the folded estimate is projected onto"),
@@ -130,6 +137,8 @@ def main(argv=None) -> int:
                 values[name] = values[left] + values[derivation[2]]
             elif op == "date":
                 values[name] = str(values[left])[:10]
+            elif op == "count":
+                values[name] = len(values[left])
             else:
                 problems.append("%s: unknown derivation %r" % (record, op))
         sentence = template.format(**values)
@@ -137,7 +146,8 @@ def main(argv=None) -> int:
         if sentence not in text:
             # The record's sentence, not the page's: this prints what the record says so the fix is
             # a matter of copying it, and so a reader can see which side moved.
-            problems.append("the page does not say: %r (from %s)" % (sentence, record))
+            shown = sentence if len(sentence) <= 200 else sentence[:200] + "..."
+            problems.append("the page does not say: %r (from %s)" % (shown, record))
     for problem in problems:
         print("FAIL " + problem)
     if problems:

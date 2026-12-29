@@ -186,6 +186,7 @@ section.stats{display:flex;flex-wrap:wrap}
         <tr><td>nuclei <span class="mono">http/takeovers</span></td><td data-label="Detected / 66" class="num">8</td><td data-label="Rate" class="num">12.1%</td><td data-label="95% CI" class="num">6.3&ndash;22.1%</td><td data-label="False pos. / 388" class="num">0</td><td data-label="Rate" class="num">0.0%</td></tr>
       </table>
     </div>
+    <p class="note"><b>Measured on 2026-12-24 over 66 names; re-checked on 2026-12-28 (UTC), 28 still read the same way and 46 have moved.</b> The labels are unregistered names at live providers, so they decay: a provider that starts answering an address for a name nobody registered takes the chain away, and a name that was dangling on the day of the table is then not a dangling name any more. This table stays a same-day comparison - four tools over the same 66 names on one day - and it is not a claim about what those names look like today. The re-take is dangle alone, recorded in <span class="mono">bench/data/positive-retake.json</span>, and two passes eighty seconds apart read 27 and 28, so the number carries a margin of one host.</p>
     <p class="note"><b>Read the two dangle columns together with the corpus in mind.</b> On the field corpus dangle had no candidates at all, so its zero there says the corpus holds no dangling records, not that dangle is precise. Its precision claim is the 37 confirmed findings on the labelled set, where every one was verified by hand and all 66 positives are genuinely unclaimed by construction.</p>
   </div></section>
 
