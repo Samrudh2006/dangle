@@ -111,6 +111,10 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
       bootFailed("the browser runtime started to load but did not finish", err);
       return;
     }
+    // Not exercised: the ssl package comes with the runtime archive, and blocking ssl-1.0.0.zip,
+    // openssl-1.1.1n.zip and files.pythonhosted.org together still boots to "engine ready". The stage
+    // stays because a runtime that loads without ssl cannot do an HTTPS lookup, and a silent failure
+    // there would look like a checker that cannot reach a provider; but no one has seen this line run.
     try {
       await pyodide.loadPackage("ssl");
     } catch (err) {

@@ -8,7 +8,12 @@ a developer's words: "the engine did not load: loadPyodide is not defined", then
 load: Failed to fetch" over a TypeError stack. True, and no use to a visitor who did not write the page.
 
 Each failure now names what did not arrive, says nothing was sent anywhere, and points at the command
-line, which needs no download. This drives both failures rather than describing them.
+line, which needs no download. This drives those failures rather than describing them.
+
+A fourth stage - the ssl package - is not exercised here: the package comes with the runtime archive, and
+blocking ssl-1.0.0.zip, openssl-1.1.1n.zip and files.pythonhosted.org together still boots to "engine
+ready". The branch stays in the page and is recorded as never having been seen to run, rather than
+counted as covered.
 
     python3 scripts/check_console_offline.py
 """
