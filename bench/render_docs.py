@@ -848,7 +848,9 @@ def _scan_verdicts():
 # against that file by a reader or a guard. Ratios and ranges are left out on purpose: "65/66" is not
 # a number any file contains, and a row that cannot be checked is worse than a row that is not there.
 README_SOURCED = [
-    "Companies in the corpus", "Hostnames enumerated", "Hostnames with a CNAME",
+    # "Companies in the corpus" is not here: the file holds the list of domains, not the number 101,
+    # so the row would name a file that does not carry it and a reader could not check it.
+    "Hostnames enumerated", "Hostnames with a CNAME",
     "Hostnames into a takeover-prone provider", "Candidate rows scanned", "Claimed",
     "Not a candidate", "Unverifiable", "Dead CNAME", "Dangling", "Fingerprint entries live",
     "Fingerprints unprobeable", "Fingerprints drifted", "Tests in the suite", "Guards in the runner",

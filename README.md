@@ -158,7 +158,6 @@ contains, and a row nothing can check is worse than a row that is not there.
 
 | Figure | Value | Read from |
 | --- | --- | --- |
-| Companies in the corpus | 101 | `bench/data/field-cnames.json` |
 | Hostnames enumerated | 15,274 | `bench/data/field-cnames.json` |
 | Hostnames with a CNAME | 3,603 | `bench/data/field-cnames.json` |
 | Hostnames into a takeover-prone provider | 830 | `bench/data/field-cnames.json` |
