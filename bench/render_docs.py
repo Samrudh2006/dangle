@@ -1590,6 +1590,19 @@ def _vantage():
         return json.load(fh)
 
 
+def _verify_dates():
+    """(verified on, table derived on) from the verification record, or two placeholders."""
+    path = os.path.join(HERE, "data", "fingerprints-verify.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh) or {}
+    except OSError:
+        return ("an unknown date", "an unknown date")
+    verified = str(doc.get("started_at") or "")[:10] or "an unknown date"
+    derived = str(doc.get("fingerprints_probed_at") or "")[:10] or "an unknown date"
+    return (verified, derived)
+
+
 def _vantage_paragraph():
     doc = _vantage()
     if not doc:
@@ -1768,8 +1781,12 @@ it, row by row, with each host's target and both verdicts.</p>
 
 <h2>Fingerprint liveness</h2>
 <p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the
-response to the stored fingerprint. On 2026-12-24: <strong>""" + str(fp.get("matched", 0)) + """ of """ + str(fp.get("entries", 0)) + """</strong>
-matched, """ + str(fp.get("drifted", 0)) + """ drifted, """ + str(fp.get("unprobeable", 0)) + """ unprobeable, """ + str(fp.get("unreachable", 0)) + """ unreachable. The same command runs nightly in CI, on the schedule at the top of .github/workflows/ci.yml.
+response to the stored fingerprint. Re-probed on """ + _verify_dates()[0] + """ against the table derived on """ + _verify_dates()[1] + """: <strong>""" + str(fp.get("matched", 0)) + """ of """ + str(fp.get("entries", 0)) + """</strong>
+matched, """ + str(fp.get("drifted", 0)) + """ drifted, """ + str(fp.get("unprobeable", 0)) + """ unprobeable, """ + str(fp.get("unreachable", 0)) + """ unreachable. The same command runs nightly in CI, on the schedule at the top of .github/workflows/ci.yml. How fresh
+this record is depends on push discipline as much as on the schedule: GitHub drops scheduled fires under
+queue pressure, and on 29 December this repository's own nightly was lost to nineteen pushes inside one
+hour. A nightly that did not fire leaves a gap that looks exactly like a night where nothing changed, so
+the date above is the thing to read.
 <p>That re-probe compares the provider's response, which is a weaker claim than recognising the hostname its CNAME
 lands on. On 2026-12-28 an S3 alias began landing on <code>s3-w.us-east-1.amazonaws.com</code>, the response still
 matched the fingerprint, and a dangling bucket was read as not a candidate. <code>bench/fingerprint_drift.py</code>
