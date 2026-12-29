@@ -27,6 +27,12 @@ from console_inputs import Browser, free_port  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 
+# What each named container must compute to at each width, so the page's own responsive intent is
+# asserted rather than inferred. The hero is a two-column grid on a desktop and one column below
+# 901px; a rule that flattens the desktop layout, or one that leaves the phone stacked layout out,
+# fails here at the width where it happened.
+EXPECTED = {1440: {".hero": "grid", ".stats": "flex"}, 390: {".hero": "block", ".stats": "flex"}}
+
 JS = """(() => {
   const wanted = /grid|row|colstack|shead|btns/;
   const flat = [];
@@ -61,7 +67,6 @@ def main() -> int:
         out = b.evaluate(JS) or {}
     finally:
         b.close()
-        srv.terminate()
     rows, grids, flat = out.get("rows_checked", 0), out.get("grids", 0), out.get("flat", [])
     if grids == 0:
         print("  FAIL no element computes to grid at 1440; the desktop layout is a single column")
@@ -73,8 +78,37 @@ def main() -> int:
         for f in flat:
             print("  FAIL .%s computes to display:block with %d children at 1440" % (f["cls"], f["children"]))
         return 1
-    print("ok   %d grid(s) and %d row container(s) laid out side by side at 1440, none flattened"
-          % (grids, rows))
+    # The second half: the named containers compute what the page says they compute.
+    problems = []
+    for width, wanted in EXPECTED.items():
+        b = Browser(width, 900)
+        try:
+            if width < 600:
+                b.send("Emulation.setDeviceMetricsOverride", width=width, height=900,
+                       deviceScaleFactor=1, mobile=True)
+            b.goto("http://127.0.0.1:%d/index.html" % port)
+            time.sleep(1.5)
+            got = b.evaluate("""(() => {
+              const out = {};
+              document.querySelectorAll('.hero, .stats').forEach(el => {
+                const k = '.' + (el.classList.contains('hero') ? 'hero' : 'stats');
+                out[k] = getComputedStyle(el).display;
+              });
+              return out;
+            })()""") or {}
+        finally:
+            b.close()
+        for selector, want in wanted.items():
+            if got.get(selector) != want:
+                problems.append("%s computes %r at %d, the page says %r"
+                                % (selector, got.get(selector), width, want))
+    srv.terminate()
+    if problems:
+        for p in problems:
+            print("  FAIL " + p)
+        return 1
+    print("ok   %d grid(s) and %d row container(s) laid out side by side at 1440, none flattened; "
+          "and the hero and the counters compute what they declare at 1440 and 390" % (grids, rows))
     return 0
 
 

@@ -44,8 +44,8 @@ DICT_SOURCES = {
     "Every candidate row": ("bench/data/field-cnames.json", ("scan", "verdicts"), None),
     # a record that holds more than the chart draws: the third item names the keys that are
     # charted, so a chart of two numbers from a twelve-key record still has an owner
-    "What the measured channel costs": ("bench/data/discover-cost.json", (),
-                                        ["table_requests", "measured_requests"]),
+    "Requests, 12 hosts": ("bench/data/discover-cost.json", (),
+                           ["table_requests", "measured_requests"]),
 }
 
 # How a chart row names a tool when it is not the tool's own name: the page prints the flags
@@ -57,7 +57,7 @@ ALIASES = {"subjack-a": "subjack",
            "not a candidate": "not_a_candidate",
            "dead cname": "dead_cname"}
 
-FIGURE = re.compile(r'<figure class="chart"[^>]*aria-label="([^"]*)"[^>]*>(.*?)</figure>', re.S)
+FIGURE = re.compile(r'<figure class="chart[^"]*"[^>]*aria-label="([^"]*)"[^>]*>(.*?)</figure>', re.S)
 CAPTION = re.compile(r"<figcaption>(.*?)</figcaption>", re.S)
 ROW = re.compile(r'<div class="row">\s*<span>(.*?)</span>.*?width:\s*([\d.]+)%.*?'
                  r'<span class="n">([\d,]+)</span>', re.S)

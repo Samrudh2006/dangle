@@ -36,7 +36,7 @@ EXPECTED = {
     "run": (1, "the console capture"),
 }
 
-VISUAL = re.compile(r'<img\b|<svg\b|<figure class="(?:chart|shot)"|<div class="chain"')
+VISUAL = re.compile(r'<img\b|<svg\b|<figure class="(?:chart|shot)[^"]*"|<div class="chain[^"]*"')
 SECTION = re.compile(r'<section([^>]*)>(.*?)</section>', re.S)
 
 
