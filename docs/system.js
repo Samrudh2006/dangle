@@ -398,7 +398,7 @@
   /* 15. dark mode: a stored choice, applied before paint by the inline head script. */
   (function () {
     var root = document.documentElement;
-    var bar = document.querySelector('.topbar');
+    var bar = document.querySelector('.topbar .sys-wrap');
     if (!bar) return;
     var btn = document.createElement('button');
     btn.type = 'button';
