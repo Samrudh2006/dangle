@@ -72,6 +72,19 @@ def main() -> int:
             groups.setdefault(label, []).append(host)
             by_provider.setdefault(label, {}).setdefault(providers.get(host) or "unknown", 0)
             by_provider[label][providers.get(host) or "unknown"] += 1
+    # The record it replaces, kept beside it: a re-take that only publishes the new number hides the
+    # move, and this record is re-taken whenever the tool changes in a way that could move a cause.
+    previous = None
+    if os.path.exists(OUT):
+        try:
+            with open(OUT, encoding="utf-8") as fh:
+                old = json.load(fh)
+            previous = {"measured_at": old.get("measured_at"), "rows": old.get("rows"),
+                        "still_undecided": old.get("still_undecided"),
+                        "groups": {label: block.get("count") for label, block in
+                                   (old.get("groups") or {}).items()}}
+        except (OSError, ValueError):
+            previous = None
     doc = {
         "measured_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "question": "what the rows the scan block could not decide actually are",
@@ -85,6 +98,7 @@ def main() -> int:
                            "providers": dict(sorted((by_provider.get(label) or {}).items(),
                                                     key=lambda kv: -kv[1]))}
                    for label, hosts_ in sorted(groups.items(), key=lambda kv: -len(kv[1]))},
+        "previous": previous,
         "note": "the scan rows keep the verdict and not the reason, so the reasons here are what the "
                 "tool says now rather than what it said on 2026-12-28",
     }

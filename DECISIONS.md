@@ -565,3 +565,30 @@ a clean result.
 The rows stay undecidable. The change that follows is in the tool rather than the page: before a DNS
 failure is recorded as a verdict, ask again, and only record it when every attempt fails. That is
 next, and until it lands the page says plainly that a single lookup decides these rows.
+
+## D-27 - A negative answer has to survive a second resolver
+
+D-26 measured that one undecidable row answered with an address 2 times in 20 and with nothing the
+other 18, and that the run had asked once. The reason was in the resolver: `dns.query` returned the
+first answering resolver's answer, so a single NXDOMAIN became a verdict, and the second resolver was
+never asked. The module's own docstring already promised the opposite - "never turns 'the resolver
+did not answer' into 'the name does not exist'" - and one resolver was enough to do exactly that.
+
+The fix keeps what was right and changes what was not:
+
+- an answer with records is returned at once, so an ordinary lookup still costs one request;
+- a negative answer (NXDOMAIN, or an empty answer) is put to the next resolver before it is returned,
+  and the record says `resolvers_asked` and, when more than one was asked, `agreeing_resolvers`;
+- resolvers that disagree about whether the name exists produce `answered: False` with
+  `status: DISAGREEMENT`. That is not an answer, so the row becomes undecidable rather than decided
+  by whichever resolver happened to be asked first;
+- a second resolver that has the record wins over a first that said the name was not there, and the
+  disagreement is kept on the result.
+
+Cost: one extra DoH request, only on a path that used to produce a verdict from one observation. The
+HTTP request ceiling on the page is unchanged and its guard still passes.
+
+Re-taken 2026-12-29T02:10Z over the same 84 rows: 84 checked, 80 still undecided, the same before and
+after, with two rows shifting between causes in the undecided tail and no verdict moving. So this
+landing does not change a number on the page, and the record now carries the pass it replaced
+(`previous`) so the next re-take publishes a delta instead of only a total.

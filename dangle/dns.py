@@ -63,6 +63,14 @@ def query(name: str, rrtype: int = 1, timeout: float = 8.0, resolver: str | None
     A transport failure is recorded, not converted into an answer. If every
     resolver fails, the result says `answered=False` and the caller must treat
     the name as unknown rather than as missing.
+
+    An answer with records stands on its own and is returned at once, so a normal
+    lookup still costs one request. What does not stand on its own is an answer
+    that the name is not there: measured 2026-12-29, one undecidable row answered
+    with an address 2 times in 20 and with nothing the other 18, and the run that
+    called it undecidable had asked once. So a negative answer is put to the next
+    resolver before it is returned, and resolvers that disagree about whether the
+    name exists produce no answer at all rather than one of the two.
     """
     key = (name.lower().rstrip("."), rrtype, resolver)
     with _LOCK:
@@ -71,6 +79,8 @@ def query(name: str, rrtype: int = 1, timeout: float = 8.0, resolver: str | None
         return dict(hit[1], cached=True)
 
     attempts = []
+    with_records = None
+    negatives = []
     for resolver_name, resolver_url, _browser_ok in RESOLVERS:
         if resolver is not None and resolver_name != resolver:
             continue
@@ -95,11 +105,41 @@ def query(name: str, rrtype: int = 1, timeout: float = 8.0, resolver: str | None
             "attempts": attempts,
             "raw_answer_count": len(payload.get("Answer", []) or []),
         }
-        with _LOCK:
-            _CACHE[key] = (time.time(), result)
-        return result
-    return {"name": name, "type": TYPE_NAMES.get(rrtype, str(rrtype)), "answered": False,
-            "status": "UNANSWERED", "records": [], "resolver": None, "attempts": attempts}
+        if result["records"]:
+            with_records = result
+            break
+        negatives.append(result)
+        if resolver is not None:
+            break
+
+    if with_records is not None:
+        if negatives:
+            with_records["disagreement"] = [n["status"] for n in negatives]
+        answer = with_records
+    elif negatives:
+        statuses = {n["status"] for n in negatives}
+        if len(statuses) > 1:
+            # One resolver says the name does not exist and another says it does, with no
+            # records either way. That is not an answer, and picking one of the two would be
+            # a verdict made by whichever resolver happened to be asked first.
+            answer = {"name": name, "type": TYPE_NAMES.get(rrtype, str(rrtype)), "answered": False,
+                      "status": "DISAGREEMENT", "records": [], "resolver": None,
+                      "attempts": attempts,
+                      "reason": "the resolvers disagree (%s), so the name is unknown"
+                                % ", ".join(sorted(statuses))}
+        else:
+            answer = negatives[0]
+            answer["resolvers_asked"] = len(negatives)
+            if len(negatives) > 1:
+                # Only a negative that was actually put to more than one resolver has agreement.
+                answer["agreeing_resolvers"] = len(negatives)
+    else:
+        answer = {"name": name, "type": TYPE_NAMES.get(rrtype, str(rrtype)), "answered": False,
+                  "status": "UNANSWERED", "records": [], "resolver": None, "attempts": attempts}
+
+    with _LOCK:
+        _CACHE[key] = (time.time(), answer)
+    return dict(answer)
 
 
 def _records(payload: dict, rrtype: int) -> list:
