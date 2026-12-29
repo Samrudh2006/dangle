@@ -542,3 +542,26 @@ a statement about the name.
 None of them decides a verdict. A stopped machine and an unresolvable target are both consistent with
 a name that has nothing behind it, and neither proves the name can be claimed. The rows stay
 undecidable and the page says which of the three it is rather than calling all ten "did not answer".
+
+## D-26 - A verdict taken from one lookup is the run's luck
+
+D-25 followed the ten rows that never reach a certificate one step past the host and put three of
+them in a group called "the target resolves and answers, so the failure is above it". That is true
+and it hid the interesting part. Asked twenty times each (`bench/resolution_stability.py`):
+
+   2  never give an address at all
+   1  gives one 2 times out of 20
+
+So the failure for those rows is at the name's own lookup, not at the target. And the one that
+answers occasionally is the sharper fact: the run's verdict for that row was decided by whichever
+lookup it happened to make, and a lookup that answers one time in ten is a verdict that depends on
+the attempt.
+
+Five lookups per name found no change across the 84 undecidable rows or across a seeded 84-row
+control; twenty found it. That is why the record states the lookup count beside the numbers: a
+stability check with a window too short reports stability, which is a false negative that looks like
+a clean result.
+
+The rows stay undecidable. The change that follows is in the tool rather than the page: before a DNS
+failure is recorded as a verdict, ask again, and only record it when every attempt fails. That is
+next, and until it lands the page says plainly that a single lookup decides these rows.

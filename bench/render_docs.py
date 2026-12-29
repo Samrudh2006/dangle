@@ -1375,6 +1375,35 @@ def _unreached_paragraph():
             "<code>bench/unreached_targets.py</code> re-takes it.</p>")
 
 
+def _resolution():
+    """Whether a name answers at all, from bench/data/resolution-stability.json."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "resolution-stability.json")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _resolution_paragraph():
+    doc = _resolution()
+    if not doc:
+        return ""
+    reasked = doc.get("reasked_above_the_target") or []
+    occasional = [r for r in reasked if not r["never_resolves"] and not r["resolves_every_time"]]
+    fewest = min((r["with_an_address"] for r in occasional), default=0)
+    return ("<p><strong>Whether a name answers at all is its own measurement.</strong> The "
+            + str(len(reasked)) + " rows whose CNAME target answers but whose host never completed a "
+            "handshake were asked again, twenty times each: "
+            + str(doc.get("reasked_never_resolves") or 0) + " never give an address at all, and "
+            + str(len(occasional)) + " give one only sometimes (" + str(fewest) + " of 20). Five lookups "
+            "found no change across the " + str((doc.get("undecided") or {}).get("hosts") or 0)
+            + " undecidable rows or across the " + str((doc.get("control") or {}).get("hosts") or 0)
+            + " control rows; twenty found one. So a verdict taken from a single lookup is the run's luck "
+            "rather than a property of the host, and this tool takes one. The rows stay undecidable, and "
+            "the change that follows from this measurement is to ask again before a DNS failure is "
+            "recorded as a verdict. <code>bench/resolution_stability.py</code> re-takes it.</p>")
+
+
 def facts_html(results):
     s, q = results["sensitivity"], results["quietness"]
     _providers = _refusal_providers()
@@ -1513,7 +1542,7 @@ slightly different set of names; a coverage number taken from the last run alone
 what has been decided, and one taken from a run that was wide and never kept would overcount it.
 """ + (str(_field_scan().get("unscanned") or 0) + """ names are still queued, which D-10 keeps so a
 wide hour is not lost. """ if _field_scan().get("unscanned") else "") + """<code>bench/field_cnames.py</code> re-takes it.</p>
-""" + _undecided_reasons_paragraph() + _certificate_paragraph() + _unreached_paragraph() + _distribution_paragraph() + _rescan_delta() + """
+""" + _undecided_reasons_paragraph() + _certificate_paragraph() + _unreached_paragraph() + _resolution_paragraph() + _distribution_paragraph() + _rescan_delta() + """
 <p><strong>A dangling verdict is not a finding until a public resolver agrees.</strong> The scan
 decides by its own resolver chain and one page fetch, and that is one opinion. Every dangling verdict
 it produces is asked again of Google and Cloudflare before the record is written: of """ + str(_field_scan().get("opinions_checked") or 0) + """ such verdicts, """ + str(_field_scan().get("opinions_confirmed") or 0) + """ """ + ("was" if (_field_scan().get("opinions_confirmed") or 0) == 1 else "were") + """ confirmed and """ + str(_field_scan().get("opinions_downgraded") or 0) + """ """ + ("was" if (_field_scan().get("opinions_downgraded") or 0) == 1 else "were") + """ downgraded to

@@ -31,6 +31,7 @@ RETAKE = "bench/data/positive-retake.json"
 UNDECIDED = "bench/data/undecided-reasons.json"
 PRESENTED = "bench/data/tls-presented.json"
 UNREACHED = "bench/data/unreached-targets.json"
+RESOLUTION = "bench/data/resolution-stability.json"
 
 # (record, [(name, key path)], sentence with {name} in it, what it means)
 CLAIMS = [
@@ -98,6 +99,17 @@ CLAIMS = [
      "somewhere above the target",
      "one step past the host for the rows that never reach a certificate, which is what separates a "
      "chain ending at nothing from a machine that is there and not serving"),
+    (RESOLUTION, [("never", ["reasked_never_resolves"]),
+                  ("lookups", ["lookups_per_host"]),
+                  ("undecided", ["undecided", "hosts"]),
+                  ("control", ["control", "hosts"])],
+     "{never} never give an address at all",
+     "the names that do not answer at all when asked twenty times, not once"),
+    (RESOLUTION, [("lookups", ["lookups_per_host"]), ("undecided", ["undecided", "hosts"]),
+                  ("control", ["control", "hosts"])],
+     "Five lookups found no change across the {undecided} undecidable rows or across the {control} "
+     "control rows",
+     "how many lookups it took before the instability showed, against a control that showed none"),
     (RETAKE, [("measured", ["measured_at"]), ("dangling", ["dangling"]), ("changed", ["changed"])],
      "Measured on 2026-12-24 over 66 names; re-checked on {when} (UTC), {dangling} still read the "
      "same way and {changed} have moved",

@@ -31,6 +31,7 @@ DRIFT = "bench/data/verdict-drift.json"
 UNDECIDED = "bench/data/undecided-reasons.json"
 PRESENTED = "bench/data/tls-presented.json"
 UNREACHED = "bench/data/unreached-targets.json"
+RESOLUTION = "bench/data/resolution-stability.json"
 
 # name, file, keys, op, note. op is how several keys become one value:
 #   value  one key, printed as it is      ratio  two keys, "a/b"      range  two keys, "low-high"
@@ -76,6 +77,9 @@ FIGURES = [
     ("Rows that never reach a certificate, ending at a target that does not resolve", UNREACHED,
      ["groups", "the CNAME target does not resolve", "count"], "value",
      "the chain ends at nothing, which is not the same fact as a machine that does not answer"),
+    ("Undecidable rows that never give an address when asked twenty times", RESOLUTION,
+     ["reasked_never_resolves"], "value",
+     "asked again rather than once; a single lookup was deciding these verdicts"),
     ("Walked per thousand", FOLDED, ["walked_per_thousand"], "value",
      "the walked companies on their own; a walk, not a sample"),
     ("Sample per thousand", FOLDED, ["sample_per_thousand"], "value",
