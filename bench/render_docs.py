@@ -844,6 +844,44 @@ def _scan_verdicts():
         return {}
 
 
+# Figures whose value is a literal number inside the file it names, so a README row can be checked
+# against that file by a reader or a guard. Ratios and ranges are left out on purpose: "65/66" is not
+# a number any file contains, and a row that cannot be checked is worse than a row that is not there.
+README_SOURCED = [
+    "Companies in the corpus", "Hostnames enumerated", "Hostnames with a CNAME",
+    "Hostnames into a takeover-prone provider", "Candidate rows scanned", "Claimed",
+    "Not a candidate", "Unverifiable", "Dead CNAME", "Dangling", "Fingerprint entries live",
+    "Fingerprints unprobeable", "Fingerprints drifted", "Tests in the suite", "Guards in the runner",
+]
+
+
+def _sourced_table():
+    """A README table of figures whose value is in the file the row names.
+
+    scripts/check_readme_numbers.py reads a markdown table whose header says "read from" and holds
+    each row's number to the file in that column. This table is what gives it something to read: the
+    page's numbers are guarded against bench/metrics.json, and the README's were guarded by nothing.
+    """
+    path = os.path.join(ROOT, "results", "figures.json")
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as fh:
+        figures = {entry["name"]: entry for entry in json.load(fh).get("figures", [])}
+    rows = [name for name in README_SOURCED if name in figures]
+    if not rows:
+        return []
+    lines = ["## What each number is read from", "",
+             "Every row names the file its number is in, so a reader can check one without running",
+             "anything. Ratios and ranges are not here: a value like `65/66` is not a number any file",
+             "contains, and a row nothing can check is worse than a row that is not there.", "",
+             "| Figure | Value | Read from |", "| --- | --- | --- |"]
+    for name in rows:
+        entry = figures[name]
+        lines.append("| %s | %s | `%s` |" % (name, entry["value"], entry["file"]))
+    lines.append("")
+    return lines
+
+
 def readme(results):
     s, q = results["sensitivity"], results["quietness"]
     fp = results.get("fingerprint_liveness") or {}
@@ -1221,6 +1259,7 @@ def readme(results):
                  "and every hop counts as a request. The original host is not constrained: redirects are "
                  "the untrusted host's decision, the target is the operator's.")
     lines.append("")
+    lines.extend(_sourced_table())
     lines.append("## Docs")
     lines.append("")
     lines.append("- Measured facts, method and limits: `facts.html` on the site, `bench/results.json` in the repo")

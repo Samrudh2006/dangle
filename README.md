@@ -150,6 +150,30 @@ Read-only and passive: certificate transparency for names, DNS for records, one 
 
 **A redirect cannot point it somewhere else.** The host under test supplies the URL, so a 302 from it is followed only when it stays on the same host and every address that host resolves to is public unicast - not loopback, link-local, private, carrier-grade NAT or a cloud metadata address. The address check is what makes it hold: a public name that resolves to 169.254.169.254 is refused. Every hop is recorded with its status and Location, and every hop counts as a request. The original host is not constrained: redirects are the untrusted host's decision, the target is the operator's.
 
+## What each number is read from
+
+Every row names the file its number is in, so a reader can check one without running
+anything. Ratios and ranges are not here: a value like `65/66` is not a number any file
+contains, and a row nothing can check is worse than a row that is not there.
+
+| Figure | Value | Read from |
+| --- | --- | --- |
+| Companies in the corpus | 101 | `bench/data/field-cnames.json` |
+| Hostnames enumerated | 15,274 | `bench/data/field-cnames.json` |
+| Hostnames with a CNAME | 3,603 | `bench/data/field-cnames.json` |
+| Hostnames into a takeover-prone provider | 830 | `bench/data/field-cnames.json` |
+| Candidate rows scanned | 852 | `bench/data/field-cnames.json` |
+| Claimed | 481 | `bench/data/field-cnames.json` |
+| Not a candidate | 217 | `bench/data/field-cnames.json` |
+| Unverifiable | 84 | `bench/data/field-cnames.json` |
+| Dead CNAME | 69 | `bench/data/field-cnames.json` |
+| Dangling | 1 | `bench/data/field-cnames.json` |
+| Fingerprint entries live | 66 | `bench/data/fingerprints-verify.json` |
+| Fingerprints unprobeable | 1 | `bench/data/fingerprints-verify.json` |
+| Fingerprints drifted | 0 | `bench/data/fingerprints-verify.json` |
+| Tests in the suite | 373 | `bench/results/runner.json` |
+| Guards in the runner | 29 | `bench/results/runner.json` |
+
 ## Docs
 
 - Measured facts, method and limits: `facts.html` on the site, `bench/results.json` in the repo
