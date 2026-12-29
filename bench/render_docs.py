@@ -1753,7 +1753,7 @@ python3 bench/corpus.py          # the 200-domain Tranco slice
 python3 bench/sweep.py --budget 90
 python3 bench/score.py           # writes bench/results.json</pre>
 
-<footer>MIT. dangle is read-only: certificate transparency, DNS, one GET per candidate host, and at most eight more in the provider's zone when the measured channel runs.</footer>
+<footer>MIT. dangle is read-only: certificate transparency, DNS, one GET per candidate host, and at most eight more in the provider's zone when the measured channel runs. &middot; <a href="https://samrudh2006.github.io/dangle/build.json">build identity</a></footer>
 </main></body></html>
 """
 

@@ -63,7 +63,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mo
 <li>A finding needs two observations, and this page can put the second one to either public DNS-over-HTTPS endpoint the command line uses: both answer a request from a page, and the console reads both as of 2026-12-29 (the shim had been sending no accept header, which Cloudflare's endpoint refuses - <span class="mono">bench/data/console-resolver-open.json</span> keeps the measurement). What this page still cannot do is the HTTP half: it decides on DNS alone, so a host whose verdict needs the provider's own reply is reported here as a candidate or as undecidable, with the reason, rather than as a finding. The command line asks the provider and can confirm it. That is a limit of this page, not of the tool.</li>
 </ul></div>
 </main>
-<footer><div class="wrap">dangle &middot; the checker above is the repository's own package, shipped with this page and identical to it byte for byte</div></footer>
+<footer><div class="wrap">dangle &middot; the checker above is the repository's own package, shipped with this page and identical to it byte for byte &middot; <a href="https://samrudh2006.github.io/dangle/build.json">build identity</a></div></footer>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script>
 (function () {
