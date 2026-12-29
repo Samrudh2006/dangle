@@ -31,6 +31,19 @@ def _without_times(text: str) -> str:
     return json.dumps(strip(json.loads(text)), sort_keys=True)
 
 
+def _shown(path: str) -> str:
+    """The path as a person would say it: relative to here when it can be, absolute when it cannot.
+
+    os.path.relpath raises on Windows when the two paths are on different drives, which is what a
+    temporary file under C: and a checkout under D: are. That crashed the missing-record branch in CI on
+    2026-12-30, on a machine this one cannot see.
+    """
+    try:
+        return os.path.relpath(path)
+    except ValueError:
+        return path
+
+
 def settle(doc: dict, path: str, write: bool, script: str):
     """Write the record, or return a message saying why the committed one no longer matches."""
     text = json.dumps(doc, indent=1) + "\n"
@@ -40,7 +53,7 @@ def settle(doc: dict, path: str, write: bool, script: str):
         return None
     if not os.path.exists(path):
         return "no committed record at %s: run python3 %s --write and commit it" % (
-            os.path.relpath(path), script)
+            _shown(path), script)
     with open(path, encoding="utf-8") as fh:
         committed = fh.read()
     if _without_times(committed) != _without_times(text):
