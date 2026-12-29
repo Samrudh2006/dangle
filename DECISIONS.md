@@ -618,3 +618,32 @@ verdict to a second attempt in time as well, and to keep both attempts in the ev
 Not done in this pass: the attempt-level retry itself. Until it lands, the page says plainly that a
 negative verdict rests on one attempt and that the count of rows that would have changed moves between
 passes.
+
+## D-29 - A negative that would decide a verdict gets a second attempt
+
+D-28 left this open and named it: two DoH resolvers can both answer NXDOMAIN in one attempt and both
+answer NOERROR in the next, so a verdict built on one attempt is the attempt's luck. The engine now
+asks again before a negative decides anything.
+
+    SECOND_ATTEMPT_DELAY = 1.0
+    dns.query(..., fresh=True)      # past the cache, and does not write it
+
+Only an answered, empty answer with the same status agrees with the first attempt. Records on the
+second attempt contradict it; an attempt that did not answer, or whose resolvers disagreed, says
+nothing either way, and "says nothing" is not "agrees". Both shapes of a negative are covered: an
+NXDOMAIN, and the empty answer (NOERROR with no records) that CloudFront serves for a deleted
+distribution. When the second attempt does not agree, the row becomes `unverifiable` with both
+attempts in the evidence, rather than being decided by the first.
+
+Re-taken 2026-12-29T02:30Z over the same 84 rows, against the 02:10Z pass that is kept in the record:
+84 checked, 79 still undecided (was 80), and one row moved out of the undecidable set from "the
+provider's name has no address" to "the provider resolved the name, so the resource exists". That is
+the same instability D-28 measured, seen from the other side: a name that had no address a few
+minutes earlier had one now.
+
+Cost: one extra DoH pair and a one-second wait, only on a row whose answer is a negative that decides
+a verdict. The HTTP request ceiling is unchanged.
+
+The five existing engine tests that stub a chain and expect a negative to decide were given a second
+attempt that stands, because they test the verdict logic given a confirmed answer;
+tests/test_second_attempt.py covers what happens when the second attempt does not agree.

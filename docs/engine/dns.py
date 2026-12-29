@@ -53,7 +53,8 @@ def _query(name: str, rrtype: int, resolver: str, timeout: float) -> dict:
     return payload
 
 
-def query(name: str, rrtype: int = 1, timeout: float = 8.0, resolver: str | None = None) -> dict:
+def query(name: str, rrtype: int = 1, timeout: float = 8.0, resolver: str | None = None,
+          fresh: bool = False) -> dict:
     """Ask each resolver in turn, or exactly one when `resolver` names it.
 
     The one-resolver form exists for the second opinion: a finding that rests on a
@@ -73,10 +74,11 @@ def query(name: str, rrtype: int = 1, timeout: float = 8.0, resolver: str | None
     name exists produce no answer at all rather than one of the two.
     """
     key = (name.lower().rstrip("."), rrtype, resolver)
-    with _LOCK:
-        hit = _CACHE.get(key)
-    if hit and (time.time() - hit[0]) < _CACHE_TTL:
-        return dict(hit[1], cached=True)
+    if not fresh:
+        with _LOCK:
+            hit = _CACHE.get(key)
+        if hit and (time.time() - hit[0]) < _CACHE_TTL:
+            return dict(hit[1], cached=True)
 
     attempts = []
     with_records = None
@@ -137,8 +139,9 @@ def query(name: str, rrtype: int = 1, timeout: float = 8.0, resolver: str | None
         answer = {"name": name, "type": TYPE_NAMES.get(rrtype, str(rrtype)), "answered": False,
                   "status": "UNANSWERED", "records": [], "resolver": None, "attempts": attempts}
 
-    with _LOCK:
-        _CACHE[key] = (time.time(), answer)
+    if not fresh:
+        with _LOCK:
+            _CACHE[key] = (time.time(), answer)
     return dict(answer)
 
 

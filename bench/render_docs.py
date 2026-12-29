@@ -1384,6 +1384,15 @@ def _resolution():
         return json.load(fh)
 
 
+def _second_attempt_seconds():
+    """The wait before a negative answer is asked again, from the engine itself."""
+    import sys as _sys
+    if ROOT not in _sys.path:
+        _sys.path.insert(0, ROOT)
+    from dangle import engine as _engine
+    return _engine.SECOND_ATTEMPT_DELAY
+
+
 def _resolution_paragraph():
     doc = _resolution()
     if not doc:
@@ -1411,9 +1420,12 @@ def _resolution_paragraph():
             "pass before this one - and the phenomenon does not: two resolvers can agree that a name "
             "does not exist and agree on an address a moment later, so a verdict taken from one attempt "
             "is the attempt's luck. The rows stay undecidable; the tool now puts every negative to a "
-            "second resolver (D-27), and the change that follows is to put a negative that would decide "
-            "a verdict to a second attempt as well. <code>bench/resolution_stability.py</code> re-takes "
-            "it.</p>")
+            "second resolver (D-27) and, before a negative decides a verdict, to a second attempt "
+            + {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}.get(
+                int(_second_attempt_seconds()), str(int(_second_attempt_seconds()))) + " second"
+            + ("" if int(_second_attempt_seconds()) == 1 else "s")
+            + " later past the cache, so only an agreeing attempt decides a row. "
+            "<code>bench/resolution_stability.py</code> re-takes it.</p>")
 
 
 def facts_html(results):

@@ -23,7 +23,12 @@ class ApexNxdomain(unittest.TestCase):
         self.fpdb = engine.load_fingerprints()
 
     def check(self, doc):
-        with mock.patch.object(engine.dns, "cname_chain", return_value=doc):
+        # A negative verdict now needs a second attempt that agrees (D-29); these tests are about
+        # what the engine does once the negative is confirmed, so the second attempt stands here
+        # and tests/test_second_attempt.py covers what happens when it does not.
+        with mock.patch.object(engine.dns, "cname_chain", return_value=doc), \
+                mock.patch.object(engine, "_second_attempt",
+                                  return_value={"stands": True, "status": "NXDOMAIN"}):
             return engine.check_host(doc["name"], self.fpdb, do_http=False)
 
     def test_a_name_that_is_not_there_says_so(self):

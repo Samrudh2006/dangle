@@ -45,7 +45,11 @@ class NoAddressIsDeadTest(unittest.TestCase):
         hops = [cname("api.docs.example.com", "d18ab3jea8g7s5.cloudfront.net"),
                 {"name": "d18ab3jea8g7s5.cloudfront.net", "status": "NOERROR", "addresses": []}]
         fake = chain(hops)
-        with mock.patch.object(engine.dns, "cname_chain", return_value=fake):
+        # A negative now needs a second attempt that agrees (D-29); this test is about what the
+        # engine does with an empty answer once it is confirmed.
+        with mock.patch.object(engine.dns, "cname_chain", return_value=fake), \
+                mock.patch.object(engine, "_second_attempt",
+                                  return_value={"stands": True, "status": "NOERROR"}):
             record = engine.check_host("api.docs.example.com", self.fpdb, timeout=1.0, do_http=False)
         self.assertEqual(record["verdict"], engine.DEAD)
 
@@ -55,7 +59,11 @@ class EngineTests(unittest.TestCase):
         self.fpdb = engine.load_fingerprints()
 
     def run_host(self, hops, target_status="NOERROR", http=None, do_http=True, confirm=None):
-        with mock.patch.object(engine.dns, "cname_chain", return_value=chain(hops, target_status)):
+        # A negative answer decides a verdict only when a second attempt agrees (D-29). These tests
+        # are about the verdict logic given a confirmed answer, so the second attempt stands here.
+        with mock.patch.object(engine.dns, "cname_chain", return_value=chain(hops, target_status)), \
+                mock.patch.object(engine, "_second_attempt",
+                                  return_value={"stands": True, "status": "NXDOMAIN"}):
             with mock.patch.object(engine.http, "fetch_site", FakeHttp(**http) if http else FakeHttp()):
                 return engine.check_host(hops[0]["name"], self.fpdb, do_http=do_http, confirm=confirm)
 

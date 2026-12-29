@@ -1,15 +1,15 @@
 {
- "measured_at": "2026-12-29T02:10:31Z",
+ "measured_at": "2026-12-29T02:30:57Z",
  "question": "what the rows the scan block could not decide actually are",
  "rows": 84,
  "checked": 84,
  "errors": [],
- "still_undecided": 80,
+ "still_undecided": 79,
  "now_decided": {
-  "claimed": 2,
+  "claimed": 3,
   "dangling": 1,
   "not_a_candidate": 1,
-  "unverifiable": 80
+  "unverifiable": 79
  },
  "groups": {
   "TLS verification failed at the provider": {
@@ -47,6 +47,18 @@
     "azure-cloudapp": 4
    }
   },
+  "the provider resolved the name, so the resource exists": {
+   "count": 3,
+   "examples": [
+    "api.dev.nytimes.com",
+    "cooking-preview.dev.nytimes.com",
+    "kraken-lire-ui-bff.auth.dev.nytimes.com"
+   ],
+   "providers": {
+    "fastly": 2,
+    "not_in_the_table": 1
+   }
+  },
   "the CNAME target does not exist, but nobody has measured whether a del": {
    "count": 3,
    "examples": [
@@ -59,27 +71,7 @@
     "azure-cloudapp": 1
    }
   },
-  "the provider resolved the name, so the resource exists": {
-   "count": 2,
-   "examples": [
-    "api.dev.nytimes.com",
-    "kraken-lire-ui-bff.auth.dev.nytimes.com"
-   ],
-   "providers": {
-    "not_in_the_table": 1,
-    "fastly": 1
-   }
-  },
-  "the provider's name has no address": {
-   "count": 1,
-   "examples": [
-    "cooking-preview.dev.nytimes.com"
-   ],
-   "providers": {
-    "fastly": 1
-   }
-  },
-  "host_does_not_exist": {
+  "the provider's name does not resolve": {
    "count": 1,
    "examples": [
     "kraken-event-processor.auth.dev.nytimes.com"
@@ -97,7 +89,7 @@
     "unbounce": 1
    }
   },
-  "the provider's name does not resolve": {
+  "host_does_not_exist": {
    "count": 1,
    "examples": [
     "www.messaging-sub.api.dev.nytimes.com"
@@ -108,7 +100,7 @@
   }
  },
  "previous": {
-  "measured_at": "2026-12-29T01:27:00Z",
+  "measured_at": "2026-12-29T02:10:31Z",
   "rows": 84,
   "still_undecided": 80,
   "groups": {
@@ -116,10 +108,11 @@
    "provider answered with a bot challenge; nothing can be concluded": 23,
    "the provider did not answer in time": 4,
    "the CNAME target does not exist, but nobody has measured whether a del": 3,
-   "the provider's name does not resolve": 2,
-   "the host gets the same page and status the provider serves for a name ": 2,
-   "no_cname_into_a_takeover_prone_provider": 1,
-   "host_does_not_exist": 1
+   "the provider resolved the name, so the resource exists": 2,
+   "the provider's name has no address": 1,
+   "host_does_not_exist": 1,
+   "the host gets the same page and status the provider serves for a name ": 1,
+   "the provider's name does not resolve": 1
   }
  },
  "note": "the scan rows keep the verdict and not the reason, so the reasons here are what the tool says now rather than what it said on 2026-12-28"

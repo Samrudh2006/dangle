@@ -57,6 +57,29 @@ def request_ceiling() -> int:
     return 1 + 2 + 2 + discover.CONTROL_NAMES
 
 
+def second_attempt_claims():
+    """A negative answer gets a second attempt, and the page has to say how long it waits.
+
+    The sentence is a claim about the code: the tool asks again before a negative decides a verdict,
+    and it names the wait. Both come from engine.SECOND_ATTEMPT_DELAY, so changing the delay without
+    changing the page fails here instead of leaving the page describing a tool that no longer exists.
+    """
+    from dangle import engine
+    page_path = os.path.join(ROOT, "docs", "facts.html")
+    if not os.path.exists(page_path):
+        return []
+    with open(page_path, encoding="utf-8") as fh:
+        page = fh.read()
+    seconds = engine.SECOND_ATTEMPT_DELAY
+    if float(seconds) != int(seconds) or int(seconds) not in WORDS:
+        return ["SECOND_ATTEMPT_DELAY is %r, which the page's sentence cannot state in words" % seconds]
+    want = "a second attempt %s second%s later" % (WORDS[int(seconds)], "" if int(seconds) == 1 else "s")
+    if want not in page:
+        return ["docs/facts.html does not say \"%s\", which is what the engine does before a negative "
+                "answer decides a verdict" % want]
+    return []
+
+
 def verify_claims():
     """The page's "measured day" sentence has to be the verify record's own numbers.
 
@@ -217,6 +240,7 @@ def main() -> int:
             problems.append("%s says the certificate-transparency control was refused, and the record it "
                             "cites says it was answered" % rel)
 
+    problems.extend(second_attempt_claims())
     problems.extend(scope_claims())
     problems.extend(rescan_delta_claims())
     problems.extend(verify_claims())

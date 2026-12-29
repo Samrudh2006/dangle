@@ -32,6 +32,29 @@ UNRESOLVED = "unresolved"
 
 VERDICT_ORDER = [FINDING, CANDIDATE, UNVERIFIABLE, DEAD, CLAIMED, NOT_A_CANDIDATE, UNRESOLVED]
 
+# A negative answer is the one answer that decides a verdict, so it is the one that gets a second
+# attempt. Measured 2026-12-29 (D-28): one row answered NXDOMAIN and then NOERROR four times in five
+# DoH attempts, and two passes of the same script over the same 84 rows disagreed about how many rows
+# would have changed. A verdict built on the first attempt is the attempt's luck.
+SECOND_ATTEMPT_DELAY = 1.0
+
+
+def _second_attempt(name: str, expected: str, timeout: float = 8.0) -> dict:
+    """Ask the same question again, past the cache, and say whether the negative still stands.
+
+    Only an answered, empty answer with the same status agrees with the first attempt. Records on
+    the second attempt contradict it. An attempt that did not answer, or whose resolvers disagreed,
+    says nothing either way - and "says nothing" is not "agrees".
+    """
+    time.sleep(SECOND_ATTEMPT_DELAY)
+    second = dns.query(name, 1, timeout=min(timeout, 8.0), fresh=True)
+    stands = (bool(second.get("answered")) and not second.get("records")
+              and second.get("status") == expected)
+    return {"stands": stands, "status": second.get("status"),
+            "addresses": [r.get("data") for r in (second.get("records") or [])][:4],
+            "resolvers_asked": second.get("resolvers_asked"),
+            "agreeing_resolvers": second.get("agreeing_resolvers")}
+
 
 def _checked(doc, where: str) -> dict:
     """A fingerprint file with no entries decides nothing, and a run that decides
@@ -288,6 +311,14 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
         first = hops[0] if hops else {}
         if (first.get("status") == "NXDOMAIN"
                 and _norm_name(first.get("name")) == _norm_name(record["host"])):
+            second = _second_attempt(record["host"], "NXDOMAIN", timeout)
+            record["evidence"]["second_attempt"] = second
+            if not second["stands"]:
+                record["verdict"] = UNVERIFIABLE
+                record["reason"] = ("the resolver answered NXDOMAIN for the host and did not answer the "
+                                    "same way on a second attempt (%s), so whether the name exists is "
+                                    "unknown" % (second.get("status") or "no answer"))
+                return record
             record["verdict"] = NOT_A_CANDIDATE
             record["reason"] = "host_does_not_exist"
             record["evidence"]["dns_note"] = ("the resolver answered NXDOMAIN for %s itself, so there "
@@ -318,6 +349,17 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
     empty_answer = target_status == "NOERROR" and not target_addresses
     if empty_answer:
         target_status = "NXDOMAIN"
+    # Both shapes of "nothing there" decide a verdict, so both get a second attempt before they do.
+    expected_negative = "NOERROR" if empty_answer else ("NXDOMAIN" if target_status == "NXDOMAIN" else None)
+    if expected_negative:
+        second = _second_attempt(chain.get("target") or "", expected_negative, timeout)
+        record["evidence"]["second_attempt"] = second
+        if not second["stands"]:
+            record["verdict"] = UNVERIFIABLE
+            record["reason"] = ("the CNAME target %s answered with nothing and did not answer the same "
+                                "way on a second attempt (%s), so whether it exists is unknown"
+                                % (chain.get("target"), second.get("status") or "no answer"))
+            return record
     # Case 1: the CNAME target itself does not exist.
     if target_status == "NXDOMAIN":
         record["evidence"]["dns"] = ("CNAME target %s does not resolve (%s)"

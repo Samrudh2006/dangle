@@ -25,7 +25,7 @@ def rec(name, data):
 
 class FlattenedCname(unittest.TestCase):
     def fake_query(self, flatten_at, table):
-        def query(name, rrtype=1, timeout=8.0, resolver=None):
+        def query(name, rrtype=1, timeout=8.0, resolver=None, **kwargs):
             key = (name.lower(), rrtype)
             if key in table:
                 return answer(name, rrtype, table[key])
