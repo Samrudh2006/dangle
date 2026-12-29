@@ -3,10 +3,29 @@
  "widths": {
   "1440": {
    "offenders": [],
+   "imbalance": [
+    {
+     "section": "(none)",
+     "grid": "hero",
+     "column_height": 521,
+     "tallest_column": 797,
+     "imbalance_px": 276,
+     "label": "Subdomain takeover \u00b7 DNS only\nA takeover checker"
+    },
+    {
+     "section": "(none)",
+     "grid": "hero",
+     "column_height": 445,
+     "tallest_column": 797,
+     "imbalance_px": 352,
+     "label": "verdictblog.example.com2 observations\n\nfinding ="
+    }
+   ],
    "width": 1440
   },
   "390": {
    "offenders": [],
+   "imbalance": [],
    "width": 390
   }
  }

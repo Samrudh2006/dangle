@@ -75,8 +75,31 @@ JS = """(() => {
       });
     });
   });
-  return {offenders: out};
-})()""" % THRESHOLD
+  // The other shape, and the one a trailing-space measure cannot see: two columns of one grid
+  // ending at different heights. Each child hugs its own content, so nothing is empty inside a
+  // box - the hole is the region where only the taller column has anything in it.
+  const imbalance = [];
+  document.querySelectorAll('*').forEach(grid => {
+    const cs = getComputedStyle(grid);
+    if (cs.display !== 'grid' && cs.display !== 'inline-grid') return;
+    const kids = [...grid.children].filter(k => k.getBoundingClientRect().height > 1
+      && !(k.querySelectorAll('*').length <= 1 && (k.textContent || '').trim().length < 40
+           && !k.querySelector('img,svg,figure,table,pre,button')));
+    if (kids.length < 2) return;
+    const heights = kids.map(k => Math.round(k.getBoundingClientRect().height));
+    const tallest = Math.max(...heights);
+    kids.forEach((kid, i) => {
+      const short = tallest - heights[i];
+      if (short > %d) imbalance.push({
+        section: (kid.closest('section') || {}).id || '(none)',
+        grid: grid.className || grid.tagName.toLowerCase(),
+        column_height: heights[i], tallest_column: tallest, imbalance_px: short,
+        label: (kid.textContent || '').trim().slice(0, 48)
+      });
+    });
+  });
+  return {offenders: out, imbalance: imbalance};
+})()""" % (THRESHOLD, THRESHOLD)
 
 
 def measure(width: int, height: int) -> dict:
@@ -121,6 +144,12 @@ def main() -> int:
         for r in rows[:8]:
             print("   %-11s col %d  %4dpx empty of %4d  %s"
                   % (r["section"], r["column"], r["empty_px"], r["column_height"], r["label"]))
+        imb = sorted(data.get("imbalance", []), key=lambda r: -r["imbalance_px"])
+        print("%s: %d column(s) more than %dpx shorter than the tallest column beside them"
+              % (width, len(imb), THRESHOLD))
+        for r in imb[:8]:
+            print("   %-11s %-10s %4dpx against %4dpx beside it  %s"
+                  % (r["section"], r["grid"][:10], r["column_height"], r["tallest_column"], r["label"]))
     return 0
 
 
