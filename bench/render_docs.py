@@ -442,7 +442,15 @@ def _folded_paragraph() -> str:
     est = _record("folded-estimate.json")
     if not est.get("folded_per_thousand"):
         return ""
-    return ("<p><strong>The rate for the whole corpus: %.1f per thousand.</strong> That is the "
+    return ("<p><strong>Why this rate is here and not on the landing page.</strong> The landing page "
+            "leads with four counts - found, false positives, fingerprints matched, candidates - "
+            "because those answer whether the tool works and whether it cries wolf, and a stranger can "
+            "weigh them in ten seconds. This is a base rate: candidates per thousand hostnames, and it "
+            "means nothing without the corpus rule, the walked-versus-sampled split, the range and the "
+            "leave-one-out below. Putting it in the same block as three counts would invite a reader to "
+            "compare four numbers that are not the same kind of thing. It is here so that a reader who "
+            "wants to weigh it has come to the right place, not because the landing page buried it.</p>"
+            "<p><strong>The rate for the whole corpus: %.1f per thousand.</strong> That is the "
             "estimate a reader wants - what the 200 corpus domains would yield - and it is built "
             "by counting the %d companies walked and estimating the %d that were not from the "
             "sample: %.1f hostnames and %.1f candidates per sampled company, giving about %d "
