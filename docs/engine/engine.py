@@ -521,6 +521,18 @@ def check_host(host: str, fpdb: dict, do_http: bool = True, timeout: float = 10.
     measured = discover_mod.measure(record["host"], target, timeout=timeout, fetch=discover_fetch)
     record["evidence"]["discovery"] = measured
     record["evidence"]["table_answer"] = {"verdict": record["verdict"], "reason": record["reason"]}
+    if (measured["decision"] == discover_mod.MATCH
+            and (record.get("provider") or {}).get("class") == "ambiguous"):
+        # The table itself says that at this provider a live site with a missing page looks the same
+        # as an unclaimed one. A differential that cannot tell those two apart must not turn one of
+        # them into a finding. Measured 2026-12-29 at unbounce: the host, its CNAME target and a
+        # random unregistered label in the same zone all return the same 404, byte for byte, from
+        # Cloudflare, so the match carries no information about this name.
+        record["reason"] = ("the measured channel matched, but this provider's page is ambiguous - a "
+                            "live site with a missing page looks the same - so the match cannot tell "
+                            "an unclaimed page from a missing one")
+        record["verdict"] = CANDIDATE
+        return record
     if measured["decision"] == discover_mod.MATCH and _marker_missing(record.get("provider"), measured, fpdb):
         # The provider's own fingerprint says what its unclaimed page contains. If the
         # page this zone serves an unregistered name does not contain that string, the

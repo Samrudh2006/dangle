@@ -726,3 +726,31 @@ What changed:
 
 The lesson is the one this repository keeps relearning: a guard on the page is not a guard on the
 picture of the page, and a number in two places is a number that will disagree in one of them.
+
+## D-33 - A match at a provider whose page is ambiguous is not a finding
+
+The re-take in D-31 promoted partnerships.uniplaces.com to dangling. The fingerprint table had already
+answered the question and answered it correctly: its class for unbounce is "ambiguous", with the reason
+"only a generic not-found page matched; a live site with a missing page looks the same". The measured
+channel then overrode it.
+
+Measured 2026-12-29, the evidence that settles it:
+
+    partnerships.uniplaces.com                              404  sha cd8b79123a84  Server: cloudflare
+    6de348d4903240ed9ead8b5104605653.unbouncepages.com      404  sha cd8b79123a84  Server: cloudflare
+    <random 24-char label>.unbouncepages.com                404  sha cd8b79123a84  Server: cloudflare
+
+Byte-identical, from the same two addresses. The 404 is what that edge serves for any name it does not
+serve, so the differential carries no information about this name, and the marker the fingerprint
+matched ("The requested URL was not found on this server.") is a generic line. The apex answers a
+Cloudflare challenge page, which is a third different response.
+
+The rule now: when the measured channel matches at a provider whose class is "ambiguous", the verdict
+stays candidate and the reason says why. The table's warning outranks a match that cannot tell the two
+cases apart. It is the same shape as the zone-root case - a differential that matches by construction -
+and it is worth stating separately because the zone-root case is about where the name sits and this one
+is about what the provider's page can distinguish.
+
+The row is not a finding, nothing about it is published, and the fingerprint for unbounce needs a
+stronger marker before anything at that provider can be called dangling on a page comparison alone.
+tests/test_ambiguous_no_promotion.py pins the rule.
