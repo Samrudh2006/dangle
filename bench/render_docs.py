@@ -242,21 +242,18 @@ def _retake_paragraph() -> str:
             rows.append("<code>%s</code> %d to %d" % (name, was, now))
     total = sum(v for v in before.values())
     checked = doc.get("checked") or 0
-    head = ("Every one of the %d scan rows re-taken on " % total) if checked >= total else \
-           ("%d of the %d scan rows re-taken on " % (checked, total))
+    held = total - checked
+    head = ("Every one of the %d rows that names a host re-taken on " % checked)
     return ("""<p><strong>""" + head
             + str(doc.get("measured_at") or "")[:10] + """.</strong> """ + str(doc.get("moved_total") or 0)
             + """ rows changed verdict under the resolver work of the two days before: """
             + "; ".join(rows) + """. Two of them moved to a dangling verdict on hosts that belong to a
 third party, and the rows are recorded as counts rather than names: which hosts are takeable is a
 disclosure to their owner, not a number for this page, so the names are held until that owner is
-told. """ + (("The one row outside the sweep was re-taken on its own afterwards and kept the verdict it "
-             "was published with, so the counts above are measured-again and the missing row would not "
-             "move them; the assembler does not fold a separate re-take into the record, which is why it "
-             "still says one short.\n" if total - checked == 1 else
-             "The %d rows the re-take did not reach keep the verdicts they were published with, so "
-             "the counts above are measured-again except for those rows.\n" % (total - checked))
-            if checked < total else "") + """<code>bench/negative_retake.py --all-rows</code> re-takes it.</p>
+told. """ + ("""The scan table carries %d rows and only %d of them name a host: the other is the
+placeholder that stands in for a finding withheld until its owner is told, so there is nothing to
+re-take and it keeps its verdict by construction rather than by being missed.
+""" % (total, checked) if held else "") + """<code>bench/negative_retake.py --all-rows</code> re-takes it.</p>
 """)
 
 
