@@ -28,6 +28,7 @@ RESULTS = "bench/results.json"
 RUNNER = "bench/results/runner.json"
 RETAKE = "bench/data/positive-retake.json"
 DRIFT = "bench/data/verdict-drift.json"
+UNDECIDED = "bench/data/undecided-reasons.json"
 
 # name, file, keys, op, note. op is how several keys become one value:
 #   value  one key, printed as it is      ratio  two keys, "a/b"      range  two keys, "low-high"
@@ -107,6 +108,12 @@ FIGURES = [
      "stable where the labelled positives decayed"),
     ("Sampled corpus rows checked", DRIFT, ["totals", "checked"], "value",
      "the denominator for the row above; the withheld host is not checked and not counted"),
+    ("Undecided rows whose provider failed TLS verification", UNDECIDED,
+     ["groups", "TLS verification failed at the provider", "count"], "value",
+     "the largest single reason the scan block could not decide a row: the tool refuses to ignore a "
+     "certificate it cannot verify, so the row stays undecided rather than being read through it"),
+    ("Undecided rows re-checked", UNDECIDED, ["checked"], "value",
+     "every row the block called unverifiable, asked again; the reasons are what the tool says now"),
     ("Tests in the suite", RUNNER, ["tests"], "value",
      "collected and run by scripts/check_all.py, which writes this record after a green run"),
     ("Guards in the runner", RUNNER, ["guards"], "value",

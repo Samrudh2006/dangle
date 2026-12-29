@@ -1,0 +1,75 @@
+{
+ "measured_at": "2026-12-29T00:27:16Z",
+ "question": "what the rows the scan block could not decide actually are",
+ "rows": 84,
+ "checked": 84,
+ "errors": [],
+ "still_undecided": 79,
+ "now_decided": {
+  "claimed": 1,
+  "dangling": 1,
+  "not_a_candidate": 3,
+  "unverifiable": 79
+ },
+ "groups": {
+  "TLS verification failed at the provider": {
+   "count": 48,
+   "examples": [
+    "backupsfcrnd2we5.bu.testclusters.dev.m-files.com",
+    "busfcaue3.buclusters.m-files.com",
+    "busfccac3.buclusters.m-files.com"
+   ]
+  },
+  "provider answered with a bot challenge; nothing can be concluded": {
+   "count": 23,
+   "examples": [
+    "agencywise.booking.com",
+    "chainssupport.booking.com",
+    "cs-internal.booking.com"
+   ]
+  },
+  "the provider did not answer in time": {
+   "count": 4,
+   "examples": [
+    "ecpromfilesadmin.democloud.m-files.com",
+    "mfilesunifi.m-files.com",
+    "operations.m-files.com"
+   ]
+  },
+  "the CNAME target does not exist, but nobody has measured whether a del": {
+   "count": 3,
+   "examples": [
+    "bookingmecm.itspublic.booking.com",
+    "data-quality.internal.intentsify.io",
+    "orbit.internal.intentsify.io"
+   ]
+  },
+  "host_does_not_exist": {
+   "count": 3,
+   "examples": [
+    "kraken-event-processor.auth.dev.nytimes.com",
+    "kraken-lire-ui-bff.auth.dev.nytimes.com",
+    "www.messaging-sub.api.dev.nytimes.com"
+   ]
+  },
+  "the provider's name has no address": {
+   "count": 1,
+   "examples": [
+    "api.dev.nytimes.com"
+   ]
+  },
+  "the provider resolved the name, so the resource exists": {
+   "count": 1,
+   "examples": [
+    "cooking-preview.dev.nytimes.com"
+   ]
+  },
+  "the host gets the same page and status the provider serves for a name ": {
+   "count": 1,
+   "examples": [
+    "partnerships.uniplaces.com"
+   ]
+  }
+ },
+ "note": "the scan rows keep the verdict and not the reason, so the reasons here are what the tool says now rather than what it said on 2026-12-28"
+}

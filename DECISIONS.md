@@ -469,3 +469,28 @@ working rather than a gap in the measurement.
 A sample is not the block. This says how much the block moved, not that every row is unchanged, and
 the seed is fixed so the same hosts can be re-taken rather than re-drawn.
 
+## D-23 - The undecided rows are mostly one cause, and it is TLS
+
+The page states 84 unverifiable rows and nothing about why. Re-checked 2026-12-29
+(bench/undecided_reasons.py): 79 are still undecided, and the reasons collapse to a few causes.
+
+  48  TLS verification failed at the provider
+  23  the provider answered with a bot challenge
+   4  the provider did not answer in time
+   3  the CNAME target does not exist, but nobody has measured whether a deleted resource returns
+      its name to that state at that provider
+   3  the host itself does not exist
+   1  the provider's name has no address
+   1  the provider resolved the name, so the resource exists
+   1  the host gets the same page the provider serves for a name nobody registered
+
+So more than half of the block's undecided rows are a certificate the tool would not verify. That is
+deliberate and it stays: ignoring a TLS error to read a page is the same class of shortcut as
+defeating a bot check, and this repository does neither. The consequence is stated rather than
+hidden - those rows are undecided because the tool refused to look through a broken certificate, not
+because the provider said nothing.
+
+Not measured: whether a failed certificate at a provider is itself a signal that the name is
+unclaimed. It might be, and treating it as one before measuring it would be exactly the kind of
+unearned inference this repository's rules exist to stop.
+
