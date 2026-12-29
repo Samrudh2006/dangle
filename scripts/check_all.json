@@ -10,5 +10,8 @@
  "self_test_exempt": {
   "2": "the method diagram's 'two observations': the rule a finding has to satisfy, not a measurement",
   "1": "the method diagram's 'one provider' and 'one verdict': the same rule stated in three words, not a measurement"
+ },
+ "exempt_guards": {
+  "scripts/check_staged.py": "a pre-commit tool: it compares the working tree against the index, so it is red by design while a change is unstaged. scripts/land.py calls it with the exact file list after staging, and the hook calls it with --intends-all. Running it bare in the sweep would fail on every dirty tree and pass on nothing."
  }
 }

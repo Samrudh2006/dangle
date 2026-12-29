@@ -836,3 +836,40 @@ deliberately not in the runner yet.
   README. Run against this repository it says EXAMINED NOTHING, which by its own rule is not a pass.
   The fix is a generated "what each number is read from" table in the README, from the same sources
   `metrics.json` already carries. That is the next landing, not a reworded sentence.
+
+## D-38 - Three shared guards, installed with their defects named
+
+soc-suite sent three guards, then re-issued two of them with fixes, and one of the re-issues was still
+broken. What is in the repository now, and what each one actually does here:
+
+- `scripts/check_staged.py` (their fixed copy, sha256 10460fa2...) is called by `scripts/land.py` with
+  the exact list of files after `git add -A`, and by `.githooks/pre-commit` with `--intends-all`.
+  Proven both ways in a scratch clone: an unstaged edit gives `STAGING: README.md differs from HEAD but
+  is not staged`, the commit is refused and HEAD does not move; a good commit prints `3 file(s)
+  intended, each staged with a different blob than HEAD`.
+- The first re-issue they sent still had `git diff --name-only`, which is empty once everything is
+  staged: run in a clone, it printed "no files named as intended" and let a commit through. I patched
+  that copy before their fixed one arrived, and the fixed one is what is installed.
+- `scripts/check_svg_claims.py` (sha256 054493a4...) plus `docs/svg-claims.json`, now claiming each
+  figure with the label it is drawn under. Proof it refuses, run against a scratch repo with the
+  header's number changed to 66 of 66: `WRONG LABEL ... '65/66' is drawn, but not with 'PROVIDER
+  FINGERPRINTS MATCHED'`, `UNCLAIMED ... draws '66' ... and no claim accounts for it`, exit 1. Against
+  this repository: 10 numbers checked, 0 stale, 0 unowned, 0 unclaimed, 0 mislabelled, exit 0.
+- `scripts/check_readme_row_numbers.py` (their rename) reads the README's new "What each number is read
+  from" table: 14 rows with a named source, 11 numbers checked, 0 problems.
+
+Two things about this environment that change how the guards are used:
+
+- `git config --get core.hooksPath` answers `/dev/null` from `GIT_CONFIG_PARAMETERS`, which this
+  sandbox sets, so a repo-local `git config core.hooksPath .githooks` reads back correctly and the
+  effective value stays `/dev/null`: hooks do not run. The proof above used `env -u
+  GIT_CONFIG_PARAMETERS`. That is why `land.py` runs the staging check by hand with the explicit file
+  list rather than relying on the hook.
+- `check_staged.py` cannot run in the sweep: it compares the working tree against the index, so it is
+  red by design on any tree with an unstaged change. It is named in `scripts/check_all.json` under
+  `exempt_guards` with that reason, and the runner prints `skip` rather than `ok`, so nobody reads it
+  as coverage.
+
+`scripts/check_header_svg.py` stays beside the shared SVG guard, on main's ruling: the shared one sweeps
+every SVG for an unowned number and binds a number to its label; mine checks the README alt text, which
+neither the shared guard nor any page guard reads, and which is where a typed 6 was hiding.

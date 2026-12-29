@@ -85,6 +85,20 @@ def _floor() -> int:
         return 1
 
 
+def _exempt_guards() -> dict:
+    """Guards that cannot run in the sweep, each with the reason it cannot.
+
+    A guard that needs an argument the sweep does not have, or that is red by design while the tree
+    is dirty, must be named here rather than wired in to watch nothing: "0 checks, ok" is the failure
+    this whole runner exists to prevent.
+    """
+    try:
+        with open(CONFIG, encoding="utf-8") as fh:
+            return json.load(fh).get("exempt_guards") or {}
+    except (OSError, ValueError):
+        return {}
+
+
 def _guard_floor() -> int:
     """How many guards must run for a green result to mean anything.
 
@@ -132,7 +146,12 @@ def run_all(verbose: bool = True) -> int:
     failures = 0
     before = _tree_state()
     ran = 0
+    exempt = _exempt_guards()
     for path, extra in guards():
+        name = os.path.relpath(path, ROOT)
+        if name in exempt:
+            print("skip %s  %s" % (name, exempt[name]))
+            continue
         ran += 1
         result = _run(path, *extra)
         name = os.path.relpath(path, ROOT)

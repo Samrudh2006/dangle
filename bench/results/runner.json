@@ -2,7 +2,7 @@
  "tests": 373,
  "guards": 29,
  "floor": 23,
- "ran_at": "2026-12-29T03:41:15Z",
- "commit": "a7e233d",
+ "ran_at": "2026-12-29T03:50:03Z",
+ "commit": "6b24e0f",
  "note": "written by scripts/check_all.py after a run in which every guard and the suite passed; read by scripts/render_figures.py"
 }

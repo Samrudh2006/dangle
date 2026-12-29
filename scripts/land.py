@@ -51,6 +51,12 @@ def main(argv=None) -> int:
         return 1
 
     run(["git", "add", "-A"], check=True)
+    # Named check_staged.py, from soc-suite, whose fixed copy also compares every tracked file
+    # against its index blob on a bare invocation: this is a pre-commit tool that
+    # needs the list of files the commit intends to change, and the repo-wide sweep would run it
+    # with nothing to examine and print "ok" for a check that watched nothing. soc-suite's
+    # --intends-all is broken for the same reason (git diff is empty once everything is staged), so
+    # the list is passed explicitly, from git's own staged set.
     # A same-size edit, or a restored file with an older mtime, can be skipped by `git add` while
     # `git status` says the tree is clean. check_staged compares hash-object against HEAD's blob for
     # every file this commit intends to change, so the check is on the bytes rather than on git's

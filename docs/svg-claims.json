@@ -1,10 +1,10 @@
 {
  "docs/img/dangle-header.svg": [
-  "Fingerprints matched",
-  "Fingerprints unprobeable",
-  "Fingerprints drifted",
-  "Noise hosts checked",
-  "Dangling"
+  {"figure": "Fingerprints matched", "label": "PROVIDER FINGERPRINTS MATCHED"},
+  {"figure": "Fingerprints unprobeable", "label": "1 UNPROBEABLE, 0 DRIFTED"},
+  {"figure": "Fingerprints drifted", "label": "1 UNPROBEABLE, 0 DRIFTED"},
+  {"figure": "Noise hosts checked", "label": "QUIET HOSTS CHECKED"},
+  {"figure": "Dangling", "label": "CONFIRMED DANGLING"}
  ],
- "note": "The header draws five numbers in three cards: 65 of 66 matched, 1 unprobeable, 0 drifted, 388 noise hosts checked, and 1 confirmed dangling. Each is the figure named here; scripts/check_svg_claims.py reads them out of the SVG text nodes and fails on a drawn number no claim names."
+ "note": "Each claim names the label the figure is drawn with, so a number drawn beside a different label fails as WRONG LABEL rather than passing on the value alone."
 }
