@@ -1537,6 +1537,31 @@ def _pinned_fetch_paragraph():
             "page behind the name to fetch. <code>bench/fetch_via_doh.py</code> re-takes it.</p>")
 
 
+def _vantage():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "vantage.json")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _vantage_paragraph():
+    doc = _vantage()
+    if not doc:
+        return ""
+    return ("<p><strong>The probe's vantage is part of the measurement.</strong> "
+            + str(doc.get("differ_by_vantage") or 0) + " of the " + str(doc.get("entries_in_table") or 0)
+            + " entries answered differently on the nightly's runner than they do from here: "
+            + str(doc.get("local_matched") or 0) + " match the fingerprint when probed from this machine "
+            "and " + str(doc.get("local_unprobeable") or 0) + " cannot be probed at all, so what differs "
+            "is where the probe stands and not what the provider now serves. The four that match are "
+            "Cloudflare-fronted providers answering a datacenter address with a redirect or a challenge "
+            "where a residential probe gets the page the fingerprint expects. That is a blind spot worth "
+            "naming on this page rather than in a workflow: a verdict that flips on the prober's IP is a "
+            "verdict a reader would act on. The runner's answers are the nightly's own log lines, kept in "
+            "the record beside the local ones. <code>bench/vantage_probe.py</code> re-takes it.</p>")
+
+
 def facts_html(results):
     s, q = results["sensitivity"], results["quietness"]
     _providers = _refusal_providers()
@@ -1675,7 +1700,7 @@ slightly different set of names; a coverage number taken from the last run alone
 what has been decided, and one taken from a run that was wide and never kept would overcount it.
 """ + (str(_field_scan().get("unscanned") or 0) + """ names are still queued, which D-10 keeps so a
 wide hour is not lost. """ if _field_scan().get("unscanned") else "") + """<code>bench/field_cnames.py</code> re-takes it.</p>
-""" + _undecided_reasons_paragraph() + _certificate_paragraph() + _unreached_paragraph() + _resolution_paragraph() + _pinned_fetch_paragraph() + _decidable_paragraph() + _distribution_paragraph() + _rescan_delta() + """
+""" + _undecided_reasons_paragraph() + _certificate_paragraph() + _unreached_paragraph() + _resolution_paragraph() + _pinned_fetch_paragraph() + _vantage_paragraph() + _decidable_paragraph() + _distribution_paragraph() + _rescan_delta() + """
 <p><strong>A dangling verdict is not a finding until a public resolver agrees.</strong> The scan
 decides by its own resolver chain and one page fetch, and that is one opinion. Every dangling verdict
 it produces is asked again of Google and Cloudflare before the record is written: of """ + str(_field_scan().get("opinions_checked") or 0) + """ such verdicts, """ + str(_field_scan().get("opinions_confirmed") or 0) + """ """ + ("was" if (_field_scan().get("opinions_confirmed") or 0) == 1 else "were") + """ confirmed and """ + str(_field_scan().get("opinions_downgraded") or 0) + """ """ + ("was" if (_field_scan().get("opinions_downgraded") or 0) == 1 else "were") + """ downgraded to

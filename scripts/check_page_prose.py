@@ -34,6 +34,7 @@ UNREACHED = "bench/data/unreached-targets.json"
 RESOLUTION = "bench/data/resolution-stability.json"
 DECIDABLE = "bench/data/fingerprint-decidable.json"
 PINNED = "bench/data/fetch-via-doh.json"
+VANTAGE = "bench/data/vantage.json"
 
 # (record, [(name, key path)], sentence with {name} in it, what it means)
 CLAIMS = [
@@ -129,6 +130,13 @@ CLAIMS = [
      "they split into {cert} that presented a certificate not naming the host and {none} with no "
      "address at all",
      "what stopped each of those fetches; the split is this pass's, because the names flap"),
+    (VANTAGE, [("differ", ["differ_by_vantage"]), ("table", ["entries_in_table"]),
+               ("matched", ["local_matched"]), ("unprobeable", ["local_unprobeable"])],
+     "{differ} of the {table} entries answered differently on the nightly's runner than they do from "
+     "here: {matched} match the fingerprint when probed from this machine and {unprobeable} cannot be "
+     "probed at all",
+     "the same entries probed from two vantages; a verdict that flips on the prober's IP is one a "
+     "reader would act on"),
     (RETAKE, [("measured", ["measured_at"]), ("dangling", ["dangling"]), ("changed", ["changed"])],
      "Measured on 2026-12-24 over 66 names; re-checked on {when} (UTC), {dangling} still read the "
      "same way and {changed} have moved",

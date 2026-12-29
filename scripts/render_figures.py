@@ -33,6 +33,7 @@ PRESENTED = "bench/data/tls-presented.json"
 UNREACHED = "bench/data/unreached-targets.json"
 RESOLUTION = "bench/data/resolution-stability.json"
 DECIDABLE = "bench/data/fingerprint-decidable.json"
+VANTAGE = "bench/data/vantage.json"
 
 # name, file, keys, op, note. op is how several keys become one value:
 #   value  one key, printed as it is      ratio  two keys, "a/b"      range  two keys, "low-high"
@@ -85,6 +86,8 @@ FIGURES = [
      "zones that answer a name nobody registered with nothing, or answer any name at all"),
     ("Fingerprint entries probed", DECIDABLE, ["entries"], "value",
      "the denominator the count above is over"),
+    ("Fingerprint entries that answer differently by vantage", VANTAGE, ["differ_by_vantage"], "value",
+     "the same entries probed from the nightly's runner and from here"),
     ("Walked per thousand", FOLDED, ["walked_per_thousand"], "value",
      "the walked companies on their own; a walk, not a sample"),
     ("Sample per thousand", FOLDED, ["sample_per_thousand"], "value",

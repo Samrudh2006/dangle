@@ -1,0 +1,118 @@
+{
+ "differ_by_vantage": 5,
+ "entries": [
+  {
+   "differs": true,
+   "id": "agilecrm",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "runner": {
+    "expected": [
+     403
+    ],
+    "missing": [
+     "Just a moment..."
+    ],
+    "result": "drift",
+    "status": 302
+   }
+  },
+  {
+   "differs": true,
+   "id": "strikingly",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "runner": {
+    "expected": [
+     403
+    ],
+    "missing": [
+     "Request blocked"
+    ],
+    "result": "drift",
+    "status": 301
+   }
+  },
+  {
+   "differs": true,
+   "id": "thinkific",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "runner": {
+    "expected": [
+     404
+    ],
+    "missing": null,
+    "result": "drift",
+    "status": 403
+   }
+  },
+  {
+   "differs": true,
+   "id": "wordpress",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "match",
+    "status": null
+   },
+   "runner": {
+    "expected": [
+     403
+    ],
+    "missing": [
+     "Checking your browser"
+    ],
+    "result": "drift",
+    "status": 302
+   }
+  },
+  {
+   "differs": true,
+   "id": "zendesk",
+   "local": {
+    "error": null,
+    "missing": null,
+    "result": "unprobeable",
+    "status": null
+   },
+   "runner": {
+    "expected": [
+     403
+    ],
+    "missing": [
+     "Just a moment..."
+    ],
+    "result": "drift",
+    "status": 301
+   }
+  }
+ ],
+ "entries_compared": 5,
+ "entries_in_table": 66,
+ "error": null,
+ "local_matched": 4,
+ "local_unprobeable": 1,
+ "measured_at": "2026-12-29T03:54:21Z",
+ "note": "the runner's answers are the nightly's own log lines, kept above; the local answers were taken now. An entry that disagrees is vantage-dependent: the provider is answering this probe differently because of where it comes from, which is not a provider changing its mind and not something a fingerprint can fix.",
+ "question": "does a fingerprint entry answer the same way from a GitHub runner as from here",
+ "runner": {
+  "at": "2026-12-28T12:20:31Z",
+  "job": "all 66 fingerprints re-probed (nightly and manual)",
+  "run_id": 52293674261,
+  "step": "Every one of the 66 fingerprints is re-probed against its live provider",
+  "summary_line": "66 entries: 61 match today's provider response, 5 drifted, 0 unreachable, 0 unprobeable"
+ }
+}

@@ -873,3 +873,31 @@ Two things about this environment that change how the guards are used:
 `scripts/check_header_svg.py` stays beside the shared SVG guard, on main's ruling: the shared one sweeps
 every SVG for an unowned number and binds a number to its label; mine checks the README alt text, which
 neither the shared guard nor any page guard reads, and which is where a typed 6 was hiding.
+
+## D-39 - The probe's vantage is part of the measurement
+
+The nightly's only failing job is the one that re-probes all 66 fingerprints, and it has failed every
+time it ran. The 28 Dec log says why: `66 entries: 61 match, 5 drifted`, and the five are zendesk
+(301 where 403 was expected), agilecrm (302), wordpress (302), strikingly (301) and thinkific (403
+where 404 was expected).
+
+Probed from this machine, the same five answer differently again: 4 match the fingerprint and 1
+(zendesk) cannot be probed at all. So what differs is where the probe stands. Four of them are
+Cloudflare-fronted providers that answer a datacenter address with a redirect or a challenge and a
+residential probe with the page the fingerprint describes.
+
+That makes the nightly's red a measurement of the tool's blind spot rather than a provider changing its
+mind, and it belongs on the page: a verdict that flips on the prober's IP is a verdict a reader would
+act on. `bench/vantage_probe.py` records both answers per entry - the runner's from the run's own log
+lines, this machine's taken now - and the facts page states the count with the reason.
+
+The limit is stated in the record and not hidden: only the five the runner flagged are compared, because
+the runner's other 61 matched there and this machine's record matches here; nothing here proves the
+other 61 would not differ under a third vantage. What is measured is the five, and the page says "5 of
+the 66 entries answered differently on the nightly's runner than they do from here", not "5 of 66 differ
+by vantage in general".
+
+Not done: the nightly still exits non-zero on this. Main's instruction is not to widen the exit
+condition, and I have not: the honest end state is a job that reports the vantage count as a number
+beside the drift count, and that change needs the workflow to call this record, which is the next
+landing.
