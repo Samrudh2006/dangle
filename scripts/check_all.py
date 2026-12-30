@@ -43,7 +43,7 @@ CONFIG = os.path.join(ROOT, "scripts", "check_all.json")
 # guard was blamed for a socket timeout that another run of this same sweep was causing.
 LOCK = os.path.join(tempfile.gettempdir(), "dangle-gate.lock")
 RECORD = os.path.join(ROOT, "bench", "data", "fingerprints-verify.json")
-RECORD_WINDOW_HOURS = 26
+RECORD_WINDOW_HOURS = 36
 # A bin a guard can sit in without running is where a guard goes to be forgotten, and an exemption
 # list with no ceiling grows one entry at a time until the sweep is mostly exemptions. Each ceiling
 # is written down, printed on every run, and only goes down - raising one takes a commit that

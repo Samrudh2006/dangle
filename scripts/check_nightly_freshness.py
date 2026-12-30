@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when the nightly has not fired for more than 26 hours, or when the record is that old.
+"""Fail when the nightly has not fired for more than 36 hours, or when the record is that old.
 
 The nightly re-probes all 66 fingerprints from a GitHub runner, and the page publishes what that run
 found. A scheduled fire that never happened leaves a gap that looks exactly like a night where nothing
@@ -8,7 +8,7 @@ API and looking, three hours late.
 
 Two things can be stale, and they are not the same thing, so this says which one it examined:
 
-  with a token   asks the API for the newest scheduled run and fails when it is more than 26 hours old.
+  with a token   asks the API for the newest scheduled run and fails when it is more than 36 hours old.
                  This is the question the guard exists to answer: did the fire happen?
   without one    falls back to the age of bench/data/fingerprints-verify.json, the committed record of
                  the last verification. That file is only rewritten when someone runs the verification
@@ -30,7 +30,12 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECORD = os.path.join(ROOT, "bench", "data", "fingerprints-verify.json")
-WINDOW_HOURS = 26
+# 36 hours, not 26. The cron is 03:41Z and the fire on 2026-12-29 landed at 11:33Z - nearly eight
+# hours late, which is the scheduler's normal behaviour here, not an incident. At 26 hours a late
+# fire left two hours of margin, so the first slow day would have turned the local gate red for
+# GitHub's clock rather than for the code. The window has to cover a late fire plus a margin wide
+# enough that a red here still means what it says.
+WINDOW_HOURS = 36
 
 
 def parse(ts: str):

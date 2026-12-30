@@ -1321,7 +1321,7 @@ def readme(results):
         "A CNAME that points at itself is unverifiable, not a loop to be followed.",
         "Every number this README states names the file it is read from, and the row fails when the two "
         "disagree.",
-        "The verification record behind the fingerprint numbers is not older than 26 hours.",
+        "The verification record behind the fingerprint numbers is not older than 36 hours - the nightly cron is 03:41Z and a fire has landed nearly eight hours late, so the window covers a late fire rather than a punctual one.",
         "A caller's timeout is a deadline for the whole lookup, not a budget per attempt.",
     ):
         lines.append("- " + bullet)
@@ -1344,7 +1344,7 @@ def readme(results):
          "`test_a_cname_that_points_at_itself_is_unverifiable`"),
         ("Every stated number names the file it is read from",
          "`scripts/check_readme_row_numbers.py`"),
-        ("The verification record is not older than 26 hours",
+        ("The verification record is not older than 36 hours",
          "`scripts/check_nightly_freshness.py`"),
         ("A caller's timeout is a deadline for the whole lookup",
          "untested - a test that gives one slow zone a caller timeout and asserts the whole call returns inside it"),

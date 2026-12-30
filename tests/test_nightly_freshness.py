@@ -1,7 +1,7 @@
 """The freshness guard has to answer two different questions and say which one it answered.
 
 Did the scheduled run fire? That needs the API. How old is the committed record? That needs the file.
-The guard fails a scheduled run older than 26 hours, fails a record older than 26 hours, and fails when
+The guard fails a scheduled run older than 36 hours, fails a record older than 36 hours, and fails when
 the schedule has never started a run at all - and each of those messages says what it examined.
 """
 import json
@@ -36,7 +36,7 @@ class NightlyFreshness(unittest.TestCase):
         self.assertIn(expect_text, out.stdout)
 
     def test_a_scheduled_run_inside_the_window_passes(self):
-        self.check("2026-12-29T03:45:00Z", "2026-12-29T12:00:00Z", 0, "inside the 26-hour window")
+        self.check("2026-12-29T03:45:00Z", "2026-12-29T12:00:00Z", 0, "inside the 36-hour window")
 
     def test_a_scheduled_run_older_than_a_night_fails_and_says_how_stale(self):
         self.check("2026-12-27T03:45:00Z", "2026-12-29T12:00:00Z", 1,
