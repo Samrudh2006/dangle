@@ -30,6 +30,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # before anything reads the object store, and is switched off for every command that follows.
 QUIET = ["-c", "gc.auto=0", "-c", "maintenance.auto=false"]
 
+# The identity a landing must carry, author and committer. It is set on the commit command itself rather
+# than left to a hook or to .git/config: this environment runs every git command with
+# core.hooksPath=/dev/null on the command line (GIT_CONFIG_PARAMETERS carries it), so no pre-commit hook
+# here has ever run - not this repository's, not anyone's - and a rule kept only in a hook is a rule
+# nobody enforces. The commit is read back afterwards and refused if it carries anything else.
+NAME = "Venkata Satya Samrudh Dwivedula"
+EMAIL = "samrudhdwivedula12@gmail.com"
+
 
 def run(cmd, **kwargs):
     return subprocess.run(cmd, cwd=ROOT, **kwargs)
@@ -85,9 +93,17 @@ def main(argv=None) -> int:
     if check.returncode != 0:
         print("\nthe staged set does not match the intended files: nothing committed, nothing pushed.")
         return 1
-    run(["git"] + QUIET + ["-c", "user.name=Venkata Satya Samrudh Dwivedula",
-                           "-c", "user.email=samrudhdwivedula12@gmail.com",
+    run(["git"] + QUIET + ["-c", "user.name=" + NAME, "-c", "user.email=" + EMAIL,
                            "commit", "-q", "-F", args.message_file], check=True)
+    # Read the commit back rather than trusting the flags: what git wrote is the blob, the flags are the
+    # intention. A wrong identity here means the commit exists and must be fixed before it is pushed.
+    written = run(["git", "log", "-1", "--format=%an <%ae>|%cn <%ce>"],
+                  capture_output=True, text=True).stdout.strip()
+    expected = "%s <%s>|%s <%s>" % (NAME, EMAIL, NAME, EMAIL)
+    if written != expected:
+        print("the commit carries %r, not %r: nothing pushed. Fix the identity (git commit --amend "
+              "--reset-author) before landing." % (written, expected), file=sys.stderr)
+        return 1
     push = run(["git"] + QUIET + ["push", "-q", "origin", "main"])
     if push.returncode != 0:
         print("the commit exists but the push failed; do not re-commit, re-run the push",
