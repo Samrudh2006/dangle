@@ -179,10 +179,8 @@ unverifiable, not as findings.</li>
 </ul>
 
 <h2 id="limits">Honest limits</h2>
-<p>What this build cannot do, and the thing that would go red if it stopped being true. The same
-eight claims the README states, from the same list in <code>bench/render_docs.py</code>;
-<code>scripts/check_limits_backed.py</code> fails if either the README or this page stops naming the
-evidence.</p>
+<p>What it cannot do, and the test that would go red if it stopped being true. The same eight claims
+as the README, from one list, and the README names which of them goes red first.</p>
 <ul>
 <li>A redirect is followed only within the host under test, and only to an address that is public unicast - never loopback, private, carrier-grade NAT or a cloud metadata address. <span class="held">held by test_a_hop_to_another_host_is_refused, test_a_public_name_resolving_to_the_metadata_address_is_refused, test_loopback_and_private_addresses_are_refused</span></li>
 <li>A zone that answers its own unregistered names cannot confirm anything, so the tool refuses to compare and says so. <span class="held">held by test_a_zone_that_answers_its_unregistered_names_is_not_confirmed</span></li>

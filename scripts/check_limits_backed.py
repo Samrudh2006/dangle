@@ -58,7 +58,7 @@ def rows(text: str) -> list:
                 continue
             if cells[0].lower() == "limit":
                 continue
-            out.append((cells[0], cells[1]))
+            out.append((cells[0], cells[1], cells[2] if len(cells) > 2 else ""))
     return out
 
 
@@ -96,7 +96,7 @@ def problems(readme: str, names: set, page: str = "") -> tuple:
         out.append("%d limit(s) but only %d row(s): a limit with no row is a sentence" %
                    (len(limits), len(table)))
     untested = 0
-    for limit, held in table:
+    for limit, held, first in table:
         named = re.findall(r"`([^`]+)`", held)
         if not named and not held.lower().startswith("untested"):
             out.append("row '%s' names nothing backticked, so nothing holds it" % limit[:60])
@@ -108,6 +108,18 @@ def problems(readme: str, names: set, page: str = "") -> tuple:
                 out.append("row '%s' names %s, which is not a test in tests/" % (limit[:60], name))
         if held.lower().startswith("untested"):
             untested += 1
+        # Which test goes red first is a different question from which tests hold the claim: the
+        # second is a family, the first is the one that catches a change. It has to be exactly one
+        # name, and it has to be one of the family - a first-to-red that holds nothing is a label.
+        first_named = re.findall(r"`([^`]+)`", first)
+        if not first_named:
+            out.append("row '%s' does not say which test goes red first" % limit[:60])
+        elif len(first_named) > 1:
+            out.append("row '%s' names %d tests as going red first; exactly one can be first"
+                       % (limit[:60], len(first_named)))
+        elif first_named[0] not in named:
+            out.append("row '%s' says %s goes red first, but that is not one of the tests holding it"
+                       % (limit[:60], first_named[0]))
         if page:
             # The page carries the same claims from the same list. A limit that says one thing in
             # the README and another on the site is two claims with one test behind them, and the
@@ -170,7 +182,12 @@ def self_test() -> int:
         else:
             print("self-test: a missing script path is refused, because %s" % out[0])
     page = page_text()
-    broken_page = page.replace("test_a_cname_that_points_at_itself_is_unverifiable", "a name the page lost", 1)
+    # A name that appears once on the page: the first-to-red column repeats the first name of each
+    # family, so removing one of those would leave the claim's evidence still visible and the
+    # mutation would prove nothing. The second name of the redirect family appears only in its
+    # held-by list.
+    broken_page = page.replace("test_a_public_name_resolving_to_the_metadata_address_is_refused",
+                               "a name the page lost", 1)
     if broken_page == page:
         print("self-test: could not break the page, so that branch is unproven")
         ok = False
