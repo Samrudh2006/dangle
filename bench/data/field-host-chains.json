@@ -1,0 +1,43 @@
+{
+ "measured_at": "2026-12-30T14:45:58Z",
+ "question": "do the six field hosts' chains end in their own zone, which is the reason the page used to give for their costing nothing extra",
+ "method": "dangle.dns.cname_chain per host, timeout 6s, the same resolver the CLI uses",
+ "rows": [
+  {
+   "host": "aacrjournals.org",
+   "target": "aacrjournals.org",
+   "ends_in_own_zone": true
+  },
+  {
+   "host": "about.insider.com",
+   "target": "about-2qy.pages.dev",
+   "ends_in_own_zone": false
+  },
+  {
+   "host": "admin-ngcircadia.qa.huntington.com",
+   "target": "e239936.dsca.akamaiedge.net",
+   "ends_in_own_zone": false
+  },
+  {
+   "host": "agw-ext-mtls.huntington.com",
+   "target": "api-ext-mtls.pd.gcp.huntington.com",
+   "ends_in_own_zone": true
+  },
+  {
+   "host": "agw-in-ext-mtls.huntington.com",
+   "target": "api-ext-mtls.in.gcp.huntington.com",
+   "ends_in_own_zone": true
+  },
+  {
+   "host": "agw-in-ext.huntington.com",
+   "target": "api-ext.in.gcp.huntington.com",
+   "ends_in_own_zone": true
+  }
+ ],
+ "ends_in_own_zone": 4,
+ "outside_their_zone": [
+  "about.insider.com",
+  "admin-ngcircadia.qa.huntington.com"
+ ],
+ "conclusion": "two of the six chain outside the registrable domain - about.insider.com to pages.dev and admin-ngcircadia.qa.huntington.com to Akamai - so the page's stated cause was false. The cause the record measures is which part of the engine decided each host: the fingerprint table decided all six."
+}

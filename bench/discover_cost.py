@@ -43,12 +43,16 @@ def main(argv=None):
     ap.add_argument("--out", default=os.path.join(ROOT, "bench", "data", "discover-cost.json"))
     args = ap.parse_args(argv)
     fpdb = engine.load_fingerprints()
-    hosts = load_hosts(args.positives, args.limit) + load_hosts(args.field, args.limit)
+    # The corpus travels with the row: the page states what the field hosts cost separately from what
+    # the positives cost, and a sentence that splits a record by host name prefix is a sentence that
+    # breaks the first time a host is named differently.
+    hosts = ([(h, "positive") for h in load_hosts(args.positives, args.limit)]
+             + [(h, "field") for h in load_hosts(args.field, args.limit)])
     rows = []
-    for host in hosts:
+    for host, corpus in hosts:
         table = timed(host, fpdb, discover=False)
         measured = timed(host, fpdb, discover=True)
-        rows.append({"host": host, "table_only": table, "measured": measured,
+        rows.append({"host": host, "corpus": corpus, "table_only": table, "measured": measured,
                      "extra_requests": measured["requests"] - table["requests"],
                      "extra_ms": measured["ms"] - table["ms"],
                      "verdict_changed": table["verdict"] != measured["verdict"]})
@@ -60,6 +64,8 @@ def main(argv=None):
         "what": "the same hosts checked with the fingerprint table alone and with the measured channel, "
                 "counting HTTP requests and wall clock for each",
         "hosts": len(rows),
+        "positives": sum(1 for r in rows if r["corpus"] == "positive"),
+        "field": sum(1 for r in rows if r["corpus"] == "field"),
         "table_requests": sum(r["table_only"]["requests"] for r in rows),
         "measured_requests": sum(r["measured"]["requests"] for r in rows),
         "extra_requests": sum(r["extra_requests"] for r in rows),

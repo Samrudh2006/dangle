@@ -133,6 +133,16 @@ def expected(results: dict) -> list:
                        cost["table_requests"], cost["measured_requests"], cost["extra_requests"],
                        cost.get("verdicts_changed", 0))))
 
+    # What the field hosts cost, and why. The page used to give a reason it had not measured - that
+    # their chains end in their own zone - and the record says otherwise: two of the six chain to
+    # pages.dev and to Akamai. The cause the record does measure is which part of the engine decided
+    # them, so that is the cause the page states and the one held here.
+    if cost.get("field") is not None:
+        out.append(("bench/data/discover-cost.json /field and /rows[].measured.decided_by",
+                    "The %d field hosts cost nothing extra: the fingerprint table decided all %d, so "
+                    "the measured channel was never asked"
+                    % (cost["field"], cost["field"])))
+
     # The measured channel with the shipped table in place, on the same 66 positives.
     with_table = (record("discover-with-table.json") or {}).get("positives") or {}
     if with_table.get("confirmed") is not None:
@@ -331,6 +341,36 @@ def partition_problems(results: dict) -> list:
     return out
 
 
+def cause_problems() -> list:
+    """A reason the page gives for a number has to be the reason the record measures.
+
+    "The 6 field hosts cost nothing extra, because their chains end in their own zone" was a cause
+    nobody had checked. Two of the six chain into pages.dev and Akamai, so the sentence was false
+    about the thing it named. What the record does say is which part of the engine decided each host,
+    and that is now both the page's sentence and this check: if any field host were decided by the
+    measured channel, or cost anything extra, the page's reason would stop being true and the guard
+    has to say so rather than let the sentence stand.
+    """
+    cost = record("discover-cost.json") or {}
+    field = [r for r in cost.get("rows") or [] if r.get("corpus") == "field"]
+    if not field:
+        return []
+    out = []
+    for row in field:
+        by = (row.get("measured") or {}).get("decided_by")
+        if by != "fingerprint":
+            out.append("bench/data/discover-cost.json: %s was decided by %r, not by the fingerprint "
+                       "table, so the page's reason for the field hosts costing nothing is false"
+                       % (row.get("host"), by))
+        if row.get("extra_requests"):
+            out.append("bench/data/discover-cost.json: %s cost %d extra request(s), so the page's "
+                       "\"cost nothing extra\" is false" % (row.get("host"), row["extra_requests"]))
+    if cost.get("field") != len(field):
+        out.append("bench/data/discover-cost.json: /field says %r but %d rows are labelled field"
+                   % (cost.get("field"), len(field)))
+    return out
+
+
 def coverage(text: str, results: dict) -> tuple:
     """(held tokens, unheld tokens) - what the claims actually cover on the page."""
     held = set()
@@ -345,6 +385,7 @@ def check(text: str, results: dict) -> int:
     covered, unheld = coverage(text, results)
     out = out + validate_declared(text)
     out = out + partition_problems(results)
+    out = out + cause_problems()
     out = out + ["%s is one number split in two by a separator, not two claims" % pair
                  for pair in halves_only(text)]
     for line in out:
@@ -401,6 +442,31 @@ def self_test() -> int:
         print("self-test: a record whose buckets no longer add up to its total was accepted")
         return 1
     print("self-test: the committed records partition, and a bucket that breaks the total is refused")
+    if cause_problems():
+        print("self-test: the committed record does not support the page's reason: %s"
+              % cause_problems()[0])
+        return 1
+    cost_path = os.path.join(DATA, "discover-cost.json")
+    with open(cost_path, encoding="utf-8") as fh:
+        real_cost = json.load(fh)
+    broken_cost = json.loads(json.dumps(real_cost))
+    for row in broken_cost["rows"]:
+        if row.get("corpus") == "field":
+            row["measured"]["decided_by"] = "differential"
+            break
+    with open(cost_path, "w", encoding="utf-8") as fh:
+        json.dump(broken_cost, fh, indent=1)
+    try:
+        caught = cause_problems()
+    finally:
+        with open(cost_path, "w", encoding="utf-8") as fh:
+            json.dump(real_cost, fh, indent=1)
+    if not any("decided by" in line for line in caught):
+        print("self-test: a field host decided by something other than the fingerprint table was "
+              "accepted, so the page's reason is unguarded")
+        return 1
+    print("self-test: a field host decided by another part of the engine is refused, and the record "
+          "is put back")
     print("self-test: 1,543 and 3-5 and 25.8% each count once, and no pair sits one separator apart")
     print("self-test: the committed page passes, and a moved record fails")
     return 0

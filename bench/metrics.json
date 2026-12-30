@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-30T13:48:43Z",
+ "built_at": "2026-12-30T14:50:00Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -53,7 +53,7 @@
   },
   "discover_cost": {
    "path": "bench/data/discover-cost.json",
-   "sha256": "81fbf7678eec2f1a3c7c9cfe24f430b9ba003c7a5dc3f89c0d5dc41d3454df67"
+   "sha256": "176d170329c7eff9937dd10f8fa3fb17f8d7379feb58e9f8974698f9a918491e"
   },
   "scan_run": {
    "path": "bench/data/scan-run.json",
@@ -16364,6 +16364,7 @@
    "rows": [
     {
      "host": "dangle-hz57rbu7ka9a.github.io",
+     "corpus": "positive",
      "table_only": {
       "host": "dangle-hz57rbu7ka9a.github.io",
       "verdict": "not_a_candidate",
@@ -16384,6 +16385,7 @@
     },
     {
      "host": "dangle-nfott6n9oi1u.herokuapp.com",
+     "corpus": "positive",
      "table_only": {
       "host": "dangle-nfott6n9oi1u.herokuapp.com",
       "verdict": "dangling",
@@ -16404,6 +16406,7 @@
     },
     {
      "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
+     "corpus": "positive",
      "table_only": {
       "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
       "verdict": "not_a_candidate",
@@ -16424,6 +16427,7 @@
     },
     {
      "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
+     "corpus": "positive",
      "table_only": {
       "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
       "verdict": "dangling",
@@ -16444,6 +16448,7 @@
     },
     {
      "host": "dangle-1flro5n0xja0.netlify.app",
+     "corpus": "positive",
      "table_only": {
       "host": "dangle-1flro5n0xja0.netlify.app",
       "verdict": "not_a_candidate",
@@ -16464,6 +16469,7 @@
     },
     {
      "host": "dangle-7qeu45vuqrui.vercel.app",
+     "corpus": "positive",
      "table_only": {
       "host": "dangle-7qeu45vuqrui.vercel.app",
       "verdict": "not_a_candidate",
@@ -16484,6 +16490,7 @@
     },
     {
      "host": "aacrjournals.org",
+     "corpus": "field",
      "table_only": {
       "host": "aacrjournals.org",
       "verdict": "not_a_candidate",
@@ -16504,6 +16511,7 @@
     },
     {
      "host": "about.insider.com",
+     "corpus": "field",
      "table_only": {
       "host": "about.insider.com",
       "verdict": "not_a_candidate",
@@ -16524,6 +16532,7 @@
     },
     {
      "host": "admin-ngcircadia.qa.huntington.com",
+     "corpus": "field",
      "table_only": {
       "host": "admin-ngcircadia.qa.huntington.com",
       "verdict": "not_a_candidate",
@@ -16544,6 +16553,7 @@
     },
     {
      "host": "agw-ext-mtls.huntington.com",
+     "corpus": "field",
      "table_only": {
       "host": "agw-ext-mtls.huntington.com",
       "verdict": "not_a_candidate",
@@ -16564,6 +16574,7 @@
     },
     {
      "host": "agw-in-ext-mtls.huntington.com",
+     "corpus": "field",
      "table_only": {
       "host": "agw-in-ext-mtls.huntington.com",
       "verdict": "not_a_candidate",
@@ -16584,6 +16595,7 @@
     },
     {
      "host": "agw-in-ext.huntington.com",
+     "corpus": "field",
      "table_only": {
       "host": "agw-in-ext.huntington.com",
       "verdict": "not_a_candidate",
@@ -16602,7 +16614,9 @@
      "extra_ms": -112,
      "verdict_changed": false
     }
-   ]
+   ],
+   "positives": 6,
+   "field": 6
   },
   "scan_run": {
    "measured_at": "2026-12-27T23:26:04Z",

@@ -10,6 +10,7 @@
  "rows": [
   {
    "host": "dangle-hz57rbu7ka9a.github.io",
+   "corpus": "positive",
    "table_only": {
     "host": "dangle-hz57rbu7ka9a.github.io",
     "verdict": "not_a_candidate",
@@ -30,6 +31,7 @@
   },
   {
    "host": "dangle-nfott6n9oi1u.herokuapp.com",
+   "corpus": "positive",
    "table_only": {
     "host": "dangle-nfott6n9oi1u.herokuapp.com",
     "verdict": "dangling",
@@ -50,6 +52,7 @@
   },
   {
    "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
+   "corpus": "positive",
    "table_only": {
     "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
     "verdict": "not_a_candidate",
@@ -70,6 +73,7 @@
   },
   {
    "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
+   "corpus": "positive",
    "table_only": {
     "host": "dangle-yenhmf1cl7v4.s3-website-us-east-1.amazonaws.com",
     "verdict": "dangling",
@@ -90,6 +94,7 @@
   },
   {
    "host": "dangle-1flro5n0xja0.netlify.app",
+   "corpus": "positive",
    "table_only": {
     "host": "dangle-1flro5n0xja0.netlify.app",
     "verdict": "not_a_candidate",
@@ -110,6 +115,7 @@
   },
   {
    "host": "dangle-7qeu45vuqrui.vercel.app",
+   "corpus": "positive",
    "table_only": {
     "host": "dangle-7qeu45vuqrui.vercel.app",
     "verdict": "not_a_candidate",
@@ -130,6 +136,7 @@
   },
   {
    "host": "aacrjournals.org",
+   "corpus": "field",
    "table_only": {
     "host": "aacrjournals.org",
     "verdict": "not_a_candidate",
@@ -150,6 +157,7 @@
   },
   {
    "host": "about.insider.com",
+   "corpus": "field",
    "table_only": {
     "host": "about.insider.com",
     "verdict": "not_a_candidate",
@@ -170,6 +178,7 @@
   },
   {
    "host": "admin-ngcircadia.qa.huntington.com",
+   "corpus": "field",
    "table_only": {
     "host": "admin-ngcircadia.qa.huntington.com",
     "verdict": "not_a_candidate",
@@ -190,6 +199,7 @@
   },
   {
    "host": "agw-ext-mtls.huntington.com",
+   "corpus": "field",
    "table_only": {
     "host": "agw-ext-mtls.huntington.com",
     "verdict": "not_a_candidate",
@@ -210,6 +220,7 @@
   },
   {
    "host": "agw-in-ext-mtls.huntington.com",
+   "corpus": "field",
    "table_only": {
     "host": "agw-in-ext-mtls.huntington.com",
     "verdict": "not_a_candidate",
@@ -230,6 +241,7 @@
   },
   {
    "host": "agw-in-ext.huntington.com",
+   "corpus": "field",
    "table_only": {
     "host": "agw-in-ext.huntington.com",
     "verdict": "not_a_candidate",
@@ -248,5 +260,7 @@
    "extra_ms": -112,
    "verdict_changed": false
   }
- ]
+ ],
+ "positives": 6,
+ "field": 6
 }
