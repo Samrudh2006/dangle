@@ -321,6 +321,12 @@ def run_all(verbose: bool = True, state_path: str | None = None,
     key = tree_key() if state_path else ""
     green = load_state(state_path, key) if state_path else set()
     started = time.time()
+    found = [os.path.relpath(path, ROOT) for path, _ in guards()]
+    enumerated = set(found)
+    ran_names = set()
+    skipped_exempt = set()
+    skipped_args = set()
+    unexercised = set()
     for path, extra in guards():
         name = os.path.relpath(path, ROOT)
         if state_path and name in green:
@@ -336,9 +342,11 @@ def run_all(verbose: bool = True, state_path: str | None = None,
                   "Run the same command again to continue where this stopped." % (len(green), ran))
             return 75
         if name in exempt:
+            skipped_exempt.add(name)
             print("skip %s  %s" % (name, exempt[name]))
             continue
         ran += 1
+        ran_names.add(name)
         result = _run(path, *extra)
         name = os.path.relpath(path, ROOT)
         if result.returncode == 77:
@@ -349,11 +357,13 @@ def run_all(verbose: bool = True, state_path: str | None = None,
             tail = (result.stdout or result.stderr).strip().splitlines()
             print("skip %s  unexercised: %s" % (name, tail[-1] if tail else "no reason given"))
             ran -= 1
+            unexercised.add(name)
             continue
         if result.returncode != 0 and "the following arguments are required" in result.stderr:
             # a guard that needs a fixture or a run directory cannot be called
             # blind; say so instead of pretending it passed or failed
             print("skip %s  needs arguments of its own" % name)
+            skipped_args.add(name)
             continue
         if result.returncode != 0:
             failures += 1
@@ -372,6 +382,23 @@ def run_all(verbose: bool = True, state_path: str | None = None,
     floor = _guard_floor()
     guards_ran = ran
     print("%d guards ran (floor %d)" % (ran, floor))
+    # A floor notices a guard that disappears from the repository. It cannot notice a guard that is
+    # still there and stopped being swept - on 2026-12-30 a restructure of this loop dropped two
+    # guards into a phase that never ran, and the sweep said green because the floor was 23 and 35
+    # cleared it. Sets rather than counts, both directions: a count misses one guard swapped for
+    # another, which is the same cardinality and a different run.
+    accounted = ran_names | skipped_exempt | skipped_args | unexercised
+    missing = sorted(enumerated - accounted)
+    extra = sorted(ran_names - enumerated)
+    if missing or extra:
+        failures += 1
+        print("FAIL the sweep did not account for every guard it found", file=sys.stderr)
+        for name in missing:
+            print("     found and did not run: %s" % name, file=sys.stderr)
+        for name in extra:
+            print("     ran and was not found by the enumeration: %s" % name, file=sys.stderr)
+        print("     a guard that is still in the repository and no longer in the sweep is a guard "
+              "that stopped watching", file=sys.stderr)
     if floor and ran < floor:
         failures += 1
         print("FAIL %d guards ran but the floor is %d: a guard was removed or stopped being "
