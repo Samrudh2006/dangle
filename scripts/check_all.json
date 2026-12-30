@@ -1,7 +1,7 @@
 {
  "self_test_floor": 38,
  "note": "the number of broken figures the self-test proves today; raising it is welcome, lowering it is a red build. guard_floor is how many guards must actually run: the glob stops a guard being dropped from a list, the floor stops it being dropped from the repository. ci_parity_exceptions lists checks CI runs that the local runner cannot, each with its reason; scripts/check_ci_parity.py fails on an undeclared one and on a declaration CI no longer runs. self_test_exempt names the visible numbers that are rules of the method rather than measurements, each with its reason; every other number on the page must be proved breakable by the self-test.",
- "guard_floor": 39,
+ "guard_floor": 40,
  "ci_parity_exceptions": {
   "dangle fingerprints --verify --only github-pages": "a live provider re-probe; the local runner does not spend a stranger's provider requests on every guard run, and the same check runs on every push in CI and nightly for all 66",
   "dangle fingerprints --verify --only github-pages heroku aws-s3 aws-s3-website netlify vercel azure-app-service cloudfront": "the same live re-probe over eight providers; it is CI's own coverage measurement, not a local guard",
