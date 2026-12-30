@@ -7,8 +7,11 @@ what ref it holds and refuses to call it landed when the two disagree.
 """
 import os
 import sys
+import io
+import time
 import types
 import unittest
+from contextlib import redirect_stderr
 from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,6 +43,10 @@ def fake_run(remote_sha, calls, identity=IDENTITY, recorded=BLOB, on_disk=BLOB):
             out = recorded + "\n"
         elif "rev-parse" in cmd and "HEAD" in cmd:
             out = LOCAL + "\n"
+        elif "log" in cmd and "--format=%ct" in cmd:
+            out = str(int(time.time())) + "\n"
+        elif "log" in cmd and "--format=%h %s" in cmd:
+            out = "aaaaaaa the last commit\n"
         elif "log" in cmd and "--format=%an <%ae>|%cn <%ce>" in cmd:
             out = identity + "\n"
         elif "ls-remote" in cmd:
@@ -64,16 +71,45 @@ class PushVerification(unittest.TestCase):
 
     def test_a_remote_that_disagrees_is_not_a_landing(self):
         calls = []
-        with mock.patch.object(land, "run", fake_run("b" * 40, calls)):
+        with mock.patch.object(land, "run", fake_run("b" * 40, calls)), redirect_stderr(io.StringIO()):
             code = land.main(["--message-file", self.msg])
         self.assertEqual(code, 1)
 
+    def test_a_message_file_older_than_the_last_commit_is_refused(self):
+        """A land whose message was never written reuses the previous landing's words."""
+        import time as _time
+        calls = []
+        with open(self.msg, "w", encoding="utf-8") as fh:
+            fh.write("stale message\n")
+        old = _time.time() - 3600
+        os.utime(self.msg, (old, old))
+        err = io.StringIO()
+        with mock.patch.object(land, "run", fake_run(LOCAL, calls)), redirect_stderr(err):
+            code = land.main(["--message-file", self.msg])
+        self.assertEqual(code, 1)
+        self.assertFalse(any("commit" in c for c in calls), "it committed with the previous message")
+        self.assertIn("has not been modified since the last commit", err.getvalue())
+
+    def test_the_same_stale_message_is_allowed_when_asked_for(self):
+        import time as _time
+        calls = []
+        with open(self.msg, "w", encoding="utf-8") as fh:
+            fh.write("deliberate re-land\n")
+        old = _time.time() - 3600
+        os.utime(self.msg, (old, old))
+        with mock.patch.object(land, "run", fake_run(LOCAL, calls)):
+            code = land.main(["--message-file", self.msg, "--reuse-message"])
+        self.assertEqual(code, 0)
+
     def test_a_staged_blob_that_is_not_the_file_on_disk_stops_the_commit(self):
         calls = []
-        with mock.patch.object(land, "run", fake_run(LOCAL, calls, on_disk=ON_DISK)):
+        err = io.StringIO()
+        with mock.patch.object(land, "run", fake_run(LOCAL, calls, on_disk=ON_DISK)), redirect_stderr(err):
             code = land.main(["--message-file", self.msg])
         self.assertEqual(code, 1)
         self.assertFalse(any("commit" in c for c in calls), "it committed a blob that is not the file")
+        self.assertIn("carries content that is not the file on disk", err.getvalue())
+        self.assertIn("docs/index.html", err.getvalue())
 
     def test_a_commit_whose_blob_is_not_the_file_on_disk_is_not_pushed(self):
         calls = []
@@ -93,7 +129,9 @@ class PushVerification(unittest.TestCase):
                 out = ON_DISK + "\n"
             elif "rev-parse" in cmd and any(a.startswith(":") or a.startswith("HEAD:") for a in cmd):
                 state["n"] += 1
-                out = (BLOB if state["n"] == 1 else "e" * 40) + "\n"   # index ok, HEAD is NULs
+                # The index agrees with the file; the commit does not - the case a single pre-commit
+                # comparison cannot see.
+                out = (ON_DISK if state["n"] == 1 else "e" * 40) + "\n"
             elif "rev-parse" in cmd and "HEAD" in cmd:
                 out = LOCAL + "\n"
             elif "log" in cmd and "--format=" in joined:
@@ -102,22 +140,26 @@ class PushVerification(unittest.TestCase):
                 out = LOCAL + "\trefs/heads/main\n"
             return types.SimpleNamespace(returncode=0, stdout=out, stderr="")
 
-        with mock.patch.object(land, "run", run):
+        err = io.StringIO()
+        with mock.patch.object(land, "run", run), redirect_stderr(err):
             code = land.main(["--message-file", self.msg])
         self.assertEqual(code, 1)
         self.assertFalse(any("push" in c for c in calls), "it pushed a commit whose blob is not the file")
+        self.assertIn("the commit carries content that is not the file on disk", err.getvalue())
 
     def test_a_commit_carrying_the_wrong_identity_is_refused_before_the_push(self):
         calls = []
         wrong = "Someone Else <someone@example.com>|Someone Else <someone@example.com>"
-        with mock.patch.object(land, "run", fake_run(LOCAL, calls, identity=wrong)):
+        err = io.StringIO()
+        with mock.patch.object(land, "run", fake_run(LOCAL, calls, identity=wrong)), redirect_stderr(err):
             code = land.main(["--message-file", self.msg])
         self.assertEqual(code, 1)
+        self.assertIn("Someone Else", err.getvalue())
         self.assertFalse(any("push" in c for c in calls), "it pushed a commit with the wrong identity")
 
     def test_an_unreadable_remote_is_not_a_landing(self):
         calls = []
-        with mock.patch.object(land, "run", fake_run("", calls)):
+        with mock.patch.object(land, "run", fake_run("", calls)), redirect_stderr(io.StringIO()):
             code = land.main(["--message-file", self.msg])
         self.assertEqual(code, 1)
 

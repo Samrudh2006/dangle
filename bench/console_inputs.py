@@ -18,6 +18,7 @@ import argparse
 import base64
 import hashlib
 import json
+import signal
 import os
 import socket
 import subprocess
@@ -41,6 +42,69 @@ def free_port() -> int:
         return s.getsockname()[1]
 
 
+def group_pids(pgid: int) -> list[int]:
+    """Every live pid in a process group, read from /proc rather than guessed."""
+    out = []
+    try:
+        entries = os.listdir("/proc")
+    except OSError:
+        return out
+    for entry in entries:
+        if not entry.isdigit():
+            continue
+        try:
+            with open("/proc/%s/stat" % entry, encoding="utf-8") as fh:
+                fields = fh.read().rsplit(") ", 1)[-1].split()
+            if int(fields[2]) == pgid:
+                out.append(int(entry))
+        except (OSError, IndexError, ValueError):
+            continue
+    return out
+
+
+def kill_group(proc, grace: float = 10.0) -> int:
+    """Kill the browser's whole process group, wait for it, and report how many it reaped.
+
+    chrome is a tree: terminating the parent leaves its children running, and a child whose
+    parent is gone is reparented here and never reaped, so each gate run left dozens of zombie
+    PIDs for the next run to trip over. A negative pid signals the group, and waiting collects
+    the exit status instead of leaving it to an init that does not reap.
+    """
+    try:
+        pgid = os.getpgid(proc.pid)
+    except OSError:
+        pgid = None
+    if pgid is not None and pgid in (os.getpgrp(), os.getpid()):
+        # A browser that did not get its own session shares this process's group. Signalling that
+        # group would kill the gate that is doing the measuring - which is exactly how a test
+        # suite died with a KeyboardInterrupt mid-import. Kill the one process instead.
+        pgid = None
+    reaped = len(group_pids(pgid)) if pgid is not None else 0
+    for sig, wait in ((signal.SIGTERM, grace), (signal.SIGKILL, 5.0)):
+        if pgid is not None:
+            try:
+                os.killpg(pgid, sig)
+            except OSError:
+                pass
+        else:
+            try:
+                proc.kill() if sig == signal.SIGKILL else proc.terminate()
+            except OSError:
+                pass
+        try:
+            proc.wait(timeout=wait)
+            break
+        except Exception:  # noqa: BLE001 - a process that will not die yet is not an error
+            continue
+    try:
+        proc.wait(timeout=5)
+    except Exception:  # noqa: BLE001
+        pass
+    if reaped > 1:
+        print("reaped %d browser process(es) in group %s" % (reaped, pgid), file=sys.stderr)
+    return reaped
+
+
 class Browser:
     def __init__(self, width: int = 1440, height: int = 1100):
         self.port = free_port()
@@ -48,7 +112,8 @@ class Browser:
             [CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
              "--remote-debugging-port=%d" % self.port, "--user-data-dir=/tmp/cdp-console-%d" % self.port,
              "--window-size=%d,%d" % (width, height), "about:blank"],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            start_new_session=True)
         for _ in range(120):
             try:
                 urllib.request.urlopen("http://127.0.0.1:%d/json/version" % self.port, timeout=1)
@@ -115,11 +180,7 @@ class Browser:
         try:
             self.ws.close()
         finally:
-            self.proc.terminate()
-            try:
-                self.proc.wait(timeout=10)
-            except Exception:
-                self.proc.kill()
+            kill_group(self.proc)
 
 
 def shipped_engine(page_url: str) -> dict:

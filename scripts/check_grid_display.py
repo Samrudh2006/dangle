@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -62,6 +63,48 @@ JS = """(() => {
 })()"""
 
 
+def instrument_available() -> bool:
+    """Whether the browser this guard measures with is on the box at all."""
+    return shutil.which(os.environ.get("CHROME", "google-chrome")) is not None
+
+
+def measure(url, width, height, js, settle, prepare=None, attempts=2):
+    """(value, None) or (None, why the page was never read).
+
+    Two attempts, because a socket that drops once is a flaky instrument and one that
+    drops twice is a result. The failure carries the exception, the attempt and the
+    elapsed seconds, so a hang cannot be written down as a layout verdict.
+    """
+    last = ""
+    for attempt in range(1, attempts + 1):
+        started = time.time()
+        b = None
+        try:
+            b = Browser(width, height)
+            if prepare is not None:
+                prepare(b)
+            b.goto(url)
+            time.sleep(settle)
+            return b.evaluate(js), None
+        except Exception as exc:  # noqa: BLE001 - any failure here is a verdict, not a crash
+            last = ("%s: %s (attempt %d, %.0fs)"
+                    % (type(exc).__name__, str(exc).replace("\n", " ")[:160],
+                       attempt, time.time() - started))
+        finally:
+            if b is not None:
+                try:
+                    b.close()
+                except Exception:  # noqa: BLE001 - a close that throws is not a measurement
+                    pass
+    return None, last
+
+
+def could_not_check(port, why) -> int:
+    print("  COULD NOT CHECK the browser never read the page on port %d: %s" % (port, why))
+    print("  COULD NOT CHECK this is not a layout verdict - nothing about the layout was measured")
+    return 1
+
+
 def main() -> int:
     port = free_port()
     srv = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1",
@@ -72,13 +115,17 @@ def main() -> int:
             break
         except OSError:
             time.sleep(0.1)
-    b = Browser(1440, 1000)
-    try:
-        b.goto("http://127.0.0.1:%d/index.html" % port)
-        time.sleep(2.0)
-        out = b.evaluate(JS) or {}
-    finally:
-        b.close()
+    if not instrument_available():
+        print("UNEXERCISED no %s on this box, so the layout was not measured - install it to "
+              "exercise this guard" % os.environ.get("CHROME", "google-chrome"))
+        srv.terminate()
+        return 77
+    url = "http://127.0.0.1:%d/index.html" % port
+    out, why = measure(url, 1440, 1000, JS, 2.0)
+    if why:
+        srv.terminate()
+        return could_not_check(port, why)
+    out = out or {}
     rows, grids, flat = out.get("rows_checked", 0), out.get("grids", 0), out.get("flat", [])
     if grids == 0:
         print("  FAIL no element computes to grid at 1440; the desktop layout is a single column")
@@ -93,38 +140,34 @@ def main() -> int:
     # The second half: the named containers compute what the page says they compute.
     problems = []
     for width, wanted in EXPECTED.items():
-        b = Browser(width, 900)
-        try:
+        def prepare(b, width=width):
             if width < 600:
                 b.send("Emulation.setDeviceMetricsOverride", width=width, height=900,
                        deviceScaleFactor=1, mobile=True)
-            b.goto("http://127.0.0.1:%d/index.html" % port)
-            time.sleep(1.5)
-            got = b.evaluate("""(() => {
+        got, why = measure(url, width, 900, """(() => {
               const out = {};
               document.querySelectorAll('.hero, .stats').forEach(el => {
                 const k = '.' + (el.classList.contains('hero') ? 'hero' : 'stats');
                 out[k] = getComputedStyle(el).display;
               });
               return out;
-            })()""") or {}
-        finally:
-            b.close()
+            })()""", 1.5, prepare=prepare)
+        if why:
+            srv.terminate()
+            return could_not_check(port, why)
+        got = got or {}
         for selector, want in wanted.items():
             if got.get(selector) != want:
                 problems.append("%s computes %r at %d, the page says %r"
                                 % (selector, got.get(selector), width, want))
     for width, (selector, floor) in MIN_ROW_TEXT.items():
-        b = Browser(width, 900)
-        try:
-            b.goto("http://127.0.0.1:%d/index.html" % port)
-            time.sleep(1.5)
-            got = b.evaluate("""(() => {
+        got, why = measure(url, width, 900, """(() => {
               const el = document.querySelector(%r);
               return el ? Math.round(el.getBoundingClientRect().width) : null;
-            })()""" % selector)
-        finally:
-            b.close()
+            })()""" % selector, 1.5)
+        if why:
+            srv.terminate()
+            return could_not_check(port, why)
         if got is None:
             problems.append("%s was not found at %d, so this guard examined nothing" % (selector, width))
         elif got < floor:

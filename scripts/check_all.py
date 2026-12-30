@@ -22,6 +22,7 @@ guard to reject it.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import glob
 import json
 import os
@@ -35,6 +36,52 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.path.join(ROOT, "scripts", "check_all.json")
+# One gate run per box, per repository. Two runs overlap on the same box and the second one's
+# browser cannot get a socket, which reads exactly like a broken layout guard: on 2026-12-30 a
+# guard was blamed for a socket timeout that another run of this same sweep was causing.
+LOCK = os.path.join(tempfile.gettempdir(), "dangle-gate.lock")
+
+
+def acquire_lock():
+    """The lock file handle, or None when another live run holds it.
+
+    The holder is written into the file - pid, working directory, start time - so the next
+    person who meets it can see whether to wait or whether something died holding it. A lock
+    whose pid is gone is reclaimed and says so, because a lock nobody can clear is a lock that
+    teaches people to kill processes at random.
+    """
+    for _ in range(2):
+        fh = open(LOCK, "a+")
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            fh.seek(0)
+            held = fh.read().strip()
+            fh.close()
+            pid = held.split()[0] if held else ""
+            alive = False
+            if pid.isdigit():
+                try:
+                    os.kill(int(pid), 0)
+                    alive = True
+                except OSError:
+                    alive = False
+            if alive:
+                print("REFUSED another gate run holds %s: %s" % (LOCK, held))
+                print("REFUSED nothing was started, so no browser of this run competes with it")
+                return None
+            print("reclaimed %s: its holder %s is gone" % (LOCK, held or "(no record)"))
+            try:
+                os.unlink(LOCK)
+            except OSError:
+                pass
+            continue
+        fh.seek(0)
+        fh.truncate()
+        fh.write("%d %s %s" % (os.getpid(), os.getcwd(), time.strftime("%Y-%m-%dT%H:%M:%S")))
+        fh.flush()
+        return fh
+    return None
 GUARD_DIRS = [d for d in ("scripts", "bench") if os.path.isdir(os.path.join(ROOT, d))]
 
 
@@ -155,6 +202,15 @@ def run_all(verbose: bool = True) -> int:
         ran += 1
         result = _run(path, *extra)
         name = os.path.relpath(path, ROOT)
+        if result.returncode == 77:
+            # The guard's instrument is not on this box, so it measured nothing. That is not a
+            # pass and it is not a failure: it is printed with its reason and it does not count
+            # toward the floor, because a guard that measured nothing must not help a run look
+            # green.
+            tail = (result.stdout or result.stderr).strip().splitlines()
+            print("skip %s  unexercised: %s" % (name, tail[-1] if tail else "no reason given"))
+            ran -= 1
+            continue
         if result.returncode != 0 and "the following arguments are required" in result.stderr:
             # a guard that needs a fixture or a run directory cannot be called
             # blind; say so instead of pretending it passed or failed
@@ -437,6 +493,9 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
+    lock = acquire_lock()
+    if lock is None:
+        return 75
     return run_all(verbose=not args.quiet)
 
 

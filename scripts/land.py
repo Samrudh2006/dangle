@@ -93,6 +93,9 @@ def main(argv=None) -> int:
     ap.add_argument("--message-file", required=True,
                     help="file holding the commit message, so prose never goes through a shell")
     ap.add_argument("--dry-run", action="store_true", help="run the guards and stop")
+    ap.add_argument("--reuse-message", action="store_true",
+                    help="allow a message file that has not been touched since the last commit, for the "
+                         "deliberate case of re-landing after a failed push")
     args = ap.parse_args(argv)
 
     for guard in ("scripts/check_worktree_matches_index.py", "scripts/check_all.py"):
@@ -118,6 +121,21 @@ def main(argv=None) -> int:
     if not message:
         print("the message file is empty", file=sys.stderr)
         return 1
+    # A message file persists between landings, so a land whose message was never written silently
+    # reuses the previous one. That happened on 2026-12-30: a call that timed out before writing
+    # /tmp/msg.txt left the last message in place, and 438dd05 landed carrying 6594f04's words over a
+    # different change - a commit whose message describes something else, which is the same fault as a
+    # status line standing in for the blob. A message older than the last commit is almost certainly the
+    # previous landing's.
+    last = run(["git", "log", "-1", "--format=%ct"], capture_output=True, text=True).stdout.strip()
+    if last.isdigit() and not args.reuse_message:
+        if os.path.getmtime(args.message_file) <= int(last):
+            print("the message file has not been modified since the last commit (%s): it is probably "
+                  "the previous landing's message. Write this landing's message, or pass "
+                  "--reuse-message if re-landing deliberately."
+                  % run(["git", "log", "-1", "--format=%h %s"], capture_output=True,
+                        text=True).stdout.strip(), file=sys.stderr)
+            return 1
 
     run(["git", "add", "-A"], check=True)
     # Named check_staged.py, from soc-suite, whose fixed copy also compares every tracked file

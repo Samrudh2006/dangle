@@ -151,12 +151,12 @@ def pin_of(repo: str, other: str) -> str | None:
     return None
 
 
-def source_numbers(repo: str, name: str, path: str, pointer: str, cache: dict) -> set[str] | None:
+def source_numbers(repo: str, name: str, path: str, pointer: str, cache: dict,
+                   ref: str = "origin/main") -> set[str] | None:
     key = (name, path, pointer)
     if key in cache:
         return cache[key]
     target = repo
-    ref = "origin/main"
     # A lane that writes "phishscope/weights.json" inside phishscope means weights.json: the
     # path repeats the repository it is already in. Strip it rather than resolve a doubled path.
     own = os.path.basename(repo.rstrip("/"))
@@ -175,6 +175,17 @@ def source_numbers(repo: str, name: str, path: str, pointer: str, cache: dict) -
         ref = pin_of(repo, name) or "origin/main"
     raw = None
     for candidate in candidates:
+        if ref == WORKTREE and target == repo:
+            # The record the README cites, as it is on disk - the same side of the comparison as the
+            # README itself. Reading one side from origin/main and the other from the worktree compares
+            # two different days and calls the difference stale.
+            try:
+                with open(os.path.join(repo, candidate), encoding="utf-8") as fh:
+                    raw = fh.read()
+                path = candidate
+                break
+            except OSError:
+                continue
         result = subprocess.run(["git", "-C", target, "show", "%s:%s" % (ref, candidate)],
                                 capture_output=True, text=True)
         if result.returncode == 0:
@@ -220,15 +231,33 @@ def rows_of(text: str):
         yield ("row", header, cells)
 
 
-def check(repo: str, ref: str = "origin/main") -> tuple[list[str], int, int]:
-    text = git(repo, "show", "%s:README.md" % ref)
+WORKTREE = "WORKTREE"
+
+
+def read_at(repo: str, ref: str, path: str) -> str:
+    """The file at a ref, or the file on disk when the ref is the working tree.
+
+    The default used to be origin/main, which made this un-passable as a gate: it compared what the
+    remote had against what the remote had, so the first commit that changed a number without its README
+    row turned it red for every later run, including the one that would have fixed it. On 2026-12-30
+    origin/main carried README 398 and runner 400 and nothing could land. A gate has to check the state
+    it is about to publish; --ref origin/main is still there for asking what a remote ref says.
+    """
+    if ref == WORKTREE:
+        with open(os.path.join(repo, path), encoding="utf-8") as fh:
+            return fh.read()
+    return git(repo, "show", "%s:%s" % (ref, path))
+
+
+def check(repo: str, ref: str = WORKTREE) -> tuple[list[str], int, int]:
+    text = read_at(repo, ref, "README.md")
     problems: list[str] = []
     cache: dict = {}
     notes: list[str] = []
     claims = {}
     try:
-        claims = json.loads(git(repo, "show", "%s:docs/readme-claims.json" % ref))
-    except (SystemExit, ValueError):
+        claims = json.loads(read_at(repo, ref, "docs/readme-claims.json"))
+    except (SystemExit, ValueError, OSError):
         claims = {}
     sections = {k.lower(): v for k, v in (claims.get("sections") or {}).items()}
     # A row can be declared not-a-detection-figure - a self-test count, a generator case count -
@@ -282,7 +311,7 @@ def check(repo: str, ref: str = "origin/main") -> tuple[list[str], int, int]:
         known: set[str] = set()
         resolved = False
         for name, path, pointer in matches:
-            numbers = source_numbers(repo, name, path, pointer or "", cache)
+            numbers = source_numbers(repo, name, path, pointer or "", cache, ref)
             if numbers is None:
                 problems.append("UNOWNED %r: names %s%s, which does not resolve" %
                                 (label, (name + ":" if name else ""), path))
@@ -300,7 +329,7 @@ def check(repo: str, ref: str = "origin/main") -> tuple[list[str], int, int]:
         known = set()
         names = []
         for name, path, pointer in matches:
-            numbers = source_numbers(repo, name, path, pointer or "", cache)
+            numbers = source_numbers(repo, name, path, pointer or "", cache, ref)
             if numbers is None:
                 continue
             known |= numbers
@@ -355,7 +384,9 @@ def check(repo: str, ref: str = "origin/main") -> tuple[list[str], int, int]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--repo", default=".")
-    ap.add_argument("--ref", default="origin/main", help="git ref to read (default origin/main)")
+    ap.add_argument("--ref", default=WORKTREE,
+                    help="git ref to read, or WORKTREE for the files on disk (the default: a gate checks "
+                         "what it is about to publish, not what the remote happens to hold)")
     args = ap.parse_args(argv)
     repo = os.path.abspath(args.repo)
     name = os.path.basename(repo.rstrip("/"))
