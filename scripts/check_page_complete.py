@@ -123,8 +123,8 @@ def fed_writer_problems(fed: set) -> list:
     for path in sorted(glob.glob(os.path.join(ROOT, "bench", "*.py"))
                        + glob.glob(os.path.join(ROOT, "scripts", "*.py"))):
         rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
-        if rel in ("scripts/check_all.py", "scripts/check_page_complete.py"):
-            continue  # their writes are the guard's own mutations, put back in a finally block
+        if rel == "scripts/check_page_complete.py":
+            continue  # its writes are a self-test's temporary files, not a tracked record
         with open(path, encoding="utf-8") as fh:
             source = fh.read()
         if not any(name in source for name in fed):

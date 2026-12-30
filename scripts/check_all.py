@@ -647,44 +647,14 @@ def self_test() -> int:
             print("     exempt %r: %s" % (figure, exempt[figure]))
         return 0 if ok else 1
 
-    # No --page route: break the real page once, run every guard, restore it.
-    caught = 0
-    try:
-        for figure in figures:
-            atomic_io.write_text(page, _break(original, figure))
-            if any(_run(p, *extra).returncode != 0 for p, extra in guards()):
-                caught += 1
-    finally:
-        atomic_io.write_text(page, original)
-    if caught:
-        floor = _floor()
-        print("%s %d of %d broken numbers rejected (page restored, floor %d)"
-              % ("ok  " if caught >= floor else "FAIL", caught, len(figures), floor))
-        return 0 if caught >= floor else 1
-
-    # Some pages are rendered from a committed results file, so the page carries no
-    # literal figure to break. Break the number in the file that owns it instead.
-    candidates = []
-    for pattern in ("bench/results.json", "results/measurement.json", "results/*.json",
-                    "eval/results/*.json", "bench/results/summary.json", "runs/*.json",
-                    "bench/data/*.json", "eval/*.json"):
-        candidates += sorted(glob.glob(os.path.join(ROOT, pattern)))
-    for path in candidates[:4]:
-        with open(path, encoding="utf-8") as fh:
-            data = fh.read()
-        # Scramble every digit at once. A guard that ties the page to this file must
-        # fail; if it does not, the file is not what the guard reads.
-        broken = re.sub(r"\d", "9", data)
-        try:
-            atomic_io.write_text(path, broken)
-            if any(_run(p, *extra).returncode != 0 for p, extra in guards()):
-                print("ok   a guard rejected a scrambled figure file %s (restored)"
-                      % os.path.relpath(path, ROOT))
-                return 0
-        finally:
-            atomic_io.write_text(path, data)
-    print("FAIL nothing failed when a number was broken: no guard can fail here",
-          file=sys.stderr)
+    # No --page route. The self-test does not fall back to breaking the real page or a real record:
+    # a test that mutates a tracked file to prove itself has a broken repository as its failure mode,
+    # and the window is real - a kill between the break and the restore leaves a served page or a
+    # record that every later run reads. The route exists (five guards take --page here), so the
+    # honest outcome when it does not is a refusal that names the fix, not a mutation.
+    print("FAIL no guard takes --page, so the self-test cannot break a copy of the page. Add --page to "
+          "a page guard rather than letting this test break the real page: a kill between the break "
+          "and the restore leaves the repository holding a broken page.", file=sys.stderr)
     return 1
 
 
