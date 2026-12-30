@@ -22,6 +22,7 @@ guard to reject it.
 from __future__ import annotations
 
 import argparse
+import calendar
 import fcntl
 import glob
 import hashlib
@@ -41,6 +42,43 @@ CONFIG = os.path.join(ROOT, "scripts", "check_all.json")
 # browser cannot get a socket, which reads exactly like a broken layout guard: on 2026-12-30 a
 # guard was blamed for a socket timeout that another run of this same sweep was causing.
 LOCK = os.path.join(tempfile.gettempdir(), "dangle-gate.lock")
+RECORD = os.path.join(ROOT, "bench", "data", "fingerprints-verify.json")
+RECORD_WINDOW_HOURS = 26
+REFRESH = ("python3 -m dangle fingerprints --verify --json > bench/data/fingerprints-verify.json "
+           "&& git add bench/data/fingerprints-verify.json")
+
+
+def record_age_hours():
+    """Hours since the committed verification record was taken, or None when it cannot be read."""
+    try:
+        with open(RECORD, encoding="utf-8") as fh:
+            started = json.load(fh).get("started_at")
+        if not started:
+            return None
+        return (time.time() - calendar.timegm(time.strptime(started[:19], "%Y-%m-%dT%H:%M:%S"))) / 3600.0
+    except (OSError, ValueError):
+        return None
+
+
+def stale_record():
+    """A refusal before the sweep when the published record is older than its window.
+
+    A preflight, not a guard: it runs before anything is measured and returns its own code, so a
+    gate that stops because a record aged out does not read like a guard that found a defect. It
+    does not refresh the record itself - a gate that rewrites a tracked file while it measures
+    makes the tree it measured unreproducible, which is the fault four of these guards had.
+    """
+    if os.environ.get("GITHUB_TOKEN") or os.environ.get("DANGLE_ALLOW_STALE_RECORD"):
+        return 0
+    age = record_age_hours()
+    if age is None or age <= RECORD_WINDOW_HOURS:
+        return 0
+    print("REFUSED the verification record is %.1f hours old, past its %d-hour window: the page "
+          "publishes numbers nobody has re-measured." % (age, RECORD_WINDOW_HOURS))
+    print("REFUSED this is not a guard failure - nothing has been measured yet. Refresh the record "
+          "and run again:")
+    print("    " + REFRESH)
+    return 78
 
 
 def reap_orphans() -> int:
@@ -619,6 +657,9 @@ def main(argv=None) -> int:
         # 76, not 75: 75 means "this batch ended, run me again", and a caller that loops on 75
         # would spin forever against a lock that is going to stay held.
         return 76
+    stale = stale_record()
+    if stale:
+        return stale
     reap_orphans()
     return run_all(verbose=not args.quiet, state_path=args.state,
                    batch_seconds=args.batch_seconds)
