@@ -173,6 +173,20 @@ def read_page(path):
     return re.sub(r"\s+", " ", text)
 
 
+def partition_ok(parts, total) -> bool:
+    """Do these parts add up to the whole the record states?
+
+    A sentence that adds two numbers out of one record is only a measurement if the record also says
+    what the whole is. "28 still read the same way and 46 have moved" over 66 hosts was two counts
+    from one file, and 28 was a subset of the 46; the sentence read as a partition because a template
+    added them. So a sum now needs the total it is supposed to reach.
+    """
+    try:
+        return sum(int(p) for p in parts) == int(total)
+    except (TypeError, ValueError):
+        return False
+
+
 def resolve(doc, keys):
     value = doc
     for key in keys:
@@ -185,10 +199,34 @@ def resolve(doc, keys):
     return value
 
 
+def self_test() -> int:
+    """The rule has to fail on the pair that got through, not only pass on the one that is right."""
+    if partition_ok([46, 28], 66):
+        print("self-test: 46 and 28 were accepted as a partition of 66, which is the fault this rule "
+              "exists to catch")
+        return 1
+    if not partition_ok([24, 29, 10, 1, 1, 1], 66):
+        print("self-test: the discover decisions, which do partition 66, were refused")
+        return 1
+    if partition_ok([46, 28], None):
+        print("self-test: a sum against a total the record does not state was accepted")
+        return 1
+    if main([]) != 0:
+        print("self-test: the committed pages do not pass, so the rest would measure nothing")
+        return 1
+    print("self-test: 46 and 28 are refused as a partition of 66, the discover buckets are accepted, "
+          "and a sum with no stated total is refused")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--page", action="append", default=None)
+    ap.add_argument("--self-test", action="store_true",
+                    help="check that the sum rule refuses a non-partition, then check the pages")
     args = ap.parse_args(argv)
+    if args.self_test:
+        return self_test()
     text = read_pages(args.page or DEFAULT_PAGES)
     problems = []
     checked = 0
@@ -216,6 +254,23 @@ def main(argv=None) -> int:
         for name, derivation in derived.items():
             op, left = derivation[0], derivation[1]
             if op == "sum":
+                if len(derivation) < 4:
+                    problems.append("%s: the sentence adds %r and %r with nothing in the record "
+                                    "saying they partition a whole"
+                                    % (record, left, derivation[2]))
+                    continue
+                try:
+                    total = resolve(doc, derivation[3])
+                except KeyError:
+                    problems.append("%s: the sentence adds %r and %r against %s, which the record "
+                                    "does not state"
+                                    % (record, left, derivation[2], ".".join(derivation[3])))
+                    continue
+                if not partition_ok([values[left], values[derivation[2]]], total):
+                    problems.append("%s: %r and %r do not add up to %s = %r, so they are not a "
+                                    "partition and the sentence cannot state their sum"
+                                    % (record, left, derivation[2], ".".join(derivation[3]), total))
+                    continue
                 values[name] = values[left] + values[derivation[2]]
             elif op == "date":
                 values[name] = str(values[left])[:10]

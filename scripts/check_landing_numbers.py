@@ -303,6 +303,34 @@ def halves_only(text: str) -> list:
     return bad
 
 
+def partition_problems(results: dict) -> list:
+    """Every count the page reaches by adding parts has to show the parts are a partition.
+
+    Two numbers out of one record look like two halves of a whole, and that is how the page came to
+    say "28 still read the same way and 46 have moved" about 66 hosts: 28 was a subset of the 46.
+    A sum is only a claim when the record also states the whole - a total, a remainder, or buckets
+    that add up - so the whole is asserted here rather than assumed at the sentence.
+    """
+    out = []
+    fp = results.get("fingerprint_liveness") or {}
+    if fp:
+        buckets = ("matched", "drifted", "unreachable", "unprobeable", "not_probed_from_here",
+                   "mismatched")
+        got = sum(fp.get(k, 0) for k in buckets)
+        if got != fp.get("entries"):
+            out.append("bench/results.json /fingerprint_liveness: its buckets sum to %d, not its %d "
+                       "entries, so the page's split of them is not a partition" % (got, fp.get("entries")))
+    pos = (record("discover.json") or {}).get("positives") or {}
+    dec = pos.get("decisions") or {}
+    if dec and pos.get("hosts"):
+        got = sum(dec.values())
+        if got != pos["hosts"]:
+            out.append("bench/data/discover.json /positives/decisions: the buckets sum to %d, not "
+                       "its %d hosts, so the page cannot add four of them into one count"
+                       % (got, pos["hosts"]))
+    return out
+
+
 def coverage(text: str, results: dict) -> tuple:
     """(held tokens, unheld tokens) - what the claims actually cover on the page."""
     held = set()
@@ -316,6 +344,7 @@ def check(text: str, results: dict) -> int:
     out, count = problems(text, results)
     covered, unheld = coverage(text, results)
     out = out + validate_declared(text)
+    out = out + partition_problems(results)
     out = out + ["%s is one number split in two by a separator, not two claims" % pair
                  for pair in halves_only(text)]
     for line in out:
@@ -363,6 +392,15 @@ def self_test() -> int:
         if halves_only(text):
             print("self-test: %r still emits two halves of one number: %s" % (text, halves_only(text)))
             return 1
+    if partition_problems(results):
+        print("self-test: the committed records do not partition: %s" % partition_problems(results)[0])
+        return 1
+    broken = json.loads(json.dumps(results))
+    broken["fingerprint_liveness"]["matched"] += 1  # now the buckets sum to one more than entries
+    if not any("fingerprint_liveness" in line for line in partition_problems(broken)):
+        print("self-test: a record whose buckets no longer add up to its total was accepted")
+        return 1
+    print("self-test: the committed records partition, and a bucket that breaks the total is refused")
     print("self-test: 1,543 and 3-5 and 25.8% each count once, and no pair sits one separator apart")
     print("self-test: the committed page passes, and a moved record fails")
     return 0
