@@ -43,6 +43,48 @@ CONFIG = os.path.join(ROOT, "scripts", "check_all.json")
 LOCK = os.path.join(tempfile.gettempdir(), "dangle-gate.lock")
 
 
+def reap_orphans() -> int:
+    """Kill browsers left behind by a launcher that did not finish.
+
+    Called only while holding the gate lock. A browser whose launcher died looks exactly like one
+    whose gate is still running and whose parent has reparented, so "no other gate is running" has
+    to be true before this can be safe - the lock is what makes it true, and killing a live gate's
+    browser would be a worse bug than the leak it fixes. A teardown that must run is a teardown
+    that sometimes will not, so the box is cleaned at the start rather than trusted at the end.
+    """
+    mine = set()
+    pid = os.getpid()
+    while pid and pid not in mine:
+        mine.add(pid)
+        try:
+            with open("/proc/%d/stat" % pid, encoding="utf-8") as fh:
+                pid = int(fh.read().rsplit(") ", 1)[-1].split()[1])
+        except (OSError, IndexError, ValueError):
+            break
+    killed = 0
+    for entry in os.listdir("/proc"):
+        if not entry.isdigit() or int(entry) in mine:
+            continue
+        try:
+            with open("/proc/%s/cmdline" % entry, "rb") as fh:
+                cmd = fh.read().replace(b"\0", b" ").decode("utf-8", "replace")
+            with open("/proc/%s/stat" % entry, encoding="utf-8") as fh:
+                state = fh.read().rsplit(") ", 1)[-1].split()[0]
+        except (OSError, IndexError, ValueError):
+            continue
+        if state == "Z" or "cdp-console-" not in cmd:
+            continue
+        try:
+            os.kill(int(entry), 9)
+            killed += 1
+        except OSError:
+            continue
+    if killed:
+        print("reaped %d browser process(es) a launcher left behind; the gate lock says no other "
+              "run is using them" % killed)
+    return killed
+
+
 def acquire_lock():
     """The lock file handle, or None when another live run holds it.
 
@@ -555,6 +597,9 @@ def main(argv=None) -> int:
     parser.add_argument("--self-test", action="store_true",
                         help="prove every page guard fails when a number is broken")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--reap-orphans", action="store_true",
+                        help="take the gate lock, kill browsers a dead launcher left behind, and "
+                             "exit - a clean box before a sweep, not after one")
     parser.add_argument("--state", help="record each guard that goes green for this tree in this "
                                        "file, and skip it on the next run while the tree is unchanged")
     parser.add_argument("--batch-seconds", type=float,
@@ -563,11 +608,18 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
+    if args.reap_orphans:
+        lock = acquire_lock()
+        if lock is None:
+            return 76
+        reap_orphans()
+        return 0
     lock = acquire_lock()
     if lock is None:
         # 76, not 75: 75 means "this batch ended, run me again", and a caller that loops on 75
         # would spin forever against a lock that is going to stay held.
         return 76
+    reap_orphans()
     return run_all(verbose=not args.quiet, state_path=args.state,
                    batch_seconds=args.batch_seconds)
 
