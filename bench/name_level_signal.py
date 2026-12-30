@@ -70,6 +70,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import dns, engine  # noqa: E402
@@ -125,9 +127,7 @@ def main(argv=None):
     record = {"zones": len(zones), "counts": counts, "seconds": round(time.time() - started, 1),
               "rows": rows, "taken_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(record, fh, indent=2, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_json(args.out, record, indent=2, sort_keys=True)
     for row in rows:
         print("%-26s %-18s own=%s chain=%s" % (row["zone"], row["verdict"],
                                                row["own_status"], row["random_status"]))

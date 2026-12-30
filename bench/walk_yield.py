@@ -18,6 +18,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 RECORD = os.path.join(ROOT, "bench", "data", "field-cnames.json")
 CORPUS = os.path.join(ROOT, "bench", "data", "corpus.json")
 OUT = os.path.join(ROOT, "bench", "data", "walk-yield.json")
@@ -81,9 +83,7 @@ def main() -> int:
         "rule": "walked domains in Tranco rank order, taken from bench/data/corpus.json; the first "
                 "and last windows are the first and last N walked companies in that order",
     }
-    with open(OUT, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(OUT, out, indent=1)
     print("%d of %d corpus domains walked (%d left); first %d contributed %d hosts and %d "
           "candidates, last %d contributed %d and %d"
           % (out["walked"], out["corpus_size"], out["remaining"], n, first["hosts"],

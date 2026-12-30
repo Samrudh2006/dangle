@@ -27,6 +27,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import discover, engine  # noqa: E402
@@ -99,9 +101,7 @@ def main(argv=None):
         },
     }
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as fh:
-        json.dump(record, fh, indent=2, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_json(out_path, record, indent=2, sort_keys=True)
     print("control lookup: %ss for %d zones (baseline 69.4s)" % (control_seconds, len(ZONES)))
     for row in zones:
         print("  %-12s %5.1fs %s" % (row["zone"], row["seconds"], row["source"]))

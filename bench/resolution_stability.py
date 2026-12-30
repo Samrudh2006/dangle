@@ -24,6 +24,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 OUT = os.path.join(ROOT, "bench", "data", "resolution-stability.json")
 LOOKUPS = 5
 SEED = 20261229
@@ -162,9 +164,7 @@ def main() -> int:
         },
         "hosts": {r["host"]: r for r in undecided_rows + control_rows},
     }
-    with open(args.out, "w") as fh:
-        json.dump(doc, fh, indent=1, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc, indent=1, sort_keys=True)
     for side in ("undecided", "control"):
         s = doc[side]
         print("%-10s %d hosts: %d stable, %d flapped, %d flapped between an address and nothing"

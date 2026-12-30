@@ -20,6 +20,8 @@ import random
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 DATA = os.path.join(ROOT, "bench", "data")
 
 
@@ -94,9 +96,7 @@ def main() -> int:
                   % (unwalked, per_company_hosts, sample_into / len(sampled), len(sampled)),
         "sampling_rule": sample["rule"],
     }
-    with open(os.path.join(DATA, "folded-estimate.json"), "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(os.path.join(DATA, "folded-estimate.json"), out, indent=1)
     print("folded %.1f per thousand (range %.1f-%.1f) from %d walked + %d sampled of %d corpus "
           "domains; walked %.1f, sample %.1f"
           % (out["folded_per_thousand"], out["folded_low"], out["folded_high"],

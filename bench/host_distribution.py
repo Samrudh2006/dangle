@@ -18,6 +18,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 RECORD = os.path.join(ROOT, "bench", "data", "field-cnames.json")
 OUT = os.path.join(ROOT, "bench", "data", "host-distribution.json")
 
@@ -127,9 +129,7 @@ def main() -> int:
                 "ten_plus is the same figure over companies with ten or more hostnames, reported beside the "
                 "total rather than instead of it",
     }
-    with open(OUT, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(OUT, out, indent=1)
     print("ten or more hostnames: %d companies, %d hosts, %d into a provider (%.1f per thousand)"
           % (out["ten_plus"]["companies"], out["ten_plus"]["hosts"],
              out["ten_plus"]["hosts_into_a_provider"], out["ten_plus"]["per_thousand"]))

@@ -21,6 +21,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 DATA = os.path.join(ROOT, "bench", "data")
 RECORD = os.path.join(DATA, "field-cnames.json")
 DEFAULT_BEFORE = "6be7206"  # the last commit whose record was drawn before the apex-target rule
@@ -78,9 +80,7 @@ def main(argv=None) -> int:
                  "the two draws, and that is the record being kept honestly rather than a rule."),
     }
     path = os.path.join(DATA, "rescan-delta.json")
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(path, doc, indent=1)
     print("wrote %s: %d changed, %d by the rule, %d by the world"
           % (os.path.relpath(path, ROOT), len(changed), doc["by_rule"], doc["by_the_world"]))
     return 0

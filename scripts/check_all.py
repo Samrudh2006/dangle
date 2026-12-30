@@ -40,6 +40,8 @@ import time
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 CONFIG = os.path.join(ROOT, "scripts", "check_all.json")
 # One gate run per box, per repository. Two runs overlap on the same box and the second one's
 # browser cannot get a socket, which reads exactly like a broken layout guard: on 2026-12-30 a
@@ -332,8 +334,7 @@ def load_state(path: str, key: str) -> set:
 
 def save_state(path: str, key: str, green: set) -> None:
     try:
-        with open(path, "w", encoding="utf-8") as fh:
-            json.dump({"tree": key, "green": sorted(green)}, fh, indent=1)
+        atomic_io.write_json(path, {"tree": key, "green": sorted(green)}, indent=1)
     except OSError as exc:
         print("could not record the batch state in %s: %s" % (path, exc), file=sys.stderr)
 
@@ -538,9 +539,7 @@ def _write_runner_record(tests, guards, floor) -> None:
                 "passed; read by scripts/render_figures.py",
     })
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(fresh, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(path, fresh, indent=1)
     print("wrote %s: %s tests, %s guards (floor %s)"
           % (os.path.relpath(path, ROOT), tests, guards, floor))
 
@@ -634,8 +633,7 @@ def self_test() -> int:
         caught = 0
         for figure in testable:
             broken_path = os.path.join(tempfile.mkdtemp(), "index.html")
-            with open(broken_path, "w", encoding="utf-8") as fh:
-                fh.write(_break(original, figure))
+            atomic_io.write_text(broken_path, _break(original, figure))
             rejected = any(_run(p, "--page", broken_path).returncode != 0 for p in page_guards)
             shutil.rmtree(os.path.dirname(broken_path), ignore_errors=True)
             if rejected:
@@ -653,13 +651,11 @@ def self_test() -> int:
     caught = 0
     try:
         for figure in figures:
-            with open(page, "w", encoding="utf-8") as fh:
-                fh.write(_break(original, figure))
+            atomic_io.write_text(page, _break(original, figure))
             if any(_run(p, *extra).returncode != 0 for p, extra in guards()):
                 caught += 1
     finally:
-        with open(page, "w", encoding="utf-8") as fh:
-            fh.write(original)
+        atomic_io.write_text(page, original)
     if caught:
         floor = _floor()
         print("%s %d of %d broken numbers rejected (page restored, floor %d)"
@@ -680,15 +676,13 @@ def self_test() -> int:
         # fail; if it does not, the file is not what the guard reads.
         broken = re.sub(r"\d", "9", data)
         try:
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(broken)
+            atomic_io.write_text(path, broken)
             if any(_run(p, *extra).returncode != 0 for p, extra in guards()):
                 print("ok   a guard rejected a scrambled figure file %s (restored)"
                       % os.path.relpath(path, ROOT))
                 return 0
         finally:
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(data)
+            atomic_io.write_text(path, data)
     print("FAIL nothing failed when a number was broken: no guard can fail here",
           file=sys.stderr)
     return 1

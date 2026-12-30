@@ -25,6 +25,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import dns  # noqa: E402
@@ -68,9 +70,7 @@ def main(argv=None):
               # only if every live name answers with at least one address.
               "rule_sound": by.get("live", {}).get("empty", 1) == 0}
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(record, fh, indent=2, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_json(args.out, record, indent=2, sort_keys=True)
     print(json.dumps({"kinds": by, "rule_sound": record["rule_sound"]}, indent=1))
     for row in rows:
         print("  %-34s %-8s %-9s addresses=%d" % (row["name"], row["kind"], row["status"], row["addresses"]))

@@ -17,6 +17,10 @@ import time
 import urllib.request
 import zipfile
 import io
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+import atomic_io  # noqa: E402
 
 UA = "dangle-corpus/1.0 (+https://github.com/Samrudh2006/dangle)"
 
@@ -65,8 +69,7 @@ def main() -> int:
         "domains": [d for _, d in picked],
         "ranks": [r for r, _ in picked],
     }
-    with open(args.out, "w") as fh:
-        json.dump(doc, fh, indent=1)
+    atomic_io.write_json(args.out, doc, indent=1)
     print("corpus: %d domains from Tranco %s (%s)" % (len(doc["domains"]), meta["list_id"], doc["list_created_on"]))
     return 0
 

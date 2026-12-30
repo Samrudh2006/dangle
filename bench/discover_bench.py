@@ -23,6 +23,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import discover, engine, http  # noqa: E402
@@ -125,7 +127,7 @@ def main(argv=None):
     print("%d hosts, %d already recorded, %d to check" % (len(targets), len(done), len(todo)), flush=True)
 
     if args.fresh:
-        open(out_jsonl, "w", encoding="utf-8").close()
+        atomic_io.write_text(out_jsonl, "")
     with open(out_jsonl, "a", encoding="utf-8") as fh, ThreadPoolExecutor(max_workers=args.concurrency) as pool:
         def work(item):
             kind, host = item
@@ -168,9 +170,7 @@ def main(argv=None):
                        "any_refused": any(discover._CT_REFUSED.values())},
         "rows": sorted(rows, key=lambda r: (r.get("corpus", ""), r["host"])),
     }
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(summary, fh, indent=1, sort_keys=False)
-        fh.write("\n")
+    atomic_io.write_json(args.out, summary, indent=1)
     print(json.dumps({k: v for k, v in summary.items() if k != "rows"}, indent=1))
     return 0
 

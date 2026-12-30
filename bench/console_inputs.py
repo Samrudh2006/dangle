@@ -29,6 +29,8 @@ import urllib.request
 import websocket  # websocket-client
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 # Running this as a script puts bench/ first on sys.path, and a module in this
 # directory then shadows whatever it is named. The repository root is what this
 # file needs, so it goes first.
@@ -602,9 +604,7 @@ def main(argv=None):
                          "runs is the spread, not the page."),
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc, indent=1)
     print(json.dumps({k: v for k, v in doc.items() if k != "inputs"}, indent=1))
     if engine_check.get("all_match") is False:
         print("the page does not serve the engine in docs/engine/", file=sys.stderr)

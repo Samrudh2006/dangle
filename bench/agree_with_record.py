@@ -26,6 +26,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import engine  # noqa: E402
@@ -130,13 +132,9 @@ def main() -> int:
                 "dangling is never sampled because the record holds a withheld host there",
         "rows": rows,
     }
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(args.out, out, indent=1)
     if private:
-        with open(args.private_out, "w", encoding="utf-8") as fh:
-            json.dump({"measured_at": out["measured_at"], "rows": private}, fh, indent=1)
-            fh.write("\n")
+        atomic_io.write_json(args.private_out, {"measured_at": out["measured_at"], "rows": private}, indent=1)
         print("%d host(s) re-checked into a finding: named in %s, withheld here"
               % (len(private), args.private_out))
     print("%d of %d sampled verdicts reproduce; wrote %s"

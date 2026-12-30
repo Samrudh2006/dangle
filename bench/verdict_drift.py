@@ -20,6 +20,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 OUT = os.path.join(ROOT, "bench", "data", "verdict-drift.json")
 SOURCE = os.path.join(ROOT, "bench", "data", "field-cnames.json")
 
@@ -87,7 +89,7 @@ def main() -> int:
                 "answers the drift question in a minute. Re-run with the same seed to re-take the "
                 "same hosts rather than a fresh draw.",
     }
-    json.dump(doc, open(OUT, "w"), indent=1)
+    atomic_io.write_json(OUT, doc, indent=1)
     open(OUT, "a").write("\n")
     for verdict in sorted(per):
         bucket = per[verdict]

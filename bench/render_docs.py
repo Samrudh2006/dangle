@@ -13,6 +13,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 
 
 def load(path):
@@ -1916,8 +1918,7 @@ def main() -> int:
         return 0
     for path, text in targets.items():
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(text)
+        atomic_io.write_text(path, text)
         print("wrote %s" % os.path.relpath(path, ROOT))
     return 0
 

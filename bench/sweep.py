@@ -13,6 +13,8 @@ import argparse
 import json
 import os
 import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+import atomic_io  # noqa: E402
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -78,7 +80,7 @@ def main() -> int:
                 "sources": found["sources"],
                 "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             }
-            json.dump(state, open(args.state, "w"), indent=1)
+            atomic_io.write_json(args.state, state, indent=1)
             processed += 1
             print("%-32s hosts=%3d findings=%d candidates=%d" % (
                 domain, len(hosts), state["done"][domain]["findings"], state["done"][domain]["candidates"]),

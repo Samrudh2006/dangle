@@ -20,6 +20,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 OUT = os.path.join(ROOT, "bench", "data", "positive-retake.json")
 
 
@@ -85,7 +87,7 @@ def main() -> int:
                 "with all four tools on 2026-12-24 and stays comparable only as a whole",
         "rows": [{"host": host, **row} for host, row in sorted(now.items())],
     }
-    json.dump(doc, open(OUT, "w"), indent=1)
+    atomic_io.write_json(OUT, doc, indent=1)
     open(OUT, "a").write("\n")
     print("%d of %d checked: %s; %d verdict(s) changed since the table"
           % (doc["checked"], doc["hosts"], ", ".join("%s %d" % kv for kv in sorted(counts.items())),

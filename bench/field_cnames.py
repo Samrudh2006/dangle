@@ -24,6 +24,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import dns, engine, enumerate as enum_mod  # noqa: E402
@@ -170,9 +172,7 @@ def _rescan(args):
               "bench/data/finding-verification.json" % len(unheld))
         return 1
     doc["scan"] = merged
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc, indent=1)
     print(json.dumps({"rechecked": len(fresh), "verdicts": block["verdicts"],
                       "findings": len(block["findings"])}, indent=1))
     return 0
@@ -506,9 +506,7 @@ def main(argv=None):
             kept = dict(previous_doc or {})
             kept["attempted"] = doc["attempted"]
             kept["enumerated_empty"] = doc["enumerated_empty"]
-            with open(args.out, "w", encoding="utf-8") as fh:
-                json.dump(kept, fh, indent=1)
-                fh.write("\n")
+            atomic_io.write_json(args.out, kept, indent=1)
             print("recorded %d refused enumeration(s) without moving the measurement"
                   % len(attempts))
         print("no hosts enumerated for any domain (%s); %s left unchanged"
@@ -592,9 +590,7 @@ def main(argv=None):
             # else's dangling record and the repository must not carry it before its owner is told.
             # Printing them would put them in a CI log, so they go to a path the caller chooses.
             if args.unheld_out:
-                with open(args.unheld_out, "w", encoding="utf-8") as fh:
-                    json.dump({"unheld": unheld}, fh, indent=1)
-                    fh.write("\n")
+                atomic_io.write_json(args.unheld_out, {"unheld": unheld}, indent=1)
             print("refusing to write: %d confirmed finding(s) have no hash in "
                   "bench/data/finding-verification.json - run bench/verify_finding.py --host <name> "
                   "for each, then re-run this scan%s"
@@ -619,9 +615,7 @@ def main(argv=None):
         # same rule the totals get above, one level down.
         doc["scan"] = previous_scan
         print("no candidates this run; the previous scan block is kept")
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc, indent=1)
     print(json.dumps({k: v for k, v in doc.items() if k != "examples"}, indent=1))
     return 0
 

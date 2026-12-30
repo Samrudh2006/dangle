@@ -18,6 +18,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import engine  # noqa: E402
@@ -62,9 +64,7 @@ def main() -> int:
         "seconds": round(time.time() - started, 1),
         "rule": "the first N claimed or dead rows in the record's own order, each chain followed live",
     }
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(args.out, out, indent=1)
     print("%d of %d sampled chains name more than one provider; wrote %s"
           % (len(multi), checked, os.path.relpath(args.out, ROOT)))
     for row in multi:

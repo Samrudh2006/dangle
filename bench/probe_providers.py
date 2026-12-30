@@ -11,6 +11,10 @@ says when a name is unclaimed.
 """
 import json, random, ssl, string, sys, time, urllib.request, urllib.error, hashlib
 from concurrent.futures import ThreadPoolExecutor
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+import atomic_io  # noqa: E402
 
 UA = "dangle-fingerprint-probe/0.1 (+https://github.com/Samrudh2006/dangle)"
 CTX = ssl.create_default_context()
@@ -130,8 +134,8 @@ if __name__ == "__main__":
     out_path = sys.argv[1] if len(sys.argv) > 1 else "bench/data/probe.json"
     with ThreadPoolExecutor(max_workers=12) as ex:
         results = list(ex.map(probe, PROVIDERS))
-    json.dump({"probed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-               "user_agent": UA, "results": results}, open(out_path, "w"), indent=1)
+    atomic_io.write_json(out_path, {"probed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                    "user_agent": UA, "results": results}, indent=1)
     for r in results:
         a = r["attempts"][-1]
         body = " ".join(a["body"].split())[:100]

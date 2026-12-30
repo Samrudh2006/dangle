@@ -52,6 +52,54 @@ def write_text(path: str, text: str, encoding: str = "utf-8") -> None:
         os.close(fd)
 
 
+class open_text:
+    """A file-like target that replaces path atomically when the block exits cleanly.
+
+    For a writer that builds its output in pieces - a header, then a row per record, then a footer -
+    rewriting the body would be a change to the measurement, not to how it is saved. This keeps the
+    body and moves only where the bytes land: the block writes to a temporary file beside the target,
+    and os.replace makes it the target in one step, or leaves the target untouched if the block raises.
+    """
+
+    def __init__(self, path: str, encoding: str = "utf-8"):
+        self.path = path
+        self.encoding = encoding
+
+    def __enter__(self):
+        directory = os.path.dirname(os.path.abspath(self.path)) or "."
+        os.makedirs(directory, exist_ok=True)
+        handle, self.temporary = tempfile.mkstemp(dir=directory, prefix=".atomic-", suffix=".tmp")
+        self.fh = os.fdopen(handle, "w", encoding=self.encoding)
+        return self.fh
+
+    def __exit__(self, kind, value, traceback):
+        try:
+            if kind is None:
+                self.fh.flush()
+                os.fsync(self.fh.fileno())
+        finally:
+            self.fh.close()
+        if kind is not None:
+            try:
+                os.unlink(self.temporary)
+            except OSError:
+                pass
+            return False
+        os.replace(self.temporary, self.path)
+        directory = os.path.dirname(os.path.abspath(self.path)) or "."
+        try:
+            fd = os.open(directory, os.O_RDONLY)
+        except OSError:
+            return False
+        try:
+            os.fsync(fd)
+        except OSError:
+            pass
+        finally:
+            os.close(fd)
+        return False
+
+
 def write_json(path: str, data, indent: int = 1, sort_keys: bool = False) -> None:
     """Replace path with data as JSON, newline-terminated, atomically."""
     write_text(path, json.dumps(data, indent=indent, sort_keys=sort_keys) + "\n")

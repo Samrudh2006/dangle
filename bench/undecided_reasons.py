@@ -19,6 +19,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 OUT = os.path.join(ROOT, "bench", "data", "undecided-reasons.json")
 
 
@@ -102,7 +104,7 @@ def main() -> int:
         "note": "the scan rows keep the verdict and not the reason, so the reasons here are what the "
                 "tool says now rather than what it said on 2026-12-28",
     }
-    json.dump(doc, open(OUT, "w"), indent=1)
+    atomic_io.write_json(OUT, doc, indent=1)
     open(OUT, "a").write("\n")
     print("%d rows, %d checked, %d still undecided" % (len(hosts), len(checked), doc["still_undecided"]))
     for label, group in doc["groups"].items():

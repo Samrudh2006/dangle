@@ -23,6 +23,8 @@ import time
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import dns  # noqa: E402
@@ -98,9 +100,7 @@ def main() -> int:
         "no_address_at_all": sum(1 for row in rows if not row.get("doh_addresses")),
         "row_count": len(rows),
     }
-    with open(args.out, "w") as fh:
-        json.dump(doc, fh, indent=1, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc, indent=1, sort_keys=True)
     for row in rows:
         pinned = row.get("pinned") or {}
         print("%-52s doh %s %s -> %s %s" % (row["host"], row["doh_status"], len(row["doh_addresses"]),

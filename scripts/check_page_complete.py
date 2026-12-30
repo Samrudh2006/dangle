@@ -29,6 +29,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 
 # Served pages, with the floor each must stay above. A floor is a little under today's size: it catches
 # a truncated write, and it does not turn ordinary editing into a red build.
@@ -48,6 +50,15 @@ FLOORS = {
 # its name says nothing about what it writes.
 WRITER_PATTERNS = ("scripts/render_*.py", "scripts/write_*.py", "bench/build_*.py",
                    "scripts/_record.py")
+
+# A bench record that a page renders is a page writer in everything but its name: a truncated one
+# renders a page with no data, or with half of it. So the records the page builders read are found
+# from the builders themselves, and any script that writes one of them must write it atomically.
+BUILDERS = ("bench/render_docs.py", "scripts/render_figures.py", "bench/build_metrics.py",
+            "scripts/check_page_weight.py", "scripts/check_chart_numbers.py",
+            "scripts/check_limits_backed.py", "scripts/check_landing_numbers.py",
+            "scripts/check_page_prose.py", "scripts/check_cited_sources.py",
+            "bench/console_inputs.py", "scripts/check_console_inputs.py")
 IN_PLACE = re.compile(r'open\([^)]*,\s*["\']w["\']')
 
 
@@ -92,6 +103,38 @@ def writers() -> list:
     return found
 
 
+def page_fed_records() -> set:
+    """Every bench/data record a page builder reads, found in the builders' own source."""
+    import re
+    names = set()
+    for rel in BUILDERS:
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            names |= set(re.findall(r"bench/data/([A-Za-z0-9_.-]+\.json)", fh.read()))
+    return names
+
+
+def fed_writer_problems(fed: set) -> list:
+    """A script that writes a page-fed record must write it through atomic_io."""
+    import re
+    out = []
+    for path in sorted(glob.glob(os.path.join(ROOT, "bench", "*.py"))
+                       + glob.glob(os.path.join(ROOT, "scripts", "*.py"))):
+        rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+        if rel in ("scripts/check_all.py", "scripts/check_page_complete.py"):
+            continue  # their writes are the guard's own mutations, put back in a finally block
+        with open(path, encoding="utf-8") as fh:
+            source = fh.read()
+        if not any(name in source for name in fed):
+            continue
+        if re.search(r'open\([^)]*,\s*["\']w["\']', source) and "atomic_io" not in source:
+            out.append("%s writes a record a page renders, and does it with a plain \"w\": a kill "
+                       "mid-write leaves a prefix the page will render" % rel)
+    return out
+
+
 def writer_problems(found: list) -> list:
     out = []
     for rel in found:
@@ -111,10 +154,10 @@ def self_test() -> int:
     import tempfile
     tmp = tempfile.mkdtemp()
     whole = os.path.join(tmp, "whole.html")
-    with open(whole, "w", encoding="utf-8") as fh:
+    with atomic_io.open_text(whole) as fh:
         fh.write("<html>" + "x" * 100 + "</html>\n")
     cut = os.path.join(tmp, "cut.html")
-    with open(cut, "w", encoding="utf-8") as fh:
+    with atomic_io.open_text(cut) as fh:
         fh.write("<html>" + "x" * 100)  # no closing tag, as a killed write leaves it
     if page_problems({"whole.html": whole}, {"whole.html": 10}):
         print("self-test: a whole page was refused")
@@ -130,7 +173,7 @@ def self_test() -> int:
         print("self-test: a page with no floor recorded was accepted")
         return 1
     plain = os.path.join(tmp, "writer.py")
-    with open(plain, "w", encoding="utf-8") as fh:
+    with atomic_io.open_text(plain) as fh:
         fh.write('open("docs/index.html", "w")\n')
     if not any("without scripts/atomic_io.py" in line for line in writer_problems([plain])):
         print("self-test: a writer that opens its target with a plain \"w\" was accepted")
@@ -149,13 +192,16 @@ def main(argv=None) -> int:
         return self_test()
     found_pages = pages()
     found_writers = writers()
-    problems = page_problems(found_pages, FLOORS) + writer_problems(found_writers)
+    fed = page_fed_records()
+    problems = (page_problems(found_pages, FLOORS) + writer_problems(found_writers)
+                + fed_writer_problems(fed))
     for line in problems:
         print("  FAIL " + line)
     if problems:
         return 1
-    print("ok   %d page(s) end with </html> above their floors, and %d writer(s) write through "
-          "scripts/atomic_io.py" % (len(found_pages), len(found_writers)))
+    print("ok   %d page(s) end with </html> above their floors, %d named writer(s) and every writer of "
+          "the %d records a page renders go through scripts/atomic_io.py"
+          % (len(found_pages), len(found_writers), len(fed)))
     return 0
 
 

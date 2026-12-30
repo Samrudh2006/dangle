@@ -19,6 +19,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 OUT = os.path.join(ROOT, "bench", "data", "negative-retake.json")
 RETAKEN = ("not_a_candidate", "dead_cname", "unverifiable")
 
@@ -107,13 +109,10 @@ def main() -> int:
         "elapsed_s": round(time.time() - started, 1),
     }
     if args.part:
-        with open(args.part, "w") as fh:
-            json.dump({"rows": [r["host"] for r in rows], "results": results, "errors": errors}, fh)
+        atomic_io.write_json(args.part, {"rows": [r["host"] for r in rows], "results": results, "errors": errors}, indent=1)
         print("%d rows -> %s" % (len(results), args.part))
         return 0
-    with open(args.out, "w") as fh:
-        json.dump(doc, fh, indent=1, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc, indent=1, sort_keys=True)
     print("%d rows re-asked, %d changed verdict" % (len(rows), len(changed)))
     print("before", doc["before"])
     print("after ", doc["after"])

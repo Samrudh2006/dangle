@@ -25,6 +25,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 OUT = os.path.join(ROOT, "bench", "data", "tls-presented.json")
 TIMEOUT = 15.0
 
@@ -243,9 +245,7 @@ def main() -> int:
                    for k, v in sorted(groups.items(), key=lambda kv: -len(kv[1]))},
         "hosts": {r["host"]: {k: v for k, v in r.items() if k != "host"} for r in rows},
     }
-    with open(args.out, "w") as fh:
-        json.dump(doc, fh, indent=1, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc, indent=1, sort_keys=True)
     for label, group in sorted(doc["groups"].items(), key=lambda kv: -kv[1]["count"]):
         print("%4d  %s  %s" % (group["count"], label, group["providers"]))
     print("%d rows in %.1fs -> %s" % (len(rows), doc["elapsed_s"], os.path.relpath(args.out, ROOT)))

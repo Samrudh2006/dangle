@@ -16,6 +16,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import http  # noqa: E402
@@ -86,7 +88,7 @@ def main(argv=None):
               "requests_counted": http.request_count(), "cases": rows,
               "max_redirects": http.MAX_REDIRECTS}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as fh:
+    with atomic_io.open_text(out_path) as fh:
         json.dump(record, fh, indent=2, sort_keys=True)
         fh.write("\n")
     print("%d requests counted across the cases (each hop counts)" % http.request_count())

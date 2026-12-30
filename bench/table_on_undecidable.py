@@ -23,6 +23,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import engine  # noqa: E402
@@ -92,9 +94,7 @@ def main(argv=None):
            "hosts": len(hosts), "verdicts": counts, "provider_match": providers,
            "seconds": round(time.time() - started, 1), "rows": rows}
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, indent=2, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_json(args.out, out, indent=2, sort_keys=True)
     print(json.dumps({"hosts": len(hosts), "verdicts": counts, "provider_match": providers},
                      indent=1))
     print("%.1fs" % out["seconds"])

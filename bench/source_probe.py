@@ -17,6 +17,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import enumerate as enum_mod  # noqa: E402
@@ -56,9 +58,7 @@ def main(argv=None):
                       "allocated-name control is available where the measured channel needs it, but only "
                       "from the slower source, and only when the two are tried independently",
     }
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc, indent=1)
     print(json.dumps({k: v for k, v in doc.items() if k != "rows"}, indent=1))
     return 0
 

@@ -20,6 +20,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 
 # host, what the probe is for
 PROBES = (
@@ -85,7 +87,7 @@ def main() -> int:
         "apex_addresses": apex["addresses"],
     }
     path = os.path.join(ROOT, "bench", "data", "scope-probes.json")
-    with open(path, "w", encoding="utf-8") as fh:
+    with atomic_io.open_text(path) as fh:
         json.dump(doc, fh, indent=1)
         fh.write("\n")
     print("wrote %s" % os.path.relpath(path, ROOT))

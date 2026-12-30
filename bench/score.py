@@ -19,6 +19,10 @@ from __future__ import annotations
 import json
 import math
 import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+import atomic_io  # noqa: E402
 
 
 def wilson(successes: int, total: int, z: float = 1.96) -> list:
@@ -161,14 +165,10 @@ def main() -> int:
                                 "walk (852 candidates, 481 claimed). Same tool, different "
                                 "denominator, and the two are never added together."),
     }
-    with open(os.path.join(data, "positive-detection.json"), "w", encoding="utf-8") as fh:
-        json.dump(detection, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(os.path.join(data, "positive-detection.json"), detection, indent=1)
 
     out = os.path.join(here, "results.json")
-    with open(out, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(out, doc, indent=1)
     print(json.dumps(doc, indent=1))
     return 0
 

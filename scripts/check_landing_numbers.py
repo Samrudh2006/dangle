@@ -26,6 +26,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 PAGE = os.path.join(ROOT, "docs", "index.html")
 RESULTS = os.path.join(ROOT, "bench", "results.json")
 SCAN = os.path.join(ROOT, "bench", "data", "field-cnames.json")
@@ -454,13 +456,11 @@ def self_test() -> int:
         if row.get("corpus") == "field":
             row["measured"]["decided_by"] = "differential"
             break
-    with open(cost_path, "w", encoding="utf-8") as fh:
-        json.dump(broken_cost, fh, indent=1)
+    atomic_io.write_json(cost_path, broken_cost, indent=1)
     try:
         caught = cause_problems()
     finally:
-        with open(cost_path, "w", encoding="utf-8") as fh:
-            json.dump(real_cost, fh, indent=1)
+        atomic_io.write_json(cost_path, real_cost, indent=1)
     if not any("decided by" in line for line in caught):
         print("self-test: a field host decided by something other than the fingerprint table was "
               "accepted, so the page's reason is unguarded")

@@ -16,6 +16,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 OUT = os.path.join(ROOT, "bench", "data", "fingerprint-decidable.json")
 
 
@@ -51,9 +53,7 @@ def main() -> int:
                       "the zone answers any name at DNS, so a name that resolves says nothing":
                       len(wildcard)},
     }
-    with open(args.out, "w") as fh:
-        json.dump(doc, fh, indent=1, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc, indent=1, sort_keys=True)
     print("%d of %d entries cannot be decided: %d silent zones, %d that answer any name"
           % (doc["undecidable"], entries, len(silent), len(wildcard)))
     return 0

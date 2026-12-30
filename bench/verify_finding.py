@@ -25,6 +25,8 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import dns  # noqa: E402
@@ -109,9 +111,7 @@ def main(argv=None):
               hashlib.sha256(("verify2" + host).encode()).hexdigest()[:10]]
     record = verify(host, args.label, args.timeout, labels)
     if args.private_out:
-        with open(args.private_out, "w", encoding="utf-8") as fh:
-            json.dump({"host": host, "record": record}, fh, indent=1)
-            fh.write("\n")
+        atomic_io.write_json(args.private_out, {"host": host, "record": record}, indent=1)
     existing = []
     if os.path.exists(args.out):
         try:
@@ -131,9 +131,7 @@ def main(argv=None):
     doc = {"measured_at": record["asked_at"], "resolvers": sorted(RESOLVERS),
            "findings": existing}
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc, indent=1)
     print("%s -> %s" % (host, record["verdict"]))
     for name, got in record["resolvers"].items():
         print("  %-11s cname=%s target_empty=%s controls_absent=%s"

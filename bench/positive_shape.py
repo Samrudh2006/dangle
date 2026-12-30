@@ -19,6 +19,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import discover, dns, engine  # noqa: E402
@@ -101,9 +103,7 @@ def main(argv=None):
                                               if r["measured_decision"] == "host_matches_unowned_page"])},
                "seconds": round(time.time() - started, 1), "rows": out}
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(summary, fh, indent=2, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_json(args.out, summary, indent=2, sort_keys=True)
     print(json.dumps({k: summary[k] for k in ("hosts", "with_a_cname", "no_cname", "why_no_page")},
                      indent=1))
     print("%.1fs" % summary["seconds"])

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-30T15:06:09Z",
+ "built_at": "2026-12-30T15:16:06Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
@@ -53,7 +53,7 @@
   },
   "discover_cost": {
    "path": "bench/data/discover-cost.json",
-   "sha256": "176d170329c7eff9937dd10f8fa3fb17f8d7379feb58e9f8974698f9a918491e"
+   "sha256": "6a180a780104f5d9c7237f4e2939bdf3e885fc1621ce529ad85911b9876b12ff"
   },
   "scan_run": {
    "path": "bench/data/scan-run.json",

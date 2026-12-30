@@ -20,6 +20,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import dns  # noqa: E402
@@ -135,7 +137,7 @@ def main() -> int:
         "note": "unmeasured is a host nobody could ask about, counted separately; the denominator for "
                 "each rate is checked minus unmeasured",
     }
-    json.dump(doc, open(OUT, "w"), indent=1)
+    atomic_io.write_json(OUT, doc, indent=1)
     open(OUT, "a").write("\n")
     for name in resolvers:
         b = per[name]

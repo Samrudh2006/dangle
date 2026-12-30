@@ -22,6 +22,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 OUT = os.path.join(ROOT, "bench", "data", "unreached-targets.json")
 TIMEOUT = 10.0
 
@@ -98,9 +100,7 @@ def main() -> int:
                    sorted(groups.items(), key=lambda kv: -len(kv[1]))},
         "hosts": {r["host"]: {k: v for k, v in r.items() if k != "host"} for r in rows},
     }
-    with open(args.out, "w") as fh:
-        json.dump(doc, fh, indent=1, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc, indent=1, sort_keys=True)
     for label, group in sorted(doc["groups"].items(), key=lambda kv: -kv[1]["count"]):
         print("%3d  %s" % (group["count"], label))
     print("%d rows -> %s" % (len(rows), os.path.relpath(args.out, ROOT)))

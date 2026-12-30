@@ -23,6 +23,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 OUT = os.path.join(ROOT, "bench", "data", "vantage.json")
 
 # The nightly's own words, from the log of the 28 Dec scheduled run (job "all 66 fingerprints
@@ -147,9 +149,7 @@ def main() -> int:
             1 for entry in entries if entry["differs"] and entry["local"]["result"] == "match"),
         "error": error,
     }
-    with open(args.out, "w") as fh:
-        json.dump(doc, fh, indent=1, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc, indent=1, sort_keys=True)
     for entry in entries:
         print("%-12s runner %-12s here %-12s %s" % (entry["id"], entry["runner"]["result"],
                                                     entry["local"]["result"],

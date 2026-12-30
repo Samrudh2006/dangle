@@ -23,6 +23,8 @@ import sys
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 
 # Git runs auto maintenance in the background after a commit, and a push that starts while the repack
 # is still writing can read a pack that is half written. On 2026-12-29 that printed
@@ -108,7 +110,7 @@ def _journal(pending, done) -> None:
     status showing dirty records with no commit.
     """
     try:
-        with open(REFRESH_JOURNAL, "w", encoding="utf-8") as fh:
+        with atomic_io.open_text(REFRESH_JOURNAL) as fh:
             json.dump({"pending": sorted(pending), "done": sorted(done)}, fh, indent=1)
     except OSError as exc:
         print("could not write the refresh journal: %s" % exc, file=sys.stderr)

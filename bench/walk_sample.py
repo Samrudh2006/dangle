@@ -17,6 +17,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 RECORD = os.path.join(ROOT, "bench", "data", "field-cnames.json")
 SAMPLE = os.path.join(ROOT, "bench", "data", "walk-sample.json")
 
@@ -49,9 +51,7 @@ def main() -> int:
                    "plateau the last four walked companies showed did not survive the sample"
                    % (into, hosts, len(measured))),
     })
-    with open(SAMPLE, "w", encoding="utf-8") as fh:
-        json.dump(sample, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(SAMPLE, sample, indent=1)
     print("%d of %d sampled domains measured, %d refused; %d hosts, %d candidates (%.1f per thousand)"
           % (len(measured), sample["sample_size"], len(undecided), hosts, into,
              sample["sampled_per_thousand"]))

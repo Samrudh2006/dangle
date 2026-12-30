@@ -31,6 +31,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 UA = "dangle/1.0 (+https://github.com/Samrudh2006/dangle)"
@@ -131,9 +133,7 @@ def main(argv=None):
                    "column that decides a fallback.",
            "domains": blocks,
            "seconds": round(time.time() - started, 1)}
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc, indent=1)
     for block in blocks:
         report(block)
     return 0

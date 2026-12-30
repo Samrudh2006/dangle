@@ -22,6 +22,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 sys.path.insert(0, ROOT)
 
 from dangle import dns  # noqa: E402
@@ -94,7 +96,7 @@ def main(argv=None):
         "before the answer means anything"
         % (len(live_with), len(live), len(random_with), len(unregistered), args.min_live))
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w", encoding="utf-8") as fh:
+    with atomic_io.open_text(out) as fh:
         json.dump(record, fh, indent=1, sort_keys=True)
         fh.write("\n")
     print(json.dumps({k: v for k, v in record.items() if k not in ("live", "unregistered")}, indent=1))
