@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import fcntl
 import glob
+import hashlib
 import json
 import os
 import importlib.util
@@ -195,13 +196,65 @@ def requirements(path: str) -> str:
     return ("  [needs: %s]" % ", ".join(needs)) if needs else ""
 
 
-def run_all(verbose: bool = True) -> int:
+def tree_key() -> str:
+    """What the guards are measuring, as one value: HEAD, the status, and the diff.
+
+    Keyed to the tree and not to the clock. A resumable gate that resumed on elapsed time would
+    skip a guard over files it never saw, which is the worst failure a resumable gate can have -
+    it would report green having measured a tree that no longer exists.
+    """
+    parts = []
+    for cmd in (["git", "rev-parse", "HEAD"], ["git", "status", "--porcelain"], ["git", "diff", "HEAD"]):
+        try:
+            parts.append(subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout)
+        except OSError:
+            parts.append("")
+    return hashlib.sha256("\0".join(parts).encode("utf-8")).hexdigest()
+
+
+def load_state(path: str, key: str) -> set:
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    if doc.get("tree") != key:
+        print("the recorded batch was measured on a different tree, so its green guards are void")
+        return set()
+    return set(doc.get("green") or [])
+
+
+def save_state(path: str, key: str, green: set) -> None:
+    try:
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"tree": key, "green": sorted(green)}, fh, indent=1)
+    except OSError as exc:
+        print("could not record the batch state in %s: %s" % (path, exc), file=sys.stderr)
+
+
+def run_all(verbose: bool = True, state_path: str | None = None,
+            batch_seconds: float | None = None) -> int:
     failures = 0
     before = _tree_state()
     ran = 0
     exempt = _exempt_guards()
+    key = tree_key() if state_path else ""
+    green = load_state(state_path, key) if state_path else set()
+    started = time.time()
     for path, extra in guards():
         name = os.path.relpath(path, ROOT)
+        if state_path and name in green:
+            # Measured green on this same tree by an earlier batch. Counted as run, because it was:
+            # the floor is about guards that measured something, and this one did.
+            ran += 1
+            if verbose:
+                print("cached %s  recorded green on this tree by an earlier batch" % name)
+            continue
+        if state_path and batch_seconds and time.time() - started > batch_seconds:
+            save_state(state_path, key, green)
+            print("batch ended: %d guard(s) recorded green for this tree, %d guard(s) left. "
+                  "Run the same command again to continue where this stopped." % (len(green), ran))
+            return 75
         if name in exempt:
             print("skip %s  %s" % (name, exempt[name]))
             continue
@@ -227,9 +280,15 @@ def run_all(verbose: bool = True) -> int:
             print("FAIL %s%s" % (name, requirements(path)), file=sys.stderr)
             for line in (result.stdout + result.stderr).strip().splitlines()[-6:]:
                 print("     " + line, file=sys.stderr)
-        elif verbose:
-            tail = (result.stdout or result.stderr).strip().splitlines()
-            print("ok   %s%s%s" % (name, requirements(path), ("  " + tail[-1]) if tail else ""))
+        else:
+            if state_path:
+                green.add(name)
+                save_state(state_path, key, green)
+            if verbose:
+                tail = (result.stdout or result.stderr).strip().splitlines()
+                print("ok   %s%s%s" % (name, requirements(path), ("  " + tail[-1]) if tail else ""))
+    if state_path:
+        save_state(state_path, key, set())
     floor = _guard_floor()
     guards_ran = ran
     print("%d guards ran (floor %d)" % (ran, floor))
@@ -496,13 +555,21 @@ def main(argv=None) -> int:
     parser.add_argument("--self-test", action="store_true",
                         help="prove every page guard fails when a number is broken")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--state", help="record each guard that goes green for this tree in this "
+                                       "file, and skip it on the next run while the tree is unchanged")
+    parser.add_argument("--batch-seconds", type=float,
+                        help="stop after this many seconds of guards, record what is green, and exit "
+                             "75 so a caller can tell a cut batch from a red gate")
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
     lock = acquire_lock()
     if lock is None:
-        return 75
-    return run_all(verbose=not args.quiet)
+        # 76, not 75: 75 means "this batch ended, run me again", and a caller that loops on 75
+        # would spin forever against a lock that is going to stay held.
+        return 76
+    return run_all(verbose=not args.quiet, state_path=args.state,
+                   batch_seconds=args.batch_seconds)
 
 
 if __name__ == "__main__":
