@@ -18,6 +18,8 @@ from __future__ import annotations
 import json
 import os
 
+import atomic_io  # noqa: E402  (scripts/ on sys.path)
+
 TIME_KEYS = {"measured_at", "started_at", "checked_at", "probed_at", "rechecked_at"}
 
 
@@ -48,8 +50,7 @@ def settle(doc: dict, path: str, write: bool, script: str):
     """Write the record, or return a message saying why the committed one no longer matches."""
     text = json.dumps(doc, indent=1) + "\n"
     if write:
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(text)
+        atomic_io.write_text(path, text)
         return None
     if not os.path.exists(path):
         return "no committed record at %s: run python3 %s --write and commit it" % (

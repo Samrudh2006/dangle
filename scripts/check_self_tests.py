@@ -46,6 +46,9 @@ DECLARED = {
         "buckets no longer add up to its total",
     "scripts/check_limits_backed.py":
         "seen to fail on a limit naming a test that does not exist",
+    "scripts/check_page_complete.py":
+        "seen to fail on a page whose closing </html> was cut off, a page under its size floor, a page "
+        "with no floor recorded, and a writer that opens its target with a plain \"w\"",
     "scripts/check_no_agent_names.py":
         "seen to fail on a sentence that credits a task agent with producing a record",
     "scripts/check_page_prose.py":

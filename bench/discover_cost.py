@@ -21,6 +21,9 @@ sys.path.insert(0, ROOT)
 
 from dangle import engine, http  # noqa: E402
 
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
+
 
 def load_hosts(path, limit):
     with open(path, "r", encoding="utf-8") as fh:
@@ -73,9 +76,7 @@ def main(argv=None):
         "median_extra_ms": sorted(r["extra_ms"] for r in rows)[len(rows) // 2],
         "rows": rows,
     }
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(args.out, doc)
     print(json.dumps({k: v for k, v in doc.items() if k != "rows"}, indent=1))
     return 0
 

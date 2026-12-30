@@ -22,6 +22,8 @@ import json
 import os
 import sys
 
+import atomic_io  # noqa: E402  (scripts/ on sys.path)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 
@@ -53,9 +55,7 @@ NOTE = ("The sha256 of each file this site is made of, so a checker can name the
 def main() -> int:
     data = fingerprint()
     out = os.path.join(DOCS, "build.json")
-    with open(out, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, indent=1, sort_keys=True)
-        fh.write("\n")
+    atomic_io.write_json(out, data, sort_keys=True)
     print("wrote docs/build.json: %d file(s) hashed" % len(data["pages"]))
     return 0
 

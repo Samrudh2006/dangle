@@ -16,6 +16,8 @@ import os
 import sys
 from datetime import datetime, timezone
 
+import atomic_io  # noqa: E402  (scripts/ on sys.path)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "results", "figures.json")
 
@@ -281,9 +283,7 @@ def main(argv=None) -> int:
         print("%d figures; every published value is the value in its record" % len(new))
         return 0
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as fh:
-        json.dump(fresh, fh, indent=1)
-        fh.write("\n")
+    atomic_io.write_json(OUT, fresh)
     print("wrote %s: %d figures" % (os.path.relpath(OUT, ROOT), len(fresh["figures"])))
     return 0
 

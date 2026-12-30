@@ -21,7 +21,10 @@ import statistics
 import sys
 import time
 
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import atomic_io  # noqa: E402
 OUT = os.path.join(ROOT, "bench", "metrics.json")
 
 SOURCES = [
@@ -322,9 +325,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     fresh = build()
     if not args.check:
-        with open(OUT, "w", encoding="utf-8") as fh:
-            json.dump(fresh, fh, indent=1, sort_keys=False)
-            fh.write("\n")
+        atomic_io.write_json(OUT, fresh)
         print("wrote bench/metrics.json: %d figures from %d sources"
               % (count_figures(fresh["figures"]), len(SOURCES)))
         return 0
