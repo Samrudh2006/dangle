@@ -21,12 +21,23 @@ LOCAL = "a" * 40
 IDENTITY = ("%s <%s>|%s <%s>" % (land.NAME, land.EMAIL, land.NAME, land.EMAIL))
 
 
-def fake_run(remote_sha, calls, identity=IDENTITY):
+BLOB = "c" * 40          # what git recorded for the file
+ON_DISK = "d" * 40       # what the file on disk hashes to
+
+
+def fake_run(remote_sha, calls, identity=IDENTITY, recorded=BLOB, on_disk=BLOB):
     def run(cmd, **kwargs):
         calls.append(cmd)
         out = ""
+        prefixed = [a for a in cmd if isinstance(a, str) and (a.startswith(":") or a.startswith("HEAD:"))]
         if "diff" in cmd and "--cached" in cmd:
             out = "docs/index.html\n"
+        elif "show" in cmd and "--name-only" in cmd:
+            out = "docs/index.html\n"
+        elif "hash-object" in cmd:
+            out = on_disk + "\n"
+        elif "rev-parse" in cmd and prefixed:
+            out = recorded + "\n"
         elif "rev-parse" in cmd and "HEAD" in cmd:
             out = LOCAL + "\n"
         elif "log" in cmd and "--format=%an <%ae>|%cn <%ce>" in cmd:
@@ -56,6 +67,45 @@ class PushVerification(unittest.TestCase):
         with mock.patch.object(land, "run", fake_run("b" * 40, calls)):
             code = land.main(["--message-file", self.msg])
         self.assertEqual(code, 1)
+
+    def test_a_staged_blob_that_is_not_the_file_on_disk_stops_the_commit(self):
+        calls = []
+        with mock.patch.object(land, "run", fake_run(LOCAL, calls, on_disk=ON_DISK)):
+            code = land.main(["--message-file", self.msg])
+        self.assertEqual(code, 1)
+        self.assertFalse(any("commit" in c for c in calls), "it committed a blob that is not the file")
+
+    def test_a_commit_whose_blob_is_not_the_file_on_disk_is_not_pushed(self):
+        calls = []
+        # The index agrees with the file; the commit does not. That is the case a single pre-commit
+        # comparison cannot see, which is why the check runs again on HEAD.
+        state = {"n": 0}
+
+        def run(cmd, **kwargs):
+            joined = " ".join(cmd)
+            calls.append(cmd)
+            out = ""
+            if "diff" in cmd and "--cached" in cmd:
+                out = "docs/index.html\n"
+            elif "show" in cmd and "--name-only" in cmd:
+                out = "docs/index.html\n"
+            elif "hash-object" in cmd:
+                out = ON_DISK + "\n"
+            elif "rev-parse" in cmd and any(a.startswith(":") or a.startswith("HEAD:") for a in cmd):
+                state["n"] += 1
+                out = (BLOB if state["n"] == 1 else "e" * 40) + "\n"   # index ok, HEAD is NULs
+            elif "rev-parse" in cmd and "HEAD" in cmd:
+                out = LOCAL + "\n"
+            elif "log" in cmd and "--format=" in joined:
+                out = IDENTITY + "\n"
+            elif "ls-remote" in cmd:
+                out = LOCAL + "\trefs/heads/main\n"
+            return types.SimpleNamespace(returncode=0, stdout=out, stderr="")
+
+        with mock.patch.object(land, "run", run):
+            code = land.main(["--message-file", self.msg])
+        self.assertEqual(code, 1)
+        self.assertFalse(any("push" in c for c in calls), "it pushed a commit whose blob is not the file")
 
     def test_a_commit_carrying_the_wrong_identity_is_refused_before_the_push(self):
         calls = []

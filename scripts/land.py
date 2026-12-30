@@ -53,6 +53,41 @@ def run(cmd, **kwargs):
     return subprocess.run(cmd, cwd=ROOT, **kwargs)
 
 
+def blob_mismatches(prefix, paths):
+    """Files whose recorded blob is not the bytes in the working tree.
+
+    This box can produce a file of NUL bytes at the right size, and git accepts it: on 2026-12-30 the
+    loghawk lane had a 3,558-byte blob of NULs where a test file should have been, and git called the
+    file clean. The failure mode is git believing a file is clean, so the comparison is never against
+    git status: it is the blob git recorded against git hash-object of the file on disk.
+
+    prefix is ":" for the index (what the commit is about to carry) and "HEAD:" after the commit (what it
+    does carry). A path that is deleted, or not in the index or the commit, is skipped - this looks for a
+    recorded blob that disagrees with a file that exists.
+    """
+    bad = []
+    for path in paths:
+        recorded = run(["git", "rev-parse", prefix + path], capture_output=True, text=True)
+        working = run(["git", "hash-object", path], capture_output=True, text=True)
+        if recorded.returncode != 0 or working.returncode != 0:
+            continue
+        was, now = recorded.stdout.strip(), working.stdout.strip()
+        if was and now and was != now:
+            bad.append((path, was, now))
+    return bad
+
+
+def refuse_mismatches(where, bad):
+    if not bad:
+        return False
+    print("FAIL %s carries content that is not the file on disk:" % where, file=sys.stderr)
+    for path, was, now in bad[:20]:
+        print("     %s  recorded %s  on disk %s" % (path, was[:12], now[:12]), file=sys.stderr)
+    print("     git believes the file is clean, which is the point: check the bytes on disk. "
+          "Nothing pushed.", file=sys.stderr)
+    return True
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--message-file", required=True,
@@ -103,8 +138,17 @@ def main(argv=None) -> int:
     if check.returncode != 0:
         print("\nthe staged set does not match the intended files: nothing committed, nothing pushed.")
         return 1
+    # What the commit is about to carry, against the working files: the index can hold NULs where a real
+    # file should be, and every later check that reads git will agree with it.
+    if refuse_mismatches("the staged set", blob_mismatches(":", staged)):
+        return 1
     run(["git"] + QUIET + ["-c", "user.name=" + NAME, "-c", "user.email=" + EMAIL,
                            "commit", "-q", "-F", args.message_file], check=True)
+    # And what it does carry, from the commit itself rather than from what was staged.
+    carried = run(["git", "show", "--name-only", "--format=", "HEAD"],
+                  capture_output=True, text=True).stdout.split()
+    if refuse_mismatches("the commit", blob_mismatches("HEAD:", carried)):
+        return 1
     # Read the commit back rather than trusting the flags: what git wrote is the blob, the flags are the
     # intention. A wrong identity here means the commit exists and must be fixed before it is pushed.
     written = run(["git", "log", "-1", "--format=%an <%ae>|%cn <%ce>"],
