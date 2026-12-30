@@ -184,6 +184,11 @@ def expected(results: dict) -> list:
 
 def problems(text: str, results: dict) -> tuple:
     out = []
+    _covered, uncovered = sentence_coverage(text, results)
+    if len(uncovered) > UNCOVERED_SENTENCES_MAX:
+        out.append("%d sentence(s) carry a number that no claim covers, over the ceiling of %d: a "
+                   "number held by another sentence's claim is not held by its own"
+                   % (len(uncovered), UNCOVERED_SENTENCES_MAX))
     claims = expected(results)
     for what, want in claims:
         if want not in text:
@@ -195,6 +200,11 @@ def problems(text: str, results: dict) -> tuple:
 # held by nothing is the state this guard exists to remove, so the count is printed on every run and
 # only goes down: raising it takes a commit that argues with this comment.
 UNHELD_MAX = 0  # 2026-12-30: every number on the page is now a claim on a record, or declared prose.
+
+# Sentences carrying a number that no claim covers, as prose. Coverage per number is not coverage per
+# sentence: a wrong 3 in a sentence passes whenever another claim also produces a 3. This is the honest
+# count on 2026-12-30 and it only goes down.
+UNCOVERED_SENTENCES_MAX = 27
 
 
 # Numbers the page carries as part of its meaning rather than as a claim about the product: a date,
@@ -373,6 +383,23 @@ def cause_problems() -> list:
     return out
 
 
+def sentence_coverage(text: str, results: dict) -> tuple:
+    """(sentences a claim covers, sentences carrying a number that no claim covers).
+
+    Coverage per number is not coverage per sentence, and the difference is the fault this file
+    exists to catch one level up. A claim holds a token, so a sentence that states a wrong 3 passes
+    whenever some other claim also produces a 3 - the number is held, the sentence is not. Counting
+    sentences makes that visible: today 18 of 45 sentences carrying a number are a claim's own
+    sentence, and the other 27 are prose a person wrote. The count is printed and capped rather than
+    declared clean, because it is the honest state and it can only go down.
+    """
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+    carrying = [part for part in sentences if re.search(r"\d", part)]
+    claims = [want for _what, want in expected(results)]
+    covered = [part for part in carrying if any(want in part for want in claims)]
+    return covered, [part for part in carrying if part not in covered]
+
+
 def coverage(text: str, results: dict) -> tuple:
     """(held tokens, unheld tokens) - what the claims actually cover on the page."""
     held = set()
@@ -392,6 +419,11 @@ def check(text: str, results: dict) -> int:
                  for pair in halves_only(text)]
     for line in out:
         print("  FAIL " + line)
+    covered_sentences, uncovered_sentences = sentence_coverage(text, results)
+    print("landing sentences: %d of %d carrying a number are a claim's own sentence, %d are prose "
+          "(max %d)"
+          % (len(covered_sentences), len(covered_sentences) + len(uncovered_sentences),
+             len(uncovered_sentences), UNCOVERED_SENTENCES_MAX))
     print("landing numbers: %d claim(s) held; %d of %d visible number(s) covered, %d declared as "
           "prose, %d unheld (max %d)"
           % (count, len(covered), len(covered) + len(unheld) + len(set(DECLARED) & visible_numbers(text)),
@@ -468,6 +500,19 @@ def self_test() -> int:
     print("self-test: a field host decided by another part of the engine is refused, and the record "
           "is put back")
     print("self-test: 1,543 and 3-5 and 25.8% each count once, and no pair sits one separator apart")
+    # The sentence ceiling has to be able to fail, or it is a number printed for nobody.
+    global UNCOVERED_SENTENCES_MAX
+    real_ceiling = UNCOVERED_SENTENCES_MAX
+    try:
+        UNCOVERED_SENTENCES_MAX = -1
+        out, _ = problems(text, results)
+        if not any("no claim covers" in line for line in out):
+            print("self-test: a sentence ceiling of -1 was accepted, so the sentence count is not "
+                  "checked at all")
+            return 1
+    finally:
+        UNCOVERED_SENTENCES_MAX = real_ceiling
+    print("self-test: the sentence ceiling refuses a count over it, and is put back")
     print("self-test: the committed page passes, and a moved record fails")
     return 0
 
