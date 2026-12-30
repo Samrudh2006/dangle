@@ -104,6 +104,31 @@ def main(argv=None) -> int:
             print("\n%s failed (exit %d): nothing staged, nothing committed, nothing pushed."
                   % (guard, result.returncode), file=sys.stderr)
             return 1
+
+    # The sweep writes bench/results/runner.json at the end of its run, so every record generated
+    # from it is one run behind until the chain is re-run. That used to be a person remembering the
+    # order - check_all, render, check_all - and on 2026-12-30 forgetting it published a test count
+    # the row guard caught as "right number, wrong column". The order is not a thing to remember:
+    # generate after the sweep, then re-run the guards that read what was generated.
+    for step in ("bench/build_metrics.py", "bench/render_docs.py", "scripts/render_figures.py",
+                 "scripts/write_build_identity.py"):
+        if not os.path.exists(os.path.join(ROOT, step)):
+            continue
+        result = run([sys.executable, step])
+        if result.returncode != 0:
+            print("\n%s failed (exit %d) while regenerating from the sweep's own records: nothing "
+                  "staged, nothing committed, nothing pushed." % (step, result.returncode),
+                  file=sys.stderr)
+            return 1
+    for guard in ("scripts/check_readme_row_numbers.py", "scripts/check_chart_numbers.py"):
+        if not os.path.exists(os.path.join(ROOT, guard)):
+            continue
+        result = run([sys.executable, guard])
+        if result.returncode != 0:
+            print("\n%s failed (exit %d) after regenerating: the records do not agree with the page, "
+                  "so nothing was staged, committed or pushed." % (guard, result.returncode),
+                  file=sys.stderr)
+            return 1
     if args.dry_run:
         print("guards green; --dry-run, so nothing was committed")
         return 0
