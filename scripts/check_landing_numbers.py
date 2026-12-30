@@ -28,6 +28,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "docs", "index.html")
 RESULTS = os.path.join(ROOT, "bench", "results.json")
+SCAN = os.path.join(ROOT, "bench", "data", "field-cnames.json")
 
 
 def page_text() -> str:
@@ -75,6 +76,20 @@ def expected(results: dict) -> list:
                     "%d of %d matched, %d drifted, %d unprobeable"
                     % (fp.get("matched", 0), fp.get("entries", 0),
                        fp.get("drifted", 0), fp.get("unprobeable", 0))))
+    # The verdict table, as one row: every candidate row and what the scan called it. Held whole for
+    # the same reason the sensitivity rows are - five numbers that each appear somewhere can still be
+    # a row describing a different scan.
+    try:
+        with open(SCAN, encoding="utf-8") as fh:
+            verdicts = (json.load(fh).get("scan") or {}).get("verdicts") or {}
+    except (OSError, ValueError):
+        verdicts = {}
+    if verdicts:
+        out.append(("verdict row",
+                    "claimed %d not a candidate %d unverifiable %d dead cname %d dangling %d"
+                    % (verdicts.get("claimed", 0), verdicts.get("not_a_candidate", 0),
+                       verdicts.get("unverifiable", 0), verdicts.get("dead_cname", 0),
+                       verdicts.get("dangling", 0))))
     q = results.get("quietness") or {}
     if q.get("hosts"):
         out.append(("noise hosts checked", str(q["hosts"])))
@@ -93,7 +108,7 @@ def problems(text: str, results: dict) -> tuple:
 # How many visible numbers on the page this file does not yet hold. A number that is stated and
 # held by nothing is the state this guard exists to remove, so the count is printed on every run and
 # only goes down: raising it takes a commit that argues with this comment.
-UNHELD_MAX = 37  # adoption 2026-12-30: the number on the page today. It only goes down.
+UNHELD_MAX = 33  # adoption 2026-12-30: 37, less the five the verdict row now holds. Only down.
 
 
 def visible_numbers(text: str) -> set:
