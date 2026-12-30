@@ -193,9 +193,49 @@ def validate_declared(text: str) -> list:
     return out
 
 
+SPLIT = ",-\u2013\u2014."  # a number cut in two by one of these is not two claims
+
+
 def visible_numbers(text: str) -> set:
-    return set(m.group(1).replace(",", "")
-               for m in re.finditer(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)(?![\w]|\.\d)", text))
+    """Every number the page shows, counted once.
+
+    A separator inside a number - a thousands comma, a decimal point, a range dash - must not
+    manufacture a second claim out of the first one's tail. The guard once reported 25 and 25.8 for
+    one rate, and a made-up item on an unheld list is the same fault as a guard that only ever agrees
+    with its author: the check generated work instead of finding it. So a token that has a digit on
+    the far side of a single separator is half of another token and is dropped, and halves_only()
+    asserts that no pair of emitted numbers can sit that close.
+    """
+    found, out = list(re.finditer(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)(?![\w]|\.\d)", text)), set()
+    for m in found:
+        a, b = m.start(), m.end()
+        head = a >= 2 and text[a - 1] in SPLIT and text[a - 2].isdigit()
+        tail = b + 1 < len(text) and text[b] in SPLIT and text[b + 1].isdigit()
+        if head or tail:
+            continue
+        out.add(m.group(1).replace(",", ""))
+    return out
+
+
+def _spans(text: str) -> list:
+    return [(m.start(), m.end(), m.group(1)) for m in
+            re.finditer(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)(?![\w]|\.\d)", text)]
+
+
+def halves_only(text: str) -> list:
+    """Any pair of numbers the tokenizer emits that one separator apart - the whole class, not one shape.
+
+    Three shapes cut a number in two: a thousands comma (1,543), a range dash (3-5), a decimal point
+    (25.8). Asserting on the adjacency catches all three at once, so a fourth shape has to be added
+    deliberately rather than found in production.
+    """
+    spans = _spans(text)
+    emitted = [(a, b) for a, b, tok in spans if tok.replace(",", "") in visible_numbers(text)]
+    bad = []
+    for (a1, b1), (a2, b2) in zip(emitted, emitted[1:]):
+        if b1 == a2 and text[b1] in SPLIT:
+            bad.append(text[a1:b2])
+    return bad
 
 
 def coverage(text: str, results: dict) -> tuple:
@@ -211,6 +251,8 @@ def check(text: str, results: dict) -> int:
     out, count = problems(text, results)
     covered, unheld = coverage(text, results)
     out = out + validate_declared(text)
+    out = out + ["%s is one number split in two by a separator, not two claims" % pair
+                 for pair in halves_only(text)]
     for line in out:
         print("  FAIL " + line)
     print("landing numbers: %d claim(s) held; %d of %d visible number(s) covered, %d declared as "
@@ -244,6 +286,17 @@ def self_test() -> int:
         print("self-test: a record that moved was accepted")
         return 1
     print("self-test: a record that moves is refused, because %s" % out[0])
+    for text, want in (("1,543 hosts", {"1543"}), ("between 3-5 providers", set()),
+                       ("a rate of 25.8% here", {"25.8"}), ("66 names", {"66"})):
+        got = visible_numbers(text)
+        if got != want:
+            print("self-test: %r counted as %s, not %s" % (text, sorted(got), sorted(want)))
+            return 1
+    for text in ("1,543 hosts", "between 3-5 providers", "a rate of 25.8% here"):
+        if halves_only(text):
+            print("self-test: %r still emits two halves of one number: %s" % (text, halves_only(text)))
+            return 1
+    print("self-test: 1,543 and 3-5 and 25.8% each count once, and no pair sits one separator apart")
     print("self-test: the committed page passes, and a moved record fails")
     return 0
 
