@@ -72,6 +72,8 @@ flowchart LR
 
 **A guard on a number is not a guard on the sentence about the number.** On 2026-12-28 the stat block on the page was compared to the benchmark on every run, and the prose sentence beside it - "66 of 66 matched, 0 drifted" - was compared to nothing, so a red nightly verify left the page claiming green in words while the number changed underneath it. The same shape appeared twice in one night: `docs/schema.json` described a JSON key as a boolean and the tool printed an object, and nothing compared the description with the output. Both now derive from the record they describe (`scripts/check_page_claims.py`, `tests/test_json_schema.py`), and the rule is written down here because the next sentence added to this page will be trusted more than the number beside it.
 
+**An atomic write is not a safe self-test.** On 2026-12-30 the gate's own self-test fell back to breaking the real `docs/index.html` for the length of one run, and to scrambling a real record when no guard took `--page`. Making those writes atomic is the wrong repair: an atomic write closes the window where a kill leaves a prefix, and does nothing about the window where a kill leaves a whole, wrong page that every later run reads with nothing marking it broken. A prefix is self-evidently broken; a complete page carrying a mutation is not, and that is strictly more dangerous. The fallback is gone rather than repaired, and the self-test refuses instead, naming the fix - add `--page` to a page guard. The rule generalises past this repository: a test that mutates a tracked file to prove itself has a broken product as its failure mode.
+
 ## Measured, not looked up
 
 `dangle check --discover` answers a host the fingerprint table has no entry for by measuring the provider instead of looking it up: it fetches the page the provider serves for a name nobody has registered in its own zone, twice, learns the part of that page the provider varies per request, and compares the host against it. The same page, from a provider that serves its allocated names something else, is a finding; and the table's own entry is not consulted at all.
@@ -163,7 +165,7 @@ What this build cannot do, and where the thing that would go red is. Each of the
 - The verification record behind the fingerprint numbers is not older than 36 hours - the nightly cron is 03:41Z and a fire has landed nearly eight hours late, so the window covers a late fire rather than a punctual one.
 - A caller's timeout is a deadline for the whole lookup, not a budget per attempt.
 
-**How each of these is checked.** A limit nobody tests is a sentence. `scripts/check_limits_backed.py` fails when a name below stops existing, and when the untested count goes up.
+**How each of these is checked.** A limit nobody tests is a sentence. No tracked file here is written in place by anything the gate runs: every writer of a page, and of every record a page renders, goes through `scripts/atomic_io.py`, and `scripts/check_page_complete.py` finds those writers from the builders' own source rather than from a list. `scripts/check_limits_backed.py` fails when a name below stops existing, and when the untested count goes up.
 
 | Limit | Held by | Goes red first | About |
 |---|---|---|---|

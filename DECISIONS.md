@@ -936,3 +936,28 @@ the file unchanged - the very trap the check exists for. It took
 `git update-index --chmod=+x .githooks/pre-commit` to make the index carry 100755, which
 `git ls-files -s` now shows. A hook that is not executable in the index is a hook that never runs in a
 fresh clone, and this repository had one.
+
+---
+
+## D-42 - A self-test that mutates a tracked file is removed, not made atomic
+
+**Decision.** The gate's self-test breaks a number and requires a page guard to reject it. It takes the
+`--page` route, which points a guard at a broken copy in a temporary directory. When no guard took
+`--page` it used to fall back to breaking the real `docs/index.html` for one run and restoring it, and
+then to scrambling a real record. Both fallbacks are gone; with no `--page` guard the self-test refuses
+and names the fix.
+
+**Alternatives.** Make the mutation atomic - write the broken page to a temporary file beside it and
+`os.replace` it, so a kill cannot leave a prefix. That is what the atomic writers do everywhere else in
+this repository, and it was the first thing tried here.
+
+**Why not that.** An atomic write makes the broken page a *complete* file. A kill between the break and
+the restore then leaves the repository holding a whole page that is wrong, which every later run reads
+and nothing marks as broken. A prefix is obviously broken and a reader sees it; a complete page carrying
+a mutation is not, so atomicity removes the visible failure and keeps the invisible one. The window that
+matters is not "half a file", it is "a tracked file changed by a test".
+
+**Cost.** The self-test can no longer prove anything in a repository where no page guard accepts
+`--page`; it fails there instead of quietly mutating. Five guards here take `--page`, so the route
+exists, and the branch was unreachable in this repository - removing it costs nothing today and stops
+the next repository that shares this file inheriting the trap.

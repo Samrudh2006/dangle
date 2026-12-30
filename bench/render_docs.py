@@ -1101,6 +1101,18 @@ def readme(results):
                  "`tests/test_json_schema.py`), and the rule is written down here because the next sentence "
                  "added to this page will be trusted more than the number beside it.")
     lines.append("")
+    lines.append(
+        "**An atomic write is not a safe self-test.** On 2026-12-30 the gate's own self-test fell back "
+        "to breaking the real `docs/index.html` for the length of one run, and to scrambling a real "
+        "record when no guard took `--page`. Making those writes atomic is the wrong repair: an atomic "
+        "write closes the window where a kill leaves a prefix, and does nothing about the window where a "
+        "kill leaves a whole, wrong page that every later run reads with nothing marking it broken. A "
+        "prefix is self-evidently broken; a complete page carrying a mutation is not, and that is "
+        "strictly more dangerous. The fallback is gone rather than repaired, and the self-test refuses "
+        "instead, naming the fix - add `--page` to a page guard. The rule generalises past this "
+        "repository: a test that mutates a tracked file to prove itself has a broken product as its "
+        "failure mode.")
+    lines.append("")
     # The per-host record, not the copy inside results.json: the copy is a snapshot
     # from 17:16Z and the record has been re-run since. Citing the snapshot while the
     # metrics file cites the record is how a page and its guard disagree without
@@ -1353,7 +1365,10 @@ def readme(results):
     for claim, _held, _first, _kind in LIMITS:
         lines.append("- " + claim)
     lines.append("")
-    lines.append("**How each of these is checked.** A limit nobody tests is a sentence. `scripts/check_limits_backed.py` "
+    lines.append("**How each of these is checked.** A limit nobody tests is a sentence. No tracked file here is "
+                 "written in place by anything the gate runs: every writer of a page, and of every record a page "
+                 "renders, goes through `scripts/atomic_io.py`, and `scripts/check_page_complete.py` finds those "
+                 "writers from the builders' own source rather than from a list. `scripts/check_limits_backed.py` "
                  "fails when a name below stops existing, and when the untested count goes up.")
     lines.append("")
     lines.append("| Limit | Held by | Goes red first | About |")
