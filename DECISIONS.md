@@ -961,3 +961,29 @@ matters is not "half a file", it is "a tracked file changed by a test".
 `--page`; it fails there instead of quietly mutating. Five guards here take `--page`, so the route
 exists, and the branch was unreachable in this repository - removing it costs nothing today and stops
 the next repository that shares this file inheriting the trap.
+
+---
+
+## D-43 - A page that should do something on load: ask which elements carry the class, not which script runs
+
+**Decision.** When a served page declares an entrance reveal, the check is not "is there a script" but
+"does any element carry the class the CSS and the script are about". The method is to split every class
+attribute on every page into tokens and ask which tokens actually occur - not to search the markup for a
+name.
+
+**Alternatives.** Read the script and look for a bail; grep the page for the class name. Both were the
+method of first resort on 2026-12-30 and both would have missed this case.
+
+**Why.** Three causes now known for the same symptom - a measurement row that reads PRESENT with 0
+elements carrying a computed delay. Two other repositories found a script bailing on markup
+(`if (h1.innerHTML.indexOf('<') < 0)`, never true for a heading carrying `<em>`), and a safety net adding
+`transition:none !important` 600ms after load, which computes every declared delay to zero. This
+repository had the second and a third: `.mo` and `.mo-w` declared with opacity and transform
+transitions, a `.mo-w.in` state, and a timer adding `mo-done` at 600ms - and no element on any of the
+seven pages carrying either class. `mo` and `mo-w` appear in none of them; the token that a prefix
+search matches is `.mono`, the monospace class, which is why a grep would have stopped on a false hit and
+reported the mechanism as present.
+
+**Cost.** The dead reveal and its net were removed rather than implemented, which leaves the page with no
+entrance animation. A real reveal is a separate change and needs a visual check at 1440 and 390 that this
+one did not do and does not claim; until someone has looked at both widths, the item stays open.
