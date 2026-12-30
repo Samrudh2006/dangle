@@ -33,7 +33,15 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+
 FLAG = "--self-test"
+
+# Guards in the gate whose failure branch nothing in this repository has ever taken. A guard that runs
+# and passes has never executed the code that prints FAIL, so its green means "no fault found", not
+# "this can find one". The number is the honest state on 2026-12-30 and the only acceptable change is a
+# smaller one: adding a guard with no case raises it and fails this run.
+NO_CASE_MAX = 31  # 2026-12-30: measured on a full clone, 31 of 42 guards have no case. Only down.
 MARKER = "seen to fail on"
 
 # script -> the fault its self-test was seen to fail on. Every entry is a proof that was watched,
@@ -94,6 +102,39 @@ def declaration_problems(found: list, declared: dict) -> list:
     return out
 
 
+def guard_census() -> tuple:
+    """(proved by a self-test that ran, named by a unit test, no case at all) for every guard in the gate.
+
+    The three groups are different claims and are printed as such. "Proved" means a self-test ran in this
+    sweep and the guard refused its planted fault. "Named" means a test exists that mentions the guard -
+    it is a case, and it is not run here, so it is reported as existing rather than as proved. "No case"
+    is the group that matters: nothing anywhere has ever made those guards fail.
+    """
+    import check_all
+    tests = {path: open(path, encoding="utf-8").read()
+             for path in glob.glob(os.path.join(ROOT, "tests", "*.py"))}
+    proved, named, nocase = [], [], []
+    for guard, _extra in check_all.guards():
+        name = os.path.basename(guard)
+        with open(guard, encoding="utf-8") as fh:
+            source = fh.read()
+        if re.search(r"[\"']%s[\"']\s*[,)]" % re.escape(FLAG), source):
+            proved.append(name)
+            continue
+        hit = ""
+        for path, text in tests.items():
+            if name in text:
+                for block in text.split("\n    def ")[1:]:
+                    title = block.split("(", 1)[0].strip()
+                    if name in block and title.startswith("test_"):
+                        hit = "%s::%s" % (os.path.basename(path), title)
+                        break
+            if hit:
+                break
+        (named if hit else nocase).append((name, hit))
+    return proved, named, nocase
+
+
 def run_problems(declared: dict) -> list:
     out = []
     for name in sorted(declared):
@@ -148,6 +189,15 @@ def main(argv=None) -> int:
         return 1
     print("ok   %d guard(s) offer %s, every one is declared with the fault it was %s, and every one "
           "passes" % (len(found), FLAG, MARKER))
+    proved, named, nocase = guard_census()
+    print("guards: %d in the gate - %d proved able to fail by a self-test that ran, %d named by a unit "
+          "test that this does not run, %d with no case at all (cap %d)"
+          % (len(proved) + len(named) + len(nocase), len(proved), len(named), len(nocase),
+             NO_CASE_MAX))
+    if len(nocase) > NO_CASE_MAX:
+        print("  FAIL %d guard(s) have no case that has ever made them fail, over the cap of %d: %s"
+              % (len(nocase), NO_CASE_MAX, ", ".join(name for name, _ in nocase[:6])))
+        return 1
     return 0
 
 
