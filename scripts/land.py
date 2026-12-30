@@ -218,8 +218,16 @@ def main(argv=None) -> int:
     # so rendering the docs first publishes the figures from the previous run. The order is a
     # dependency, not a preference - it cost a landing on 2026-12-30 when the row guard caught the
     # README saying 406 while the runner said 408.
-    for step in ("bench/build_metrics.py", "scripts/render_figures.py", "bench/render_docs.py",
-                 "scripts/write_build_identity.py"):
+    # score.py before build_metrics: the metrics take the fingerprint liveness summary from
+    # results.json, and results.json is written by score.py from the verification record. Without
+    # this step a re-verified record leaves the page saying "65 of 66" while the record says 66 of
+    # 67 - the row guard caught exactly that on 2026-12-30 when a provider was added.
+    # sync_engine first: the page ships its own copy of the engine and the fingerprint database, so
+    # a change to either leaves the page running older code than the repository - which is what
+    # check_engine_sync caught when a provider was added.
+    for step in ("scripts/sync_engine.py", "bench/score.py", "bench/build_metrics.py",
+                 "scripts/render_figures.py",
+                 "bench/render_docs.py", "scripts/write_build_identity.py"):
         if not os.path.exists(os.path.join(ROOT, step)):
             continue
         result = run([sys.executable, step])

@@ -98,6 +98,7 @@
   "drifted": 0,
   "unreachable": 0,
   "unprobeable": 1,
+  "not_probed_from_here": 0,
   "mismatched": 0
  },
  "nuclei_full_tag_recheck": {

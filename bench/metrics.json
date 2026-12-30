@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "built_at": "2026-12-30T07:19:15Z",
+ "built_at": "2026-12-30T08:59:54Z",
  "note": "every figure the page states, with the committed file it came from in `sources`; the documents themselves are embedded under `data` so one file answers a question about any number on the page",
  "sources": {
   "results": {
    "path": "bench/results.json",
-   "sha256": "f5fad7d23a540df79274ccbda71297d23c7a9a027f2f0c98d419025d2c185821"
+   "sha256": "bcafaf47dc4c9bc408f7530253b4cccd3bb67036df3f8d26d3081550218b6095"
   },
   "sweep": {
    "path": "bench/data/sweep-state.json",
@@ -364,6 +364,7 @@
     "drifted": 0,
     "unreachable": 0,
     "unprobeable": 1,
+    "not_probed_from_here": 0,
     "mismatched": 0
    },
    "nuclei_full_tag_recheck": {
