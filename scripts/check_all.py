@@ -23,7 +23,10 @@ from __future__ import annotations
 
 import argparse
 import calendar
-import fcntl
+try:
+    import fcntl
+except ImportError:  # Windows has none. The lock degrades to nothing and says so, rather than
+    fcntl = None     # making the whole runner unimportable on a platform the suite runs on.
 import glob
 import hashlib
 import json
@@ -150,6 +153,10 @@ def acquire_lock():
     whose pid is gone is reclaimed and says so, because a lock nobody can clear is a lock that
     teaches people to kill processes at random.
     """
+    if fcntl is None:
+        print("note no fcntl on this platform, so the gate lock is not taken: two runs here can "
+              "overlap, and an overlap is what a browser guard's socket timeout looks like")
+        return open(LOCK, "a+")
     for _ in range(2):
         fh = open(LOCK, "a+")
         try:
