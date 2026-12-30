@@ -18,6 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 README = os.path.join(ROOT, "README.md")
 TESTS = os.path.join(ROOT, "tests")
+PAGE = os.path.join(ROOT, "docs", "facts.html")
 HEADING = "## Honest limits"
 SENTENCE = "**How each of these is checked.**"
 # Adoption 2026-12-30: one limit had no test. The number only goes down, and a commit that raises
@@ -74,7 +75,15 @@ def suite_tests() -> set:
     return names
 
 
-def problems(readme: str, names: set) -> tuple:
+def page_text() -> str:
+    try:
+        with open(PAGE, encoding="utf-8") as fh:
+            return fh.read()
+    except OSError:
+        return ""
+
+
+def problems(readme: str, names: set, page: str = "") -> tuple:
     """(what is wrong, claim count, row count, untested count)."""
     out = []
     limits = bullets(readme)
@@ -99,6 +108,14 @@ def problems(readme: str, names: set) -> tuple:
                 out.append("row '%s' names %s, which is not a test in tests/" % (limit[:60], name))
         if held.lower().startswith("untested"):
             untested += 1
+        if page:
+            # The page carries the same claims from the same list. A limit that says one thing in
+            # the README and another on the site is two claims with one test behind them, and the
+            # page is where a reader who never opens the repository meets them.
+            for name in named:
+                if name not in page:
+                    out.append("row '%s' names %s, which the page does not carry"
+                               % (limit[:60], name))
     if untested > MAX_UNTESTED:
         out.append("%d untested limit(s), over the %d this repository allows: a limit with no test is "
                    "a hope, and the count only goes down" % (untested, MAX_UNTESTED))
@@ -106,7 +123,7 @@ def problems(readme: str, names: set) -> tuple:
 
 
 def check(text: str) -> int:
-    out, claims, count, untested = problems(text, suite_tests())
+    out, claims, count, untested = problems(text, suite_tests(), page_text())
     for line in out:
         print("  FAIL " + line)
     if out:
@@ -134,7 +151,7 @@ def self_test() -> int:
         print("self-test: could not break a test name, so the branch is unproven")
         ok = False
     else:
-        out, _, _, _ = problems(broken_test, suite_tests())
+        out, _, _, _ = problems(broken_test, suite_tests(), page_text())
         if not any("test_a_test_that_does_not_exist" in line for line in out):
             print("self-test: a missing test name was accepted")
             ok = False
@@ -146,13 +163,25 @@ def self_test() -> int:
         print("self-test: could not break a script path, so the branch is unproven")
         ok = False
     else:
-        out, _, _, _ = problems(broken_script, suite_tests())
+        out, _, _, _ = problems(broken_script, suite_tests(), page_text())
         if not any("a_script_that_does_not_exist" in line for line in out):
             print("self-test: a missing script path was accepted")
             ok = False
         else:
             print("self-test: a missing script path is refused, because %s" % out[0])
-    print("self-test: the mapping passes, and a missing test or script fails" if ok
+    page = page_text()
+    broken_page = page.replace("test_a_cname_that_points_at_itself_is_unverifiable", "a name the page lost", 1)
+    if broken_page == page:
+        print("self-test: could not break the page, so that branch is unproven")
+        ok = False
+    else:
+        out, _, _, _ = problems(text, suite_tests(), broken_page)
+        if not any("which the page does not carry" in line for line in out):
+            print("self-test: a page that stopped naming its evidence was accepted")
+            ok = False
+        else:
+            print("self-test: a page that stops naming its evidence is refused, because %s" % out[0])
+    print("self-test: the mapping passes, and a missing test, script or page name fails" if ok
           else "self-test: FAILED")
     return 0 if ok else 1
 

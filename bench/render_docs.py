@@ -929,6 +929,35 @@ def _sourced_table():
     return lines
 
 
+# One list of the limits this build states, used by the README and by the page. Two copies of a
+# claim drift apart the moment one is edited, and a limit that says one thing in the README and
+# another on the site is two claims with one test behind them. scripts/check_limits_backed.py reads
+# both outputs and fails when either stops naming the evidence.
+LIMITS = (
+    ("A redirect is followed only within the host under test, and only to an address that is public "
+     "unicast - never loopback, private, carrier-grade NAT or a cloud metadata address.",
+     "`test_a_hop_to_another_host_is_refused`, `test_a_public_name_resolving_to_the_metadata_address_is_refused`, `test_loopback_and_private_addresses_are_refused`"),
+    ("A zone that answers its own unregistered names cannot confirm anything, so the tool refuses to "
+     "compare and says so.",
+     "`test_a_zone_that_answers_its_unregistered_names_is_not_confirmed`"),
+    ("A chain that runs out of hops is unverifiable, not a finding.",
+     "`test_a_chain_that_runs_out_of_hops_is_unverifiable`"),
+    ("An unregistered-name page that changes between the two probes is refused rather than compared.",
+     "`test_an_unstable_unregistered_page_is_refused`"),
+    ("A CNAME that points at itself is unverifiable, not a loop to be followed.",
+     "`test_a_cname_that_points_at_itself_is_unverifiable`"),
+    ("Every number this README states names the file it is read from, and the row fails when the two "
+     "disagree.",
+     "`scripts/check_readme_row_numbers.py`"),
+    ("The verification record behind the fingerprint numbers is not older than 36 hours - the nightly "
+     "cron is 03:41Z and a fire has landed nearly eight hours late, so the window covers a late fire "
+     "rather than a punctual one.",
+     "`scripts/check_nightly_freshness.py`"),
+    ("A caller's timeout is a deadline for the whole lookup, not a budget per attempt.",
+     "`test_the_retries_fit_inside_the_caller_timeout`, `test_no_attempt_is_given_more_than_what_is_left`"),
+)
+
+
 def readme(results):
     s, q = results["sensitivity"], results["quietness"]
     fp = results.get("fingerprint_liveness") or {}
@@ -1311,44 +1340,15 @@ def readme(results):
     lines.append("What this build cannot do, and where the thing that would go red is. Each of these is a claim "
                  "about this repository, not about the world; the row says what makes it true.")
     lines.append("")
-    for bullet in (
-        "A redirect is followed only within the host under test, and only to an address that is public "
-        "unicast - never loopback, private, carrier-grade NAT or a cloud metadata address.",
-        "A zone that answers its own unregistered names cannot confirm anything, so the tool refuses to "
-        "compare and says so.",
-        "A chain that runs out of hops is unverifiable, not a finding.",
-        "An unregistered-name page that changes between the two probes is refused rather than compared.",
-        "A CNAME that points at itself is unverifiable, not a loop to be followed.",
-        "Every number this README states names the file it is read from, and the row fails when the two "
-        "disagree.",
-        "The verification record behind the fingerprint numbers is not older than 36 hours - the nightly cron is 03:41Z and a fire has landed nearly eight hours late, so the window covers a late fire rather than a punctual one.",
-        "A caller's timeout is a deadline for the whole lookup, not a budget per attempt.",
-    ):
-        lines.append("- " + bullet)
+    for claim, _held in LIMITS:
+        lines.append("- " + claim)
     lines.append("")
     lines.append("**How each of these is checked.** A limit nobody tests is a sentence. `scripts/check_limits_backed.py` "
                  "fails when a name below stops existing, and when the untested count goes up.")
     lines.append("")
     lines.append("| Limit | Held by |")
     lines.append("|---|---|")
-    for limit, held in (
-        ("A redirect is followed only within the host under test, and only to a public address",
-         "`test_a_hop_to_another_host_is_refused`, `test_a_public_name_resolving_to_the_metadata_address_is_refused`, `test_loopback_and_private_addresses_are_refused`"),
-        ("A zone that answers its own unregistered names cannot confirm anything",
-         "`test_a_zone_that_answers_its_unregistered_names_is_not_confirmed`"),
-        ("A chain that runs out of hops is unverifiable",
-         "`test_a_chain_that_runs_out_of_hops_is_unverifiable`"),
-        ("An unregistered page that changes between probes is refused",
-         "`test_an_unstable_unregistered_page_is_refused`"),
-        ("A CNAME that points at itself is unverifiable",
-         "`test_a_cname_that_points_at_itself_is_unverifiable`"),
-        ("Every stated number names the file it is read from",
-         "`scripts/check_readme_row_numbers.py`"),
-        ("The verification record is not older than 36 hours",
-         "`scripts/check_nightly_freshness.py`"),
-        ("A caller's timeout is a deadline for the whole lookup",
-         "`test_the_retries_fit_inside_the_caller_timeout`, `test_no_attempt_is_given_more_than_what_is_left`"),
-    ):
+    for limit, held in LIMITS:
         lines.append("| %s | %s |" % (limit, held))
     lines.append("")
     lines.extend(_sourced_table())
@@ -1868,6 +1868,15 @@ dangling. An uncaptured page is never evidence against a finding.</li>
 <li>It cannot confirm a takeover when the provider answers with a bot challenge; those hosts are reported as
 unverifiable, not as findings.</li>
 <li>It does not read A records into a provider's address space as a takeover condition.</li>
+</ul>
+
+<h2 id="limits">Honest limits</h2>
+<p>What this build cannot do, and the thing that would go red if it stopped being true. These are the
+same eight claims the README states, from the same list in <code>bench/render_docs.py</code>;
+<code>scripts/check_limits_backed.py</code> fails if either the README or this page stops naming the
+evidence.</p>
+<ul>
+""" + "\n".join("<li>%s <span class=\"held\">held by %s</span></li>" % (claim, held.replace("`", "")) for claim, held in LIMITS) + """
 </ul>
 
 <h2>Reproduce</h2>

@@ -167,14 +167,14 @@ What this build cannot do, and where the thing that would go red is. Each of the
 
 | Limit | Held by |
 |---|---|
-| A redirect is followed only within the host under test, and only to a public address | `test_a_hop_to_another_host_is_refused`, `test_a_public_name_resolving_to_the_metadata_address_is_refused`, `test_loopback_and_private_addresses_are_refused` |
-| A zone that answers its own unregistered names cannot confirm anything | `test_a_zone_that_answers_its_unregistered_names_is_not_confirmed` |
-| A chain that runs out of hops is unverifiable | `test_a_chain_that_runs_out_of_hops_is_unverifiable` |
-| An unregistered page that changes between probes is refused | `test_an_unstable_unregistered_page_is_refused` |
-| A CNAME that points at itself is unverifiable | `test_a_cname_that_points_at_itself_is_unverifiable` |
-| Every stated number names the file it is read from | `scripts/check_readme_row_numbers.py` |
-| The verification record is not older than 36 hours | `scripts/check_nightly_freshness.py` |
-| A caller's timeout is a deadline for the whole lookup | `test_the_retries_fit_inside_the_caller_timeout`, `test_no_attempt_is_given_more_than_what_is_left` |
+| A redirect is followed only within the host under test, and only to an address that is public unicast - never loopback, private, carrier-grade NAT or a cloud metadata address. | `test_a_hop_to_another_host_is_refused`, `test_a_public_name_resolving_to_the_metadata_address_is_refused`, `test_loopback_and_private_addresses_are_refused` |
+| A zone that answers its own unregistered names cannot confirm anything, so the tool refuses to compare and says so. | `test_a_zone_that_answers_its_unregistered_names_is_not_confirmed` |
+| A chain that runs out of hops is unverifiable, not a finding. | `test_a_chain_that_runs_out_of_hops_is_unverifiable` |
+| An unregistered-name page that changes between the two probes is refused rather than compared. | `test_an_unstable_unregistered_page_is_refused` |
+| A CNAME that points at itself is unverifiable, not a loop to be followed. | `test_a_cname_that_points_at_itself_is_unverifiable` |
+| Every number this README states names the file it is read from, and the row fails when the two disagree. | `scripts/check_readme_row_numbers.py` |
+| The verification record behind the fingerprint numbers is not older than 36 hours - the nightly cron is 03:41Z and a fire has landed nearly eight hours late, so the window covers a late fire rather than a punctual one. | `scripts/check_nightly_freshness.py` |
+| A caller's timeout is a deadline for the whole lookup, not a budget per attempt. | `test_the_retries_fit_inside_the_caller_timeout`, `test_no_attempt_is_given_more_than_what_is_left` |
 
 ## What each number is read from
 
