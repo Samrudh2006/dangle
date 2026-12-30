@@ -100,6 +100,12 @@ def _journal(pending, done) -> None:
     the recovery was a git diff someone had to read and interpret. A file naming what was in flight
     turns "two files are dirty, why" into "a11y and page weight were mid-refresh", which is the
     difference between a half-done state that announces itself and one that has to be inferred.
+
+    It lives in the temporary directory, so it only speaks for a run on this machine before temp is
+    cleared: a reboot, a cleanup or another machine loses it. That is the right trade against a
+    tracked file that can itself go stale, but it means an absent journal is not a record that the
+    last refresh completed - only that there is no journal here. The fallback reading is still git
+    status showing dirty records with no commit.
     """
     try:
         with open(REFRESH_JOURNAL, "w", encoding="utf-8") as fh:
