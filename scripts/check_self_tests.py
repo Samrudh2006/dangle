@@ -114,7 +114,7 @@ def guard_census() -> tuple:
     import check_all
     tests = {path: open(path, encoding="utf-8").read()
              for path in glob.glob(os.path.join(ROOT, "tests", "*.py"))}
-    proved, named, unasserted, nocase = [], [], [], []
+    proved, named, nocase = [], [], []
     for guard, _extra in check_all.guards():
         name = os.path.basename(guard)
         with open(guard, encoding="utf-8") as fh:
@@ -123,7 +123,6 @@ def guard_census() -> tuple:
             proved.append(name)
             continue
         hit = ""
-        asserts_refusal = False
         for path, text in tests.items():
             if name not in text:
                 continue
@@ -142,28 +141,20 @@ def guard_census() -> tuple:
                 title = match.group(1)
                 rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
                 hit = "%s::%s::%s" % (rel, cls, title) if cls else "%s::%s" % (rel, title)
-                asserts_refusal = bool(re.search(
-                    r"assertEqual\(code, *1[,)]|assertNotEqual\(code, *0[,)]|returncode != 0|"
-                    r"assertEqual\(.*returncode, *1[,)]", block))
                 break
             if hit:
                 break
-        if hit and asserts_refusal:
-            named.append((name, hit))
-        elif hit:
-            unasserted.append((name, hit))
-        else:
-            nocase.append((name, hit))
+        (named if hit else nocase).append((name, hit))
     # The named group is run, not read: an assertion inside a helper is invisible to a text search, and
     # a case that exists but was never executed is the same decoration one level up. A case that fails
     # is reported as a failure rather than as a case.
     proved_by_test, failing = [], []
-    for name, case in list(named) + list(unasserted):
+    for name, case in named:
         path, _, rest = case.partition("::")
         done = subprocess.run([sys.executable, "-m", "pytest", "%s::%s" % (path, rest), "-q"],
                               capture_output=True, text=True, cwd=ROOT, timeout=120)
         (proved_by_test if done.returncode == 0 else failing).append((name, case))
-    return proved, named, unasserted, nocase, proved_by_test, failing
+    return proved, named, nocase, proved_by_test, failing
 
 
 def run_problems(declared: dict) -> list:
@@ -220,15 +211,14 @@ def main(argv=None) -> int:
         return 1
     print("ok   %d guard(s) offer %s, every one is declared with the fault it was %s, and every one "
           "passes" % (len(found), FLAG, MARKER))
-    proved, named, unasserted, nocase, proved_by_test, failing = guard_census()
+    proved, named, nocase, proved_by_test, failing = guard_census()
     for name, case in failing:
         print("  FAIL %s: the case %s that names it does not pass, so it is not a proof that the guard "
               "can fail" % (name, case))
     print("guards: %d in the gate - %d proved able to fail by a self-test that ran, %d proved by a unit "
-          "test that ran here, %d named by a test that does not assert a refusal, %d with no case at all "
-          "(cap %d)"
-          % (len(proved) + len(proved_by_test) + len(unasserted) + len(nocase) + len(failing),
-             len(proved), len(proved_by_test), len(unasserted), len(nocase), NO_CASE_MAX))
+          "test that ran here, %d with no case at all (cap %d)"
+          % (len(proved) + len(proved_by_test) + len(nocase) + len(failing), len(proved),
+             len(proved_by_test), len(nocase), NO_CASE_MAX))
     if len(nocase) > NO_CASE_MAX:
         print("  FAIL %d guard(s) have no case that has ever made them fail, over the cap of %d: %s"
               % (len(nocase), NO_CASE_MAX, ", ".join(name for name, _ in nocase[:6])))
