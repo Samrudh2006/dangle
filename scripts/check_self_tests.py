@@ -41,7 +41,7 @@ FLAG = "--self-test"
 # and passes has never executed the code that prints FAIL, so its green means "no fault found", not
 # "this can find one". The number is the honest state on 2026-12-30 and the only acceptable change is a
 # smaller one: adding a guard with no case raises it and fails this run.
-NO_CASE_MAX = 31  # 2026-12-30: measured on a full clone, 31 of 42 guards have no case. Only down.
+NO_CASE_MAX = 29  # 2026-12-30: 31 measured, two page guards given a case. Only down.
 MARKER = "seen to fail on"
 
 # script -> the fault its self-test was seen to fail on. Every entry is a proof that was watched,
