@@ -937,32 +937,32 @@ LIMITS = (
     ("A redirect is followed only within the host under test, and only to an address that is public "
      "unicast - never loopback, private, carrier-grade NAT or a cloud metadata address.",
      "`test_a_hop_to_another_host_is_refused`, `test_a_public_name_resolving_to_the_metadata_address_is_refused`, `test_loopback_and_private_addresses_are_refused`",
-     "`test_a_hop_to_another_host_is_refused`"),
+     "`test_a_hop_to_another_host_is_refused`", "tool"),
     ("A zone that answers its own unregistered names cannot confirm anything, so the tool refuses to "
      "compare and says so.",
      "`test_a_zone_that_answers_its_unregistered_names_is_not_confirmed`",
-     "`test_a_zone_that_answers_its_unregistered_names_is_not_confirmed`"),
+     "`test_a_zone_that_answers_its_unregistered_names_is_not_confirmed`", "tool"),
     ("A chain that runs out of hops is unverifiable, not a finding.",
      "`test_a_chain_that_runs_out_of_hops_is_unverifiable`",
-     "`test_a_chain_that_runs_out_of_hops_is_unverifiable`"),
+     "`test_a_chain_that_runs_out_of_hops_is_unverifiable`", "tool"),
     ("An unregistered-name page that changes between the two probes is refused rather than compared.",
      "`test_an_unstable_unregistered_page_is_refused`",
-     "`test_an_unstable_unregistered_page_is_refused`"),
+     "`test_an_unstable_unregistered_page_is_refused`", "tool"),
     ("A CNAME that points at itself is unverifiable, not a loop to be followed.",
      "`test_a_cname_that_points_at_itself_is_unverifiable`",
-     "`test_a_cname_that_points_at_itself_is_unverifiable`"),
+     "`test_a_cname_that_points_at_itself_is_unverifiable`", "tool"),
     ("Every number this README states names the file it is read from, and the row fails when the two "
      "disagree.",
      "`scripts/check_readme_row_numbers.py`",
-     "`scripts/check_readme_row_numbers.py`"),
+     "`scripts/check_readme_row_numbers.py`", "tool"),
     ("The verification record behind the fingerprint numbers is not older than 36 hours - the nightly "
      "cron is 03:41Z and a fire has landed nearly eight hours late, so the window covers a late fire "
      "rather than a punctual one.",
      "`scripts/check_nightly_freshness.py`",
-     "`scripts/check_nightly_freshness.py`"),
+     "`scripts/check_nightly_freshness.py`", "world"),
     ("A caller's timeout is a deadline for the whole lookup, not a budget per attempt.",
      "`test_the_retries_fit_inside_the_caller_timeout`, `test_no_attempt_is_given_more_than_what_is_left`",
-     "`test_the_retries_fit_inside_the_caller_timeout`"),
+     "`test_the_retries_fit_inside_the_caller_timeout`", "tool"),
 )
 
 
@@ -1348,16 +1348,16 @@ def readme(results):
     lines.append("What this build cannot do, and where the thing that would go red is. Each of these is a claim "
                  "about this repository, not about the world; the row says what makes it true.")
     lines.append("")
-    for claim, _held, _first in LIMITS:
+    for claim, _held, _first, _kind in LIMITS:
         lines.append("- " + claim)
     lines.append("")
     lines.append("**How each of these is checked.** A limit nobody tests is a sentence. `scripts/check_limits_backed.py` "
                  "fails when a name below stops existing, and when the untested count goes up.")
     lines.append("")
-    lines.append("| Limit | Held by | Goes red first |")
-    lines.append("|---|---|---|")
-    for limit, held, first in LIMITS:
-        lines.append("| %s | %s | %s |" % (limit, held, first))
+    lines.append("| Limit | Held by | Goes red first | About |")
+    lines.append("|---|---|---|---|")
+    for limit, held, first, kind in LIMITS:
+        lines.append("| %s | %s | %s | %s |" % (limit, held, first, kind))
     lines.append("")
     lines.extend(_sourced_table())
     lines.append("## Docs")
@@ -1882,7 +1882,7 @@ unverifiable, not as findings.</li>
 <p>What it cannot do, and the test that would go red if it stopped being true. The same eight claims
 as the README, from one list, and the README names which of them goes red first.</p>
 <ul>
-""" + "\n".join("<li>%s <span class=\"held\">held by %s</span></li>" % (claim, held.replace("`", "")) for claim, held, first in LIMITS) + """
+""" + "\n".join("<li>%s <span class=\"held\">held by %s</span></li>" % (claim, held.replace("`", "")) for claim, held, first, kind in LIMITS) + """
 </ul>
 
 <h2>Reproduce</h2>

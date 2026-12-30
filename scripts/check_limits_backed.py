@@ -58,7 +58,8 @@ def rows(text: str) -> list:
                 continue
             if cells[0].lower() == "limit":
                 continue
-            out.append((cells[0], cells[1], cells[2] if len(cells) > 2 else ""))
+            out.append((cells[0], cells[1], cells[2] if len(cells) > 2 else "",
+                        cells[3] if len(cells) > 3 else ""))
     return out
 
 
@@ -96,7 +97,7 @@ def problems(readme: str, names: set, page: str = "") -> tuple:
         out.append("%d limit(s) but only %d row(s): a limit with no row is a sentence" %
                    (len(limits), len(table)))
     untested = 0
-    for limit, held, first in table:
+    for limit, held, first, kind in table:
         named = re.findall(r"`([^`]+)`", held)
         if not named and not held.lower().startswith("untested"):
             out.append("row '%s' names nothing backticked, so nothing holds it" % limit[:60])
@@ -111,6 +112,16 @@ def problems(readme: str, names: set, page: str = "") -> tuple:
         # Which test goes red first is a different question from which tests hold the claim: the
         # second is a family, the first is the one that catches a change. It has to be exactly one
         # name, and it has to be one of the family - a first-to-red that holds nothing is a label.
+        # A claim about the world cannot be proved by a unit test, so it has to name a measurement
+        # script. This is the proposal's fourth question - tool claim or world claim - made
+        # refusable instead of advisory. The reverse is not checked: a tool claim may be held by a
+        # test or by a guard script, and both are checks of this repository.
+        if kind not in ("tool", "world"):
+            out.append("row '%s' does not say whether it is a tool claim or a world claim" % limit[:60])
+        elif kind == "world":
+            if not any(n.endswith(".py") for n in named):
+                out.append("row '%s' is a world claim and names no measurement script, so a unit "
+                           "test is being asked to prove something about the world" % limit[:60])
         first_named = re.findall(r"`([^`]+)`", first)
         if not first_named:
             out.append("row '%s' does not say which test goes red first" % limit[:60])
