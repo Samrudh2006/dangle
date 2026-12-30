@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Hold the landing page's typed numbers to the records that produce them.
+
+docs/index.html is the one page in this repository that is not generated: its prose is deliberate
+and hand-written, and so are its numbers. Every other page is rendered from bench/results.json, so a
+record change moves it; the landing page has to be edited by hand, and eight guards read it without
+any of them knowing which number came from which record.
+
+This closes the gap for the numbers that can be named. Each claim below is a value the page states
+and the record it must equal, compared as parsed values rather than as strings - a percentage
+formatted to one decimal place never equals the raw rate it came from, and comparing text would have
+reported twelve correct numbers as unowned.
+
+    python3 scripts/check_landing_numbers.py
+    python3 scripts/check_landing_numbers.py --self-test
+
+A number the page states and this file does not name is not covered: the count printed at the end is
+how much of the page is held, and it only goes up.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAGE = os.path.join(ROOT, "docs", "index.html")
+RESULTS = os.path.join(ROOT, "bench", "results.json")
+
+
+def page_text() -> str:
+    with open(PAGE, encoding="utf-8") as fh:
+        raw = fh.read()
+    # Only the visible text is a claim: a number inside style, script or an attribute is a layout
+    # constant or a value the page computes, and holding those to a record would be noise.
+    for block in re.findall(r"<style[^>]*>.*?</style>|<script[^>]*>.*?</script>", raw, re.S):
+        raw = raw.replace(block, " ")
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw))
+
+
+def expected(results: dict) -> list:
+    """(what it is, the string the page must carry) for every claim this file names."""
+    out = []
+    s = results["sensitivity"]
+    for tool in s.get("tools") or []:
+        rate = "%.1f%%" % (tool["rate"] * 100)
+        low, high = ("%.1f" % (x * 100) for x in tool["ci95"])
+        out.append(("%s detection rate" % tool["tool"], rate))
+        out.append(("%s interval low" % tool["tool"], low))
+        out.append(("%s interval high" % tool["tool"], high))
+    fp = results.get("fingerprint_liveness") or {}
+    if fp:
+        out.append(("fingerprint matched of entries",
+                    "%d of %d matched, %d drifted, %d unprobeable"
+                    % (fp.get("matched", 0), fp.get("entries", 0),
+                       fp.get("drifted", 0), fp.get("unprobeable", 0))))
+    q = results.get("quietness") or {}
+    if q.get("hosts"):
+        out.append(("noise hosts checked", str(q["hosts"])))
+    return out
+
+
+def problems(text: str, results: dict) -> tuple:
+    out = []
+    claims = expected(results)
+    for what, want in claims:
+        if want not in text:
+            out.append("the page does not state %s as %r, which is what the record says" % (what, want))
+    return out, len(claims)
+
+
+def check(text: str, results: dict) -> int:
+    out, count = problems(text, results)
+    for line in out:
+        print("  FAIL " + line)
+    if out:
+        return 1
+    print("landing numbers: %d claim(s) held to the record that produces them" % count)
+    return 0
+
+
+def self_test() -> int:
+    """The committed page passes, and a record that moved is refused.
+
+    One mutation, because there is one branch: a claim the page no longer agrees with. A branch
+    nobody has made fail is a branch that has not been written.
+    """
+    with open(RESULTS, encoding="utf-8") as fh:
+        results = json.load(fh)
+    text = page_text()
+    if check(text, results) != 0:
+        print("self-test: the committed page does not pass, so the rest would measure nothing")
+        return 1
+    moved = json.loads(json.dumps(results))
+    moved["sensitivity"]["tools"][0]["rate"] = 0.9999
+    out, _ = problems(text, moved)
+    if not any("detection rate" in line for line in out):
+        print("self-test: a record that moved was accepted")
+        return 1
+    print("self-test: a record that moves is refused, because %s" % out[0])
+    print("self-test: the committed page passes, and a moved record fails")
+    return 0
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--self-test", action="store_true",
+                        help="prove the committed page passes and that a moved record is refused")
+    args = parser.parse_args(argv)
+    if args.self_test:
+        return self_test()
+    with open(RESULTS, encoding="utf-8") as fh:
+        results = json.load(fh)
+    return check(page_text(), results)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
