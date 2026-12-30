@@ -16,6 +16,7 @@ staged files are not touched, because staging happens after the guards pass.
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import tempfile
 import sys
@@ -89,6 +90,36 @@ def refuse_mismatches(where, bad):
     return True
 
 
+REFRESH_JOURNAL = os.path.join(tempfile.gettempdir(), "dangle-refresh-journal.json")
+
+
+def _journal(pending, done) -> None:
+    """Say which records are being rewritten, before the first write.
+
+    The first version of this refresh crashed after rewriting two records and before committing, and
+    the recovery was a git diff someone had to read and interpret. A file naming what was in flight
+    turns "two files are dirty, why" into "a11y and page weight were mid-refresh", which is the
+    difference between a half-done state that announces itself and one that has to be inferred.
+    """
+    try:
+        with open(REFRESH_JOURNAL, "w", encoding="utf-8") as fh:
+            json.dump({"pending": sorted(pending), "done": sorted(done)}, fh, indent=1)
+    except OSError as exc:
+        print("could not write the refresh journal: %s" % exc, file=sys.stderr)
+
+
+def _journal_report() -> None:
+    """A journal left behind by a run that did not finish, printed rather than left to be found."""
+    try:
+        with open(REFRESH_JOURNAL, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return
+    if doc.get("pending"):
+        print("note a previous refresh did not finish: %s still to write, %s written before it "
+              "stopped" % (", ".join(doc.get("pending") or []), ", ".join(doc.get("done") or []) or "none"))
+
+
 def _refresh_page_records() -> int:
     """Re-measure the page's records when a sweep refused on one of them.
 
@@ -96,13 +127,18 @@ def _refresh_page_records() -> int:
     afterwards without it: a refresh cannot hide a value that went out of bounds, because the second
     run still enforces the floor. Every number written here comes from that measurement.
     """
-    done = 0
-    for guard in ("scripts/check_a11y.py", "scripts/check_page_weight.py", "scripts/check_contrast.py"):
-        if not os.path.exists(os.path.join(ROOT, guard)):
-            continue
-        result = run([sys.executable, guard])
-        if result.returncode == 0:
-            continue
+    _journal_report()
+    guards = [g for g in ("scripts/check_a11y.py", "scripts/check_page_weight.py",
+                          "scripts/check_contrast.py") if os.path.exists(os.path.join(ROOT, g))]
+    stale = []
+    for guard in guards:
+        if run([sys.executable, guard]).returncode != 0:
+            stale.append(guard)
+    if not stale:
+        return 0
+    done = []
+    _journal(stale, done)
+    for guard in stale:
         refreshed = run([sys.executable, guard, "--write"], capture_output=True, text=True)
         if refreshed.returncode != 0:
             print("%s could not re-measure its record (exit %d)" % (guard, refreshed.returncode),
@@ -118,8 +154,13 @@ def _refresh_page_records() -> int:
             continue
         measured = ((again.stdout or "") + (again.stderr or "")).strip().splitlines()
         print("  %s re-measured: %s" % (guard, measured[-1] if measured else "no number printed"))
-        done += 1
-    return done
+        done.append(guard)
+        _journal([g for g in stale if g not in done], done)
+    try:
+        os.unlink(REFRESH_JOURNAL)
+    except OSError:
+        pass
+    return len(done)
 
 
 def main(argv=None) -> int:
