@@ -80,5 +80,41 @@ class ContrastGuard(unittest.TestCase):
         self.assertEqual(code, 1, "the contrast guard accepted text at the paper's own colour")
 
 
+class PageWeightGuard(unittest.TestCase):
+    """check_page_weight.py must refuse both shapes: a page over its budget, and a bundle that grew
+    sideways without changing its total."""
+
+    def run_guard(self, pattern, budget, expected_files, size):
+        guard = load("check_page_weight")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "page.html")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("x" * size)
+            self.assertGreaterEqual(os.path.getsize(path), size,
+                                    "the mutation did not produce the bytes it claims")
+            real_budgets, real_record = guard.BUDGETS, guard.RECORD
+            guard.BUDGETS = [("a page", path, budget, expected_files)]
+            guard.RECORD = os.path.join(tmp, "page-weight.json")
+            out = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(out):
+                    code = guard.main(["--write"])
+            finally:
+                guard.BUDGETS, guard.RECORD = real_budgets, real_record
+        return code, out.getvalue()
+
+    def test_a_page_over_its_budget_is_refused(self):
+        """check_page_weight.py must refuse a page over its budget."""
+        code, out = self.run_guard("page.html", 1000, 1, 2000)
+        self.assertEqual(code, 1, "the weight guard accepted a page over its budget")
+        self.assertIn("over its 1000-byte budget", out)
+
+    def test_a_bundle_that_grew_sideways_is_refused(self):
+        """check_page_weight.py must refuse a bundle whose file count changed."""
+        code, out = self.run_guard("page.html", 100_000, 2, 500)
+        self.assertEqual(code, 1, "the weight guard accepted a bundle with the wrong file count")
+        self.assertIn("expects 2", out)
+
+
 if __name__ == "__main__":
     unittest.main()

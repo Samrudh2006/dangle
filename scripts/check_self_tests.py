@@ -41,7 +41,7 @@ FLAG = "--self-test"
 # and passes has never executed the code that prints FAIL, so its green means "no fault found", not
 # "this can find one". The number is the honest state on 2026-12-30 and the only acceptable change is a
 # smaller one: adding a guard with no case raises it and fails this run.
-NO_CASE_MAX = 29  # 2026-12-30: 31 measured, two page guards given a case. Only down.
+NO_CASE_MAX = 29  # 2026-12-30: measured on a full clone, 29 of 42 guards have no case. Only down.
 MARKER = "seen to fail on"
 
 # script -> the fault its self-test was seen to fail on. Every entry is a proof that was watched,
@@ -113,7 +113,7 @@ def guard_census() -> tuple:
     import check_all
     tests = {path: open(path, encoding="utf-8").read()
              for path in glob.glob(os.path.join(ROOT, "tests", "*.py"))}
-    proved, named, nocase = [], [], []
+    proved, named, unasserted, nocase = [], [], [], []
     for guard, _extra in check_all.guards():
         name = os.path.basename(guard)
         with open(guard, encoding="utf-8") as fh:
@@ -122,17 +122,29 @@ def guard_census() -> tuple:
             proved.append(name)
             continue
         hit = ""
+        asserts_refusal = False
         for path, text in tests.items():
             if name in text:
                 for block in text.split("\n    def ")[1:]:
                     title = block.split("(", 1)[0].strip()
                     if name in block and title.startswith("test_"):
                         hit = "%s::%s" % (os.path.basename(path), title)
+                        # A test that mentions a guard is not a test that made it fail: it has to
+                        # assert the refusal. Without this, "named by a unit test" would count a test
+                        # that only imports the guard and would inflate the middle group.
+                        asserts_refusal = bool(re.search(
+                            r"assertEqual\(code, *1[,)]|assertNotEqual\(code, *0[,)]|returncode != 0|"
+                            r"assertEqual\(.*returncode, *1[,)]", block))
                         break
             if hit:
                 break
-        (named if hit else nocase).append((name, hit))
-    return proved, named, nocase
+        if hit and asserts_refusal:
+            named.append((name, hit))
+        elif hit:
+            unasserted.append((name, hit))
+        else:
+            nocase.append((name, hit))
+    return proved, named, unasserted, nocase
 
 
 def run_problems(declared: dict) -> list:
@@ -189,11 +201,12 @@ def main(argv=None) -> int:
         return 1
     print("ok   %d guard(s) offer %s, every one is declared with the fault it was %s, and every one "
           "passes" % (len(found), FLAG, MARKER))
-    proved, named, nocase = guard_census()
+    proved, named, unasserted, nocase = guard_census()
     print("guards: %d in the gate - %d proved able to fail by a self-test that ran, %d named by a unit "
-          "test that this does not run, %d with no case at all (cap %d)"
-          % (len(proved) + len(named) + len(nocase), len(proved), len(named), len(nocase),
-             NO_CASE_MAX))
+          "test that asserts a refusal (not run here), %d named by a test that does not assert one, "
+          "%d with no case at all (cap %d)"
+          % (len(proved) + len(named) + len(unasserted) + len(nocase), len(proved), len(named),
+             len(unasserted), len(nocase), NO_CASE_MAX))
     if len(nocase) > NO_CASE_MAX:
         print("  FAIL %d guard(s) have no case that has ever made them fail, over the cap of %d: %s"
               % (len(nocase), NO_CASE_MAX, ", ".join(name for name, _ in nocase[:6])))
