@@ -44,8 +44,27 @@ CONFIG = os.path.join(ROOT, "scripts", "check_all.json")
 LOCK = os.path.join(tempfile.gettempdir(), "dangle-gate.lock")
 RECORD = os.path.join(ROOT, "bench", "data", "fingerprints-verify.json")
 RECORD_WINDOW_HOURS = 26
+# A bin a guard can sit in without running is where a guard goes to be forgotten, and an exemption
+# list with no ceiling grows one entry at a time until the sweep is mostly exemptions. Each ceiling
+# is written down, printed on every run, and only goes down - raising one takes a commit that
+# argues with this comment.
+MAX_EXEMPT = 1
+MAX_NEEDS_ARGS = 1
+MAX_UNEXERCISED = 1
 REFRESH = ("python3 -m dangle fingerprints --verify --json > bench/data/fingerprints-verify.json "
            "&& git add bench/data/fingerprints-verify.json")
+
+
+def ceiling_problems(exempt_n: int, args_n: int, unexercised_n: int) -> list:
+    """Every bin that holds more guards than its ceiling allows, named."""
+    out = []
+    for label, count, ceiling in (("exempt", exempt_n, MAX_EXEMPT),
+                                  ("needing their own arguments", args_n, MAX_NEEDS_ARGS),
+                                  ("unexercised", unexercised_n, MAX_UNEXERCISED)):
+        if count > ceiling:
+            out.append("%d guard(s) %s, over the ceiling of %d: a bin is where a guard stops "
+                       "running without stopping existing" % (count, label, ceiling))
+    return out
 
 
 def record_age_hours():
@@ -399,6 +418,13 @@ def run_all(verbose: bool = True, state_path: str | None = None,
             print("     ran and was not found by the enumeration: %s" % name, file=sys.stderr)
         print("     a guard that is still in the repository and no longer in the sweep is a guard "
               "that stopped watching", file=sys.stderr)
+    print("bins: %d exempt (max %d), %d needing their own arguments (max %d), %d unexercised (max %d)"
+          % (len(skipped_exempt), MAX_EXEMPT, len(skipped_args), MAX_NEEDS_ARGS,
+             len(unexercised), MAX_UNEXERCISED))
+    over = ceiling_problems(len(skipped_exempt), len(skipped_args), len(unexercised))
+    for line in over:
+        failures += 1
+        print("FAIL " + line, file=sys.stderr)
     if floor and ran < floor:
         failures += 1
         print("FAIL %d guards ran but the floor is %d: a guard was removed or stopped being "
