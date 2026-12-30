@@ -116,5 +116,53 @@ class PageWeightGuard(unittest.TestCase):
         self.assertIn("expects 2", out)
 
 
+class MetricsGuard(unittest.TestCase):
+    """check_metrics.py must refuse when the builder says the record no longer matches."""
+
+    def test_a_builder_that_disagrees_is_refused(self):
+        """check_metrics.py must print FAIL and exit non-zero when build_metrics --check fails."""
+        guard = load("check_metrics")
+
+        class Failed:
+            returncode = 1
+            stdout = "FAIL 123 figures, 23 sources, one figure no longer matches its record\n"
+            stderr = ""
+
+        real = guard.subprocess.run
+        guard.subprocess.run = lambda *a, **k: Failed()
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                code = guard.main()
+        finally:
+            guard.subprocess.run = real
+        self.assertEqual(code, 1, "the metrics guard accepted a builder that reported a mismatch")
+        self.assertIn("FAIL 123 figures", out.getvalue())
+
+
+class EngineSyncGuard(unittest.TestCase):
+    """check_engine_sync.py must refuse when the shipped engine and the package disagree."""
+
+    def test_a_shipped_copy_that_drifted_is_refused(self):
+        """check_engine_sync.py must exit non-zero when sync_engine --check fails."""
+        guard = load("check_engine_sync")
+
+        class Failed:
+            returncode = 1
+            stdout = "FAIL docs/engine/dns.py differs from dangle/dns.py\n"
+            stderr = ""
+
+        real = guard.subprocess.run
+        guard.subprocess.run = lambda *a, **k: Failed()
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                code = guard.main()
+        finally:
+            guard.subprocess.run = real
+        self.assertEqual(code, 1, "the engine-sync guard accepted a drifted shipped copy")
+        self.assertIn("differs from", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
