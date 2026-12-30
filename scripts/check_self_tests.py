@@ -103,6 +103,11 @@ def declaration_problems(found: list, declared: dict) -> list:
     return out
 
 
+def buckets_add_up(gate: int, *buckets: int) -> bool:
+    """A census must add up to its denominator, or its total is a number nobody can act on."""
+    return sum(buckets) == gate
+
+
 def guard_census() -> tuple:
     """(proved by a self-test that ran, named by a unit test, no case at all) for every guard in the gate.
 
@@ -191,6 +196,14 @@ def self_test() -> int:
               % declaration_problems(["scripts/check_d.py"],
                                      {"scripts/check_d.py": MARKER + " a broken number"})[0])
         return 1
+    if buckets_add_up(42, 7, 6, 29, 0) is False:
+        print("self-test: buckets that add to the gate were refused")
+        return 1
+    if buckets_add_up(42, 7, 6, 29, 1):
+        print("self-test: a census that does not add to the gate was accepted")
+        return 1
+    print("self-test: a census whose buckets add to the gate is accepted, and one that does not is "
+          "refused")
     print("self-test: an undeclared guard, a vanished flag and a note with no fault are refused, and "
           "a correct declaration is accepted")
     return 0
@@ -212,6 +225,18 @@ def main(argv=None) -> int:
     print("ok   %d guard(s) offer %s, every one is declared with the fault it was %s, and every one "
           "passes" % (len(found), FLAG, MARKER))
     proved, named, nocase, proved_by_test, failing = guard_census()
+    import check_all
+    gate = len(check_all.guards())
+    counted = len(proved) + len(proved_by_test) + len(nocase) + len(failing)
+    if not buckets_add_up(gate, len(proved), len(proved_by_test), len(nocase), len(failing)):
+    # A census must add up to its denominator. On 2026-12-30 this printed 45 for a gate of 42 - the
+    # three guards whose tests assert inside a helper were counted in two buckets - and the fault was
+    # visible in every run to anyone who added the numbers, which nobody did. The sum is asserted here
+    # so the next version cannot print a total that disagrees with itself.
+        print("  FAIL the census counts %d guard(s) and the gate runs %d: %d proved by a self-test, %d "
+              "proved by a test, %d with no case, %d failing - the buckets do not add to the gate"
+              % (counted, gate, len(proved), len(proved_by_test), len(nocase), len(failing)))
+        return 1
     for name, case in failing:
         print("  FAIL %s: the case %s that names it does not pass, so it is not a proof that the guard "
               "can fail" % (name, case))
