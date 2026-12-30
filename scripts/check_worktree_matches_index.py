@@ -74,6 +74,24 @@ def worktree_blob(path: str) -> str:
         return blob_sha(normalise(fh.read()))
 
 
+# What git says when the object store itself is short, rather than a file being changed. These strings
+# come from git, not from this repository: a truncated loose object, a pack that is not a pack, a
+# decompressor that cannot finish. From pramana, 2026-12-30: a README guard printed "does not resolve"
+# when the real cause was an object that would not inflate, and the wrong message sent the reader looking
+# for a missing file while the fault was a short object on disk.
+CORRUPT_OBJECT_MARKERS = ("corrupt", "inflate", "unable to unpack", "not a GIT packfile",
+                          "bad object", "invalid object", "loose object", "packfile")
+
+
+def corrupt_object_line(stderr: str) -> str:
+    """The first line of git's stderr that names a corrupt object, or "" when there is none."""
+    for line in (stderr or "").splitlines():
+        low = line.lower()
+        if any(marker.lower() in low for marker in CORRUPT_OBJECT_MARKERS):
+            return line.strip()
+    return ""
+
+
 def index_blobs_normalised(shas) -> dict:
     """sha -> normalised blob sha, fetched in one batch (bytes: blobs can be binary)."""
     shas = [s for s in shas if s]
@@ -82,6 +100,9 @@ def index_blobs_normalised(shas) -> dict:
     result = subprocess.run(["git", "-C", ROOT, "cat-file", "--batch"],
                             input=("\n".join(shas) + "\n").encode(),
                             capture_output=True)
+    corrupt = corrupt_object_line(result.stderr.decode("utf-8", "replace"))
+    if corrupt:
+        raise CorruptObject(corrupt)
     out = result.stdout
     mapping = {}
     pos = 0
@@ -96,6 +117,10 @@ def index_blobs_normalised(shas) -> dict:
         mapping[sha] = blob_sha(normalise(body))
         pos = end + 1 + size + 1
     return mapping
+
+
+class CorruptObject(Exception):
+    """A git object on disk could not be read: a different fault from a file that changed."""
 
 
 def main(argv=None) -> int:
@@ -128,7 +153,15 @@ def main(argv=None) -> int:
     if suspects:
         # A raw mismatch can be a line-ending checkout rather than an edit, so compare
         # the normalised blob before calling it a lie.
-        normalised = index_blobs_normalised(set(suspects.values()))
+        try:
+            normalised = index_blobs_normalised(set(suspects.values()))
+        except CorruptObject as exc:
+            print("FAIL a git object on disk is corrupt or short: %s" % exc)
+            print("     this is not a changed file and not a missing one - the object store cannot be "
+                  "read. Re-run git fetch origin, which rewrites the object, then run this again. Do "
+                  "not reset, re-clone over the worktree, or prune: none of those is needed for a "
+                  "short object, and a prune is irreversible.")
+            return 1
         for path, blob in suspects.items():
             if normalised.get(blob) != worktree_blob(path):
                 differ.append(path)
