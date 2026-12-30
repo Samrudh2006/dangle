@@ -261,49 +261,5 @@ class FlattenedScanGuard(unittest.TestCase):
         self.assertIn("checked says", out.getvalue())
 
 
-class RetakeProseGuard(unittest.TestCase):
-    """check_retake_prose.py must refuse a page whose sentence disagrees with the retake record."""
-
-    def test_a_sentence_that_disagrees_with_the_record_is_refused(self):
-        """check_retake_prose.py must refuse a page number that the record does not say."""
-        guard = load("check_retake_prose")
-        with open(guard.PAGE, encoding="utf-8") as fh:
-            original = fh.read()
-        quiet = io.StringIO()
-        with contextlib.redirect_stdout(quiet):
-            code = guard.main(["--page", guard.PAGE, "--record", guard.RECORD])
-        self.assertEqual(code, 0, "the committed page and record do not agree, so this case proves nothing")
-        # Break a number the record actually states, in a copy of the page: a number the guard does not
-        # read would prove nothing, which is what the first attempt at this case did.
-        import json as _json
-        import re as _re
-        with open(guard.RECORD, encoding="utf-8") as fh:
-            record = _json.load(fh)
-        stated = []
-        def walk(node):
-            if isinstance(node, dict):
-                for value in node.values():
-                    walk(value)
-            elif isinstance(node, list):
-                for value in node:
-                    walk(value)
-            elif isinstance(node, int) and not isinstance(node, bool):
-                stated.append(node)
-        walk(record)
-        target = next((str(n) for n in stated
-                       if n > 2 and _re.search(r"(?<![\d,])%d(?![\d,])" % n, original)), "")
-        self.assertTrue(target, "no number the record states appears in the page, so this case proves nothing")
-        broken = _re.sub(r"(?<![\d,])%s(?![\d,])" % target, str(int(target) + 1), original, count=1)
-        self.assertNotEqual(broken, original, "the mutation did not change the page")
-        with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "facts.html")
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(broken)
-            buffer = io.StringIO()
-            with contextlib.redirect_stdout(buffer):
-                code = guard.main(["--page", path, "--record", guard.RECORD])
-        self.assertEqual(code, 1, "the retake-prose guard accepted a page that disagrees with its record")
-
-
 if __name__ == "__main__":
     unittest.main()

@@ -497,7 +497,11 @@ def run_all(verbose: bool = True, state_path: str | None = None,
         # rather than left as a silence somebody could mistake for agreement.
         print("note: pytest is not installed here, so only the CI runner (unittest) was "
               "collected; install pytest to compare the two")
-    _write_runner_record(collected, guards_ran, floor)
+    # The record states how many guards the gate has, not how many this process happened to run: a
+    # batched sweep runs them in chunks, so guards_ran moves between runs and the committed record
+    # then rewrites itself on every pass. That made a fresh checkout read a stale number forever, and
+    # it made every landing a race between the staging and the sweep.
+    _write_runner_record(collected, len(guards()), floor)
     after = _tree_state()
     if after != before:
         changed = sorted({line[3:] for line in after.splitlines()} -
