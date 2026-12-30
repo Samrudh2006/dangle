@@ -89,6 +89,39 @@ def refuse_mismatches(where, bad):
     return True
 
 
+def _refresh_page_records() -> int:
+    """Re-measure the page's records when a sweep refused on one of them.
+
+    The guard runs first and only its refusal triggers the --write, and the guard is run again
+    afterwards without it: a refresh cannot hide a value that went out of bounds, because the second
+    run still enforces the floor. Every number written here comes from that measurement.
+    """
+    done = 0
+    for guard in ("scripts/check_a11y.py", "scripts/check_page_weight.py", "scripts/check_contrast.py"):
+        if not os.path.exists(os.path.join(ROOT, guard)):
+            continue
+        result = run([sys.executable, guard])
+        if result.returncode == 0:
+            continue
+        refreshed = run([sys.executable, guard, "--write"], capture_output=True, text=True)
+        if refreshed.returncode != 0:
+            print("%s could not re-measure its record (exit %d)" % (guard, refreshed.returncode),
+                  file=sys.stderr)
+            continue
+        # Captured, because the line this prints is the measurement and run() otherwise inherits
+        # stdout: the first version of this crashed on again.stdout being None after it had already
+        # rewritten two records, which is a fine way to leave a land half-done.
+        again = run([sys.executable, guard], capture_output=True, text=True)
+        if again.returncode != 0:
+            print("%s is red after re-measuring, so the page is out of bounds rather than the record "
+                  "being stale" % guard, file=sys.stderr)
+            continue
+        measured = ((again.stdout or "") + (again.stderr or "")).strip().splitlines()
+        print("  %s re-measured: %s" % (guard, measured[-1] if measured else "no number printed"))
+        done += 1
+    return done
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--message-file", required=True,
@@ -112,6 +145,18 @@ def main(argv=None) -> int:
             if result.returncode != 75:
                 break
             print("  batch ended; continuing the sweep where it stopped")
+        if result.returncode != 0 and guard.endswith("check_all.py"):
+            # A page change invalidates the records measured from the page - a11y, page weight,
+            # contrast - and the sweep refuses on the first of them. Re-measure, then sweep once
+            # more: the re-check inside the refresh means a measurement that went out of bounds
+            # still fails, so this cannot turn a regression into a record.
+            refreshed = _refresh_page_records()
+            if refreshed:
+                for _attempt in range(6):
+                    result = run([sys.executable, guard] + args_for)
+                    if result.returncode != 75:
+                        break
+                    print("  batch ended; continuing the sweep where it stopped")
         if result.returncode != 0:
             print("\n%s failed (exit %d): nothing staged, nothing committed, nothing pushed."
                   % (guard, result.returncode), file=sys.stderr)
@@ -136,31 +181,6 @@ def main(argv=None) -> int:
                   "staged, nothing committed, nothing pushed." % (step, result.returncode),
                   file=sys.stderr)
             return 1
-    # A page change invalidates the records measured from the page - a11y, page weight, contrast -
-    # and each guard then refuses with "the committed record is out of date", which is three steps a
-    # person has to remember in the right order. They are refreshed here instead, and the refresh is
-    # followed by the same guard run without --write, so a refresh can never hide a measurement that
-    # went out of bounds: the floor is enforced by the second run, not by the write.
-    for guard in ("scripts/check_a11y.py", "scripts/check_page_weight.py", "scripts/check_contrast.py"):
-        if not os.path.exists(os.path.join(ROOT, guard)):
-            continue
-        result = run([sys.executable, guard])
-        if result.returncode == 0:
-            continue
-        refreshed = run([sys.executable, guard, "--write"])
-        if refreshed.returncode != 0:
-            print("\n%s could not re-measure its record (exit %d): nothing staged, nothing committed."
-                  % (guard, refreshed.returncode), file=sys.stderr)
-            return 1
-        again = run([sys.executable, guard])
-        if again.returncode != 0:
-            print("\n%s is red after re-measuring, so the page really is out of bounds rather than "
-                  "the record being stale: nothing staged, nothing committed." % guard, file=sys.stderr)
-            return 1
-        # Say what it now measures, so a commit message can name which number moved rather than
-        # leaving the reader to diff two json files. The value is the guard's own measurement.
-        measured = (again.stdout or again.stderr).strip().splitlines()
-        print("  %s re-measured: %s" % (guard, measured[-1] if measured else "no number printed"))
     for guard in ("scripts/check_readme_row_numbers.py", "scripts/check_chart_numbers.py"):
         if not os.path.exists(os.path.join(ROOT, guard)):
             continue

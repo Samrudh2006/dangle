@@ -1871,8 +1871,8 @@ unverifiable, not as findings.</li>
 </ul>
 
 <h2 id="limits">Honest limits</h2>
-<p>What this build cannot do, and the thing that would go red if it stopped being true. These are the
-same eight claims the README states, from the same list in <code>bench/render_docs.py</code>;
+<p>What this build cannot do, and the thing that would go red if it stopped being true. The same
+eight claims the README states, from the same list in <code>bench/render_docs.py</code>;
 <code>scripts/check_limits_backed.py</code> fails if either the README or this page stops naming the
 evidence.</p>
 <ul>
