@@ -199,5 +199,36 @@ jobs:
         self.assertIn("no earlier step writes it", out.getvalue())
 
 
+class HeaderSvgGuard(unittest.TestCase):
+    """check_header_svg.py must refuse a picture whose big number is not the figure's value."""
+
+    def test_a_drawn_number_that_is_not_the_figure_is_refused(self):
+        """check_header_svg.py must refuse a header whose drawn number disagrees with its record."""
+        import re
+        guard = load("check_header_svg")
+        with open(guard.SVG, encoding="utf-8") as fh:
+            original = fh.read()
+        match = re.search(r'(font-size="38"[^>]*>)\s*(\d[\d,]*)\s*(</text>)', original, re.S)
+        self.assertIsNotNone(match, "no big number in the header to change, so this case proves nothing")
+        drawn = match.group(2)
+        wrong = str(int(drawn.replace(",", "").split()[0]) + 1)
+        broken = original[:match.start(2)] + wrong + original[match.end(2):]
+        self.assertNotEqual(broken, original, "the mutation did not change the bytes")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "header.svg")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(broken)
+            real = guard.SVG
+            guard.SVG = path
+            out = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(out):
+                    code = guard.main()
+            finally:
+                guard.SVG = real
+        self.assertEqual(code, 1, "the header guard accepted a drawn number that is not the figure")
+        self.assertIn(wrong, out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
