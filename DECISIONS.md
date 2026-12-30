@@ -1017,3 +1017,25 @@ data (`%r`), never as a bare line beginning `FAIL`. On 2026-12-30 the expected r
 "FAIL figures: 'Hostnames enumerated' publishes 15,275" was read as a live page fault by someone
 reading the run - the second time that confusion has been recorded, and the reason the line is now a
 repr rather than a sentence.
+
+---
+
+## D-45 - The reliable repair for a same-size edit is the index entry, not a touch
+
+**Decision.** When a tracked file has been edited to the same size and git reports the tree clean, the
+repair is `git update-index --cacheinfo 100644,$(git hash-object -w FILE),FILE`: write the new blob and
+point the index at it, with no stat cache in the path.
+
+**Alternatives.** `git add`, `git update-index --refresh`, `git update-index --really-refresh`, and
+`touch FILE && git add FILE`. All four were tried on 2026-12-31 against a one-character change to
+`NO_CASE_MAX` - 25 to 24, same byte count - and the first three left the index unchanged;
+`check_worktree_matches_index` refused the landing both times with the file named.
+
+**Why.** git decides a file is unchanged from its size and timestamps. A same-size edit leaves the size
+identical, so everything rests on the timestamps, and a touch that lands in the same second as the write
+does not move them far enough to matter. `--cacheinfo` does not consult the stat cache at all, so there
+is no timestamp to race, and the guard then sees the index holding the bytes the worktree holds.
+
+**Cost.** It is a longer command to remember, and it writes a blob even when the file was genuinely
+unchanged - harmless, but it means the command should name the file deliberately rather than a glob.
+The touch is still the one that usually works; this is the one that always does.
