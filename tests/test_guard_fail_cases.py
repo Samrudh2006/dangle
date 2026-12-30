@@ -230,5 +230,36 @@ class HeaderSvgGuard(unittest.TestCase):
         self.assertIn(wrong, out.getvalue())
 
 
+class FlattenedScanGuard(unittest.TestCase):
+    """check_flattened_scan.py must refuse a record whose buckets do not add up."""
+
+    def test_buckets_that_do_not_add_up_are_refused(self):
+        """check_flattened_scan.py must refuse a record whose buckets disagree with checked."""
+        import json as _json
+        guard = load("check_flattened_scan")
+        with open(guard.RECORD, encoding="utf-8") as fh:
+            doc = _json.load(fh)
+        name = (doc.get("resolvers") or [None])[0]
+        self.assertIsNotNone(name, "the record names no resolver, so this case proves nothing")
+        before = doc["per_resolver"][name].get("checked")
+        doc["per_resolver"][name]["checked"] = before + 1
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "flattened-scan.json")
+            with open(path, "w", encoding="utf-8") as fh:
+                _json.dump(doc, fh)
+            self.assertNotEqual(_json.load(open(path))["per_resolver"][name]["checked"], before,
+                                "the mutation did not change the record")
+            real = guard.RECORD
+            guard.RECORD = path
+            out = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(out):
+                    code = guard.main()
+            finally:
+                guard.RECORD = real
+        self.assertEqual(code, 1, "the flattened-scan guard accepted buckets that do not add up")
+        self.assertIn("checked says", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
