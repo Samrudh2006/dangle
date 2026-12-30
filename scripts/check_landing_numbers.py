@@ -40,6 +40,11 @@ def page_text() -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw))
 
 
+# The page's own names for the tools, which are not the record's ids.
+SHOWN = {"dangle": "dangle", "subzy": "subzy", "subjack": "subjack -a",
+         "nuclei": "nuclei http/takeovers"}
+
+
 def expected(results: dict) -> list:
     """(what it is, the string the page must carry) for every claim this file names."""
     out = []
@@ -50,6 +55,20 @@ def expected(results: dict) -> list:
         out.append(("%s detection rate" % tool["tool"], rate))
         out.append(("%s interval low" % tool["tool"], low))
         out.append(("%s interval high" % tool["tool"], high))
+        # The whole row, as one claim: the tool's name, what it detected, its rate and both ends of
+        # its interval. Held together because a row whose numbers each appear somewhere on the page
+        # can still be a row that describes a different measurement.
+        name = SHOWN.get(tool["tool"], tool["tool"])
+        quiet = {t["tool"]: t for t in (results.get("quietness") or {}).get("tools") or []}
+        q = quiet.get(tool["tool"])
+        if q is not None:
+            out.append(("%s row" % tool["tool"],
+                        "%s %d %s %s&ndash;%s%% %d %.1f%%"
+                        % (name, tool["reported"], rate, low, high,
+                           q["flagged"], q["rate"] * 100)))
+        else:
+            out.append(("%s row" % tool["tool"],
+                        "%s %d %s %s&ndash;%s%%" % (name, tool["reported"], rate, low, high)))
     fp = results.get("fingerprint_liveness") or {}
     if fp:
         out.append(("fingerprint matched of entries",
