@@ -61,21 +61,27 @@ def acquire_lock():
             pid = held.split()[0] if held else ""
             alive = False
             if pid.isdigit():
+                # kill(pid, 0) is not a liveness test here: it succeeds for a zombie, and a pid
+                # can be reused by any process. Ask /proc instead - the state must not be Z, and
+                # the process must still be a gate run, or the lock is stale whatever the pid says.
                 try:
-                    os.kill(int(pid), 0)
-                    alive = True
-                except OSError:
+                    with open("/proc/%s/stat" % pid, encoding="utf-8") as fh:
+                        state = fh.read().rsplit(") ", 1)[-1].split()[0]
+                    with open("/proc/%s/cmdline" % pid, "rb") as fh:
+                        cmd = fh.read().replace(b"\0", b" ").decode("utf-8", "replace")
+                    alive = state != "Z" and "check_all" in cmd
+                except (OSError, IndexError):
                     alive = False
-            if alive:
-                print("REFUSED another gate run holds %s: %s" % (LOCK, held))
-                print("REFUSED nothing was started, so no browser of this run competes with it")
-                return None
-            print("reclaimed %s: its holder %s is gone" % (LOCK, held or "(no record)"))
-            try:
-                os.unlink(LOCK)
-            except OSError:
-                pass
-            continue
+            print("REFUSED another gate run holds %s: %s" % (LOCK, held or "(no record)"))
+            print("REFUSED nothing was started, so no browser of this run competes with it")
+            if not alive:
+                # The kernel says the lock is held; the recorded holder does not look alive. Do not
+                # delete the lock on that evidence - a holder that inherited the descriptor can look
+                # dead here, and deleting the file would let two runs go at once, which is the whole
+                # thing this lock exists to stop. Say what to do instead.
+                print("REFUSED the recorded holder does not look alive; if you are sure nothing is "
+                      "running, remove %s and run again" % LOCK)
+            return None
         fh.seek(0)
         fh.truncate()
         fh.write("%d %s %s" % (os.getpid(), os.getcwd(), time.strftime("%Y-%m-%dT%H:%M:%S")))
