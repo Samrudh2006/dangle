@@ -29,6 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "docs", "index.html")
 RESULTS = os.path.join(ROOT, "bench", "results.json")
 SCAN = os.path.join(ROOT, "bench", "data", "field-cnames.json")
+DETECTION = os.path.join(ROOT, "bench", "data", "positive-detection.json")
 
 
 def page_text() -> str:
@@ -90,6 +91,14 @@ def expected(results: dict) -> list:
                     % (verdicts.get("claimed", 0), verdicts.get("not_a_candidate", 0),
                        verdicts.get("unverifiable", 0), verdicts.get("dead_cname", 0),
                        verdicts.get("dangling", 0))))
+    try:
+        with open(DETECTION, encoding="utf-8") as fh:
+            human = json.load(fh).get("candidates_needing_a_human")
+    except (OSError, ValueError):
+        human = None
+    if human is not None:
+        out.append(("candidates reported but not confirmed",
+                    "%d more reported as candidates, not findings" % human))
     q = results.get("quietness") or {}
     if q.get("hosts"):
         out.append(("noise hosts checked", str(q["hosts"])))
@@ -108,7 +117,7 @@ def problems(text: str, results: dict) -> tuple:
 # How many visible numbers on the page this file does not yet hold. A number that is stated and
 # held by nothing is the state this guard exists to remove, so the count is printed on every run and
 # only goes down: raising it takes a commit that argues with this comment.
-UNHELD_MAX = 12  # adoption 2026-12-30: what is left after the prose split. Only down.
+UNHELD_MAX = 11  # adoption 2026-12-30: what is left after the prose split. Only down.
 
 
 # Numbers the page carries as part of its meaning rather than as a claim about the product: a date,
@@ -186,7 +195,7 @@ def validate_declared(text: str) -> list:
 
 def visible_numbers(text: str) -> set:
     return set(m.group(1).replace(",", "")
-               for m in re.finditer(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)(?![\w])", text))
+               for m in re.finditer(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)(?![\w]|\.\d)", text))
 
 
 def coverage(text: str, results: dict) -> tuple:
