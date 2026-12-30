@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Every limit the README states must name the test or guard that makes it true.
+
+The honest-limits section used to be prose, and prose drifts away from the code without anyone
+deciding to lie. Each limit now names its evidence, and this fails when a named test stops
+existing - which is how a limit quietly becomes an assertion again.
+
+    python3 scripts/check_limits_backed.py
+    python3 scripts/check_limits_backed.py --self-test
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+README = os.path.join(ROOT, "README.md")
+TESTS = os.path.join(ROOT, "tests")
+HEADING = "## Honest limits"
+SENTENCE = "**How each of these is checked.**"
+# Adoption 2026-12-30: one limit has no test yet. The number only goes down, and a commit that
+# raises it has to argue with this comment.
+MAX_UNTESTED = 1
+
+
+def bullets(text: str) -> list:
+    """The limit sentences, in order, under the heading."""
+    out, inside = [], False
+    for line in text.splitlines():
+        if line.strip() == HEADING:
+            inside = True
+            continue
+        if inside and line.startswith("## "):
+            break
+        if inside and line.startswith("- "):
+            out.append(line[2:].strip())
+    return out
+
+
+def rows(text: str) -> list:
+    """(limit, held-by) for every table row under the fixed sentence."""
+    out, inside = [], False
+    for line in text.splitlines():
+        if line.strip().startswith(SENTENCE):
+            inside = True
+            continue
+        if inside:
+            if line.startswith("## ") and not line.startswith("## Honest"):
+                break
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) < 2 or set(cells[0]) <= set("-: "):
+                continue
+            if cells[0].lower() == "limit":
+                continue
+            out.append((cells[0], cells[1]))
+    return out
+
+
+def suite_tests() -> set:
+    names = set()
+    for name in sorted(os.listdir(TESTS)):
+        if not name.endswith(".py"):
+            continue
+        try:
+            with open(os.path.join(TESTS, name), encoding="utf-8") as fh:
+                names.update(re.findall(r"def (test_\w+)", fh.read()))
+        except OSError:
+            continue
+    return names
+
+
+def problems(readme: str, names: set) -> tuple:
+    """(what is wrong, claim count, row count, untested count)."""
+    out = []
+    limits = bullets(readme)
+    table = rows(readme)
+    if not limits:
+        out.append("no '## Honest limits' bullets: the section this checks is not there")
+    if not table:
+        out.append("no table under '%s'" % SENTENCE.strip("*"))
+    if len(table) < len(limits):
+        out.append("%d limit(s) but only %d row(s): a limit with no row is a sentence" %
+                   (len(limits), len(table)))
+    untested = 0
+    for limit, held in table:
+        named = re.findall(r"`([^`]+)`", held)
+        if not named and not held.lower().startswith("untested"):
+            out.append("row '%s' names nothing backticked, so nothing holds it" % limit[:60])
+        for name in named:
+            if name.endswith(".py"):
+                if not os.path.exists(os.path.join(ROOT, name)):
+                    out.append("row '%s' names %s, which is not in this repository" % (limit[:60], name))
+            elif name not in names:
+                out.append("row '%s' names %s, which is not a test in tests/" % (limit[:60], name))
+        if held.lower().startswith("untested"):
+            untested += 1
+    if untested > MAX_UNTESTED:
+        out.append("%d untested limit(s), over the %d this repository allows: a limit with no test is "
+                   "a hope, and the count only goes down" % (untested, MAX_UNTESTED))
+    return out, len(limits), len(table), untested
+
+
+def check(text: str) -> int:
+    out, claims, count, untested = problems(text, suite_tests())
+    for line in out:
+        print("  FAIL " + line)
+    if out:
+        return 1
+    print("limits: %d claim(s), %d row(s), %d untested (max %d)"
+          % (claims, count, untested, MAX_UNTESTED))
+    return 0
+
+
+def self_test() -> int:
+    """The committed text passes, and each way of breaking it is refused.
+
+    Two mutations because they take two branches: a test name that does not exist and a script
+    path that does not exist. A branch nobody has made fail is a branch that has not been written.
+    """
+    with open(README, encoding="utf-8") as fh:
+        text = fh.read()
+    if check(text) != 0:
+        print("self-test: the committed README does not pass, so the rest would measure nothing")
+        return 1
+    ok = True
+    broken_test = text.replace("`test_a_hop_to_another_host_is_refused`",
+                               "`test_a_test_that_does_not_exist`", 1)
+    if broken_test == text:
+        print("self-test: could not break a test name, so the branch is unproven")
+        ok = False
+    else:
+        out, _, _, _ = problems(broken_test, suite_tests())
+        if not any("test_a_test_that_does_not_exist" in line for line in out):
+            print("self-test: a missing test name was accepted")
+            ok = False
+        else:
+            print("self-test: a missing test name is refused, because %s" % out[0])
+    broken_script = text.replace("`scripts/check_nightly_freshness.py`",
+                                 "`scripts/a_script_that_does_not_exist.py`", 1)
+    if broken_script == text:
+        print("self-test: could not break a script path, so the branch is unproven")
+        ok = False
+    else:
+        out, _, _, _ = problems(broken_script, suite_tests())
+        if not any("a_script_that_does_not_exist" in line for line in out):
+            print("self-test: a missing script path was accepted")
+            ok = False
+        else:
+            print("self-test: a missing script path is refused, because %s" % out[0])
+    print("self-test: the mapping passes, and a missing test or script fails" if ok
+          else "self-test: FAILED")
+    return 0 if ok else 1
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--self-test", action="store_true",
+                        help="prove the committed mapping passes and that each way of breaking it fails")
+    args = parser.parse_args(argv)
+    if args.self_test:
+        return self_test()
+    with open(README, encoding="utf-8") as fh:
+        return check(fh.read())
+
+
+if __name__ == "__main__":
+    sys.exit(main())

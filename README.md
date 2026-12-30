@@ -150,6 +150,32 @@ Read-only and passive: certificate transparency for names, DNS for records, one 
 
 **A redirect cannot point it somewhere else.** The host under test supplies the URL, so a 302 from it is followed only when it stays on the same host and every address that host resolves to is public unicast - not loopback, link-local, private, carrier-grade NAT or a cloud metadata address. The address check is what makes it hold: a public name that resolves to 169.254.169.254 is refused. Every hop is recorded with its status and Location, and every hop counts as a request. The original host is not constrained: redirects are the untrusted host's decision, the target is the operator's.
 
+## Honest limits
+
+What this build cannot do, and where the thing that would go red is. Each of these is a claim about this repository, not about the world; the row says what makes it true.
+
+- A redirect is followed only within the host under test, and only to an address that is public unicast - never loopback, private, carrier-grade NAT or a cloud metadata address.
+- A zone that answers its own unregistered names cannot confirm anything, so the tool refuses to compare and says so.
+- A chain that runs out of hops is unverifiable, not a finding.
+- An unregistered-name page that changes between the two probes is refused rather than compared.
+- A CNAME that points at itself is unverifiable, not a loop to be followed.
+- Every number this README states names the file it is read from, and the row fails when the two disagree.
+- The verification record behind the fingerprint numbers is not older than 26 hours.
+- A caller's timeout is a deadline for the whole lookup, not a budget per attempt.
+
+**How each of these is checked.** A limit nobody tests is a sentence. `scripts/check_limits_backed.py` fails when a name below stops existing, and when the untested count goes up.
+
+| Limit | Held by |
+|---|---|
+| A redirect is followed only within the host under test, and only to a public address | `test_a_hop_to_another_host_is_refused`, `test_a_public_name_resolving_to_the_metadata_address_is_refused`, `test_loopback_and_private_addresses_are_refused` |
+| A zone that answers its own unregistered names cannot confirm anything | `test_a_zone_that_answers_its_unregistered_names_is_not_confirmed` |
+| A chain that runs out of hops is unverifiable | `test_a_chain_that_runs_out_of_hops_is_unverifiable` |
+| An unregistered page that changes between probes is refused | `test_an_unstable_unregistered_page_is_refused` |
+| A CNAME that points at itself is unverifiable | `test_a_cname_that_points_at_itself_is_unverifiable` |
+| Every stated number names the file it is read from | `scripts/check_readme_row_numbers.py` |
+| The verification record is not older than 26 hours | `scripts/check_nightly_freshness.py` |
+| A caller's timeout is a deadline for the whole lookup | untested - a test that gives one slow zone a caller timeout and asserts the whole call returns inside it |
+
 ## What each number is read from
 
 Every row names the file its number is in, so a reader can check one without running
@@ -171,7 +197,7 @@ contains, and a row nothing can check is worse than a row that is not there.
 | Fingerprints unprobeable | 1 | `bench/data/fingerprints-verify.json` |
 | Fingerprints drifted | 0 | `bench/data/fingerprints-verify.json` |
 | Tests in the suite | 402 | `bench/results/runner.json` |
-| Guards in the runner | 37 | `bench/results/runner.json` |
+| Guards in the runner | 38 | `bench/results/runner.json` |
 
 ## Docs
 
