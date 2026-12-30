@@ -54,7 +54,13 @@ def main() -> int:
     problems = []
     checked = 0
     for path in WORKFLOWS:
-        where = os.path.relpath(path, ROOT)
+        try:
+            where = os.path.relpath(path, ROOT)
+        except ValueError:
+            # Windows has a root per drive: a temporary file on C: and a checkout on D: have no
+            # relative path, and os.path.relpath raises rather than returning something. A guard that
+            # raises is not a guard, so the absolute path is the name of the file here.
+            where = path
         for job, steps in jobs(path):
             for idx, text in steps:
                 if "upload-artifact" not in text:
