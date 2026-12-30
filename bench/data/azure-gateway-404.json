@@ -1,0 +1,11 @@
+{
+  "measured_at": "2026-12-24",
+  "host": "devconnectedeposits.huntington.com",
+  "status": 404,
+  "body_bytes": 179,
+  "gateway": "Azure Application Gateway",
+  "why_it_matters": "the body is the whole of Cargo Collective's fingerprint, so a gateway 404 matches it and a table that reads the body alone calls a live Huntington record a takeover",
+  "provenance": "hand-read on 2026-12-24 and recorded in the notes of bench/data/ground_truth.json, which is where the 179 first appeared",
+  "reachable_2026-12-30": false,
+  "note": "re-checked on 2026-12-30: the host no longer answers (two attempts, no response), so the byte count stands on the 2026-12-24 read and cannot be re-measured today"
+}

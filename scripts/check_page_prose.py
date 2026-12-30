@@ -46,7 +46,7 @@ CLAIMS = [
      "the field corpus is real company subdomains; a confirmation there would be a false positive"),
     (DISCOVER, [("no_page", ["positives", "decisions", "no_unowned_page_measured"]),
                 ("positives", ["positives", "hosts"])],
-     "{no_page} of the {positives} providers answered no name at all over HTTP",
+     "{no_page} of the {positives} had no unregistered-name page to measure",
      "a provider that answers nothing gives the measured channel nothing to compare"),
     (COST, [("hosts", ["hosts"]), ("table", ["table_requests"]),
             ("measured", ["measured_requests"]), ("extra", ["extra_requests"]),
@@ -55,12 +55,9 @@ CLAIMS = [
      "{table} HTTP requests and the measured channel spent {measured}, {extra} more, and it changed "
      "{changed} verdicts",
      "what the measured channel costs, counted rather than estimated"),
-    (WITH_TABLE, [("by_table", ["positives", "decisions", "none"]),
-                  ("by_measurement", ["positives", "confirmed"])],
-     "the fingerprint table confirms {by_table} and the measured channel confirms {by_measurement}, "
-     "{total} together",
-     "the same 66 hosts re-checked three days later, when the chains had moved",
-     {"total": ("sum", "by_table", "by_measurement")}),
+    (WITH_TABLE, [("by_measurement", ["positives", "confirmed"])],
+     "the measured channel confirms {by_measurement}",
+     "the same 66 hosts re-checked three days later, when the chains had moved"),
     (UNDECIDED, [("rows", ["rows"]), ("still", ["still_undecided"]),
                  ("tls", ["groups", "TLS verification failed at the provider", "count"]),
                  ("bot", ["groups", "provider answered with a bot challenge; nothing can be concluded",
@@ -138,10 +135,12 @@ CLAIMS = [
      "the same entries probed from two vantages; a verdict that flips on the prober's IP is one a "
      "reader would act on"),
     (RETAKE, [("measured", ["measured_at"]), ("dangling", ["dangling"]), ("changed", ["changed"])],
-     "Measured on 2026-12-24 over 66 names; re-checked on {when} (UTC), {dangling} still read the "
-     "same way and {changed} have moved",
+     "Measured on 2026-12-24 over 66 names; re-checked on {when} (UTC), {changed} of the 66 had "
+     "moved since the table was taken and {dangling} now read as dangling",
      "the positive set decays; the table is a same-day comparison, and this is how far the names "
-     "have moved since",
+     "have moved since. The two counts are separate facts about the same 66 hosts - how many moved, "
+     "and how many read as dangling today - and adding them was the mistake this sentence used to "
+     "make: 28 plus 46 on 66 hosts is not a partition",
      {"when": ("date", "measured"), "changed": ("count", "changed")}),
     (FOLDED, [("corpus", ["corpus_size"])],
      "what the {corpus} corpus domains would yield",

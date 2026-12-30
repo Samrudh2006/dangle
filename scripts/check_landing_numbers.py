@@ -30,6 +30,16 @@ PAGE = os.path.join(ROOT, "docs", "index.html")
 RESULTS = os.path.join(ROOT, "bench", "results.json")
 SCAN = os.path.join(ROOT, "bench", "data", "field-cnames.json")
 DETECTION = os.path.join(ROOT, "bench", "data", "positive-detection.json")
+DATA = os.path.join(ROOT, "bench", "data")
+
+
+def record(name: str):
+    """One bench/data record, or None. A claim whose record is missing is a claim with no source."""
+    try:
+        with open(os.path.join(DATA, name), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
 
 
 def page_text() -> str:
@@ -54,9 +64,9 @@ def expected(results: dict) -> list:
     for tool in s.get("tools") or []:
         rate = "%.1f%%" % (tool["rate"] * 100)
         low, high = ("%.1f" % (x * 100) for x in tool["ci95"])
-        out.append(("%s detection rate" % tool["tool"], rate))
-        out.append(("%s interval low" % tool["tool"], low))
-        out.append(("%s interval high" % tool["tool"], high))
+        out.append(("bench/results.json /sensitivity/tools[]/rate (%s)" % tool["tool"], rate))
+        out.append(("bench/results.json /sensitivity/tools[]/ci95[0] (%s)" % tool["tool"], low))
+        out.append(("bench/results.json /sensitivity/tools[]/ci95[1] (%s)" % tool["tool"], high))
         # The whole row, as one claim: the tool's name, what it detected, its rate and both ends of
         # its interval. Held together because a row whose numbers each appear somewhere on the page
         # can still be a row that describes a different measurement.
@@ -64,16 +74,16 @@ def expected(results: dict) -> list:
         quiet = {t["tool"]: t for t in (results.get("quietness") or {}).get("tools") or []}
         q = quiet.get(tool["tool"])
         if q is not None:
-            out.append(("%s row" % tool["tool"],
+            out.append(("bench/results.json /sensitivity/tools[] row (%s)" % tool["tool"],
                         "%s %d %s %s&ndash;%s%% %d %.1f%%"
                         % (name, tool["reported"], rate, low, high,
                            q["flagged"], q["rate"] * 100)))
         else:
-            out.append(("%s row" % tool["tool"],
+            out.append(("bench/results.json /sensitivity/tools[] row (%s)" % tool["tool"],
                         "%s %d %s %s&ndash;%s%%" % (name, tool["reported"], rate, low, high)))
     fp = results.get("fingerprint_liveness") or {}
     if fp:
-        out.append(("fingerprint matched of entries",
+        out.append(("bench/results.json /fingerprint_liveness",
                     "%d of %d matched, %d drifted, %d unprobeable"
                     % (fp.get("matched", 0), fp.get("entries", 0),
                        fp.get("drifted", 0), fp.get("unprobeable", 0))))
@@ -86,7 +96,7 @@ def expected(results: dict) -> list:
     except (OSError, ValueError):
         verdicts = {}
     if verdicts:
-        out.append(("verdict row",
+        out.append(("bench/data/field-cnames.json /scan/verdicts",
                     "claimed %d not a candidate %d unverifiable %d dead cname %d dangling %d"
                     % (verdicts.get("claimed", 0), verdicts.get("not_a_candidate", 0),
                        verdicts.get("unverifiable", 0), verdicts.get("dead_cname", 0),
@@ -97,11 +107,66 @@ def expected(results: dict) -> list:
     except (OSError, ValueError):
         human = None
     if human is not None:
-        out.append(("candidates reported but not confirmed",
+        out.append(("bench/data/positive-detection.json /candidates_needing_a_human",
                     "%d more reported as candidates, not findings" % human))
     q = results.get("quietness") or {}
     if q.get("hosts"):
-        out.append(("noise hosts checked", str(q["hosts"])))
+        out.append(("bench/results.json /quietness/hosts", str(q["hosts"])))
+
+    # The field corpus and the sweep that built it: the page states how many corpus domains got
+    # through before the free certificate-transparency source started refusing.
+    sweep = record("sweep-state.json") or {}
+    done = sweep.get("done") or {}
+    if done:
+        out.append(("bench/data/sweep-state.json /done (domains that completed)",
+                    "the %d corpus domains that completed" % len(done)))
+
+    # What the measured channel costs over the table alone, on the twelve hosts the page names.
+    cost = record("discover-cost.json") or {}
+    if cost.get("table_requests") is not None:
+        out.append(("bench/data/discover-cost.json /table_requests /measured_requests "
+                    "/extra_requests /verdicts_changed",
+                    "on %d hosts - the first %d positives and the first %d field hosts - the table "
+                    "alone spent %d HTTP requests and the measured channel spent %d, %d more, and it "
+                    "changed %d verdicts"
+                    % (cost["hosts"], cost["hosts"] // 2, cost["hosts"] // 2,
+                       cost["table_requests"], cost["measured_requests"], cost["extra_requests"],
+                       cost.get("verdicts_changed", 0))))
+
+    # The measured channel with the shipped table in place, on the same 66 positives.
+    with_table = (record("discover-with-table.json") or {}).get("positives") or {}
+    if with_table.get("confirmed") is not None:
+        out.append(("bench/data/discover-with-table.json /positives/confirmed",
+                    "the measured channel confirms %d" % with_table["confirmed"]))
+
+    # What the 66 positives looked like to --discover with the table off, by decision. The page
+    # states two of those buckets and their sum, so all three come from here or none does.
+    bare = (record("discover.json") or {}).get("positives") or {}
+    dec = bare.get("decisions") or {}
+    if dec:
+        out.append(("bench/data/discover.json /positives/decisions/no_unowned_page_measured",
+                    "%d of the 66 had no unregistered-name page to measure"
+                    % dec.get("no_unowned_page_measured", 0)))
+        other = sum(dec.get(k, 0) for k in ("host_differs_from_unowned_page", "unowned_page_unstable",
+                                           "unregistered_name_answered_with_success",
+                                           "unowned_page_was_a_server_error"))
+        out.append(("bench/data/discover.json /positives/decisions (hosts whose page was not the "
+                    "unregistered-name page)",
+                    "%d hosts served something other than the unregistered-name page" % other))
+
+    # The re-take three days on: how many of the 66 moved, and how many read as dangling today.
+    retake = record("positive-retake.json") or {}
+    if retake.get("changed") is not None:
+        out.append(("bench/data/positive-retake.json /changed and /dangling",
+                    "%d of the 66 had moved since the table was taken and %d now read as dangling"
+                    % (len(retake["changed"]), retake.get("dangling", 0))))
+
+    # The byte count of the Azure gateway 404 in the Huntington case study.
+    azure = record("azure-gateway-404.json") or {}
+    if azure.get("body_bytes") is not None:
+        out.append(("bench/data/azure-gateway-404.json /body_bytes",
+                    "returns a %d-byte %s %d"
+                    % (azure["body_bytes"], azure.get("gateway", ""), azure.get("status", 0))))
     return out
 
 
@@ -117,7 +182,7 @@ def problems(text: str, results: dict) -> tuple:
 # How many visible numbers on the page this file does not yet hold. A number that is stated and
 # held by nothing is the state this guard exists to remove, so the count is printed on every run and
 # only goes down: raising it takes a commit that argues with this comment.
-UNHELD_MAX = 11  # adoption 2026-12-30: what is left after the prose split. Only down.
+UNHELD_MAX = 0  # 2026-12-30: every number on the page is now a claim on a record, or declared prose.
 
 
 # Numbers the page carries as part of its meaning rather than as a claim about the product: a date,
@@ -282,7 +347,9 @@ def self_test() -> int:
     moved = json.loads(json.dumps(results))
     moved["sensitivity"]["tools"][0]["rate"] = 0.9999
     out, _ = problems(text, moved)
-    if not any("detection rate" in line for line in out):
+    # Assert on the record path, not on the label's prose: the labels now carry file and key, and a
+    # test that greps wording breaks silently the next time the wording is improved.
+    if not any("/sensitivity/tools[]/rate" in line for line in out):
         print("self-test: a record that moved was accepted")
         return 1
     print("self-test: a record that moves is refused, because %s" % out[0])
