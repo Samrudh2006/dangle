@@ -204,7 +204,14 @@ gives it, so set it once per clone:
     git config user.name "Venkata Satya Samrudh Dwivedula"
     git config user.email "samrudhdwivedula12@gmail.com"
 
-`scripts/check_commit_identity.py` reads the last fifty commits, the identity the next
-commit would use, and the pre-commit hook, and fails on anything that is not his. CI
-runs it on every push.
+`scripts/check_commit_identity.py` reads the last fifty commits and the identity the
+next commit would use, and fails on anything that is not his. CI runs it on every push.
+A pre-commit hook in `.githooks/` runs it too, in a clone that sets
+`git config core.hooksPath .githooks` - and only there: this environment injects
+`core.hooksPath=/dev/null` through `GIT_CONFIG_PARAMETERS`, so a hook runs only when the
+commit command re-enables it with a later `-c`. `scripts/land.py` does not, deliberately:
+the hook runs `check_staged.py --intends-all`, which examines nothing once everything is
+staged, so it would print a pass for a check that watched nothing - and a vacuous pass is
+worse than no check, because it looks like evidence. `land.py` calls `check_staged.py`
+itself, with the explicit list of staged files, and reads the commit back afterwards.
 
