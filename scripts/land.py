@@ -122,7 +122,11 @@ def main(argv=None) -> int:
     # order - check_all, render, check_all - and on 2026-12-30 forgetting it published a test count
     # the row guard caught as "right number, wrong column". The order is not a thing to remember:
     # generate after the sweep, then re-run the guards that read what was generated.
-    for step in ("bench/build_metrics.py", "bench/render_docs.py", "scripts/render_figures.py",
+    # Figures before docs: the README's sourced table takes its numbers from results/figures.json,
+    # so rendering the docs first publishes the figures from the previous run. The order is a
+    # dependency, not a preference - it cost a landing on 2026-12-30 when the row guard caught the
+    # README saying 406 while the runner said 408.
+    for step in ("bench/build_metrics.py", "scripts/render_figures.py", "bench/render_docs.py",
                  "scripts/write_build_identity.py"):
         if not os.path.exists(os.path.join(ROOT, step)):
             continue

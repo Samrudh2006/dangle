@@ -174,7 +174,7 @@ What this build cannot do, and where the thing that would go red is. Each of the
 | A CNAME that points at itself is unverifiable | `test_a_cname_that_points_at_itself_is_unverifiable` |
 | Every stated number names the file it is read from | `scripts/check_readme_row_numbers.py` |
 | The verification record is not older than 36 hours | `scripts/check_nightly_freshness.py` |
-| A caller's timeout is a deadline for the whole lookup | untested - a test that gives one slow zone a caller timeout and asserts the whole call returns inside it |
+| A caller's timeout is a deadline for the whole lookup | `test_the_retries_fit_inside_the_caller_timeout`, `test_no_attempt_is_given_more_than_what_is_left` |
 
 ## What each number is read from
 
@@ -196,7 +196,7 @@ contains, and a row nothing can check is worse than a row that is not there.
 | Fingerprint entries live | 66 | `bench/data/fingerprints-verify.json` |
 | Fingerprints unprobeable | 1 | `bench/data/fingerprints-verify.json` |
 | Fingerprints drifted | 0 | `bench/data/fingerprints-verify.json` |
-| Tests in the suite | 406 | `bench/results/runner.json` |
+| Tests in the suite | 408 | `bench/results/runner.json` |
 | Guards in the runner | 38 | `bench/results/runner.json` |
 
 ## Docs

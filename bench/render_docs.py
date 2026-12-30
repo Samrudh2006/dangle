@@ -1347,7 +1347,7 @@ def readme(results):
         ("The verification record is not older than 36 hours",
          "`scripts/check_nightly_freshness.py`"),
         ("A caller's timeout is a deadline for the whole lookup",
-         "untested - a test that gives one slow zone a caller timeout and asserts the whole call returns inside it"),
+         "`test_the_retries_fit_inside_the_caller_timeout`, `test_no_attempt_is_given_more_than_what_is_left`"),
     ):
         lines.append("| %s | %s |" % (limit, held))
     lines.append("")

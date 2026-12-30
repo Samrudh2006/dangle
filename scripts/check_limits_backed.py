@@ -20,9 +20,10 @@ README = os.path.join(ROOT, "README.md")
 TESTS = os.path.join(ROOT, "tests")
 HEADING = "## Honest limits"
 SENTENCE = "**How each of these is checked.**"
-# Adoption 2026-12-30: one limit has no test yet. The number only goes down, and a commit that
-# raises it has to argue with this comment.
-MAX_UNTESTED = 1
+# Adoption 2026-12-30: one limit had no test. The number only goes down, and a commit that raises
+# it has to argue with this comment. The last one was the caller's timeout being a deadline for the
+# whole lookup; tests/test_enumerate_budget.py holds it now, so the count is zero.
+MAX_UNTESTED = 0
 
 
 def bullets(text: str) -> list:
