@@ -108,7 +108,80 @@ def problems(text: str, results: dict) -> tuple:
 # How many visible numbers on the page this file does not yet hold. A number that is stated and
 # held by nothing is the state this guard exists to remove, so the count is printed on every run and
 # only goes down: raising it takes a commit that argues with this comment.
-UNHELD_MAX = 33  # adoption 2026-12-30: 37, less the five the verdict row now holds. Only down.
+UNHELD_MAX = 12  # adoption 2026-12-30: what is left after the prose split. Only down.
+
+
+# Numbers the page carries as part of its meaning rather than as a claim about the product: a date,
+# an HTTP status, a version, a section number, a viewport width. Declaring one is a judgement and the
+# reason is the record of who made it - but a declaration is checkable in itself, because otherwise
+# it becomes a skip with a nicer name. Each entry names its kind, and validate_declared() holds the
+# token to what that kind means. Declaration is per token, not per occurrence: a new sentence using
+# the same number inherits the declaration, so the reason says what the number is.
+DECLARED = {
+    "2026": ("year", "the year in every dated measurement on the page"),
+    "12": ("month", "the month in every dated measurement on the page"),
+    "24": ("day", "the day of the 2026-12-24 measurement the sensitivity table rests on"),
+    "27": ("day", "the day of the 2026-12-27 re-check"),
+    "28": ("day", "the day of the 2026-12-28 re-check"),
+    "200": ("status", "an HTTP status: a name nobody registered answering 200"),
+    "403": ("status", "an HTTP status: a provider refusing with 403"),
+    "404": ("status", "an HTTP status: a provider answering 404"),
+    "429": ("status", "an HTTP status: a provider rate-limiting"),
+    "3.9": ("version", "a Python version the CI matrix runs"),
+    "3.12": ("version", "a Python version the CI matrix runs"),
+    "22.04": ("version", "the Ubuntu version the CI matrix runs"),
+    "1440": ("viewport", "the viewport width the layout guard measures at"),
+    "01": ("section", "a section number"), "02": ("section", "a section number"),
+    "03": ("section", "a section number"), "04": ("section", "a section number"),
+    "05": ("section", "a section number"), "06": ("section", "a section number"),
+    "95": ("level", "the confidence level of every interval on the page"),
+    "1.0": ("ratio", "a ratio the page states about its own normalisation"),
+}
+
+
+def validate_declared(text: str) -> list:
+    """Every declaration has to hold on the page, or it is a skip with a nicer name."""
+    out = []
+    for token, (kind, reason) in sorted(DECLARED.items()):
+        if not reason.strip():
+            out.append("%s is declared with no reason" % token)
+            continue
+        if kind == "status":
+            if not (token.isdigit() and 100 <= int(token) <= 599):
+                out.append("%s is declared an HTTP status and is not one" % token)
+        elif kind == "version":
+            if not re.match(r"^\d+(\.\d+)+$", token):
+                out.append("%s is declared a version and does not look like one" % token)
+        elif kind == "section":
+            if not re.match(r"^0\d$", token):
+                out.append("%s is declared a section number and is not one" % token)
+        elif kind == "viewport":
+            if token not in ("390", "768", "1024", "1440"):
+                out.append("%s is declared a viewport width and is not one the guards measure at"
+                           % token)
+        elif kind == "day":
+            if not (token.isdigit() and 1 <= int(token) <= 31):
+                out.append("%s is declared a day of the month and is not one" % token)
+            elif ("-12-%02d" % int(token)) not in text:
+                out.append("%s is declared a day of the month and no dated measurement on the page "
+                           "carries it" % token)
+        elif kind == "month":
+            if not (token.isdigit() and 1 <= int(token) <= 12):
+                out.append("%s is declared a month and is not one" % token)
+        elif kind == "year":
+            if not (token.isdigit() and 2000 <= int(token) <= 2100):
+                out.append("%s is declared a year and is not one" % token)
+        elif kind == "level":
+            if token not in ("90", "95", "99"):
+                out.append("%s is declared a confidence level and is not one" % token)
+        elif kind == "ratio":
+            try:
+                float(token)
+            except ValueError:
+                out.append("%s is declared a ratio and is not a number" % token)
+        else:
+            out.append("%s is declared with an unknown kind %r" % (token, kind))
+    return out
 
 
 def visible_numbers(text: str) -> set:
@@ -122,16 +195,19 @@ def coverage(text: str, results: dict) -> tuple:
     for _what, want in expected(results):
         held |= visible_numbers(want)
     seen = visible_numbers(text)
-    return seen & held, seen - held
+    return seen & held, seen - held - set(DECLARED)
 
 
 def check(text: str, results: dict) -> int:
     out, count = problems(text, results)
     covered, unheld = coverage(text, results)
+    out = out + validate_declared(text)
     for line in out:
         print("  FAIL " + line)
-    print("landing numbers: %d claim(s) held; %d of %d visible number(s) covered, %d unheld (max %d)"
-          % (count, len(covered), len(covered) + len(unheld), len(unheld), UNHELD_MAX))
+    print("landing numbers: %d claim(s) held; %d of %d visible number(s) covered, %d declared as "
+          "prose, %d unheld (max %d)"
+          % (count, len(covered), len(covered) + len(unheld) + len(set(DECLARED) & visible_numbers(text)),
+             len(set(DECLARED) & visible_numbers(text)), len(unheld), UNHELD_MAX))
     if len(unheld) > UNHELD_MAX:
         print("  FAIL %d visible number(s) are held by nothing, over the %d this page allows: a "
               "number that is stated and unheld is a sentence pretending to be a measurement"
