@@ -501,7 +501,10 @@ def run_all(verbose: bool = True, state_path: str | None = None,
     # batched sweep runs them in chunks, so guards_ran moves between runs and the committed record
     # then rewrites itself on every pass. That made a fresh checkout read a stale number forever, and
     # it made every landing a race between the staging and the sweep.
-    _write_runner_record(collected, len(guards()), floor)
+    if _write_runner_record(collected, len(guards()), floor):
+        print("\nFAIL bench/results/runner.json was stale and has been rewritten: commit it, and the "
+              "next run will find it current", file=sys.stderr)
+        return 1
     after = _tree_state()
     if after != before:
         changed = sorted({line[3:] for line in after.splitlines()} -
@@ -515,7 +518,15 @@ def run_all(verbose: bool = True, state_path: str | None = None,
     return 0
 
 
-def _write_runner_record(tests, guards, floor) -> None:
+def _write_runner_record(tests, guards, floor) -> bool:
+    """Record what this run produced. Returns True when the committed record was stale and rewritten.
+
+    A guard that repairs the artefact it checks turns a stale record into a green run, and the repair
+    lands in the working tree instead of in a commit - so a fresh checkout reads the stale number
+    forever and every landing is a race between the staging and the sweep. When the numbers changed,
+    this says so: the caller turns that into a failure naming the file, and the repair becomes a commit
+    somebody made rather than a side effect nobody saw.
+    """
     """Record what this run produced, where render_figures.py can read it.
 
     A page that states a test count is stating a figure, and a figure with no owner is the thing
@@ -533,7 +544,7 @@ def _write_runner_record(tests, guards, floor) -> None:
         except (OSError, ValueError):
             current = {}
     if all(current.get(k) == v for k, v in fresh.items()):
-        return
+        return False
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
                             capture_output=True, text=True).stdout.strip() or None
     fresh.update({
@@ -546,6 +557,7 @@ def _write_runner_record(tests, guards, floor) -> None:
     atomic_io.write_json(path, fresh, indent=1)
     print("wrote %s: %s tests, %s guards (floor %s)"
           % (os.path.relpath(path, ROOT), tests, guards, floor))
+    return True
 
 
 def _visible_numbers(page: str, limit: int = 8) -> list:

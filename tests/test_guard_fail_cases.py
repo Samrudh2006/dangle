@@ -261,5 +261,28 @@ class FlattenedScanGuard(unittest.TestCase):
         self.assertIn("checked says", out.getvalue())
 
 
+class RunnerRecordRepair(unittest.TestCase):
+    """check_all.py must say when it had to rewrite the record it checks, not repair it silently."""
+
+    def test_a_stale_record_is_reported_as_repaired(self):
+        """check_all.py must report a stale runner record rather than quietly rewriting it."""
+        import check_all
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "bench", "results"))
+            real = check_all.ROOT
+            check_all.ROOT = tmp
+            out = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(out):
+                    stale = check_all._write_runner_record(418, 42, 41)
+                    current = check_all._write_runner_record(418, 42, 41)
+            finally:
+                check_all.ROOT = real
+            written = os.path.exists(os.path.join(tmp, "bench", "results", "runner.json"))
+        self.assertTrue(stale, "a stale record was rewritten without saying so")
+        self.assertFalse(current, "a current record was reported as rewritten")
+        self.assertTrue(written, "the record was reported as written but is not on disk")
+
+
 if __name__ == "__main__":
     unittest.main()
