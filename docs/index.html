@@ -187,7 +187,7 @@ color: var(--ink); max-width: 34ch; }
 <section class="stats">
 <div class="stat"><b>37</b><span>of 66 labelled<br>targets found<br>2026-12-24</span></div>
 <div class="stat"><b>0</b><span>of 388 real hosts<br>reported</span></div>
-<div class="stat"><b>65/66</b><span>fingerprints matched<br>the live response</span></div>
+<div class="stat"><b>66/67</b><span>fingerprints matched<br>the live response</span></div>
 <div class="stat"><b>13</b><span>more reported as<br>candidates, not findings</span></div>
 </section>
 
@@ -237,7 +237,7 @@ color: var(--ink); max-width: 34ch; }
 <p>subzy reported <span class="mono">connecteddeposits.huntington.com</span> as a Cargo Collective takeover. It is a working Huntington payments login page whose HTML contains the string <span class="mono">404 Not Found</span> &mdash; the whole of Cargo's fingerprint.</p></div><div class="card"><h3>An Azure gateway error, same verdict</h3>
 <p><span class="mono">devconnectedeposits.huntington.com</span> returns a 179-byte Azure Application Gateway 404. Same string, same verdict. dangle reads status and body together and does not treat an edge error as a provider saying a name is free.</p></div></div><figure class="chart" role="img" aria-label="Real subdomains flagged as takeovers, out of 388 checked by hand and none of them dangling: dangle 0, subzy 2, subjack 0, nuclei 0."><figcaption>Real subdomains flagged, of 388</figcaption><div class="row"><span>dangle</span><span class="track"><span class="bar" style="display:block;width:0%"></span></span><span class="n">0</span></div><div class="row"><span>subzy</span><span class="track"><span class="bar other" style="display:block;width:100%"></span></span><span class="n">2</span></div><div class="row"><span>subjack</span><span class="track"><span class="bar other" style="display:block;width:0%"></span></span><span class="n">0</span></div><div class="row"><span>nuclei</span><span class="track"><span class="bar other" style="display:block;width:0%"></span></span><span class="n">0</span></div><p class="note" style="margin:10px 0 0">The two subzy rows are the live bank pages named above.</p></figure></div><div class="grid2"><div class="card"><h3>Providers that answer every name</h3>
 <p>Five providers &mdash; cloudfront, short.io, worksites, zoho, simplebooklet &mdash; resolve any label you ask for. A tool that reads NXDOMAIN as "claimable" calls them free; dangle marks them unverifiable.</p></div><div class="card"><h3>Fingerprints that drift</h3>
-<p>66 provider entries, every one written from a response dangle captured itself. <span class="mono">dangle fingerprints --verify</span> re-probes each provider with a random unregistered label and reports drift; CI runs it nightly. On the measured day: 65 of 66 matched, 0 drifted, 1 unprobeable &mdash; zendesk, whose unregistered names now redirect to its own site, which dangle refuses to follow and reports as unprobeable.</p></div></div></div></section>
+<p>66 provider entries, every one written from a response dangle captured itself. <span class="mono">dangle fingerprints --verify</span> re-probes each provider with a random unregistered label and reports drift; CI runs it nightly. On the measured day: 66 of 67 matched, 0 drifted, 1 unprobeable &mdash; zendesk, whose unregistered names now redirect to its own site, which dangle refuses to follow and reports as unprobeable.</p></div></div></div></section>
 
 <section id="mechanisms"><div class="rtype">MECHANISMS</div><div>
 <div class="shead">

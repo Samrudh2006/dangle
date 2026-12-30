@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dangle-header.svg" alt="dangle: 65 of 66 provider fingerprints matched, 388 noise hosts checked, 1 confirmed dangling withheld until its owner is told" width="940"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Samrudh2006/dangle/main/docs/img/dangle-header.svg" alt="dangle: 66 of 67 provider fingerprints matched, 388 noise hosts checked, 1 confirmed dangling withheld until its owner is told" width="940"></p>
 
 # dangle
 
@@ -68,7 +68,7 @@ flowchart LR
 
 **Every verdict carries its evidence.** The report holds the CNAME chain hop by hop with the resolver that answered, the HTTP status and body hash, the fingerprint that matched and the exact string in the response, and the reason the provider's name is claimable.
 
-**The fingerprint list is verified, not trusted.** 66 provider entries, every one written from a response dangle captured itself. `dangle fingerprints --verify` re-probes each provider with a random unregistered label and reports drift; CI runs it nightly, so a provider that changes its error page turns the build red instead of quietly breaking scans. That re-probe compares the provider's response, which is not the same claim as recognising the hostname its CNAME lands on: on 2026-12-28 an S3 alias began landing on `s3-w.us-east-1.amazonaws.com`, the response still matched, and a dangling bucket was read as not a candidate (commit 6262abe). `bench/fingerprint_drift.py` measures that second claim against DNS: 18 of 66 entries return a chain a table could match, 0 of those land on a provider other than the one the table names, and 0 of those match nothing at all.
+**The fingerprint list is verified, not trusted.** 67 provider entries, every one written from a response dangle captured itself. `dangle fingerprints --verify` re-probes each provider with a random unregistered label and reports drift; CI runs it nightly, so a provider that changes its error page turns the build red instead of quietly breaking scans. That re-probe compares the provider's response, which is not the same claim as recognising the hostname its CNAME lands on: on 2026-12-28 an S3 alias began landing on `s3-w.us-east-1.amazonaws.com`, the response still matched, and a dangling bucket was read as not a candidate (commit 6262abe). `bench/fingerprint_drift.py` measures that second claim against DNS: 18 of 66 entries return a chain a table could match, 0 of those land on a provider other than the one the table names, and 0 of those match nothing at all.
 
 **A guard on a number is not a guard on the sentence about the number.** On 2026-12-28 the stat block on the page was compared to the benchmark on every run, and the prose sentence beside it - "66 of 66 matched, 0 drifted" - was compared to nothing, so a red nightly verify left the page claiming green in words while the number changed underneath it. The same shape appeared twice in one night: `docs/schema.json` described a JSON key as a boolean and the tool printed an object, and nothing compared the description with the output. Both now derive from the record they describe (`scripts/check_page_claims.py`, `tests/test_json_schema.py`), and the rule is written down here because the next sentence added to this page will be trusted more than the number beside it.
 
@@ -130,7 +130,7 @@ Detection is measured on 66 labelled positives: one random unregistered label pe
 
 **The nuclei row was re-run at its widest setting on 2026-12-27.** A reader can fairly ask whether the comparison used the narrowest template set. It did: `http/takeovers` only, on 2026-12-24. Re-run with the full `-tags takeover` set, which pulls in the `dns/` takeover templates as well, nuclei reported **9 of 66** instead of 8. Nothing matched in the DNS templates; the one host it gained came from a `http` template that was added to nuclei-templates after 24 December. The command and the raw output are in `bench/results.json` under `nuclei_full_tag_recheck` and in `bench/data/nuclei-tags-positive.jsonl`.
 
-Fingerprint liveness on the same day: **65 of 66** entries matched the provider's live response, 0 drifted, 1 unprobeable and 0 unreachable.
+Fingerprint liveness on the same day: **66 of 67** entries matched the provider's live response, 0 drifted, 1 unprobeable and 0 unreachable.
 
 ## The false positives this is built to avoid
 
@@ -193,7 +193,7 @@ contains, and a row nothing can check is worse than a row that is not there.
 | Unverifiable | 84 | `bench/data/field-cnames.json` |
 | Dead CNAME | 69 | `bench/data/field-cnames.json` |
 | Dangling | 1 | `bench/data/field-cnames.json` |
-| Fingerprint entries live | 66 | `bench/data/fingerprints-verify.json` |
+| Fingerprint entries live | 67 | `bench/data/fingerprints-verify.json` |
 | Fingerprints unprobeable | 1 | `bench/data/fingerprints-verify.json` |
 | Fingerprints drifted | 0 | `bench/data/fingerprints-verify.json` |
 | Tests in the suite | 408 | `bench/results/runner.json` |

@@ -1341,6 +1341,27 @@
    "claim_note": "the provider wildcards every name to a regional edge",
    "reference": "https://www.zoho.com/forms/",
    "probe_status": null
+  },
+  {
+   "id": "readthedocs",
+   "service": "Read the Docs",
+   "suffixes": [
+    "readthedocs.io"
+   ],
+   "suffix_contains": [],
+   "class": "confirming",
+   "match": {
+    "status": [
+     404
+    ],
+    "body_all": [
+     "Project not found"
+    ]
+   },
+   "claimable": true,
+   "claim_note": "any Read the Docs account can publish a project at <name>.readthedocs.io",
+   "reference": "https://docs.readthedocs.io/",
+   "probe_status": 404
   }
  ]
 }
