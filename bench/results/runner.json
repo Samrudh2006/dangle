@@ -1,8 +1,8 @@
 {
- "tests": 415,
+ "tests": 416,
  "guards": 41,
  "floor": 41,
- "ran_at": "2026-12-30T19:20:00Z",
- "commit": "cb646d4",
+ "ran_at": "2026-12-30T19:26:45Z",
+ "commit": "53acbeb",
  "note": "written by scripts/check_all.py after a run in which every guard and the suite passed; read by scripts/render_figures.py"
 }

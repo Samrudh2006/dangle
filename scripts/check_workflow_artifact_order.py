@@ -60,7 +60,12 @@ def main() -> int:
                 if "upload-artifact" not in text:
                     continue
                 checked += 1
-                m = re.search(r"path:\s*\|?\s*\n((?:\s{10,}\S.*\n)+)", text)
+                # The block may end at the last line of the file with no newline after it, and a
+                # pattern that requires one silently sees no paths at all: found on 2026-12-31 by the
+                # case that plants an upload of a file nothing writes at the end of a workflow, where
+                # the guard reported "every file it names is written by an earlier step" about a file
+                # it had not read.
+                m = re.search(r"path:\s*\|?\s*\n((?:\s{10,}\S.*(?:\n|$))+)", text)
                 names = re.findall(r"([A-Za-z0-9_.-]+\.[A-Za-z0-9]+)", m.group(1)) if m else []
                 for wanted in names:
                     writer = None

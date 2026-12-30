@@ -164,5 +164,40 @@ class EngineSyncGuard(unittest.TestCase):
         self.assertIn("differs from", out.getvalue())
 
 
+class ArtifactOrderGuard(unittest.TestCase):
+    """check_workflow_artifact_order.py must refuse an upload of a file no earlier step writes."""
+
+    def test_an_upload_of_an_unwritten_file_is_refused(self):
+        """check_workflow_artifact_order.py must refuse an artifact nothing writes."""
+        guard = load("check_workflow_artifact_order")
+        workflow = """name: ci
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: |
+            results/missing.json
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "ci.yml")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(workflow)
+            real = guard.WORKFLOWS
+            guard.WORKFLOWS = [path]
+            out = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(out):
+                    code = guard.main()
+            finally:
+                guard.WORKFLOWS = real
+        self.assertEqual(code, 1, "the artifact guard accepted an upload nothing writes")
+        self.assertIn("no earlier step writes it", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()
