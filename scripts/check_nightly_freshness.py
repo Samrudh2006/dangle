@@ -24,6 +24,7 @@ import argparse
 import calendar
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -59,6 +60,32 @@ def newest_scheduled_run(repo: str, token: str):
     if not runs:
         return None, None
     return runs[0].get("created_at"), runs[0].get("id")
+
+
+def stated_window():
+    """The window the README tells a reader, checked against the one this guard enforces.
+
+    The number was typed in two places - the constant here and the sentence on the page - and a
+    typed number beside a read number disagrees eventually. This is the same fault as a row that
+    cites a file that does not carry its value, one level down: the prose would keep saying 26 hours
+    after the guard moved to 36.
+    """
+    try:
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
+            text = fh.read()
+    except OSError:
+        return 0
+    stated = set(re.findall(r"not older than (\d+) hours", text))
+    if not stated:
+        print("  FAIL the README no longer states a window for the verification record, so a reader "
+              "cannot tell what this guard enforces")
+        return 1
+    wrong = sorted(n for n in stated if int(n) != WINDOW_HOURS)
+    if wrong:
+        print("  FAIL the README says the record may be %s hours old; this guard enforces %d"
+              % (" and ".join(wrong), WINDOW_HOURS))
+        return 1
+    return 0
 
 
 def report_schedule(started, run_id, now):
@@ -108,6 +135,12 @@ def main(argv=None) -> int:
     ap.add_argument("--now", default=None, help="ISO timestamp to measure from, for the self-test")
     args = ap.parse_args(argv)
     now = parse(args.now) if args.now else time.time()
+
+    # Checked before anything else: a guard that enforces a number the page does not state is
+    # answering a question nobody asked it, and the reader is told a different one.
+    wrong = stated_window()
+    if wrong:
+        return wrong
 
     if args.runs_json:
         with open(args.runs_json, encoding="utf-8") as fh:
