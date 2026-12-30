@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import subprocess
+import tempfile
 import sys
 import os
 
@@ -99,7 +100,18 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     for guard in ("scripts/check_worktree_matches_index.py", "scripts/check_all.py"):
-        result = run([sys.executable, guard])
+        # The sweep is resumable, and a land is the caller that needs it: a full sweep is close to
+        # the ceiling a single command is allowed, and a cut sweep used to mean starting over. The
+        # state is keyed to the tree, so a resumed run never skips a guard over files that changed.
+        args_for = []
+        if guard.endswith("check_all.py"):
+            args_for = ["--state", os.path.join(tempfile.gettempdir(), "dangle-land-guards.json"),
+                        "--batch-seconds", "80"]
+        for _attempt in range(6):
+            result = run([sys.executable, guard] + args_for)
+            if result.returncode != 75:
+                break
+            print("  batch ended; continuing the sweep where it stopped")
         if result.returncode != 0:
             print("\n%s failed (exit %d): nothing staged, nothing committed, nothing pushed."
                   % (guard, result.returncode), file=sys.stderr)

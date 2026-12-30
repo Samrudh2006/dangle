@@ -356,9 +356,13 @@ def run_all(verbose: bool = True, state_path: str | None = None,
     for path, extra in guards():
         name = os.path.relpath(path, ROOT)
         if state_path and name in green:
-            # Measured green on this same tree by an earlier batch. Counted as run, because it was:
-            # the floor is about guards that measured something, and this one did.
+            # Measured green on this same tree by an earlier batch. Counted as run in both places -
+            # the floor and the reconciliation - because it was measured, on this tree. It counted
+            # only in the floor at first, and the reconciliation then reported every cached guard as
+            # "found and did not run" on the second batch of a resumed sweep: a false alarm from the
+            # check that exists to catch missing guards.
             ran += 1
+            ran_names.add(name)
             if verbose:
                 print("cached %s  recorded green on this tree by an earlier batch" % name)
             continue
