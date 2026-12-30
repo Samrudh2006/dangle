@@ -196,7 +196,7 @@ contains, and a row nothing can check is worse than a row that is not there.
 | Fingerprint entries live | 66 | `bench/data/fingerprints-verify.json` |
 | Fingerprints unprobeable | 1 | `bench/data/fingerprints-verify.json` |
 | Fingerprints drifted | 0 | `bench/data/fingerprints-verify.json` |
-| Tests in the suite | 402 | `bench/results/runner.json` |
+| Tests in the suite | 404 | `bench/results/runner.json` |
 | Guards in the runner | 38 | `bench/results/runner.json` |
 
 ## Docs

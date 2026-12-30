@@ -29,6 +29,7 @@ import hashlib
 import os
 import subprocess
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -97,12 +98,23 @@ def index_blobs_normalised(shas) -> dict:
     shas = [s for s in shas if s]
     if not shas:
         return {}
-    result = subprocess.run(["git", "-C", ROOT, "cat-file", "--batch"],
-                            input=("\n".join(shas) + "\n").encode(),
-                            capture_output=True)
-    corrupt = corrupt_object_line(result.stderr.decode("utf-8", "replace"))
+    corrupt = ""
+    for attempt in (1, 2):
+        result = subprocess.run(["git", "-C", ROOT, "cat-file", "--batch"],
+                                input=("\n".join(shas) + "\n").encode(),
+                                capture_output=True)
+        corrupt = corrupt_object_line(result.stderr.decode("utf-8", "replace"))
+        if not corrupt:
+            break
+        if attempt == 1:
+            # git rewrites a pack while it fetches, and a read that lands in the middle of that
+            # reports a file that is not a packfile at all. On 2026-12-30 a land died on exactly
+            # that while its own fetch was rewriting the pack, and the message told the reader to
+            # suspect the object store. Read it again before calling the store corrupt: the first
+            # read is not a verdict, the second one is.
+            time.sleep(2.0)
     if corrupt:
-        raise CorruptObject(corrupt)
+        raise CorruptObject(corrupt + " (read twice, two seconds apart)")
     out = result.stdout
     mapping = {}
     pos = 0
