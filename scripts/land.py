@@ -281,6 +281,15 @@ def main(argv=None) -> int:
             return 1
 
     run(["git", "add", "-A"], check=True)
+    # git decides a file is unchanged from its size and timestamps, so a same-size edit can stay in the
+    # index as the old blob while the disk holds the new one - and at that size a stage that worked and a
+    # stage that did nothing look identical. stage.py writes the blob and points the index at it, and
+    # prints both hashes when the size did not change. DECISIONS D-45.
+    staged_by_bytes = run([sys.executable, "scripts/stage.py", "--all"], capture_output=True, text=True)
+    if staged_by_bytes.returncode != 0:
+        print("\nstaging the files by their bytes failed: nothing committed, nothing pushed.\n%s"
+              % (staged_by_bytes.stderr or staged_by_bytes.stdout), file=sys.stderr)
+        return 1
     # Named check_staged.py, from soc-suite, whose fixed copy also compares every tracked file
     # against its index blob on a bare invocation: this is a pre-commit tool that
     # needs the list of files the commit intends to change, and the repo-wide sweep would run it

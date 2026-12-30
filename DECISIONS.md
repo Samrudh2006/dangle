@@ -1039,3 +1039,12 @@ is no timestamp to race, and the guard then sees the index holding the bytes the
 **Cost.** It is a longer command to remember, and it writes a blob even when the file was genuinely
 unchanged - harmless, but it means the command should name the file deliberately rather than a glob.
 The touch is still the one that usually works; this is the one that always does.
+
+**Follow-up, 2026-12-31.** The repair above is now a script, `scripts/stage.py`, because a repair that
+lives in a decision record is a repair somebody has to remember: it was documented and still cost two
+landings the same night. It writes the blob and points the index at it, prints both hashes whenever a
+change kept the file's size - at that size a success and a no-op are indistinguishable - and
+`scripts/land.py` stages every file through it after `git add -A`. Its self-test proves the staging and
+the reporting; it deliberately does not claim to reproduce the skip, because whether plain `git add`
+catches a same-size edit depends on ctime and on git's racily-clean rule, so a case that asserted the
+skip would be a case that passes on some machines and not others.
