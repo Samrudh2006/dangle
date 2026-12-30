@@ -31,10 +31,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUIET = ["-c", "gc.auto=0", "-c", "maintenance.auto=false"]
 
 # The identity a landing must carry, author and committer. It is set on the commit command itself rather
-# than left to a hook or to .git/config: this environment runs every git command with
-# core.hooksPath=/dev/null on the command line (GIT_CONFIG_PARAMETERS carries it), so no pre-commit hook
-# here has ever run - not this repository's, not anyone's - and a rule kept only in a hook is a rule
-# nobody enforces. The commit is read back afterwards and refused if it carries anything else.
+# than left to a hook or to .git/config. This environment injects core.hooksPath=/dev/null through
+# GIT_CONFIG_PARAMETERS, so a pre-commit hook does not run for a plain git command here; it runs only when
+# the same command line re-enables it with a LATER -c core.hooksPath=..., which is what loghawk does and
+# what this repository's own commit commands do not. Measured 2026-12-30: the same commit committed with
+# a hook that prints and exits 1, and refused under `env -u GIT_CONFIG_PARAMETERS` with the hook printing;
+# and in a second repo, a plain commit ran no hook while `git -c core.hooksPath=.githooks commit` printed
+# it. So the fault is not that hooks are broken, it is that enforcement is opt-in per command by a flag
+# someone has to remember - and a rule kept only in a hook is a rule nobody enforces. The commit is read
+# back afterwards and refused if it carries anything else.
+#
+# The hook is deliberately not re-enabled here: .githooks/pre-commit runs check_staged.py --intends-all,
+# and --intends-all examines nothing once everything is staged (git diff is empty), so it would print a
+# pass for a check that watched nothing. land.py calls check_staged.py itself, with the explicit list of
+# staged files, which is the version that can see what the commit intends.
 NAME = "Venkata Satya Samrudh Dwivedula"
 EMAIL = "samrudhdwivedula12@gmail.com"
 
