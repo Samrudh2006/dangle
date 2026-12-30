@@ -90,14 +90,39 @@ def problems(text: str, results: dict) -> tuple:
     return out, len(claims)
 
 
+# How many visible numbers on the page this file does not yet hold. A number that is stated and
+# held by nothing is the state this guard exists to remove, so the count is printed on every run and
+# only goes down: raising it takes a commit that argues with this comment.
+UNHELD_MAX = 37  # adoption 2026-12-30: the number on the page today. It only goes down.
+
+
+def visible_numbers(text: str) -> set:
+    return set(m.group(1).replace(",", "")
+               for m in re.finditer(r"(?<![\w.])(\d[\d,]*(?:\.\d+)?)(?![\w])", text))
+
+
+def coverage(text: str, results: dict) -> tuple:
+    """(held tokens, unheld tokens) - what the claims actually cover on the page."""
+    held = set()
+    for _what, want in expected(results):
+        held |= visible_numbers(want)
+    seen = visible_numbers(text)
+    return seen & held, seen - held
+
+
 def check(text: str, results: dict) -> int:
     out, count = problems(text, results)
+    covered, unheld = coverage(text, results)
     for line in out:
         print("  FAIL " + line)
-    if out:
+    print("landing numbers: %d claim(s) held; %d of %d visible number(s) covered, %d unheld (max %d)"
+          % (count, len(covered), len(covered) + len(unheld), len(unheld), UNHELD_MAX))
+    if len(unheld) > UNHELD_MAX:
+        print("  FAIL %d visible number(s) are held by nothing, over the %d this page allows: a "
+              "number that is stated and unheld is a sentence pretending to be a measurement"
+              % (len(unheld), UNHELD_MAX))
         return 1
-    print("landing numbers: %d claim(s) held to the record that produces them" % count)
-    return 0
+    return 1 if out else 0
 
 
 def self_test() -> int:
