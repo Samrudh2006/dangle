@@ -987,3 +987,33 @@ reported the mechanism as present.
 **Cost.** The dead reveal and its net were removed rather than implemented, which leaves the page with no
 entrance animation. A real reveal is a separate change and needs a visual check at 1440 and 390 that this
 one did not do and does not claim; until someone has looked at both widths, the item stays open.
+
+---
+
+## D-44 - A fixture that leans on the clock is a fixture that fails on a faster machine
+
+**Decision.** When a test depends on one file being newer than another, it sets that ordering itself -
+`os.utime(path, (now + 60, now + 60))` - instead of writing the file and hoping the next event lands in
+a later second.
+
+**Alternatives.** Write the file in `setUp` and let the assertion run "immediately after", which is what
+this repository did.
+
+**Why.** On 2026-12-30 `test_a_commit_carrying_the_wrong_identity_is_refused_before_the_push` failed on
+ubuntu-22.04 / python 3.9 and passed on the other six runners. The landing refused earlier than the test
+expected - "the message file has not been modified since the last commit" - because the fixture wrote its
+message file in `setUp` and the fake commit time was read microseconds later, so on a fast runner both
+landed in the same second. Six of seven runners passing is exactly how that hides: the failure reads as
+an intermittent runner problem rather than as a test that measures the machine's speed. A test that
+passes because the runner is slow will fail on a faster one, and the fix is to make the ordering true by
+construction rather than by timing.
+
+**Cost.** One extra line per timing-dependent fixture, and the fixture no longer exercises "a message
+written in the same second as the last commit" - which is a real case land refuses. That case is covered
+by the test that asserts the refusal message itself, not by leaning on the clock here.
+
+**Also recorded.** A self-test that prints a guard's refusal for an expected failure prints it quoted as
+data (`%r`), never as a bare line beginning `FAIL`. On 2026-12-30 the expected refusal
+"FAIL figures: 'Hostnames enumerated' publishes 15,275" was read as a live page fault by someone
+reading the run - the second time that confusion has been recorded, and the reason the line is now a
+repr rather than a sentence.

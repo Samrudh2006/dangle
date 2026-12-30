@@ -60,11 +60,11 @@ class PushVerification(unittest.TestCase):
         self.msg = os.path.join(ROOT, "tests", ".land-message.txt")
         with open(self.msg, "w", encoding="utf-8") as fh:
             fh.write("a message\n")
-        # the landing refuses a message that is not newer than the last commit, and the fake
-        # commit time is int(time.time()) read a few microseconds after this write - so on a fast
-        # runner the two land in the same second and the landing is refused for the wrong reason.
-        # That is what made ubuntu-22.04 / python 3.9 red on 2026-12-30 while the other six
-        # runners were green. Put the file a minute ahead so "newer" holds by construction.
+        # land refuses a message file that is not newer than the last commit, and the fake commit time
+        # is int(time.time()) read microseconds after this write. On a fast runner both land in the
+        # same second and the landing is refused for the wrong reason: on 2026-12-30 this test failed
+        # on ubuntu-22.04 / python 3.9 and passed on the other six runners, which is how a test that
+        # depends on the machine being slow hides. A minute ahead makes "newer" true by construction.
         ahead = time.time() + 60
         os.utime(self.msg, (ahead, ahead))
         self.addCleanup(os.unlink, self.msg)

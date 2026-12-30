@@ -39,7 +39,11 @@ class Figures(unittest.TestCase):
             render_figures.OUT = original
         if expect_refusal:
             self.assertNotEqual(code, 0, "the guard was expected to refuse and did not")
-            print("expected refusal (this test proves the guard can fail): %s"
+            # Quoted as data, not printed as a bare line: on 2026-12-30 a person reading this run
+            # took the refusal for a live page fault, which is the same confusion the docstring of
+            # check() records from 29 December. A line that starts with FAIL is a fault; a repr of a
+            # line is evidence.
+            print("expected refusal, quoted as data (this test proves the guard can fail): %r"
                   % buffer.getvalue().strip().splitlines()[0])
         return code
 
@@ -55,6 +59,22 @@ class Figures(unittest.TestCase):
             with open(path, "w", encoding="utf-8") as fh:
                 json.dump(doc, fh)
             self.check(path, expect_refusal=True)
+
+    def test_the_gate_runs_this_comparison(self):
+        """A comparison that runs only in a self-test someone has to read is not a guard.
+
+        The figures guard is a renderer, so check_all enumerates it from its name and runs it with
+        --check. This asserts that rather than trusting the enumeration: if render_figures stopped
+        accepting --check, or the gate stopped running renderers that verify without writing, the
+        page's numbers would stop being compared to their records and nothing would say so.
+        """
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import check_all  # noqa: E402
+        found = [(path, extra) for path, extra in check_all.guards()
+                 if path.endswith("render_figures.py")]
+        self.assertTrue(found, "the gate does not run render_figures at all")
+        self.assertIn("--check", found[0][1],
+                      "the gate runs render_figures without --check, so it writes instead of verifying")
 
     def test_the_real_file_passes(self):
         self.assertEqual(self.check(render_figures.OUT), 0)
