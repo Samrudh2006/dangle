@@ -78,3 +78,50 @@ class PackRewriteTest(unittest.TestCase):
             guard.subprocess.run, guard.time.sleep = real_run, real_sleep
         self.assertEqual(len(calls), 2)
         self.assertIn("read twice", str(caught.exception))
+
+
+class WorktreeGuardExitCode(unittest.TestCase):
+    """The guard must exit non-zero when it prints FAIL, in a real repository.
+
+    Written because a claim about this exit code was made from `... | tail -1; echo $?`, which
+    reports the exit status of tail and not of the guard. The guard was right and the measurement
+    was wrong - so the measurement is a test now, taken from the process's own return code.
+    """
+
+    def make_repo(self):
+        import shutil
+        import subprocess
+        import tempfile
+        tmp = tempfile.mkdtemp()
+        repo = os.path.join(tmp, "repo")
+        os.makedirs(os.path.join(repo, "scripts"))
+        shutil.copy2(os.path.join(ROOT, "scripts", "check_worktree_matches_index.py"),
+                     os.path.join(repo, "scripts"))
+        with open(os.path.join(repo, "f.txt"), "w", encoding="utf-8") as fh:
+            fh.write("aaaa\n")
+        for cmd in (["git", "init", "-q"], ["git", "add", "-A"],
+                    ["git", "-c", "user.name=t", "-c", "user.email=t@example.com",
+                     "commit", "-qm", "one"]):
+            subprocess.run(cmd, cwd=repo, check=True)
+        self.addCleanup(shutil.rmtree, tmp, True)
+        return repo
+
+    def run_guard(self, repo, *args):
+        import subprocess
+        return subprocess.run([sys.executable, os.path.join(repo, "scripts",
+                                                            "check_worktree_matches_index.py")]
+                              + list(args), cwd=repo, capture_output=True, text=True)
+
+    def test_a_changed_file_exits_one_in_strict_mode(self):
+        repo = self.make_repo()
+        with open(os.path.join(repo, "f.txt"), "w", encoding="utf-8") as fh:
+            fh.write("bbbb\n")
+        result = self.run_guard(repo, "--strict")
+        self.assertEqual(result.returncode, 1,
+                         "the guard printed FAIL and exited %d" % result.returncode)
+        self.assertIn("FAIL", result.stdout)
+
+    def test_a_clean_tree_exits_zero(self):
+        repo = self.make_repo()
+        result = self.run_guard(repo)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
