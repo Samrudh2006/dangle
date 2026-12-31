@@ -274,8 +274,11 @@ class RunnerRecordRepair(unittest.TestCase):
             out = io.StringIO()
             try:
                 with contextlib.redirect_stdout(out):
-                    stale = check_all._write_runner_record(418, 42, 41)
-                    current = check_all._write_runner_record(418, 42, 41)
+                    # Values chosen to be obviously synthetic: this case is about whether a write
+                    # happened, and a number copied from the real record would go stale the moment the
+                    # suite grew - a fixture nobody told it was one.
+                    stale = check_all._write_runner_record(7, 3, 2)
+                    current = check_all._write_runner_record(7, 3, 2)
             finally:
                 check_all.ROOT = real
             written = os.path.exists(os.path.join(tmp, "bench", "results", "runner.json"))
