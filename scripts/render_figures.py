@@ -225,6 +225,11 @@ def computed(value):
 
 
 def build():
+    # Rounded at the boundary so the file is comparable between runs; see stamp.stable_floats.
+    return stamp.stable_floats(_build())
+
+
+def _build():
     cache = {}
     figures = []
     for entry in FIGURES:
@@ -290,7 +295,7 @@ def main(argv=None) -> int:
         print("%d figures; every published value is the value in its record" % len(new))
         return 0
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    atomic_io.write_json(OUT, fresh)
+    atomic_io.write_json(OUT, fresh, sort_keys=True)
     print("wrote %s: %d figures" % (os.path.relpath(OUT, ROOT), len(fresh["figures"])))
     return 0
 

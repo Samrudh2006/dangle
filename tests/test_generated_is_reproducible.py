@@ -13,8 +13,10 @@ with the interpreter would pass here and fail there, and this box runs one inter
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import subprocess
 import sys
 import time
 import unittest
@@ -46,6 +48,23 @@ class GeneratedIsReproducible(unittest.TestCase):
         self.assertEqual(first, second,
                          "two builds over unchanged inputs differ: something in the figures reads "
                          "the clock")
+
+    def test_the_metrics_are_identical_across_hash_seeds(self):
+        # Dict ordering under a different PYTHONHASHSEED is the second way a generated file can differ
+        # between two runs that measured the same thing. Two subprocesses, two seeds, one hash: the
+        # writer sorts its keys, so the seed cannot reach the bytes.
+        code = ("import json,sys;sys.path.insert(0,'bench');sys.path.insert(0,'scripts');"
+                "import build_metrics;print(json.dumps(build_metrics.build(),sort_keys=True))")
+        digests = []
+        for seed in ("0", "12345"):
+            env = {"PYTHONHASHSEED": seed, "PATH": "/usr/bin:/bin:/usr/local/bin"}
+            run = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                                 env=env, cwd=ROOT)
+            self.assertEqual(run.returncode, 0, run.stderr[-400:])
+            digests.append(hashlib.sha256(run.stdout.encode("utf-8")).hexdigest())
+        self.assertEqual(digests[0], digests[1],
+                         "the metrics differ across PYTHONHASHSEED values: dict ordering reaches the "
+                         "bytes, so two builds over the same inputs can disagree")
 
     def test_source_date_epoch_is_honoured_when_set(self):
         before = os.environ.get("SOURCE_DATE_EPOCH")

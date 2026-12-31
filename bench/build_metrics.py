@@ -300,7 +300,7 @@ def figures(data: dict) -> dict:
 
 def build() -> dict:
     data = {name: load(rel) for name, rel in SOURCES}
-    return {
+    return stamp.stable_floats({
         "schema": 1,
         # Derived from the inputs, not from the clock: a stamp that moves on every build makes this
         # file different every build. scripts/stamp.py says why.
@@ -311,7 +311,7 @@ def build() -> dict:
         "sources": {name: {"path": rel, "sha256": sha(rel)} for name, rel in SOURCES},
         "figures": figures(data),
         "data": data,
-    }
+    })
 
 
 def count_figures(node) -> int:
@@ -328,7 +328,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     fresh = build()
     if not args.check:
-        atomic_io.write_json(OUT, fresh)
+        atomic_io.write_json(OUT, fresh, sort_keys=True)
         print("wrote bench/metrics.json: %d figures from %d sources"
               % (count_figures(fresh["figures"]), len(SOURCES)))
         return 0

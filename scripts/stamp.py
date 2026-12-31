@@ -51,3 +51,21 @@ def source_time(root: str, paths) -> str:
         # write 1970 into a page and let a reader think it means something.
         newest = time.time()
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(newest))
+
+
+def stable_floats(node, places: int = 6):
+    """Every float in this structure, rounded to a fixed number of places.
+
+    `repr` of a float is stable within an interpreter version and not guaranteed across them, and a
+    metric that reads 0.9521000000000001 in one build and 0.9521 in another is the same defect as a
+    moving timestamp wearing a different coat: the file cannot be compared between runs, so nobody
+    can prove the page and the record agree. Rounding at the boundary means the writer decides the
+    precision, once, rather than each float's binary expansion deciding it.
+    """
+    if isinstance(node, float):
+        return round(node, places)
+    if isinstance(node, dict):
+        return {key: stable_floats(value, places) for key, value in node.items()}
+    if isinstance(node, list):
+        return [stable_floats(value, places) for value in node]
+    return node
