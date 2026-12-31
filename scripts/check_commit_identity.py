@@ -123,6 +123,61 @@ def check_history(limit: int = 0) -> List[str]:
     for ref, an, ae, cn, ce in commits:
         problems += identity_problems(an, ae, "author", ref)
         problems += identity_problems(cn, ce, "committer", ref)
+    # A commit's author and committer are not the only places a name is stamped. A trailer is in the
+    # message every `git log` prints, and an annotated tag carries a tagger that no commit check sees.
+    problems += trailer_problems(ROOT, limit)
+    problems += tag_problems(ROOT)
+    return problems
+
+
+# Trailers are part of the commit message and carry an identity of their own. The fleet rule of
+# 2026-12-31: none at all, because a co-author line names somebody who did not commit and `git log`
+# shows it to everyone who reads the history.
+TRAILER = re.compile(r"^[ \t]*(co-authored-by|signed-off-by|co-developed-by|authored-by|"
+                     r"reviewed-by|tested-by)[ \t]*:[ \t]*(.+)$", re.I | re.M)
+
+
+def trailer_problems(repo: str, limit: int = 0) -> List[str]:
+    """Any trailer on any commit, named by the commit it is on."""
+    args = ["git", "-C", repo, "log"] + (["-n", str(limit)] if limit else []) + \
+        ["--format=%h%x00%B%x01"]
+    out = subprocess.run(args, capture_output=True, text=True)
+    if out.returncode != 0:
+        return []
+    problems = []
+    for block in out.stdout.split("\x01"):
+        if not block.strip():
+            continue
+        ref, _, body = block.partition("\x00")
+        ref = ref.strip().splitlines()[-1] if ref.strip() else "?"
+        for match in TRAILER.finditer(body):
+            who = match.group(2).strip()
+            identity = re.match(r"^(.*?)\s*<([^>]*)>", who)
+            name, email = (identity.group(1), identity.group(2)) if identity else (who, "")
+            problems.append("commit %s carries a %s trailer naming %r: this history carries no "
+                            "trailers at all, so nobody but him is credited on a commit"
+                            % (ref, match.group(1), who))
+            if email and identity_problems(name, email, "trailer", ref):
+                pass  # already reported above with the trailer's own words
+    return problems
+
+
+def tag_problems(repo: str) -> List[str]:
+    """Every annotated tag's tagger. A lightweight tag has none and needs nothing."""
+    out = subprocess.run(["git", "-C", repo, "for-each-ref", "refs/tags",
+                          "--format=%(refname:short)%00%(objecttype)%00%(taggername)%00%(taggeremail)"],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        return []
+    problems = []
+    for line in out.stdout.splitlines():
+        parts = line.split("\x00")
+        if len(parts) != 4:
+            continue
+        name, kind, tagger, email = parts
+        if kind != "tag":
+            continue  # lightweight: the ref points straight at a commit, which is checked above
+        problems += identity_problems(tagger, email.strip().strip("<>"), "tagger", "tag %s" % name)
     return problems
 
 
@@ -154,11 +209,15 @@ def staged_identity() -> List[str]:
 
 
 def main(argv=None) -> int:
+    global ROOT
     parser = argparse.ArgumentParser(description="fail when a commit is not his")
     parser.add_argument("--limit", type=int, default=0,
                         help="commits to read; 0 (the default) is the whole history")
+    parser.add_argument("--repo", default=ROOT,
+                        help="the repository to read (a case builds its own, with its own history)")
     parser.add_argument("--staged-identity", action="store_true")
     args = parser.parse_args(argv)
+    ROOT = args.repo
 
     try:
         problems = staged_identity() if args.staged_identity else check_history(args.limit)
@@ -179,8 +238,17 @@ def main(argv=None) -> int:
     else:
         commits = history(args.limit)
         scope = "the whole history" if not args.limit else "the last %d commits" % args.limit
-        print("%d commits read, %s: every one is %s <%s> as author and committer"
-              % (len(commits), scope, NAME, EMAIL))
+        # The sentence says what was measured, not what was hoped for: GitHub's web-flow committer is
+        # allowed on a merge, so a line claiming every committer is his would be false on four commits
+        # here - and a false sentence beside a true check is how a reader learns to stop reading.
+        web = [ref for ref, _an, _ae, cn, ce in commits
+               if (cn.strip(), ce.strip().lower()) == MERGE_COMMITTER]
+        tags = subprocess.run(["git", "-C", ROOT, "tag", "-l"], capture_output=True, text=True).stdout.split()
+        print("%d commits read, %s: %s <%s> as author on every one, and as committer on every one "
+              "except %d browser-made merge(s) GitHub stamped; %d trailer(s) anywhere; %d tag(s), "
+              "and every annotated one carries his tagger"
+              % (len(commits), scope, NAME, EMAIL, len(web), len(trailer_problems(ROOT, args.limit)),
+                 len(tags)))
     return 0
 
 

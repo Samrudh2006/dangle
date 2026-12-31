@@ -108,11 +108,16 @@ def stale_record():
 def reap_orphans() -> int:
     """Kill browsers left behind by a launcher that did not finish.
 
-    Called only while holding the gate lock. A browser whose launcher died looks exactly like one
-    whose gate is still running and whose parent has reparented, so "no other gate is running" has
-    to be true before this can be safe - the lock is what makes it true, and killing a live gate's
-    browser would be a worse bug than the leak it fixes. A teardown that must run is a teardown
-    that sometimes will not, so the box is cleaned at the start rather than trusted at the end.
+    Deliberately does not take the gate lock, and must never take it. It used to, on the argument that
+    a browser whose launcher died looks like a live gate's browser - and that made recovery impossible
+    in exactly the case it exists for: a killed run leaves a browser holding the lock's descriptor, so
+    the lock is held, so the reaper cannot start, so the only exit is a person killing a process.
+    Measured 2026-12-31, twice.
+
+    What makes it safe without the lock is the same evidence the lock was standing in for: a browser
+    whose launcher died has been reparented, so its parent is pid 1. A browser a live gate is using has
+    that gate as its parent. Reaping on the parent, rather than on "no other run exists", is what lets
+    this run at any time by anyone.
     """
     mine = set()
     pid = os.getpid()
@@ -137,13 +142,20 @@ def reap_orphans() -> int:
         if state == "Z" or "cdp-console-" not in cmd:
             continue
         try:
+            with open("/proc/%s/stat" % entry, encoding="utf-8") as fh:
+                ppid = int(fh.read().rsplit(") ", 1)[-1].split()[1])
+        except (OSError, IndexError, ValueError):
+            continue
+        if ppid != 1:
+            continue  # a live gate is its browser's parent; leave that one alone
+        try:
             os.kill(int(entry), 9)
             killed += 1
         except OSError:
             continue
     if killed:
-        print("reaped %d browser process(es) a launcher left behind; the gate lock says no other "
-              "run is using them" % killed)
+        print("reaped %d browser process(es) whose launcher is gone (reparented to pid 1); a live "
+              "gate's browsers were left alone" % killed)
     return killed
 
 
@@ -165,7 +177,7 @@ def acquire_lock():
         print("note no fcntl on this platform, so the gate lock is not taken: two runs here can "
               "overlap, and an overlap is what a browser guard's socket timeout looks like")
         return open(LOCK, "a+")
-    for _ in range(2):
+    for attempt in range(3):
         fh = open(LOCK, "a+")
         try:
             fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -203,12 +215,19 @@ def acquire_lock():
                       "minutes, so wait for it rather than removing the lock")
             print("REFUSED nothing was started, so no browser of this run competes with it")
             if not alive:
-                # The kernel says the lock is held; the recorded holder does not look alive. Do not
-                # delete the lock on that evidence - a holder that inherited the descriptor can look
-                # dead here, and deleting the file would let two runs go at once, which is the whole
-                # thing this lock exists to stop. Say what to do instead.
-                print("REFUSED the recorded holder does not look alive; if you are sure nothing is "
-                      "running, remove %s and run again" % LOCK)
+                # The kernel says the lock is held; the recorded holder does not look alive. Deleting
+                # the lock on that evidence would let two runs go at once, which is the whole thing it
+                # exists to stop. What is holding it is a browser a dead launcher left behind, so reap
+                # those - reaping never takes the lock, which is why it can be called from here - and
+                # try again. This is the loop that used to deadlock: recovery needed the thing it was
+                # recovering from, so the only exit was a person killing a process.
+                if attempt < 2:
+                    print("the lock is held by a descriptor whose launcher is gone: reaping browsers "
+                          "whose launcher died, then trying again")
+                    reap_orphans()
+                    continue
+                print("REFUSED the recorded holder does not look alive and reaping did not free it; "
+                      "if you are sure nothing is running, remove %s and run again" % LOCK)
             return None
         fh.seek(0)
         fh.truncate()
@@ -217,8 +236,9 @@ def acquire_lock():
                 own_start = me.read().rsplit(") ", 1)[-1].split()[19]
         except (OSError, IndexError):
             own_start = ""
-        fh.write("%d %s %s %s" % (os.getpid(), os.getcwd(),
-                                  time.strftime("%Y-%m-%dT%H:%M:%S"), own_start))
+        fh.write("%d %s %s %s %s" % (os.getpid(), os.getcwd(),
+                                     time.strftime("%Y-%m-%dT%H:%M:%S"), own_start,
+                                     " ".join(["check_all"] + sys.argv[1:])))
         fh.flush()
         return fh
     return None
@@ -348,15 +368,28 @@ def tree_key() -> str:
     guards over the same source. `git diff HEAD` reads the content on both sides and does not care which
     side of the index the change sits on.
     """
-    parts = []
-    for cmd in (["git", "rev-parse", "HEAD"],
-                ["git", "diff", "HEAD", "--binary", "--", ".", ":(exclude)bench/results/runner.json"],
-                ["git", "ls-files", "--others", "--exclude-standard"]):
+    parts = tree_parts()
+    return hashlib.sha256("\0".join(parts[name] for name in ("head", "diff", "untracked")).encode("utf-8")).hexdigest()
+
+
+def tree_parts() -> dict:
+    """The key's components, hashed apart, so a key that moves names which part moved.
+
+    A key that only says "different" costs a person a hunt through three candidates. Measured
+    2026-12-31: the sweep's batch kept resetting and the key could not say why. Stored beside the key,
+    these turn the next reset into one sentence naming the component.
+    """
+    out = {}
+    for name, cmd in (("head", ["git", "rev-parse", "HEAD"]),
+                      ("diff", ["git", "diff", "HEAD", "--binary", "--", ".",
+                                ":(exclude)bench/results/runner.json"]),
+                      ("untracked", ["git", "ls-files", "--others", "--exclude-standard"])):
         try:
-            parts.append(subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout)
+            text = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout
         except OSError:
-            parts.append("")
-    return hashlib.sha256("\0".join(parts).encode("utf-8")).hexdigest()
+            text = ""
+        out[name] = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return out
 
 
 def load_state(path: str, key: str) -> set:
@@ -367,6 +400,13 @@ def load_state(path: str, key: str) -> set:
         return set()
     if doc.get("tree") != key:
         print("the recorded batch was measured on a different tree, so its green guards are void")
+        was, now = doc.get("parts") or {}, tree_parts()
+        moved = [name for name in ("head", "diff", "untracked") if was.get(name) != now.get(name)]
+        if moved:
+            print("  which part moved: %s" % ", ".join(
+                "%s (%s -> %s)" % (name, (was.get(name) or "?")[:8], now[name][:8]) for name in moved))
+        else:
+            print("  the parts are identical, so the key moved for a reason not recorded here")
         return set()
     return set(doc.get("green") or [])
 
@@ -777,9 +817,8 @@ def main(argv=None) -> int:
     if args.self_test:
         return self_test()
     if args.reap_orphans:
-        lock = acquire_lock()
-        if lock is None:
-            return 76
+        # No lock: this is cleanup, not a batch. Taking the lock here is what made recovery
+        # impossible in the case it exists for.
         reap_orphans()
         return 0
     lock = acquire_lock()
