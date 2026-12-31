@@ -47,6 +47,8 @@ def check(host):
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser()
+    ap.add_argument("--record", default=os.path.join(ROOT, "bench", "data", "detector-canary.json"),
+                    help="the committed record to compare against (a case points this at its own)")
     ap.add_argument("--write", action="store_true",
                     help="rewrite the committed record with this measurement, deliberately; the default "
                          "is to compare the record against it and fail when they differ")
@@ -73,7 +75,7 @@ def main(argv=None) -> int:
            "note": "names nobody has registered at their provider; a detector that stops finding them "
                    "is broken even if every negative test still passes",
            "canaries": measured}
-    problem = settle(doc, os.path.join(ROOT, "bench", "data", "detector-canary.json"), args.write,
+    problem = settle(doc, args.record, args.write,
                      "scripts/check_detector_canary.py")
     if problem:
         problems.append(problem)
