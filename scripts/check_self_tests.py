@@ -42,7 +42,7 @@ FLAG = "--self-test"
 # and passes has never executed the code that prints FAIL, so its green means "no fault found", not
 # "this can find one". The number is the honest state on 2026-12-30 and the only acceptable change is a
 # smaller one: adding a guard with no case raises it and fails this run.
-NO_CASE_MAX = 17  # 2026-12-31: 24 measured; 3 moved to EXEMPT with checked evidence; check_generated_committed, check_readme_row_numbers and check_commit_identity have cases now.
+NO_CASE_MAX = 15  # 2026-12-31: 24 measured; 3 moved to EXEMPT with checked evidence; check_generated_committed, check_readme_row_numbers and check_commit_identity have cases now.
 
 # Guards with no case because this environment cannot run what they need, each with the thing that must
 # exist for the reason to be true. A declaration is a claim: "needs a browser" is checked by finding the
@@ -139,9 +139,16 @@ def guard_census() -> tuple:
         if re.search(r"[\"']%s[\"']\s*[,)]" % re.escape(FLAG), source):
             proved.append(name)
             continue
+        # The guard is named by its module or by its file: a case that says `import check_live` and
+        # calls check_live.compare has named the guard as surely as one that writes "check_live.py".
+        # Matching only the file name made a case that imports the module invisible - measured
+        # 2026-12-31, when check_checkout_bytes had five passing cases and the census still counted it
+        # as unproved. A word boundary keeps check_live from matching check_live_something.
+        stem = name[:-3] if name.endswith(".py") else name
+        names_it = re.compile(r"\b%s\b" % re.escape(stem))
         hit = ""
         for path, text in tests.items():
-            if name not in text:
+            if not names_it.search(text):
                 continue
             # A test method's id carries its class: "test_figures.py::Figures::test_..." is a case,
             # "test_figures.py::test_..." is a path pytest cannot find. The class is the last one
@@ -150,7 +157,7 @@ def guard_census() -> tuple:
                 block_start = match.start()
                 block_end = text.find("\n    def ", block_start + 1)
                 block = text[block_start:block_end if block_end != -1 else len(text)]
-                if name not in block:
+                if not names_it.search(block):
                     continue
                 before = text[:block_start]
                 classes = list(re.finditer(r"\nclass (\w+)", before))

@@ -1,0 +1,7 @@
+# The checkout is the commit, byte for byte.
+#
+# Without this, a Windows checkout rewrites LF to CRLF and every comparison between a file and a blob,
+# or between a served page and the tree, is comparing different bytes - green on Linux and macOS and red
+# on the one leg nobody runs locally. Two guards had already grown a normalising helper for that shape;
+# pinning the bytes here is one decision in one file, and check_checkout_bytes keeps it true.
+* -text
