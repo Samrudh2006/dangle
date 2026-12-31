@@ -32,10 +32,27 @@ def load(name):
 
 
 class BuildIdentity(unittest.TestCase):
+    def full_repo(self):
+        """A repository with history and no shallow marker, because the clone running these tests
+        may be shallow: CI checks out with fetch-depth 1, and an absent commit there is the third
+        answer (unverifiable) rather than a failure. Measured 2026-12-31 - both bogus-commit cases
+        passed here on a full clone and failed on all six CI legs for exactly that reason."""
+        tmp = tempfile.mkdtemp()
+        repo = os.path.join(tmp, "repo")
+        os.makedirs(os.path.join(repo, "docs"))
+        subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+        with open(os.path.join(repo, "docs", "index.html"), "w", encoding="utf-8") as fh:
+            fh.write("<html></html>\n")
+        subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com",
+                        "commit", "-qm", "one"], cwd=repo, check=True)
+        self.addCleanup(shutil.rmtree, tmp, True)
+        return os.path.join(repo, "docs")
+
     def test_a_commit_that_is_not_in_the_repository_is_refused_and_named(self):
         guard = load("check_build_identity")
         bogus = "0123456789abcdef0123456789abcdef01234567"
-        problems = guard.commit_problems({"generated_from_commit": bogus}, os.path.join(ROOT, "docs"))
+        problems = guard.commit_problems({"generated_from_commit": bogus}, self.full_repo())
         self.assertTrue(problems, "a build record naming an absent commit was accepted")
         self.assertIn("UNKNOWN", problems[0])
         self.assertIn(bogus[:7], problems[0])
@@ -84,13 +101,13 @@ class BuildIdentity(unittest.TestCase):
         # the wrong field name: the field is a label, and the check is about the commit behind it.
         guard = load("check_build_identity")
         bogus = "0123456789abcdef0123456789abcdef01234567"
-        problems = guard.commit_problems({"commit": bogus}, os.path.join(ROOT, "docs"))
+        problems = guard.commit_problems({"commit": bogus}, self.full_repo())
         self.assertTrue(problems)
         self.assertIn("UNKNOWN", problems[0])
 
     def test_a_record_with_no_commit_is_refused(self):
         guard = load("check_build_identity")
-        problems = guard.commit_problems({}, os.path.join(ROOT, "docs"))
+        problems = guard.commit_problems({}, self.full_repo())
         self.assertTrue(problems)
         self.assertIn("UNNAMED", problems[0])
 
