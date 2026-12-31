@@ -220,6 +220,19 @@ def _refresh_page_records() -> int:
 GUARD_STATE = os.path.join(tempfile.gettempdir(), "dangle-land-guards.json")
 
 
+def untracked(root: str = ROOT) -> list:
+    """Files in the tree that no commit would carry.
+
+    A staging routine that derives its list from a diff against HEAD cannot see a file HEAD does not
+    know about: soc-suite's staging did exactly that and pushed a commit whose changelog described a
+    module and a test that were not in it, while its own check said the tree matched HEAD and there
+    was nothing to commit. The strong sentence printed over a gap is the worst kind of reassurance.
+    So the untracked set is asked for separately, from git, after staging rather than before.
+    """
+    result = run(["git", "-C", root, "status", "--porcelain"], capture_output=True, text=True)
+    return [line[3:].strip() for line in result.stdout.splitlines() if line.startswith("??")]
+
+
 def sweep_record_problems(state_path: str) -> list:
     """Why this landing's sweep does not cover the tree it is about to commit, or [] when it does.
 
@@ -408,6 +421,12 @@ def main(argv=None) -> int:
     if staged_by_bytes.returncode != 0:
         print("\nstaging the files by their bytes failed: nothing committed, nothing pushed.\n%s"
               % (staged_by_bytes.stderr or staged_by_bytes.stdout), file=sys.stderr)
+        return 1
+    stray = untracked()
+    if stray:
+        print("\nthese files are in the tree and in no commit, so a landing would describe work it "
+              "does not carry: %s\nnothing was committed, nothing was pushed." % ", ".join(stray),
+              file=sys.stderr)
         return 1
     # Named check_staged.py, from soc-suite, whose fixed copy also compares every tracked file
     # against its index blob on a bare invocation: this is a pre-commit tool that
