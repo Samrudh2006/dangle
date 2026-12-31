@@ -80,7 +80,12 @@ class BuildIdentity(unittest.TestCase):
         tmp = tempfile.mkdtemp()
         try:
             clone = os.path.join(tmp, "clone")
-            subprocess.run(["git", "clone", "-q", "--shared", ROOT, clone], check=True)
+            # autocrlf off, because the record hashes bytes: a Windows checkout that rewrites LF to
+            # CRLF produces a different file from the one build.json describes, and the case then
+            # fails for a reason that has nothing to do with the record. Measured 2026-12-31 on
+            # windows-latest, both interpreters, while the other four legs passed.
+            subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf",
+                            "clone", "-q", "--shared", ROOT, clone], check=True)
             # The clone is brought up to the working tree, because the subject is the code and the
             # record under test, not whatever happens to be committed while a change is in flight.
             changed = subprocess.run(["git", "-C", ROOT, "diff", "--name-only", "HEAD"],

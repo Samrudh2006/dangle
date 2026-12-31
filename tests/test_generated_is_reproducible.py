@@ -128,7 +128,11 @@ class GeneratedIsReproducible(unittest.TestCase):
         for _ in range(2):
             clone = tempfile.mkdtemp()
             try:
-                subprocess.run(["git", "clone", "-q", "--shared", ROOT, clone], check=True)
+                # autocrlf off: the metrics hash the input files' bytes, so a checkout that
+                # rewrites line endings measures different files and the two clones disagree for a
+                # reason that has nothing to do with reproducibility.
+                subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf",
+                                "clone", "-q", "--shared", ROOT, clone], check=True)
                 # The clone is brought up to the working tree, because the subject is the code under
                 # test and not whatever happens to be committed: a clone of HEAD while this change
                 # is uncommitted builds with the old stamp and fails for the right reason at the
