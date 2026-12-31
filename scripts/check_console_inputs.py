@@ -38,7 +38,14 @@ RECORD = os.path.join(ROOT, "bench", "data", "console-inputs.json")
 CONSOLE = os.path.join(ROOT, "docs", "console.html")
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    global RECORD
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--record", default=RECORD,
+                    help="the measurement to read (a case copies the real one and breaks one thing)")
+    args = ap.parse_args(argv)
+    RECORD = args.record
     if not os.path.exists(RECORD):
         print("FAIL no record at bench/data/console-inputs.json - run bench/console_inputs.py")
         return 1

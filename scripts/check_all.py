@@ -353,7 +353,15 @@ def requirements(path: str) -> str:
 # the rewrite is not a change to what any guard measures: it is the gate keeping its own notes. Keyed in,
 # it made the key change on every attempt, so the recorded batch reset to zero on every attempt and a
 # landing that needed two batches could never finish one - measured on 2026-12-31, four attempts in a row.
-SWEEP_RECORDS = ("bench/results/runner.json",)
+# Everything a landing regenerates from the sources before it sweeps. They are outputs, not inputs: the
+# same sources produce them, and the diff of a regenerated record moves whenever the generator writes a
+# stamp into it. Keyed in, that made the key move on every attempt and reset a proven batch to zero -
+# measured 2026-12-31, and named by the parts diagnostic as "diff" rather than "untracked".
+SWEEP_RECORDS = (
+    "bench/results/runner.json", "bench/metrics.json", "bench/data/page-weight.json",
+    "README.md", "facts.html", "docs/facts.html", "site/index.html", "docs/build.json",
+    "results/figures.json",
+)
 
 
 def tree_key() -> str:
@@ -369,7 +377,7 @@ def tree_key() -> str:
     side of the index the change sits on.
     """
     parts = tree_parts()
-    return hashlib.sha256("\0".join(parts[name] for name in ("head", "diff", "untracked")).encode("utf-8")).hexdigest()
+    return hashlib.sha256("\0".join(parts[name] for name in ("head", "diff")).encode("utf-8")).hexdigest()
 
 
 def tree_parts() -> dict:
@@ -380,10 +388,15 @@ def tree_parts() -> dict:
     these turn the next reset into one sentence naming the component.
     """
     out = {}
+    # HEAD and the tracked content, and nothing else. The untracked list used to be a third component
+    # and it was the one that moved: a guard that writes a scratch file inside the repository for the
+    # length of a batch changes it, so the batch that ran that guard recorded a key the next batch could
+    # not match, and a proven batch reset to zero - measured 2026-12-31, repeatedly. Untracked files are
+    # not something a guard measures; land.py refuses to commit with any in the tree, which is where they
+    # are actually caught.
     for name, cmd in (("head", ["git", "rev-parse", "HEAD"]),
-                      ("diff", ["git", "diff", "HEAD", "--binary", "--", ".",
-                                ":(exclude)bench/results/runner.json"]),
-                      ("untracked", ["git", "ls-files", "--others", "--exclude-standard"])):
+                      ("diff", ["git", "diff", "HEAD", "--binary", "--", "."]
+                       + [":(exclude)%s" % path for path in SWEEP_RECORDS] + ["--"])):
         try:
             text = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout
         except OSError:
@@ -401,7 +414,7 @@ def load_state(path: str, key: str) -> set:
     if doc.get("tree") != key:
         print("the recorded batch was measured on a different tree, so its green guards are void")
         was, now = doc.get("parts") or {}, tree_parts()
-        moved = [name for name in ("head", "diff", "untracked") if was.get(name) != now.get(name)]
+        moved = [name for name in ("head", "diff") if was.get(name) != now.get(name)]
         if moved:
             print("  which part moved: %s" % ", ".join(
                 "%s (%s -> %s)" % (name, (was.get(name) or "?")[:8], now[name][:8]) for name in moved))
