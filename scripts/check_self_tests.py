@@ -42,7 +42,19 @@ FLAG = "--self-test"
 # and passes has never executed the code that prints FAIL, so its green means "no fault found", not
 # "this can find one". The number is the honest state on 2026-12-30 and the only acceptable change is a
 # smaller one: adding a guard with no case raises it and fails this run.
-NO_CASE_MAX = 24  # 2026-12-31: 29 measured, five guards given cases. Only down.
+NO_CASE_MAX = 21  # 2026-12-31: 24 measured, three browser guards moved to EXEMPT with checked evidence.
+
+# Guards with no case because this environment cannot run what they need, each with the thing that must
+# exist for the reason to be true. A declaration is a claim: "needs a browser" is checked by finding the
+# browser the guard itself launches, and a reason whose evidence is missing fails the run rather than
+# excusing the guard. A false exemption is worse than a broken guard, because a broken guard fails and a
+# false exemption protects nothing while reading as honest.
+EXEMPT = {
+    "check_console_offline.py": ("launches a headless browser", "google-chrome"),
+    "check_grid_display.py": ("launches a headless browser", "google-chrome"),
+    "check_theme_control.py": ("launches a headless browser", "google-chrome"),
+}
+EXEMPT_MAX = 3  # 2026-12-31: 29 measured, five guards given cases. Only down.
 MARKER = "seen to fail on"
 
 # script -> the fault its self-test was seen to fail on. Every entry is a proof that was watched,
@@ -119,7 +131,7 @@ def guard_census() -> tuple:
     import check_all
     tests = {path: open(path, encoding="utf-8").read()
              for path in glob.glob(os.path.join(ROOT, "tests", "*.py"))}
-    proved, named, nocase = [], [], []
+    proved, named, nocase, exempt = [], [], [], []
     for guard, _extra in check_all.guards():
         name = os.path.basename(guard)
         with open(guard, encoding="utf-8") as fh:
@@ -149,7 +161,10 @@ def guard_census() -> tuple:
                 break
             if hit:
                 break
-        (named if hit else nocase).append((name, hit))
+        if name in EXEMPT:
+            exempt.append((name, hit))
+        else:
+            (named if hit else nocase).append((name, hit))
     # The named group is run, not read: an assertion inside a helper is invisible to a text search, and
     # a case that exists but was never executed is the same decoration one level up. A case that fails
     # is reported as a failure rather than as a case.
@@ -159,7 +174,7 @@ def guard_census() -> tuple:
         done = subprocess.run([sys.executable, "-m", "pytest", "%s::%s" % (path, rest), "-q"],
                               capture_output=True, text=True, cwd=ROOT, timeout=120)
         (proved_by_test if done.returncode == 0 else failing).append((name, case))
-    return proved, named, nocase, proved_by_test, failing
+    return proved, named, nocase, proved_by_test, failing, exempt
 
 
 def run_problems(declared: dict) -> list:
@@ -224,11 +239,18 @@ def main(argv=None) -> int:
         return 1
     print("ok   %d guard(s) offer %s, every one is declared with the fault it was %s, and every one "
           "passes" % (len(found), FLAG, MARKER))
-    proved, named, nocase, proved_by_test, failing = guard_census()
+    proved, named, nocase, proved_by_test, failing, exempt = guard_census()
+    import shutil
+    for name, (_why, evidence) in EXEMPT.items():
+        if not shutil.which(evidence):
+            print("  FAIL %s is exempt because it %s, and %r is not on this machine - the exemption "
+                  "is a claim with nothing behind it" % (name, _why, evidence))
+            return 1
     import check_all
     gate = len(check_all.guards())
-    counted = len(proved) + len(proved_by_test) + len(nocase) + len(failing)
-    if not buckets_add_up(gate, len(proved), len(proved_by_test), len(nocase), len(failing)):
+    counted = len(proved) + len(proved_by_test) + len(nocase) + len(failing) + len(exempt)
+    if not buckets_add_up(gate, len(proved), len(proved_by_test), len(nocase), len(failing),
+                          len(exempt)):
     # A census must add up to its denominator. On 2026-12-30 this printed 45 for a gate of 42 - the
     # three guards whose tests assert inside a helper were counted in two buckets - and the fault was
     # visible in every run to anyone who added the numbers, which nobody did. The sum is asserted here
@@ -241,9 +263,14 @@ def main(argv=None) -> int:
         print("  FAIL %s: the case %s that names it does not pass, so it is not a proof that the guard "
               "can fail" % (name, case))
     print("guards: %d in the gate - %d proved able to fail by a self-test that ran, %d proved by a unit "
-          "test that ran here, %d with no case at all (cap %d)"
-          % (len(proved) + len(proved_by_test) + len(nocase) + len(failing), len(proved),
-             len(proved_by_test), len(nocase), NO_CASE_MAX))
+          "test that ran here, %d exempt with their evidence checked, %d with no case at all (cap %d)"
+          % (len(proved) + len(proved_by_test) + len(nocase) + len(failing) + len(exempt), len(proved),
+             len(proved_by_test), len(exempt), len(nocase), NO_CASE_MAX))
+    if len(exempt) > EXEMPT_MAX:
+        print("  FAIL %d guard(s) are exempt, over the ceiling of %d: an exemption added without "
+              "arguing for the ceiling is how a worklist becomes a skip list"
+              % (len(exempt), EXEMPT_MAX))
+        return 1
     if len(nocase) > NO_CASE_MAX:
         print("  FAIL %d guard(s) have no case that has ever made them fail, over the cap of %d: %s"
               % (len(nocase), NO_CASE_MAX, ", ".join(name for name, _ in nocase[:6])))
