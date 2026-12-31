@@ -1,0 +1,3 @@
+{
+  "scripts/check_nightly_freshness.py": "it asks the GitHub API whether the scheduled nightly fired, and that needs a GITHUB_TOKEN this box does not have; the guard falls back to the age of bench/data/fingerprints-verify.json and exits 3 rather than let that stand as an answer. CI runs it on a runner that has the token, and the scheduled nightly run is where the question is answered."
+}

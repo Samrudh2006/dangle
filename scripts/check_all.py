@@ -450,7 +450,7 @@ def state_record(path: str) -> dict:
 
 
 def run_all(verbose: bool = True, state_path: str | None = None,
-            batch_seconds: float | None = None) -> int:
+            batch_seconds: float | None = None, undecided_path: str | None = None) -> int:
     failures = 0
     before = _tree_state()
     ran = 0
@@ -645,6 +645,11 @@ def run_all(verbose: bool = True, state_path: str | None = None,
     # so the obvious name silently makes this arithmetic a Match minus an int.
     passed = guards_ran - failures
     print("\n%d passed, %d failed, %d could not decide" % (passed, failures, len(unexercised)))
+    # A caller cannot act on a name it has to parse back out of a sentence. land.py refuses to push
+    # when a guard could not decide unless that guard is declared by name in land_skip.json, so the
+    # names leave here as data. Written on every outcome, empty included: a caller that found a stale
+    # file left over from an earlier sweep would excuse a guard this sweep never excused.
+    _write_undecided(undecided_path, unexercised)
     if failures:
         print("%d guard(s) failed" % failures, file=sys.stderr)
         return 1
@@ -655,6 +660,15 @@ def run_all(verbose: bool = True, state_path: str | None = None,
         return 3
     print("all guards pass")
     return 0
+
+
+def _write_undecided(path: str | None, names) -> None:
+    """One guard name per line, for the caller that has to refuse on them by name."""
+    if not path:
+        return
+    with open(path, "w", encoding="utf-8") as fh:
+        for name in sorted(names):
+            fh.write(name + "\n")
 
 
 def _write_runner_record(tests, guards, floor) -> bool:
@@ -826,6 +840,9 @@ def main(argv=None) -> int:
     parser.add_argument("--batch-seconds", type=float,
                         help="stop after this many seconds of guards, record what is green, and exit "
                              "75 so a caller can tell a cut batch from a red gate")
+    parser.add_argument("--undecided-file",
+                        help="write the names of the guards that could not decide, one per line, so a "
+                             "caller can refuse on them by name instead of reading the message")
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
@@ -844,7 +861,7 @@ def main(argv=None) -> int:
         return stale
     reap_orphans()
     return run_all(verbose=not args.quiet, state_path=args.state,
-                   batch_seconds=args.batch_seconds)
+                   batch_seconds=args.batch_seconds, undecided_path=args.undecided_file)
 
 
 if __name__ == "__main__":

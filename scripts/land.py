@@ -218,6 +218,75 @@ def _refresh_page_records() -> int:
 # of the same facts (per-shard files, a cached verdict set) is a second way for the two to disagree,
 # and the disagreement would be found by a person, later, about a commit that already exists.
 GUARD_STATE = os.path.join(tempfile.gettempdir(), "dangle-land-guards.json")
+UNDECIDED = os.path.join(tempfile.gettempdir(), "dangle-land-undecided.txt")
+SKIP_FILE = os.path.join(ROOT, "land_skip.json")
+
+
+def land_skips(path: str = SKIP_FILE):
+    """(declared, problems): guard -> the reason it cannot be decided on this box.
+
+    A guard this environment knowingly cannot run is declared here by name, with the reason and with
+    the place the question is answered instead. The file is a declaration, not a switch: a name that
+    is not a guard in the gate, or a reason too thin to check, is a problem rather than a pass.
+    """
+    if not os.path.exists(path):
+        return {}, []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError) as exc:
+        return {}, ["land_skip.json could not be read as JSON: %s" % exc]
+    if not isinstance(doc, dict):
+        return {}, ["land_skip.json must be an object of guard name -> reason, and it is a %s"
+                    % type(doc).__name__]
+    declared, problems = {}, []
+    for name, reason in doc.items():
+        if not isinstance(reason, str):
+            problems.append("land_skip.json declares %s with a %s, not a reason"
+                            % (name, type(reason).__name__))
+            continue
+        declared[name] = reason
+    return declared, problems
+
+
+def canon(name: str, gate) -> str:
+    """The gate's own spelling of a guard name, so a declaration and a sweep name compare equal.
+
+    The sweep names a guard by its path from the repository root ("scripts/check_x.py") and a person
+    writing the declaration is likely to write the file name alone. Two spellings of the same guard
+    that do not compare equal is a gate that refuses a declared guard - measured on 2027-01-01, when
+    the first version of this refused check_nightly_freshness.py while land_skip.json declared it.
+    """
+    if name in gate:
+        return name
+    for candidate in gate:
+        if os.path.basename(candidate) == name:
+            return candidate
+    return name
+
+
+def skip_problems(declared: dict, gate: set) -> list:
+    """A skip has to name a guard that exists and say enough for somebody else to check it."""
+    out = []
+    for name, reason in sorted(declared.items()):
+        if canon(name, gate) not in gate:
+            out.append("land_skip.json declares %s, which is not a guard in the gate: a stale "
+                       "declaration excuses nothing and hides the next one" % name)
+        elif len(reason.split()) < 5:
+            out.append("land_skip.json declares %s with %r: a skip with no reason in it is an "
+                       "excuse, and the reason is the part somebody can check" % (name, reason))
+    return out
+
+
+def undecided_verdict(undecided: list, declared: dict) -> list:
+    """The guards a sweep could not decide and land_skip.json does not declare. Empty means push.
+
+    This is the whole point of the file. Until 2027-01-01 this gate printed "landing anyway, and CI
+    decides" on exit 3 and pushed - a gate that pushes when it could not measure, which is the fault
+    the gate exists to stop. A cannot-decide is a refusal unless the guard that could not decide is
+    declared by name, with the reason it cannot decide here and where the question is answered.
+    """
+    return [name for name in undecided if name not in declared]
 
 
 def untracked(root: str = ROOT) -> list:
@@ -377,7 +446,12 @@ def main(argv=None) -> int:
         args_for = []
         if guard.endswith("check_all.py"):
             args_for = ["--state", GUARD_STATE,
-                        "--batch-seconds", "80"]
+                        "--batch-seconds", "80",
+                        "--undecided-file", UNDECIDED]
+            # Removed before the sweep, so a file left by an earlier run cannot excuse a guard this
+            # one never excused.
+            if os.path.exists(UNDECIDED):
+                os.unlink(UNDECIDED)
         # A sweep is cut into batches and asks to be run again. Looping here is right for a person
         # with time to spare and wrong for a caller with a command ceiling: the loop never returns, so
         # the caller's timeout kills the landing between batches and the commit never happens. Measured
@@ -408,11 +482,39 @@ def main(argv=None) -> int:
                         break
                     print("  batch ended; continuing the sweep where it stopped")
         if result.returncode == 3:
-            # Nothing failed and something could not be asked. The landing continues, because the
-            # alternative is a gate that is red for a known reason on every push - but it says so,
-            # and CI is where those guards find their instrument.
-            print("\nthe sweep could not decide every guard (exit 3): landing anyway, and CI decides "
-                  "the ones named above", file=sys.stderr)
+            # Nothing failed and something could not be asked. That is a refusal, not a pass: a gate
+            # that pushes when it could not measure says "landed" about a tree nothing proved. The
+            # only way through is a declaration in land_skip.json naming the guard that could not
+            # decide, with the reason it cannot here and the place the question is answered instead.
+            undecided = []
+            if os.path.exists(UNDECIDED):
+                with open(UNDECIDED, encoding="utf-8") as fh:
+                    undecided = [line.strip() for line in fh if line.strip()]
+            declared, problems = land_skips()
+            gate = {os.path.relpath(p, ROOT).replace(os.sep, "/") for p, _ in check_all.guards()}
+            problems = problems + skip_problems(declared, gate)
+            # Both sides in the gate's spelling before they are compared: the sweep writes paths and
+            # the declaration may write file names.
+            declared = {canon(name, gate): reason for name, reason in declared.items()}
+            undecided = [canon(name, gate) for name in undecided]
+            unexcused = undecided_verdict(undecided, declared)
+            for name in unexcused:
+                problems.append("the sweep could not decide %s, and land_skip.json does not declare "
+                                "it: a cannot-decide is a refusal at a landing gate" % name)
+            if not undecided and not problems:
+                problems.append("the sweep exited 3 and named no guard that could not decide, so "
+                                "there is nothing here to check a declaration against")
+            if problems:
+                for line in problems:
+                    print("  FAIL " + line, file=sys.stderr)
+                print("\nthe sweep could not decide every guard (exit 3): nothing staged, nothing "
+                      "committed, nothing pushed. Declare the guard in land_skip.json with the reason "
+                      "it cannot decide here, and where the question is answered instead.",
+                      file=sys.stderr)
+                return 1
+            excused = ", ".join("%s (%s)" % (name, declared[name]) for name in undecided)
+            print("\nthe sweep could not decide %d guard(s), each declared in land_skip.json: %s"
+                  % (len(undecided), excused), file=sys.stderr)
         elif result.returncode != 0:
             print("\n%s failed (exit %d): nothing staged, nothing committed, nothing pushed."
                   % (guard, result.returncode), file=sys.stderr)
