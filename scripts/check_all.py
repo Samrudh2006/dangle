@@ -329,15 +329,29 @@ def requirements(path: str) -> str:
     return ("  [needs: %s]" % ", ".join(needs)) if needs else ""
 
 
-def tree_key() -> str:
-    """What the guards are measuring, as one value: HEAD, the status, and the diff.
+# What the sweep writes about itself. A guard that finds its own record stale rewrites one of these, and
+# the rewrite is not a change to what any guard measures: it is the gate keeping its own notes. Keyed in,
+# it made the key change on every attempt, so the recorded batch reset to zero on every attempt and a
+# landing that needed two batches could never finish one - measured on 2026-12-31, four attempts in a row.
+SWEEP_RECORDS = ("bench/results/runner.json",)
 
-    Keyed to the tree and not to the clock. A resumable gate that resumed on elapsed time would
-    skip a guard over files it never saw, which is the worst failure a resumable gate can have -
-    it would report green having measured a tree that no longer exists.
+
+def tree_key() -> str:
+    """What the guards are measuring, as one value: HEAD, the changed content, the untracked names.
+
+    Keyed to the tree and not to the clock. A resumable gate that resumed on elapsed time would skip a
+    guard over files it never saw, which is the worst failure a resumable gate can have - it would report
+    green having measured a tree that no longer exists.
+
+    Content, not `git status`: status reports the index against HEAD as well as the worktree, so repairing
+    a stat-cache entry - which changes no file's bytes - changed the key and voided a batch that had proved
+    guards over the same source. `git diff HEAD` reads the content on both sides and does not care which
+    side of the index the change sits on.
     """
     parts = []
-    for cmd in (["git", "rev-parse", "HEAD"], ["git", "status", "--porcelain"], ["git", "diff", "HEAD"]):
+    for cmd in (["git", "rev-parse", "HEAD"],
+                ["git", "diff", "HEAD", "--binary", "--", ".", ":(exclude)bench/results/runner.json"],
+                ["git", "ls-files", "--others", "--exclude-standard"]):
         try:
             parts.append(subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout)
         except OSError:

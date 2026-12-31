@@ -122,7 +122,13 @@ def main(argv: list[str] | None = None) -> int:
         # base: once the work is staged it is empty, so a pre-commit hook built on it compares
         # nothing and passes. That bug was in the shipped version of this file.
         changed = git("diff", "HEAD", "--name-only").splitlines()
-        intended.extend(p for p in changed if p not in intended)
+        # An untracked file is a file the commit would leave behind, and `git diff HEAD` does not list
+        # it: on 2026-12-31 this mode printed "the tree matches HEAD, so there is nothing to check"
+        # while a new test file sat untracked in the tree - a refusal with a reason that was not true.
+        untracked = git("ls-files", "--others", "--exclude-standard").splitlines()
+        for p in changed + untracked:
+            if p and p not in intended:
+                intended.append(p)
     if not intended and not args.intends_all:
         # Bare invocation happens in the repo-wide check sweep, where there is no commit to
         # check. Rather than reporting nothing to do (the "0 checks, ok" failure mode), compare

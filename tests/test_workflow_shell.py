@@ -71,6 +71,9 @@ class WorkflowShell(unittest.TestCase):
 
     def test_the_guard_says_which_bash_it_used(self):
         path, version = check_workflow_shell.resolve_bash()
+        # Printed, not only asserted: a CI leg that is red on one platform should name the shell it ran
+        # there, and the runner's step line names the shell GitHub chose, not the one this guard resolved.
+        print("bash resolved here: %s (%s)" % (path, version))
         self.assertTrue(os.path.exists(path), path)
         self.assertTrue(version.strip(), "the guard did not record a version for the shell it used")
         self.assertIn("bash", version.lower())
