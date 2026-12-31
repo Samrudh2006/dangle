@@ -15,10 +15,18 @@ import contextlib
 import importlib.util
 import io
 import os
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# On sys.path because one case imports check_all directly rather than through load(). Without it that
+# case passed only when an earlier test in the same process had already put scripts/ there, so it
+# failed when run alone - and the census, which runs each naming case on its own, reported the guard
+# as unproved. Measured 2026-12-31: "ModuleNotFoundError: No module named 'check_all'".
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 
 def load(name):
@@ -289,3 +297,62 @@ class RunnerRecordRepair(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GeneratedCommittedGuard(unittest.TestCase):
+    """check_generated_committed.py must refuse a split across the generated page copies.
+
+    A real git repository, not a stub: the guard's subject is `git diff --name-only HEAD --` over
+    three paths, and a case that replaced that call would prove the guard reacts to a list rather
+    than that it can see the split. Three files committed, one of them then edited, and the guard
+    pointed at that repository.
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        subprocess.run(["git", "init", "-q"], cwd=self.tmp, check=True)
+        for rel in ("facts.html", "site/index.html", "docs/facts.html"):
+            path = os.path.join(self.tmp, rel)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("same text\n")
+        subprocess.run(["git", "add", "-A"], cwd=self.tmp, check=True)
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com",
+                        "commit", "-qm", "the three copies"], cwd=self.tmp, check=True)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_one_copy_changed_and_the_others_not_is_refused(self):
+        guard = load("check_generated_committed")
+        path = os.path.join(self.tmp, "facts.html")
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("different text\n")
+        self.assertEqual(subprocess.run(["git", "-C", self.tmp, "diff", "--name-only", "HEAD"],
+                                        capture_output=True, text=True).stdout.strip(),
+                         "facts.html", "the mutation did not reach the repository")
+        original = guard.ROOT
+        guard.ROOT = self.tmp
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                code = guard.main()
+        finally:
+            guard.ROOT = original
+        self.assertNotEqual(code, 0, "the guard passed a split across the generated copies")
+        self.assertIn("FAIL", out.getvalue())
+
+    def test_all_three_changed_together_is_allowed(self):
+        # The other half of the case: a guard that refused every uncommitted change would be a guard
+        # people switch off, so the honest state has to pass.
+        guard = load("check_generated_committed")
+        for rel in ("facts.html", "site/index.html", "docs/facts.html"):
+            with open(os.path.join(self.tmp, rel), "w", encoding="utf-8") as fh:
+                fh.write("all three moved\n")
+        original = guard.ROOT
+        guard.ROOT = self.tmp
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = guard.main()
+        finally:
+            guard.ROOT = original
+        self.assertEqual(code, 0)

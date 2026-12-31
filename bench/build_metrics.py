@@ -300,11 +300,13 @@ def figures(data: dict) -> dict:
 
 def build() -> dict:
     data = {name: load(rel) for name, rel in SOURCES}
+    _stamped = stamp.measurement_stamp(ROOT, [rel for _, rel in SOURCES])
     return stamp.stable_floats({
         "schema": 1,
         # Derived from the inputs, not from the clock: a stamp that moves on every build makes this
         # file different every build. scripts/stamp.py says why.
-        "built_at": stamp.source_time(ROOT, [rel for _, rel in SOURCES]),
+        "built_at": _stamped["time"],
+        "built_at_from": _stamped["source"],
         "note": "every figure the page states, with the committed file it came from in "
                 "`sources`; the documents themselves are embedded under `data` so one file "
                 "answers a question about any number on the page",
@@ -329,8 +331,9 @@ def main(argv=None) -> int:
     fresh = build()
     if not args.check:
         atomic_io.write_json(OUT, fresh, sort_keys=True)
-        print("wrote bench/metrics.json: %d figures from %d sources"
-              % (count_figures(fresh["figures"]), len(SOURCES)))
+        print("wrote bench/metrics.json: %d figures from %d sources, stamped %s from %s"
+              % (count_figures(fresh["figures"]), len(SOURCES), fresh.get("built_at"),
+                 fresh.get("built_at_from")))
         return 0
     if not os.path.exists(OUT):
         print("FAIL bench/metrics.json does not exist; run python3 bench/build_metrics.py")

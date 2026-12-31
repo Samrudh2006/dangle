@@ -1,5 +1,6 @@
 {
- "built_at": "2022-01-01T05:00:00Z",
+ "built_at": "2026-12-30T11:49:06Z",
+ "built_at_from": "the measurement's own time (measured_at in bench/data/console-inputs.json)",
  "data": {
   "claim_sources": {
    "cites_the_list": 3,

@@ -16,8 +16,10 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import unittest
 
@@ -66,17 +68,84 @@ class GeneratedIsReproducible(unittest.TestCase):
                          "the metrics differ across PYTHONHASHSEED values: dict ordering reaches the "
                          "bytes, so two builds over the same inputs can disagree")
 
-    def test_source_date_epoch_is_honoured_when_set(self):
+    def test_a_pin_newer_than_the_inputs_is_honoured(self):
         before = os.environ.get("SOURCE_DATE_EPOCH")
-        os.environ["SOURCE_DATE_EPOCH"] = "1700000000"
+        os.environ["SOURCE_DATE_EPOCH"] = "4102444800"  # 2100-01-01, after any input
         try:
-            self.assertEqual(stamp.source_time(ROOT, ["bench/results/runner.json"]),
-                             "2023-11-14T22:13:20Z")
+            value = stamp.stamp(ROOT, ["bench/results/runner.json"])
         finally:
             if before is None:
                 del os.environ["SOURCE_DATE_EPOCH"]
             else:
                 os.environ["SOURCE_DATE_EPOCH"] = before
+        self.assertEqual(value["time"], "2100-01-01T00:00:00Z")
+        self.assertEqual(value["source"], "SOURCE_DATE_EPOCH")
+
+    def test_a_pin_older_than_the_inputs_is_refused_and_named(self):
+        # This box sets SOURCE_DATE_EPOCH to 2022-01-01. Honouring it blindly published a 2022 stamp
+        # over December 2026 data: reproducible, and false. A pin that predates every input is a
+        # property of the checkout, so the inputs decide and the stamp says so.
+        before = os.environ.get("SOURCE_DATE_EPOCH")
+        os.environ["SOURCE_DATE_EPOCH"] = "1640995200"  # 2022-01-01
+        try:
+            value = stamp.stamp(ROOT, ["bench/results/runner.json"])
+        finally:
+            if before is None:
+                del os.environ["SOURCE_DATE_EPOCH"]
+            else:
+                os.environ["SOURCE_DATE_EPOCH"] = before
+        self.assertNotEqual(value["time"], "2022-01-01T00:00:00Z",
+                            "a checkout pin older than the inputs was published as the data's time")
+        self.assertIn("commit time", value["source"])
+
+    def test_a_measurement_stamp_is_never_taken_from_the_epoch(self):
+        # A build variable dates a build; it cannot know when a measurement was taken. Dating
+        # December 2026 figures as 2022 would be the fault this file exists to remove, wearing a
+        # reproducibility badge.
+        before = os.environ.get("SOURCE_DATE_EPOCH")
+        os.environ["SOURCE_DATE_EPOCH"] = "4102444800"  # 2100-01-01
+        try:
+            value = stamp.measurement_stamp(ROOT, ["bench/results.json"])
+        finally:
+            if before is None:
+                del os.environ["SOURCE_DATE_EPOCH"]
+            else:
+                os.environ["SOURCE_DATE_EPOCH"] = before
+        self.assertNotEqual(value["time"], "2100-01-01T00:00:00Z")
+        self.assertIn("measurement's own time", value["source"])
+
+    def test_two_clones_of_the_same_commit_produce_the_same_metrics(self):
+        # The property a modification-time stamp could never hold. Two clones of this commit, built
+        # independently, must agree byte for byte: that is what makes the stamp meaningful outside
+        # the checkout it was produced in. Clones are shared-object copies, so this costs a working
+        # tree each, not a repository each.
+        digests = []
+        for _ in range(2):
+            clone = tempfile.mkdtemp()
+            try:
+                subprocess.run(["git", "clone", "-q", "--shared", ROOT, clone], check=True)
+                # The clone is brought up to the working tree, because the subject is the code under
+                # test and not whatever happens to be committed: a clone of HEAD while this change
+                # is uncommitted builds with the old stamp and fails for the right reason at the
+                # wrong time. A changed file is copied; the clone's history stays HEAD's.
+                changed = subprocess.run(["git", "-C", ROOT, "diff", "--name-only", "HEAD"],
+                                         capture_output=True, text=True).stdout.split()
+                for rel in changed:
+                    source = os.path.join(ROOT, rel)
+                    target = os.path.join(clone, rel)
+                    if os.path.exists(source):
+                        os.makedirs(os.path.dirname(target), exist_ok=True)
+                        shutil.copy2(source, target)
+                built = subprocess.run([sys.executable, "bench/build_metrics.py"], cwd=clone,
+                                       capture_output=True, text=True,
+                                       env={"PATH": "/usr/bin:/bin:/usr/local/bin"})
+                self.assertEqual(built.returncode, 0, built.stderr[-400:])
+                with open(os.path.join(clone, "bench", "metrics.json"), "rb") as fh:
+                    digests.append(hashlib.sha256(fh.read()).hexdigest())
+            finally:
+                shutil.rmtree(clone, ignore_errors=True)
+        self.assertEqual(digests[0], digests[1],
+                         "two clones of the same commit produced different metrics")
 
     def test_a_malformed_source_date_epoch_falls_back_and_says_so(self):
         before = os.environ.get("SOURCE_DATE_EPOCH")

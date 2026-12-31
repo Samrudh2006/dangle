@@ -42,7 +42,7 @@ FLAG = "--self-test"
 # and passes has never executed the code that prints FAIL, so its green means "no fault found", not
 # "this can find one". The number is the honest state on 2026-12-30 and the only acceptable change is a
 # smaller one: adding a guard with no case raises it and fails this run.
-NO_CASE_MAX = 21  # 2026-12-31: 24 measured, three browser guards moved to EXEMPT with checked evidence.
+NO_CASE_MAX = 20  # 2026-12-31: 24 measured; 3 browser guards moved to EXEMPT with checked evidence, then check_generated_committed gained a real-git-repository case.
 
 # Guards with no case because this environment cannot run what they need, each with the thing that must
 # exist for the reason to be true. A declaration is a claim: "needs a browser" is checked by finding the

@@ -230,6 +230,7 @@ def build():
 
 
 def _build():
+    _stamped = stamp.measurement_stamp(ROOT, INPUTS)
     cache = {}
     figures = []
     for entry in FIGURES:
@@ -262,7 +263,8 @@ def _build():
         "version": "1.0.0",
         # Derived from the inputs, not from the clock, so two builds over unchanged inputs produce
         # the same bytes. scripts/stamp.py says why.
-        "measurement_generated": stamp.source_time(ROOT, INPUTS),
+        "measurement_generated": _stamped["time"],
+        "measurement_generated_from": _stamped["source"],
         "figures": figures,
     }
 
