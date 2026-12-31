@@ -35,8 +35,19 @@ DETECTION = os.path.join(ROOT, "bench", "data", "positive-detection.json")
 DATA = os.path.join(ROOT, "bench", "data")
 
 
+# A record the running self-test wants read instead of the file on disk. The self-test used to write
+# its broken copy into the real artefact and restore it in a finally - which covers a normal exit and
+# an exception, and not a kill. Measured fleet-wide on 2026-12-31: a harness killed at a timeout left
+# a page reading "88 content rules" where HEAD says 87, and the next gate run read the tree the
+# previous one had corrupted. A harness that never writes has no window to survive and no handler to
+# get right.
+OVERRIDES = {}
+
+
 def record(name: str):
     """One bench/data record, or None. A claim whose record is missing is a claim with no source."""
+    if name in OVERRIDES:
+        return OVERRIDES[name]
     try:
         with open(os.path.join(DATA, name), encoding="utf-8") as fh:
             return json.load(fh)
@@ -480,25 +491,23 @@ def self_test() -> int:
         print("self-test: the committed record does not support the page's reason: %s"
               % cause_problems()[0])
         return 1
-    cost_path = os.path.join(DATA, "discover-cost.json")
-    with open(cost_path, encoding="utf-8") as fh:
-        real_cost = json.load(fh)
+    real_cost = record("discover-cost.json") or {}
     broken_cost = json.loads(json.dumps(real_cost))
     for row in broken_cost["rows"]:
         if row.get("corpus") == "field":
             row["measured"]["decided_by"] = "differential"
             break
-    atomic_io.write_json(cost_path, broken_cost, indent=1)
+    OVERRIDES["discover-cost.json"] = broken_cost
     try:
         caught = cause_problems()
     finally:
-        atomic_io.write_json(cost_path, real_cost, indent=1)
+        OVERRIDES.pop("discover-cost.json", None)
     if not any("decided by" in line for line in caught):
         print("self-test: a field host decided by something other than the fingerprint table was "
               "accepted, so the page's reason is unguarded")
         return 1
     print("self-test: a field host decided by another part of the engine is refused, and the record "
-          "is put back")
+          "on disk was never touched")
     print("self-test: 1,543 and 3-5 and 25.8% each count once, and no pair sits one separator apart")
     # The sentence ceiling has to be able to fail, or it is a number printed for nobody.
     global UNCOVERED_SENTENCES_MAX
