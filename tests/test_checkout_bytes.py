@@ -31,7 +31,10 @@ class CheckoutBytes(unittest.TestCase):
         tmp = tempfile.mkdtemp()
         repo = os.path.join(tmp, "repo")
         os.makedirs(repo)
-        with open(os.path.join(repo, ".gitattributes"), "w", encoding="utf-8") as fh:
+        # newline="" because this file is the subject: a text-mode write on Windows turns its LF
+        # into CRLF, and the guard then refuses the copy for the very fault it exists to catch -
+        # which is what windows-latest reported on 2026-12-31, with the guard telling the truth.
+        with open(os.path.join(repo, ".gitattributes"), "w", encoding="utf-8", newline="") as fh:
             fh.write("* -text\n")
         with open(os.path.join(repo, "README.md"), "w", encoding="utf-8", newline="") as fh:
             fh.write("line one\nline two\n")
@@ -40,7 +43,7 @@ class CheckoutBytes(unittest.TestCase):
 
     def test_a_changed_gitattributes_is_refused(self):
         repo = self.copy_tree()
-        with open(os.path.join(repo, ".gitattributes"), "w", encoding="utf-8") as fh:
+        with open(os.path.join(repo, ".gitattributes"), "w", encoding="utf-8", newline="") as fh:
             fh.write("* text=auto\n")
         found = check_checkout_bytes.problems(repo)
         self.assertTrue(found, "an attributes file that no longer pins the bytes was accepted")
