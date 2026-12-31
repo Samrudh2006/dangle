@@ -42,7 +42,7 @@ FLAG = "--self-test"
 # and passes has never executed the code that prints FAIL, so its green means "no fault found", not
 # "this can find one". The number is the honest state on 2026-12-30 and the only acceptable change is a
 # smaller one: adding a guard with no case raises it and fails this run.
-NO_CASE_MAX = 1  # 2026-12-31: 24 measured; 3 moved to EXEMPT with checked evidence; check_svg_claims, check_staged, check_assets, check_chart_numbers, check_ci_parity, check_page_claims and check_retake_prose have cases now.
+NO_CASE_MAX = 0  # 2027-01-01: 0 measured. check_section_visuals was the last one; its case is 12 cases in tests/test_section_visuals_case.py, and 7 of them fail against the guard as it stood before that landing, so the case found the fault rather than agreeing with the guard.
 
 # Guards with no case because this environment cannot run what they need, each with the thing that must
 # exist for the reason to be true. A declaration is a claim: "needs a browser" is checked by finding the
