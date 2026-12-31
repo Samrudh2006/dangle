@@ -29,6 +29,7 @@ coverage, so a page that stops being scanned shows up as a number.
 
 from __future__ import annotations
 
+import argparse
 import fnmatch
 import glob
 import json
@@ -85,7 +86,14 @@ def pages(publish: str, exclude: list[str]) -> list[str]:
     return sorted(out)
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    global ROOT, CONFIG
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--root", default=ROOT,
+                    help="the repository to check (a case builds its own, with its own pages)")
+    args = ap.parse_args(argv)
+    ROOT = os.path.abspath(args.root)
+    CONFIG = os.path.join(ROOT, "scripts", "check_assets.json")
     publish, exclude = load_config()
     scanned = pages(publish, exclude)
     if not scanned:

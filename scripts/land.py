@@ -272,13 +272,19 @@ RECORDS_REWRITTEN_BY_THE_RUN = (
 )
 
 
-def message_predates(message_path, paths):
+def message_predates(message_path, paths, reuse=False):
     """(files that changed after the message was written, files left out as records).
 
     Twice on 2026-12-31 a commit landed whose message did not describe a file it carried, because the
     message was written before the last change - the natural order and the wrong one. This refuses that
     at the moment it happens instead of leaving it to be noticed in a report afterwards.
     """
+    if reuse:
+        # --reuse-message is the documented escape hatch for re-landing after a failed push, when the
+        # message is deliberately unchanged. A rule that ignores its own hatch is worse than no rule:
+        # the hatch is documented and does not work. Measured 2026-12-31, when this rule turned the
+        # hatch red on every platform.
+        return [], []
     try:
         written = os.path.getmtime(message_path)
     except OSError:
@@ -485,7 +491,10 @@ def main(argv=None) -> int:
         return 1
     # The message has to be written after the work stopped, or it describes a different change. Twice on
     # 2026-12-31 a commit carried a file its message did not mention for exactly this reason.
-    newer, records = message_predates(args.message_file, staged)
+    newer, records = message_predates(args.message_file, staged, reuse=args.reuse_message)
+    if args.reuse_message:
+        print("the message is unchanged from the previous commit and the caller asked for it "
+              "(--reuse-message), so the check on its age is not applied")
     if newer:
         print("\nthe message was written before %s changed: describe what changed, or re-save the "
               "message, then run again. Nothing was committed, nothing was pushed.\n(the site records "

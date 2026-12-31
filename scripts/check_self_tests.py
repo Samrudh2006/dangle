@@ -42,7 +42,7 @@ FLAG = "--self-test"
 # and passes has never executed the code that prints FAIL, so its green means "no fault found", not
 # "this can find one". The number is the honest state on 2026-12-30 and the only acceptable change is a
 # smaller one: adding a guard with no case raises it and fails this run.
-NO_CASE_MAX = 10  # 2026-12-31: 24 measured; 3 moved to EXEMPT with checked evidence; check_svg_claims and check_staged have cases now, and check_staged's found a defect.
+NO_CASE_MAX = 9  # 2026-12-31: 24 measured; 3 moved to EXEMPT with checked evidence; check_svg_claims, check_staged and check_assets have cases now; check_staged's found a defect.
 
 # Guards with no case because this environment cannot run what they need, each with the thing that must
 # exist for the reason to be true. A declaration is a claim: "needs a browser" is checked by finding the

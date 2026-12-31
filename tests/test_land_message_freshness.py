@@ -58,6 +58,16 @@ class MessageFreshness(unittest.TestCase):
         newer, _records = land.message_predates(self.message, [older])
         self.assertEqual(newer, [])
 
+    def test_the_opt_in_is_honoured_and_the_other_half_is_guarded(self):
+        # Both halves, in one place, so the rule and its escape hatch cannot drift apart: a source file
+        # newer than the message is refused when nobody asked for the reuse, and accepted when the caller
+        # did. Measured 2026-12-31, when the rule alone turned the documented hatch red on every platform.
+        later = self.make("scripts/check_all.py", self.now + 30)
+        refused, _records = land.message_predates(self.message, [later])
+        self.assertEqual(refused, [later])
+        accepted, _records = land.message_predates(self.message, [later], reuse=True)
+        self.assertEqual(accepted, [], "the documented opt-in did not exempt the check it exists for")
+
     def test_a_record_the_run_rewrites_is_left_out_and_named(self):
         record = self.make("README.md", self.now + 30)
         newer, records = land.message_predates(self.message, [record])
