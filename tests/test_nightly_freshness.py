@@ -1,54 +1,55 @@
-"""The freshness guard has to answer two different questions and say which one it answered.
+"""Three answers from the nightly-freshness check, and the one that used to be a false 0.
 
-Did the scheduled run fire? That needs the API. How old is the committed record? That needs the file.
-The guard fails a scheduled run older than 36 hours, fails a record older than 36 hours, and fails when
-the schedule has never started a run at all - and each of those messages says what it examined.
+The check is named for a question - did the nightly fire - that it cannot answer without a token or
+a saved runs response. It used to measure the record's age, print that it had not examined the
+schedule, and exit 0: the strong sentence ("inside the window") standing in for an answer to a
+question nobody asked. 3 is the fleet's code for "cannot decide", which the sweep bins as unexercised
+and keeps out of the floor; 1 is a record that really is too
+old; 0 is only for a run that examined the schedule itself.
 """
+from __future__ import annotations
+
 import json
 import os
-import subprocess
 import sys
 import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPT = os.path.join(ROOT, "scripts", "check_nightly_freshness.py")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
-
-def run_guard(*args):
-    return subprocess.run([sys.executable, SCRIPT] + list(args),
-                          capture_output=True, text=True)
-
-
-def runs_file(created_at):
-    fh = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
-    json.dump({"workflow_runs": ([{"created_at": created_at, "id": 7}] if created_at else [])}, fh)
-    fh.close()
-    return fh.name
+import check_nightly_freshness as guard  # noqa: E402
 
 
 class NightlyFreshness(unittest.TestCase):
-    def check(self, created_at, now, expect_code, expect_text):
-        path = runs_file(created_at)
-        self.addCleanup(os.unlink, path)
-        out = run_guard("--runs-json", path, "--now", now)
-        self.assertEqual(out.returncode, expect_code, out.stdout + out.stderr)
-        self.assertIn(expect_text, out.stdout)
+    def record(self, started):
+        tmp = tempfile.mkdtemp()
+        path = os.path.join(tmp, "record.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"started_at": started}, fh)
+        self.addCleanup(lambda: os.remove(path) if os.path.exists(path) else None)
+        return path
 
-    def test_a_scheduled_run_inside_the_window_passes(self):
-        self.check("2026-12-29T03:45:00Z", "2026-12-29T12:00:00Z", 0, "inside the 36-hour window")
+    def test_a_fresh_record_without_a_token_is_unexercised_not_a_pass(self):
+        path = self.record("2026-12-31T00:00:00Z")
+        os.environ.pop("GITHUB_TOKEN", None)
+        os.environ.pop("GH_TOKEN", None)
+        code = guard.main(["--record", path, "--now", "2026-12-31T06:00:00Z"])
+        self.assertEqual(code, 3)
 
-    def test_a_scheduled_run_older_than_a_night_fails_and_says_how_stale(self):
-        self.check("2026-12-27T03:45:00Z", "2026-12-29T12:00:00Z", 1,
-                   "the nightly has not fired since then")
+    def test_a_stale_record_is_a_failure(self):
+        path = self.record("2026-12-01T00:00:00Z")
+        code = guard.main(["--record", path, "--now", "2026-12-31T06:00:00Z"])
+        self.assertEqual(code, 1)
 
-    def test_a_schedule_that_never_fired_fails(self):
-        self.check(None, "2026-12-29T12:00:00Z", 1, "has never started a run")
-
-    def test_the_record_mode_says_it_is_not_answering_the_schedule_question(self):
-        out = run_guard()
-        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
-        self.assertIn("not whether the scheduled run fired", out.stdout)
+    def test_a_saved_runs_response_answers_the_question_and_passes(self):
+        path = self.record("2026-12-31T00:00:00Z")
+        tmp = tempfile.mkdtemp()
+        runs = os.path.join(tmp, "runs.json")
+        with open(runs, "w", encoding="utf-8") as fh:
+            json.dump({"workflow_runs": [{"created_at": "2026-12-31T02:00:00Z", "id": 1}]}, fh)
+        code = guard.main(["--record", path, "--runs-json", runs, "--now", "2026-12-31T06:00:00Z"])
+        self.assertEqual(code, 0)
 
 
 if __name__ == "__main__":

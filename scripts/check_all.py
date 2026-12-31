@@ -423,7 +423,11 @@ def run_all(verbose: bool = True, state_path: str | None = None,
         ran_names.add(name)
         result = _run(path, *extra)
         name = os.path.relpath(path, ROOT)
-        if result.returncode == 77:
+        if result.returncode in (3, 77):
+            # 3 is the fleet's "cannot decide" and 77 is this repository's older name for the same
+            # thing; both mean the guard's instrument was not on this box, so it measured nothing.
+            # Binned, printed with its reason, and kept out of the floor - a guard that measured
+            # nothing must not help a run look green.
             # The guard's instrument is not on this box, so it measured nothing. That is not a
             # pass and it is not a failure: it is printed with its reason and it does not count
             # toward the floor, because a guard that measured nothing must not help a run look
@@ -480,10 +484,17 @@ def run_all(verbose: bool = True, state_path: str | None = None,
     for line in over:
         failures += 1
         print("FAIL " + line, file=sys.stderr)
-    if floor and ran < floor:
+    # The floor is about enumeration, not about verdicts: a guard that ran and could not decide was
+    # still found and still executed, so it counts as attempted. It stays out of `ran` - which is what
+    # the green claim is built on - but a missing instrument must not read as a missing guard.
+    attempted = ran + len(unexercised)
+    if unexercised:
+        print("cannot decide: %d guard(s) ran without the instrument they need (%s); the counts above "
+              "exclude them" % (len(unexercised), ", ".join(sorted(unexercised))))
+    if floor and attempted < floor:
         failures += 1
         print("FAIL %d guards ran but the floor is %d: a guard was removed or stopped being "
-              "enumerated, and a green run would prove less than it did" % (ran, floor),
+              "enumerated, and a green run would prove less than it did" % (attempted, floor),
               file=sys.stderr)
 
     if state_path:

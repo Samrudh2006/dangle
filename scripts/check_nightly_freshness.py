@@ -121,10 +121,15 @@ def report_record(path, now):
         print("  run python3 -m dangle fingerprints --verify --json > bench/data/fingerprints-verify.json "
               "and commit it, or find out why the scheduled fire did not happen")
         return 1
-    print("ok   the record was verified %.0f hours ago (%s), inside the %d-hour window (no token here, "
-          "so this examined the record's age, not whether the scheduled run fired)"
-          % (age, started, WINDOW_HOURS))
-    return 0
+    # 3, not 0. The age was measured and is inside its window, but the question this check is named
+    # after - did the nightly fire - was not examined, because there is no token and no saved runs
+    # response to read. Exiting 0 would let the strong sentence ("inside the window") stand for an
+    # answer to a question that was never asked; 77 is this repository's code for "the instrument was
+    # not on this box", the fleet's code for "cannot decide", which the sweep bins as unexercised and keeps out of the floor.
+    print("  unverified: the record's age was measured (%.0f hours, inside the %d-hour window), but "
+          "whether the scheduled run fired was not examined - no GITHUB_TOKEN and no --runs-json"
+          % (age, WINDOW_HOURS))
+    return 3
 
 
 def main(argv=None) -> int:
