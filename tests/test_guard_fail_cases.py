@@ -392,6 +392,29 @@ class ReadmeRowNumbersGuard(unittest.TestCase):
         self.assertTrue(problems, "a row claiming 999 over a source that says 12 was accepted")
         self.assertTrue(any("999" in p for p in problems), problems)
 
+    def test_a_one_digit_number_that_drifted_is_still_caught(self):
+        # The filter was len(norm(n)) > 1, so every one-digit figure was exempt from the comparison:
+        # a row edited 9 -> 8 was accepted while the same row edited 9 -> 77 was caught, and the
+        # only tell was the checked count. A one-digit drift is exactly the shape a real drift takes.
+        guard = load("check_readme_row_numbers")
+        with open(os.path.join(self.tmp, "bench", "results", "runner.json"), "w",
+                  encoding="utf-8") as fh:
+            fh.write('{"tests": 9}\n')
+        self.write_readme("8")
+        problems, checked, _notes = guard.check(self.tmp)
+        self.assertTrue(checked, "the guard found no rows at all")
+        self.assertTrue(problems, "a row claiming 8 over a source that says 9 was accepted")
+        self.assertTrue(any("8" in p for p in problems), problems)
+
+    def test_a_one_digit_number_that_matches_is_accepted(self):
+        guard = load("check_readme_row_numbers")
+        with open(os.path.join(self.tmp, "bench", "results", "runner.json"), "w",
+                  encoding="utf-8") as fh:
+            fh.write('{"tests": 9}\n')
+        self.write_readme("9")
+        problems, _checked, _notes = guard.check(self.tmp)
+        self.assertEqual([p for p in problems if "Tests in the suite" in p], [])
+
     def test_a_row_that_matches_its_source_is_accepted(self):
         # The other half: a guard that reports every row is a guard people switch off.
         guard = load("check_readme_row_numbers")

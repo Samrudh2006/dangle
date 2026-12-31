@@ -279,8 +279,13 @@ def check(repo: str, ref: str = WORKTREE) -> tuple[list[str], int, int]:
             continue
         label = cells[0].replace("*", "").strip()
         body = [c for i, c in enumerate(cells) if i != column and i != 0]
-        # A one-digit number ("1 of 300", "0 false positives") appears in every file on the
-        # page; it cannot be evidence that a row is stale or in the wrong column.
+        # A zero or a one ("1 of 300", "0 false positives") appears in every file on the page and
+        # cannot be evidence that a row is stale or in the wrong column. The filter used to be
+        # len(norm(n)) > 1, which also dropped 2 through 9: every one-digit figure in a row was
+        # unguarded, and the tell was the checked count - a row edited 9 -> 8 was accepted while the
+        # same row edited 9 -> 77 was caught, because one number stopped being counted. A filter
+        # that silently exempts tokens reads as reasonable; ask what a value has to look like to be
+        # skipped, and whether that is exactly the shape a real drift takes.
         if label.lower() in not_figures:
             notes.append("NOTE %r: %s - not compared against a result file" %
                          (label, not_figures[label.lower()]))
@@ -289,7 +294,7 @@ def check(repo: str, ref: str = WORKTREE) -> tuple[list[str], int, int]:
         # states a rate, so it says nothing about where a number belongs.
         body = [re.sub(r"per\s+1,?000", "per thousand", cell) for cell in body]
         stated = {norm(n) for cell in body for n in NUMBER.findall(cell)
-                  if len(norm(n)) > 1}
+                  if norm(n) not in ("0", "1")}
         found = SOURCE.findall(cells[column])
         matches = []
         for name, path, pointer in found:
