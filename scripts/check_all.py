@@ -419,8 +419,8 @@ def save_state(path: str, key: str, green: set, complete: bool = False) -> None:
     finished, which is the fault this flag exists to make impossible to make quietly.
     """
     try:
-        atomic_io.write_json(path, {"tree": key, "green": sorted(green), "complete": complete},
-                             indent=1)
+        atomic_io.write_json(path, {"tree": key, "parts": tree_parts(), "green": sorted(green),
+                                    "complete": complete}, indent=1)
     except OSError as exc:
         print("could not record the batch state in %s: %s" % (path, exc), file=sys.stderr)
 

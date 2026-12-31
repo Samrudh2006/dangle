@@ -261,6 +261,41 @@ def sweep_record_problems(state_path: str) -> list:
     return problems
 
 
+# Files this landing's own generators rewrite after the message is written: the site is rebuilt from the
+# measurement records, so their mtime is always newer than a message written before the run. They are
+# excluded from the check below and named in its output, because an exclusion nobody can see is how a
+# check stops covering the thing it was written for.
+RECORDS_REWRITTEN_BY_THE_RUN = (
+    "README.md", "facts.html", "docs/facts.html", "site/index.html", "docs/build.json",
+    "results/figures.json", "bench/metrics.json", "bench/results/runner.json",
+    "bench/data/page-weight.json",
+)
+
+
+def message_predates(message_path, paths):
+    """(files that changed after the message was written, files left out as records).
+
+    Twice on 2026-12-31 a commit landed whose message did not describe a file it carried, because the
+    message was written before the last change - the natural order and the wrong one. This refuses that
+    at the moment it happens instead of leaving it to be noticed in a report afterwards.
+    """
+    try:
+        written = os.path.getmtime(message_path)
+    except OSError:
+        return [], []
+    newer, records = [], []
+    for path in paths:
+        if path in RECORDS_REWRITTEN_BY_THE_RUN or path.startswith("docs/engine/"):
+            records.append(path)
+            continue
+        try:
+            if os.path.getmtime(path) > written:
+                newer.append(path)
+        except OSError:
+            continue
+    return newer, records
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--message-file", required=True,
@@ -448,6 +483,18 @@ def main(argv=None) -> int:
     if not staged:
         print("nothing staged: refusing to create an empty commit")
         return 1
+    # The message has to be written after the work stopped, or it describes a different change. Twice on
+    # 2026-12-31 a commit carried a file its message did not mention for exactly this reason.
+    newer, records = message_predates(args.message_file, staged)
+    if newer:
+        print("\nthe message was written before %s changed: describe what changed, or re-save the "
+              "message, then run again. Nothing was committed, nothing was pushed.\n(the site records "
+              "this run rewrites are not counted: %s)"
+              % (", ".join(newer), ", ".join(records) or "none"), file=sys.stderr)
+        return 1
+    if records:
+        print("note the message check leaves out the records this run rewrites: %s"
+              % ", ".join(records))
     check = run([sys.executable, "scripts/check_staged.py", "--intends"] + staged)
     if check.returncode != 0:
         print("\nthe staged set does not match the intended files: nothing committed, nothing pushed.")
