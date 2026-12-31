@@ -59,7 +59,12 @@ class GeneratedIsReproducible(unittest.TestCase):
                 "import build_metrics;print(json.dumps(build_metrics.build(),sort_keys=True))")
         digests = []
         for seed in ("0", "12345"):
-            env = {"PYTHONHASHSEED": seed, "PATH": "/usr/bin:/bin:/usr/local/bin"}
+            # The environment is inherited and one variable is overridden, not replaced. A stripped
+            # env is what CI caught on 2026-12-31: windows-latest / python 3.9 died at startup with
+            # "Fatal Python error: _Py_HashRandomization_Init", because a Windows interpreter needs
+            # SYSTEMROOT and more to initialise at all. The case is about the seed, so the seed is
+            # the only thing it is allowed to change.
+            env = dict(os.environ, PYTHONHASHSEED=seed)
             run = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
                                  env=env, cwd=ROOT)
             self.assertEqual(run.returncode, 0, run.stderr[-400:])
@@ -138,7 +143,7 @@ class GeneratedIsReproducible(unittest.TestCase):
                         shutil.copy2(source, target)
                 built = subprocess.run([sys.executable, "bench/build_metrics.py"], cwd=clone,
                                        capture_output=True, text=True,
-                                       env={"PATH": "/usr/bin:/bin:/usr/local/bin"})
+                                       env=dict(os.environ))
                 self.assertEqual(built.returncode, 0, built.stderr[-400:])
                 with open(os.path.join(clone, "bench", "metrics.json"), "rb") as fh:
                     digests.append(hashlib.sha256(fh.read()).hexdigest())
