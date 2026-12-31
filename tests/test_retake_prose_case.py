@@ -81,6 +81,14 @@ class RetakeProse(unittest.TestCase):
         code, printed = run(check_retake_prose, page, record)
         self.assertNotEqual(code, 0, "a record carrying no counts was accepted: %s" % printed)
 
+    def test_a_path_on_another_drive_is_reported_rather_than_raising(self):
+        # Windows puts the runner's workspace on D: and the temp directory on C:, and os.path.relpath
+        # raises across drives - so the branch that reports a missing record crashed instead of reporting
+        # it, on both Windows legs at 69aa36f. A message about a path must not be able to do that.
+        import unittest.mock as mock
+        with mock.patch.object(check_retake_prose.os.path, "relpath", side_effect=ValueError("mounts")):
+            self.assertEqual(check_retake_prose.show("C:\\temp\\record.json"), "C:\\temp\\record.json")
+
     def test_a_missing_record_is_refused(self):
         code, printed = run(check_retake_prose, PAGE, os.path.join(tempfile.mkdtemp(), "absent.json"))
         self.assertNotEqual(code, 0, "a missing record was accepted: %s" % printed)

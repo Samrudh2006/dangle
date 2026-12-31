@@ -1131,3 +1131,17 @@ of a set of edits has the assert, the others are luck until they have it too.
 **Why it matters more than the bug.** A broken diagnostic is worse than no diagnostic: it does not fail, it
 answers, and it answers in the voice of the thing that was built to be certain. The same shape as a guard
 that examines nothing and prints green, arriving through the tool instead of through the check.
+
+## D-50 - A budget larger than the work gets spent on the wrong work
+
+**Measured 2026-12-31, over five consecutive landings.** `land.py --budget-seconds` bounds how long it may
+spend sweeping before it hands back with exit 75 and asks to be run again. When the sweep record was
+already complete - every guard green for this tree, cached - a budget of 45 seconds spent the whole command
+window re-walking the cached state and was killed before it reached staging, the checks or the push. Five
+runs at the 105-second ceiling, each one making the same progress and stopping in the same place. With
+`--budget-seconds 5` the same landing committed and pushed in 70 seconds.
+
+The rule is not "use a small number". It is that the budget must match the work it bounds: a cap shorter
+than the thing it times measures the cap, and a cap longer than the thing it times is spent somewhere the
+caller did not intend. A caller that knows its sweep is complete is asking a different question than one
+starting cold, and should say so with the number.

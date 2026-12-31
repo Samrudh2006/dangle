@@ -154,10 +154,17 @@ def table_problems(lines):
     return bad
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    global README, ROOT
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="local checks only")
-    args = ap.parse_args()
+    ap.add_argument("--readme", default=README,
+                    help="the README to render (a case writes its own, with one fault in it)")
+    args = ap.parse_args(argv)
+    README = os.path.abspath(args.readme)
+    # A README outside this repository has its images resolved against its own directory: the guard is
+    # about what the file points at, and a fixture must not borrow this repository's images to pass.
+    ROOT = os.path.dirname(README)
 
     if not os.path.exists(README):
         print("no README.md at the repository root")

@@ -25,6 +25,20 @@ PAGE = os.path.join(ROOT, "docs", "facts.html")
 ORDER = ["claimed", "not_a_candidate", "unverifiable", "dead_cname", "dangling", "candidate"]
 
 
+def show(path):
+    """A path as a message should say it, on every platform.
+
+    os.path.relpath raises when the two paths are on different drives, which on Windows is the normal
+    case for a fixture in the temp directory beside a checkout on D:. The branch that exists to report a
+    missing record crashed instead of reporting it, on both Windows legs at 69aa36f. A message about a
+    path is not worth a traceback: fall back to the path as given.
+    """
+    try:
+        return os.path.relpath(path, ROOT)
+    except ValueError:
+        return path
+
+
 def expected_fragments(record):
     before = record.get("before") or {}
     after = record.get("after") or {}
@@ -50,7 +64,7 @@ def main(argv=None) -> int:
     ap.add_argument("--record", default=RECORD)
     args = ap.parse_args(argv)
     if not os.path.exists(args.record):
-        print("  FAIL no record at %s" % os.path.relpath(args.record, ROOT))
+        print("  FAIL no record at %s" % show(args.record))
         return 1
     with open(args.record, encoding="utf-8") as fh:
         record = json.load(fh)
