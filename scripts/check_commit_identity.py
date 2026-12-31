@@ -96,16 +96,30 @@ def history(limit: int = 0) -> List[Tuple[str, str, str, str, str]]:
     return commits
 
 
+class CannotCheck(Exception):
+    """The history this check reads is not here, so it measured nothing.
+
+    A refusal is not a verdict. Exit 1 says "a commit is wrong", which a harness acts on by
+    reverting; exit 3 says "this check could not read what it needs", which a harness acts on by
+    fetching. Measured 2026-12-31: in a --depth 1 clone this refused with exit 1 and a FAIL: prefix,
+    so a sweep could not tell it from a red guard.
+    """
+
+
 def check_history(limit: int = 0) -> List[str]:
     problems: List[str] = []
     shallow = subprocess.run(["git", "-C", ROOT, "rev-parse", "--is-shallow-repository"],
                              capture_output=True, text=True)
     if shallow.stdout.strip() == "true" and not limit:
-        return ["this is a shallow clone, so the whole history cannot be read; fetch with "
-                "--unshallow (CI sets fetch-depth: 0) rather than passing a limit"]
+        raise CannotCheck("this is a shallow clone, so the whole history cannot be read. Fetch it "
+                          "with --unshallow (CI sets fetch-depth: 0), or pass --limit to say which "
+                          "commits you meant")
     commits = history(limit)
     if not commits:
-        return problems
+        # No commits read is not a pass: it is a check that measured nothing, and saying "0 commits
+        # read, every one is his" would be a right refusal carrying a nonsense number.
+        raise CannotCheck("no commits could be read from this repository, so nothing was proved "
+                          "about who wrote them")
     for ref, an, ae, cn, ce in commits:
         problems += identity_problems(an, ae, "author", ref)
         problems += identity_problems(cn, ce, "committer", ref)
@@ -146,7 +160,13 @@ def main(argv=None) -> int:
     parser.add_argument("--staged-identity", action="store_true")
     args = parser.parse_args(argv)
 
-    problems = staged_identity() if args.staged_identity else check_history(args.limit)
+    try:
+        problems = staged_identity() if args.staged_identity else check_history(args.limit)
+    except CannotCheck as exc:
+        # Exit 3, no FAIL: prefix: this is not a verdict about a commit, it is a statement that the
+        # check could not read what it needs.
+        print("cannot check: %s" % exc, file=sys.stderr)
+        return 3
     if problems:
         for problem in problems:
             print("FAIL: %s" % problem, file=sys.stderr)

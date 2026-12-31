@@ -398,3 +398,61 @@ class ReadmeRowNumbersGuard(unittest.TestCase):
         self.write_readme("12")
         problems, _checked, _notes = guard.check(self.tmp)
         self.assertEqual([p for p in problems if "999" in p or "Tests in the suite" in p], [])
+
+
+class CommitIdentityRefusal(unittest.TestCase):
+    """check_commit_identity.py must refuse with exit 3 in a shallow clone, not exit 1.
+
+    A refusal is not a verdict. Exit 1 says a commit is wrong, which a harness acts on by reverting;
+    exit 3 says the check could not read what it needs, which it acts on by fetching. Measured
+    2026-12-31: in a --depth 1 clone this refused with exit 1 and a FAIL: prefix, so a sweep could
+    not tell it from a red guard. Both branches are proved here, in a real shallow clone.
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.source = os.path.join(self.tmp, "source")
+        os.makedirs(self.source)
+        subprocess.run(["git", "init", "-q"], cwd=self.source, check=True)
+        with open(os.path.join(self.source, "a.txt"), "w", encoding="utf-8") as fh:
+            fh.write("one\n")
+        subprocess.run(["git", "add", "-A"], cwd=self.source, check=True)
+        # The identity the guard expects, so the second case exercises the verdict branch rather than
+        # the refusal: a repository of "t <t@example.com>" would fail for the right reason at the
+        # wrong place, and the case would prove nothing about exit 3.
+        subprocess.run(["git", "-c", "user.name=Venkata Satya Samrudh Dwivedula",
+                        "-c", "user.email=samrudhdwivedula12@gmail.com",
+                        "commit", "-qm", "first"], cwd=self.source, check=True)
+        self.shallow = os.path.join(self.tmp, "shallow")
+        subprocess.run(["git", "clone", "-q", "--depth", "1",
+                        "file://" + self.source, self.shallow], check=True)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_a_shallow_clone_refuses_with_exit_three_and_no_fail_prefix(self):
+        guard = load("check_commit_identity")
+        original = guard.ROOT
+        guard.ROOT = self.shallow
+        try:
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                code = guard.main([])
+        finally:
+            guard.ROOT = original
+        self.assertEqual(code, 3, "a shallow clone must refuse with 3, not 1")
+        message = err.getvalue()
+        self.assertIn("cannot check", message)
+        self.assertNotIn("FAIL:", message)
+        self.assertIn("--unshallow", message)
+
+    def test_a_complete_history_is_read_and_passes(self):
+        # The other branch: the refusal must not swallow the verdict on a repository it can read.
+        guard = load("check_commit_identity")
+        original = guard.ROOT
+        guard.ROOT = self.source
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = guard.main([])
+        finally:
+            guard.ROOT = original
+        self.assertEqual(code, 0)
