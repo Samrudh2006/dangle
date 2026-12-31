@@ -1,4 +1,6 @@
 {
+ "commit": "784b65ea8b275ba49deb3fbc8428606d5e72661d",
+ "commit_short": "784b65e",
  "note": "The sha256 of each file this site is made of, so a checker can name the build it measured without access to the repository: fetch build.json, hash the page you got, compare. This file does not hash itself.",
  "pages": {
   "console.html": "ca1a7f8e1a0b334ff54ba5902c52d0d23965047c680b1a4f15028475a331c2a6",

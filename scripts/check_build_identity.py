@@ -38,9 +38,9 @@ def check(docs: str = DOCS) -> list:
             recorded = json.load(fh)
         except json.JSONDecodeError as exc:
             return ["MISSING docs/build.json is not JSON: %s" % exc]
+    problems = commit_problems(recorded, docs)
     pages = recorded.get("pages") or {}
     current = fingerprint(docs)["pages"]
-    problems = []
     for name, want in pages.items():
         got = current.get(name)
         if got is None:
@@ -52,6 +52,46 @@ def check(docs: str = DOCS) -> list:
         if os.path.exists(os.path.join(docs, name)) and name not in pages:
             problems.append("UNLISTED %s is part of the site and not in build.json" % name)
     return problems
+
+
+def commit_problems(recorded: dict, docs: str = DOCS) -> list:
+    """Problems with the commit label, in three answers rather than two.
+
+    A build record names the commit it was built from. The label is checked, not trusted: a record
+    whose commit is not in this repository is advertising a build that does not exist, which is
+    exactly what soc-suite's sweep found in another repository - the label named a commit an
+    identity rewrite had erased, and every guard was green because nothing read the label.
+
+    In a shallow clone an absent commit is the third answer, not a failure: the history that would
+    prove it is not here, so the honest report is "unverifiable", with the reason.
+    """
+    import subprocess
+    commit = (recorded or {}).get("commit")
+    if not commit:
+        return ["UNNAMED docs/build.json names no commit, so a reader cannot say which build the "
+                "page is: run python3 scripts/write_build_identity.py"]
+    where = os.path.dirname(os.path.abspath(docs)) or "."
+    # A copy of docs/ outside any repository - which is what --self-test makes - cannot be asked the
+    # question at all. That is the same third answer as a shallow clone: unverifiable here, with the
+    # reason, rather than a failure the copy cannot possibly avoid.
+    top = subprocess.run(["git", "-C", where, "rev-parse", "--show-toplevel"],
+                         capture_output=True, text=True)
+    if top.returncode != 0:
+        print("note: build.json names commit %s, and there is no repository at %s to check it "
+              "against, so the label is unverifiable here" % (commit[:7], where))
+        return []
+    known = subprocess.run(["git", "-C", where, "cat-file", "-e", "%s^{commit}" % commit],
+                           capture_output=True, text=True)
+    if known.returncode == 0:
+        return []
+    shallow = subprocess.run(["git", "-C", where, "rev-parse", "--is-shallow-repository"],
+                             capture_output=True, text=True).stdout.strip()
+    if shallow == "true":
+        print("note: build.json names commit %s, which this shallow clone does not contain, so it "
+              "cannot be verified here - fetch the history to check it" % commit[:7])
+        return []
+    return ["UNKNOWN build.json names commit %s, which is not in this repository: the page "
+            "advertises a build that does not exist" % commit[:7]]
 
 
 def self_test() -> int:

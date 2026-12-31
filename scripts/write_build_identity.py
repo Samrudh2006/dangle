@@ -52,11 +52,30 @@ NOTE = ("The sha256 of each file this site is made of, so a checker can name the
         "compare. This file does not hash itself.")
 
 
+def head_commit(root: str = ROOT) -> str:
+    """The commit the site is being built from, or "" when there is no repository to ask.
+
+    The fingerprint answers "did the page change". It does not answer "which build is this", and a
+    reader holding a served page needs both: soc-suite's sweep found a repository whose build record
+    carried a commit label that an identity rewrite had erased, so the page advertised a build that
+    does not exist while every guard was green. A label nothing checks is worse than no label.
+    """
+    import subprocess
+    result = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True,
+                            text=True)
+    return result.stdout.strip() if result.returncode == 0 else ""
+
+
 def main() -> int:
     data = fingerprint()
+    commit = head_commit()
+    if commit:
+        data["commit"] = commit
+        data["commit_short"] = commit[:7]
     out = os.path.join(DOCS, "build.json")
     atomic_io.write_json(out, data, sort_keys=True)
-    print("wrote docs/build.json: %d file(s) hashed" % len(data["pages"]))
+    print("wrote docs/build.json: %d file(s) hashed, commit %s"
+          % (len(data["pages"]), data.get("commit_short", "(no repository)")))
     return 0
 
 
