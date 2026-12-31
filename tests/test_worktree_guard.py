@@ -12,21 +12,21 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
-import check_worktree_matches_index as guard  # noqa: E402
+import check_worktree_matches_index  # noqa: E402
 
 
 class WorktreeGuardTest(unittest.TestCase):
     def test_crlf_and_lf_hash_the_same(self):
-        self.assertEqual(guard.blob_sha(guard.normalise(b"a\nb\nc\n")),
-                         guard.blob_sha(guard.normalise(b"a\r\nb\r\nc\r\n")))
+        self.assertEqual(check_worktree_matches_index.blob_sha(check_worktree_matches_index.normalise(b"a\nb\nc\n")),
+                         check_worktree_matches_index.blob_sha(check_worktree_matches_index.normalise(b"a\r\nb\r\nc\r\n")))
 
     def test_a_changed_word_hashes_differently(self):
-        self.assertNotEqual(guard.blob_sha(guard.normalise(b"a\nb\n")),
-                            guard.blob_sha(guard.normalise(b"a\nB\n")))
+        self.assertNotEqual(check_worktree_matches_index.blob_sha(check_worktree_matches_index.normalise(b"a\nb\n")),
+                            check_worktree_matches_index.blob_sha(check_worktree_matches_index.normalise(b"a\nB\n")))
 
     def test_the_hash_is_a_git_blob_hash(self):
         # git hash-object of the empty file, so this stays tied to git's own format.
-        self.assertEqual(guard.blob_sha(b""), "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391")
+        self.assertEqual(check_worktree_matches_index.blob_sha(b""), "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391")
 
 
 if __name__ == "__main__":
@@ -57,25 +57,25 @@ class PackRewriteTest(unittest.TestCase):
 
     def test_a_pack_being_rewritten_is_read_again_before_it_is_called_corrupt(self):
         calls, run = self._fake(b"error: file .git/objects/pack/x.pack is not a GIT packfile")
-        real_run, real_sleep = guard.subprocess.run, guard.time.sleep
-        guard.subprocess.run, guard.time.sleep = run, lambda _s: None
+        real_run, real_sleep = check_worktree_matches_index.subprocess.run, check_worktree_matches_index.time.sleep
+        check_worktree_matches_index.subprocess.run, check_worktree_matches_index.time.sleep = run, lambda _s: None
         try:
-            out = guard.index_blobs_normalised([self.SHA])
+            out = check_worktree_matches_index.index_blobs_normalised([self.SHA])
         finally:
-            guard.subprocess.run, guard.time.sleep = real_run, real_sleep
+            check_worktree_matches_index.subprocess.run, check_worktree_matches_index.time.sleep = real_run, real_sleep
         self.assertEqual(len(calls), 2, "a single read was treated as a verdict")
         self.assertIn(self.SHA, out, "the second read was not used")
 
     def test_a_pack_that_stays_unreadable_is_still_called_corrupt(self):
         bad = b"error: file .git/objects/pack/x.pack is not a GIT packfile"
         calls, run = self._fake(bad, second_stderr=bad)
-        real_run, real_sleep = guard.subprocess.run, guard.time.sleep
-        guard.subprocess.run, guard.time.sleep = run, lambda _s: None
+        real_run, real_sleep = check_worktree_matches_index.subprocess.run, check_worktree_matches_index.time.sleep
+        check_worktree_matches_index.subprocess.run, check_worktree_matches_index.time.sleep = run, lambda _s: None
         try:
-            with self.assertRaises(guard.CorruptObject) as caught:
-                guard.index_blobs_normalised([self.SHA])
+            with self.assertRaises(check_worktree_matches_index.CorruptObject) as caught:
+                check_worktree_matches_index.index_blobs_normalised([self.SHA])
         finally:
-            guard.subprocess.run, guard.time.sleep = real_run, real_sleep
+            check_worktree_matches_index.subprocess.run, check_worktree_matches_index.time.sleep = real_run, real_sleep
         self.assertEqual(len(calls), 2)
         self.assertIn("read twice", str(caught.exception))
 
@@ -84,7 +84,7 @@ class WorktreeGuardExitCode(unittest.TestCase):
     """The guard must exit non-zero when it prints FAIL, in a real repository.
 
     Written because a claim about this exit code was made from `... | tail -1; echo $?`, which
-    reports the exit status of tail and not of the guard. The guard was right and the measurement
+    reports the exit status of tail and not of the check_worktree_matches_index. The guard was right and the measurement
     was wrong - so the measurement is a test now, taken from the process's own return code.
     """
 

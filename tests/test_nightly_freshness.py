@@ -20,7 +20,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
-import check_nightly_freshness as guard  # noqa: E402
+import check_nightly_freshness  # noqa: E402
 
 
 class NightlyFreshness(unittest.TestCase):
@@ -41,7 +41,7 @@ class NightlyFreshness(unittest.TestCase):
         # case's expected "the record was verified 726 hours ago" as a live freshness fault.
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            code = guard.main(["--record", path, "--now", "2026-12-31T06:00:00Z"])
+            code = check_nightly_freshness.main(["--record", path, "--now", "2026-12-31T06:00:00Z"])
         self.assertEqual(code, 3)
         self.assertIn("unverified", out.getvalue())
 
@@ -49,7 +49,7 @@ class NightlyFreshness(unittest.TestCase):
         path = self.record("2026-12-01T00:00:00Z")
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            code = guard.main(["--record", path, "--now", "2026-12-31T06:00:00Z"])
+            code = check_nightly_freshness.main(["--record", path, "--now", "2026-12-31T06:00:00Z"])
         self.assertEqual(code, 1)
         self.assertIn("726 hours", out.getvalue())
 
@@ -60,7 +60,7 @@ class NightlyFreshness(unittest.TestCase):
         with open(runs, "w", encoding="utf-8") as fh:
             json.dump({"workflow_runs": [{"created_at": "2026-12-31T02:00:00Z", "id": 1}]}, fh)
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            code = guard.main(["--record", path, "--runs-json", runs, "--now", "2026-12-31T06:00:00Z"])
+            code = check_nightly_freshness.main(["--record", path, "--runs-json", runs, "--now", "2026-12-31T06:00:00Z"])
         self.assertEqual(code, 0)
 
 
