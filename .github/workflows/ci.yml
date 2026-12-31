@@ -275,4 +275,9 @@ jobs:
         # on 2026-12-28, the deploy lands about 20 s after the push.
         env:
           DANGLE_CHECK_LIVE_WAIT: "180"
+          # The permission above is granted; the token itself has to be handed to the step. GitHub does
+          # not export GITHUB_TOKEN to a `run:` step by itself, so without this line check_nightly_freshness
+          # could not ask the Actions API whether the nightly fired, and correctly exited 3 - a permission
+          # granted is not a credential delivered.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/check_all.py
