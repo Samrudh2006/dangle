@@ -89,6 +89,24 @@ def older_bytes(rel, depth=10):
             yield back, out.stdout.strip()[:7], blob
 
 
+def same_content(served, committed, binary: bool) -> bool:
+    """Is the served thing the same content as the committed one?
+
+    Content, not bytes. A Windows checkout holds CRLF where the blob holds LF, so a byte comparison
+    calls every text file different and the guard reports a page that is not the commit's - green on
+    Linux and macOS, red on windows-latest, which is the leg nobody runs locally. Line endings are
+    normalised on both sides for text, and compared raw for anything flagged binary, so a picture is
+    never normalised into bytes a reader does not download.
+    """
+    if binary:
+        return served == committed
+    def norm(value):
+        if isinstance(value, bytes):
+            value = value.decode("utf-8", "replace")
+        return value.replace("\r\n", "\n")
+    return norm(served) == norm(committed)
+
+
 def previous_bytes(rel):
     """The bytes the commit before HEAD holds for a path.
 
@@ -136,7 +154,7 @@ def compare():
         except (urllib.error.URLError, OSError, ValueError) as exc:
             unverified.append("%s could not be fetched (%s)" % (url, type(exc).__name__))
             continue
-        if (served.encode() if binary else served) != (committed if binary else committed):
+        if not same_content(served, committed, binary):
             rel = os.path.relpath(path, ROOT)
             # A page that is edited but not committed is not a deployment failure: the
             # deployment is serving HEAD, which is the question this guard asks. Only a
