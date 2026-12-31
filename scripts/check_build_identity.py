@@ -9,7 +9,16 @@ recomputes every hash and refuses on any of four conditions:
               and nobody regenerated the fingerprint;
   UNLISTED    a file build.json should cover is not listed, so the fingerprint quietly covers
               less than the page;
-  ABSENT      build.json lists a file that is not there.
+  ABSENT      build.json lists a file that is not there;
+  UNNAMED     the record names no commit, so a reader cannot say which build they have;
+  UNKNOWN     the record names a commit this repository does not contain - the page advertises a
+              build that does not exist;
+  UNVERIFIABLE
+              the record names a commit and there is no repository to check it against - a copy of
+              docs/ outside a checkout, or a shallow clone without that commit. This is a real state
+              and not a failure: --self-test itself produces it, because its tampered copy sits in a
+              temporary directory. It is printed with its reason rather than turned red, and a reader
+              who meets it should fetch the history rather than edit the record.
 
 Run `python3 scripts/write_build_identity.py` after any change to the pages or the stylesheet.
 `--self-test` tampers a copy and requires this guard to refuse it, so the refusal is a thing
@@ -66,7 +75,9 @@ def commit_problems(recorded: dict, docs: str = DOCS) -> list:
     prove it is not here, so the honest report is "unverifiable", with the reason.
     """
     import subprocess
-    commit = (recorded or {}).get("commit")
+    # generated_from_commit is the honest name; "commit" is read too, so a record written before the
+    # rename is still checked rather than refused for having the wrong field name.
+    commit = (recorded or {}).get("generated_from_commit") or (recorded or {}).get("commit")
     if not commit:
         return ["UNNAMED docs/build.json names no commit, so a reader cannot say which build the "
                 "page is: run python3 scripts/write_build_identity.py"]

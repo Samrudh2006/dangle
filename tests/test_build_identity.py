@@ -35,7 +35,7 @@ class BuildIdentity(unittest.TestCase):
     def test_a_commit_that_is_not_in_the_repository_is_refused_and_named(self):
         guard = load("check_build_identity")
         bogus = "0123456789abcdef0123456789abcdef01234567"
-        problems = guard.commit_problems({"commit": bogus}, os.path.join(ROOT, "docs"))
+        problems = guard.commit_problems({"generated_from_commit": bogus}, os.path.join(ROOT, "docs"))
         self.assertTrue(problems, "a build record naming an absent commit was accepted")
         self.assertIn("UNKNOWN", problems[0])
         self.assertIn(bogus[:7], problems[0])
@@ -78,6 +78,15 @@ class BuildIdentity(unittest.TestCase):
                              "the committed build record does not describe the committed pages")
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_the_old_field_name_is_still_checked(self):
+        # A record written before the rename must still be verified rather than refused for having
+        # the wrong field name: the field is a label, and the check is about the commit behind it.
+        guard = load("check_build_identity")
+        bogus = "0123456789abcdef0123456789abcdef01234567"
+        problems = guard.commit_problems({"commit": bogus}, os.path.join(ROOT, "docs"))
+        self.assertTrue(problems)
+        self.assertIn("UNKNOWN", problems[0])
 
     def test_a_record_with_no_commit_is_refused(self):
         guard = load("check_build_identity")

@@ -49,7 +49,9 @@ def fingerprint(docs: str = DOCS) -> dict:
 
 NOTE = ("The sha256 of each file this site is made of, so a checker can name the build it "
         "measured without access to the repository: fetch build.json, hash the page you got, "
-        "compare. This file does not hash itself.")
+        "compare. generated_from_commit is the commit whose tree these pages were generated from - "
+        "always the parent of the commit that carries this file, because the record is written "
+        "before that commit exists. This file does not hash itself.")
 
 
 def head_commit(root: str = ROOT) -> str:
@@ -70,12 +72,15 @@ def main() -> int:
     data = fingerprint()
     commit = head_commit()
     if commit:
-        data["commit"] = commit
-        data["commit_short"] = commit[:7]
+        # Named for what it is. The record is written before the commit that will carry it exists, so
+        # this is always the parent: the tree the pages were generated from. Calling the field
+        # "commit" implied the commit a reader is looking at, which is one ahead of the truth.
+        data["generated_from_commit"] = commit
+        data["generated_from_commit_short"] = commit[:7]
     out = os.path.join(DOCS, "build.json")
     atomic_io.write_json(out, data, sort_keys=True)
     print("wrote docs/build.json: %d file(s) hashed, commit %s"
-          % (len(data["pages"]), data.get("commit_short", "(no repository)")))
+          % (len(data["pages"]), data.get("generated_from_commit_short", "(no repository)")))
     return 0
 
 
