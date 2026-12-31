@@ -9,6 +9,8 @@ old; 0 is only for a run that examined the schedule itself.
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 import sys
@@ -34,13 +36,22 @@ class NightlyFreshness(unittest.TestCase):
         path = self.record("2026-12-31T00:00:00Z")
         os.environ.pop("GITHUB_TOKEN", None)
         os.environ.pop("GH_TOKEN", None)
-        code = guard.main(["--record", path, "--now", "2026-12-31T06:00:00Z"])
+        # The guard's own words are captured: a case that expects a FAIL line and lets it reach the
+        # log prints a production-looking failure into a CI job, and on 2026-12-31 two lanes read this
+        # case's expected "the record was verified 726 hours ago" as a live freshness fault.
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = guard.main(["--record", path, "--now", "2026-12-31T06:00:00Z"])
         self.assertEqual(code, 3)
+        self.assertIn("unverified", out.getvalue())
 
     def test_a_stale_record_is_a_failure(self):
         path = self.record("2026-12-01T00:00:00Z")
-        code = guard.main(["--record", path, "--now", "2026-12-31T06:00:00Z"])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            code = guard.main(["--record", path, "--now", "2026-12-31T06:00:00Z"])
         self.assertEqual(code, 1)
+        self.assertIn("726 hours", out.getvalue())
 
     def test_a_saved_runs_response_answers_the_question_and_passes(self):
         path = self.record("2026-12-31T00:00:00Z")
@@ -48,7 +59,8 @@ class NightlyFreshness(unittest.TestCase):
         runs = os.path.join(tmp, "runs.json")
         with open(runs, "w", encoding="utf-8") as fh:
             json.dump({"workflow_runs": [{"created_at": "2026-12-31T02:00:00Z", "id": 1}]}, fh)
-        code = guard.main(["--record", path, "--runs-json", runs, "--now", "2026-12-31T06:00:00Z"])
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            code = guard.main(["--record", path, "--runs-json", runs, "--now", "2026-12-31T06:00:00Z"])
         self.assertEqual(code, 0)
 
 
