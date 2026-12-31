@@ -1,12 +1,12 @@
 {
- "generated_from_commit": "67418d82a925be5141e7ea0c6cffa58938d4741f",
- "generated_from_commit_short": "67418d8",
+ "generated_from_commit": "da2dccd6ec335204f797a1e861c10c2ee4cd9763",
+ "generated_from_commit_short": "da2dccd",
  "note": "The sha256 of each file this site is made of, so a checker can name the build it measured without access to the repository: fetch build.json, hash the page you got, compare. generated_from_commit is the commit whose tree these pages were generated from - always the parent of the commit that carries this file, because the record is written before that commit exists. This file does not hash itself.",
  "pages": {
   "console.html": "ca1a7f8e1a0b334ff54ba5902c52d0d23965047c680b1a4f15028475a331c2a6",
   "facts.html": "5b4e42116cee2cb321ce0b1b41c8424273ec4a1989bfbc7f9fc47817b7444871",
   "fonts/fonts.css": "ac05500df7915e71e67dc63a2692542a7946210023fc153ee6fcf01b4ce7219a",
-  "index.html": "7da385df1ad62406e548ceefa4de812a8efa7f0f0cb3c9b71d20c299df82fcea",
+  "index.html": "9f74a327d064a75730f6c1bfc77beb2c6960fd652c3154f4bb6eb1e3ad9b9190",
   "theme.css": "f6b05265f036008dbbcc0284e399dac2f4f21b1ba168d46d9416a65d9fe60dc5"
  },
  "schema": 1

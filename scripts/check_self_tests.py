@@ -72,6 +72,10 @@ DECLARED = {
         "with no floor recorded, and a writer that opens its target with a plain \"w\"",
     "scripts/check_no_agent_names.py":
         "seen to fail on a sentence that credits a task agent with producing a record",
+    "scripts/check_page_stamp.py":
+        "seen to fail on a header that states a 1.2 s delay, the delay's number written a second time, the "
+        "net scheduled twice, a second route to the same timer, a net that reveals without asking what is "
+        "on screen, a class no stylesheet reads, and the old name finishAll left in the file",
     "scripts/check_page_prose.py":
         "seen to fail on 46 and 28 offered as a partition of 66 hosts, and on a sentence whose "
         "record moved",

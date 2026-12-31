@@ -81,7 +81,12 @@ and the mechanism HUD's stage number. Fixed at the selector that sets them. */
 </style>
 <style>/* shared motion */
 @media (prefers-reduced-motion: no-preference){
-.mo.in{opacity:1;transform:none}
+html.js .mo,html.js .mo-row,html.js .mo-w{opacity:0;transform:translateY(6px)}
+html.js .mo-rule{opacity:0;transform:scaleX(.25);transform-origin:0 50%}
+html.js .mo-sweep{opacity:0}
+.mo,.mo-row,.mo-w,.mo-rule,.mo-sweep{transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}
+button.srt{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+html.js .mo.in,html.js .mo-row.in,html.js .mo-w.in,html.js .mo-rule.in,html.js .mo-sweep.in{opacity:1;transform:none}
 }
 </style>
 <style>

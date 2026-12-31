@@ -1,31 +1,40 @@
 /* system.js - shared motion for the twelve pages. No library.
    The served HTML is the source of truth: every figure is in the DOM at its real
    value, and every section is visible, before this file does anything.
-   Hiding is opt-in: this script arms the page, and a 1.2 s safety timer reveals
-   everything whether or not an observer ever fires. */
+   Hiding is opt-in and gated twice: this script adds the `js` class only after the
+   checks below pass, and the stylesheet hides anything only under `html.js`. The
+   safety timer reveals what is on screen when it fires, so nothing a reader can see
+   waits on an observer, and the stagger below the fold still plays. */
 (function () {
-  document.documentElement.classList.add('js');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
-
   var root = document.documentElement;
-  root.classList.add('mo-armed');
+  root.classList.add('js');
 
   var EASE = 'cubic-bezier(.2,.6,.2,1)';
+  /* The safety net's delay, declared once here and used once below: the header states
+     what the timer does and carries no number, so there is nothing left to drift. */
+  var NET = 450;
   var armed = [];        /* elements that hide until revealed */
   var bars = [];         /* {el, width} */
   var terminals = [];    /* {el, full, height} */
   var rules = [];        /* rules that draw themselves */
 
   function reveal(el) { if (el) el.classList.add('in'); }
-  function finishAll() {
-    /* once the net fires, nothing below is mid-transition: a capture or a
-       stalled frame shows the finished page, never a half-faded block. */
-    root.classList.add('mo-done');
-    for (var i = 0; i < armed.length; i++) reveal(armed[i]);
-    for (var b = 0; b < bars.length; b++) { bars[b].el.style.transition = 'none'; bars[b].el.style.width = bars[b].width; }
-    for (var t = 0; t < terminals.length; t++) terminals[t].el.textContent = terminals[t].full;
-    for (var g = 0; g < rules.length; g++) rules[g].classList.add('in');
+  /* What a reader can see at this instant. The net uses it, and only it: revealing the
+     whole page would finish every stagger below the fold before anybody scrolled to it,
+     which is a page that has a stagger and never shows one. */
+  function onScreen(el) {
+    if (!el || !el.getBoundingClientRect) return false;
+    var r = el.getBoundingClientRect();
+    var tall = window.innerHeight || document.documentElement.clientHeight;
+    return r.bottom > 0 && r.top < tall;
+  }
+  function net() {
+    for (var i = 0; i < armed.length; i++) if (onScreen(armed[i])) reveal(armed[i]);
+    for (var b = 0; b < bars.length; b++) if (onScreen(bars[b].el)) { bars[b].el.style.transition = 'none'; bars[b].el.style.width = bars[b].width; }
+    for (var t = 0; t < terminals.length; t++) if (onScreen(terminals[t].el)) terminals[t].el.textContent = terminals[t].full;
+    for (var g = 0; g < rules.length; g++) if (onScreen(rules[g])) rules[g].classList.add('in');
   }
   function watch(el, fn) {
     var io = new IntersectionObserver(function (es) {
@@ -43,16 +52,35 @@
     return s;
   }
 
-  /* 1. hero headline, word by word */
-  var h1 = document.querySelector('h1');
-  if (h1 && h1.innerHTML.indexOf('<') < 0) {
-    var words = h1.textContent.split(/(\s+)/), out = '', n = 0;
-    for (var i = 0; i < words.length; i++) {
-      if (/^\s+$/.test(words[i]) || !words[i]) { out += words[i]; continue; }
-      out += '<span class="mo-w" style="transition-delay:' + Math.min(n * 24, 240) + 'ms">' + words[i] + '</span>';
-      n++;
+  /* 1. hero headline, word by word - inside the markup, not instead of it.
+     The previous version rebuilt innerHTML and skipped any headline carrying a tag,
+     which is every headline worth staggering: this page's h1 holds a <br> and an <em>.
+     Each text node is split where it stands, so the elements between the words stay. */
+  var wordCount = 0;
+  function splitWords(node) {
+    for (var c = node.childNodes.length - 1; c >= 0; c--) {
+      var child = node.childNodes[c];
+      if (child.nodeType === 3) {
+        var parts = child.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+        for (var p = 0; p < parts.length; p++) {
+          if (!parts[p]) continue;
+          if (/^\s+$/.test(parts[p])) { frag.appendChild(document.createTextNode(parts[p])); continue; }
+          var span = document.createElement('span');
+          span.className = 'mo-w';
+          span.style.transitionDelay = Math.min(wordCount * 24, 240) + 'ms';
+          span.textContent = parts[p];
+          frag.appendChild(span);
+          wordCount++;
+        }
+        node.replaceChild(frag, child);
+      } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+        splitWords(child);
+      }
     }
-    h1.innerHTML = out;
+  }
+  var h1 = document.querySelector('h1');
+  if (h1) {
+    splitWords(h1);
     var ws = h1.querySelectorAll('.mo-w');
     for (var w = 0; w < ws.length; w++) armed.push(ws[w]);
     requestAnimationFrame(function () { for (var j = 0; j < ws.length; j++) reveal(ws[j]); });
@@ -74,10 +102,9 @@
      A digit-by-digit replay was tried and removed: in a screenshot, a print, or
      any stalled frame it can leave a wrong number on screen, and a wrong figure
      is worse than a still one. The served value is the only value. */
-  /* figures are never hidden and never faded: a number that is only legible
-     once an animation has finished is a number a screenshot can lose. */
-  var cs = document.querySelectorAll('[data-count]');
-  for (var c2 = 0; c2 < cs.length; c2++) cs[c2].classList.add('mo-fig-static');
+  /* figures are never hidden, faded or classed: a number that is only legible once an
+     animation has finished is a number a screenshot can lose, and a class no stylesheet
+     reads is a comment with a run cost. */
 
   /* 4. bars grow to their measured width */
   var bs = document.querySelectorAll('[data-bar]');
@@ -186,9 +213,10 @@
   }
 
 
-  /* the safety net: whatever has not been revealed, is */
-  setTimeout(finishAll, 450);
-  window.addEventListener('load', function () { setTimeout(finishAll, 450); });
+  /* the safety net: whatever a reader can see is revealed, once, after the delay above */
+  function armNet() { setTimeout(net, NET); }
+  if (document.readyState === 'complete') armNet();
+  else window.addEventListener('load', armNet);
 })();
 
 /* ---------------------------------------------------------------------------
