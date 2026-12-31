@@ -61,6 +61,15 @@ def main(argv=None) -> int:
         print("  FAIL the record carries no counts, so this guard examined nothing")
         return 1
     problems = []
+    # A verdict the record carries and this sentence has no place for is the number the page hides, and
+    # the docstring has always said so - but only verdicts in ORDER were ever looked at, so a new one was
+    # invisible. Measured 2026-12-31, when a case added a verdict to a copy of the record and the guard
+    # reported "ok 6 verdict(s)".
+    seen = set((record.get("before") or {})) | set((record.get("after") or {}))
+    unknown = sorted(name for name in seen if name not in ORDER)
+    if unknown:
+        problems.append("UNKNOWN the record carries verdict(s) the sentence cannot mention: %s"
+                        % ", ".join(unknown))
     for name, fragment in fragments:
         if fragment not in page:
             problems.append("MISSING the page does not say %r" % fragment)

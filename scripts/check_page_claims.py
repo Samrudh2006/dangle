@@ -13,6 +13,7 @@ This checks the sentences that can be derived from a constant.
 """
 from __future__ import annotations
 
+import argparse
 import os
 import re
 import sys
@@ -190,7 +191,13 @@ def scope_claims():
     return problems
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    global ROOT
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--root", default=ROOT,
+                    help="the repository to check (a case copies the pages and breaks a sentence)")
+    args = ap.parse_args(argv)
+    ROOT = os.path.abspath(args.root)
     ceiling = request_ceiling()
     hops = http.MAX_REDIRECTS
     problems = []
