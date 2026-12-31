@@ -1112,3 +1112,22 @@ the same run) or it is generated at build time and not tracked (and then nothing
 regenerating it first). The second is cleaner and changes what the README rows are allowed to cite, so it
 is a decision for a lane with time to move every citation with it, not a patch made while landing.
 
+
+## D-49 - A programmatic edit asserts that its replacement matched
+
+**Measured 2026-12-31, in this repository, by the lane that then spent two runs misreading its own output.**
+The sweep's tree key was resetting on every landing attempt, so the key was split into three hashed parts -
+HEAD, the content diff, the untracked names - and the record was to carry them so a reset could name the
+component that moved. Three string replacements made the change. Two of them asserted that the text they
+replaced was present. The third, the one that made `save_state` write the parts, did not, and it silently
+did nothing: the record kept writing only the key, the diagnostic printed three question marks, and those
+question marks were read as "the old record predates the parts" for two runs.
+
+**The rule.** A patch, a `sed`, or a `str.replace` that finds nothing is a no-op that reports success. Every
+programmatic edit asserts that its replacement matched, in the same statement that makes it, so a change
+that did not apply fails where it was made instead of in the reading of a result three steps later. When one
+of a set of edits has the assert, the others are luck until they have it too.
+
+**Why it matters more than the bug.** A broken diagnostic is worse than no diagnostic: it does not fail, it
+answers, and it answers in the voice of the thing that was built to be certain. The same shape as a guard
+that examines nothing and prints green, arriving through the tool instead of through the check.
