@@ -56,6 +56,18 @@ def fake_run(remote_sha, calls, identity=IDENTITY, recorded=BLOB, on_disk=BLOB):
 
 
 class PushVerification(unittest.TestCase):
+    def assert_no_write_push(self, calls, message):
+        """No push that would write happened; the one push is the credential preflight.
+
+        D-46: land.py asks `git push --dry-run` before it runs a single guard, because a landing that
+        commits and then cannot authenticate leaves a commit that is on disk and nowhere else. That
+        probe writes nothing. This case's subject is the push that would have written, so the assertion
+        names it: every push in the call log is a dry run, and there is exactly one.
+        """
+        pushes = [c for c in calls if "push" in c]
+        self.assertTrue(pushes, "the credential preflight never ran")
+        self.assertTrue(all("--dry-run" in c for c in pushes), message + " (a push without --dry-run)")
+        self.assertEqual(len(pushes), 1, "more than one push in a landing that refused: %r" % (pushes,))
     def setUp(self):
         self.msg = os.path.join(ROOT, "tests", ".land-message.txt")
         with open(self.msg, "w", encoding="utf-8") as fh:
@@ -151,7 +163,7 @@ class PushVerification(unittest.TestCase):
         with mock.patch.object(land, "run", run), redirect_stderr(err):
             code = land.main(["--message-file", self.msg])
         self.assertEqual(code, 1)
-        self.assertFalse(any("push" in c for c in calls), "it pushed a commit whose blob is not the file")
+        self.assert_no_write_push(calls, "it pushed a commit whose blob is not the file")
         self.assertIn("the commit carries content that is not the file on disk", err.getvalue())
 
     def test_a_commit_carrying_the_wrong_identity_is_refused_before_the_push(self):
@@ -162,7 +174,7 @@ class PushVerification(unittest.TestCase):
             code = land.main(["--message-file", self.msg])
         self.assertEqual(code, 1)
         self.assertIn("Someone Else", err.getvalue())
-        self.assertFalse(any("push" in c for c in calls), "it pushed a commit with the wrong identity")
+        self.assert_no_write_push(calls, "it pushed a commit with the wrong identity")
 
     def test_an_unreadable_remote_is_not_a_landing(self):
         calls = []

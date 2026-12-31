@@ -19,6 +19,7 @@ import argparse
 import json
 import subprocess
 import tempfile
+import time
 import sys
 import os
 
@@ -55,6 +56,47 @@ EMAIL = "samrudhdwivedula12@gmail.com"
 
 def run(cmd, **kwargs):
     return subprocess.run(cmd, cwd=ROOT, **kwargs)
+
+# Where this shell can find a credential for origin. There is no credential helper, no ssh key and no
+# stored credential in this environment, so `git push` cannot authenticate at all on its own. Measured
+# 2026-12-31: a landing ran every guard, committed, and only then met "could not read Username for
+# https://github.com" - a real commit on disk that was not on the remote, which is exactly the state
+# this script exists to prevent. The deploy token lives in the vault; a one-shot helper hands it to git
+# for one command, so nothing is written into a config file and the token never reaches an argument.
+TOKEN_FILE = os.environ.get(
+    "DANGLE_GIT_TOKEN_FILE",
+    os.path.join(os.path.expanduser("~"), ".vault", "dangle-deploy-e23421", "password"))
+
+
+def credential_args():
+    """git -c arguments that let this command authenticate, or [] when no token is available."""
+    if not os.path.isfile(TOKEN_FILE):
+        return []
+    helper = "!f() { echo username=x-access-token; echo password=$(cat %s); }; f" % TOKEN_FILE
+    return ["-c", "credential.helper=" + helper]
+
+
+def auth_check():
+    """None when this shell can push to origin, or the last line git printed when it cannot.
+
+    Asked before anything is staged, and before the sweep, because the cost of finding out late is a
+    commit that exists locally and nowhere else. The remote's own ref is the answer, so this asks the
+    remote rather than reading a config that would say the same thing whether or not it works.
+    """
+    # push --dry-run, not ls-remote: reading a public repository's refs needs no credential at all, so
+    # ls-remote says "reachable" on a shell that cannot push a byte. Measured 2026-12-31 - the check
+    # passed with the token deliberately misdirected, and the push after the commit still failed. The
+    # question is whether this shell may write, so ask the operation that writes, with the write
+    # suppressed.
+    probe = run(["git"] + QUIET + credential_args()
+                + ["push", "--dry-run", "origin", "main"],
+                capture_output=True, text=True)
+    # push prints its verdict on stderr ("Everything up-to-date"), so the exit status is the answer and
+    # the text is not: reading stdout here would call a working push a failure.
+    if probe.returncode == 0:
+        return None
+    lines = (probe.stderr or probe.stdout).strip().splitlines()
+    return lines[-1] if lines else "(git printed nothing)"
 
 
 def blob_mismatches(prefix, paths):
@@ -176,10 +218,23 @@ def main(argv=None) -> int:
     ap.add_argument("--message-file", required=True,
                     help="file holding the commit message, so prose never goes through a shell")
     ap.add_argument("--dry-run", action="store_true", help="run the guards and stop")
+    ap.add_argument("--budget-seconds", type=float, default=70.0,
+                    help="how long this run may spend sweeping before it hands back and exits 75, so a "
+                         "caller with a command ceiling can resume instead of being killed mid-sweep")
     ap.add_argument("--reuse-message", action="store_true",
                     help="allow a message file that has not been touched since the last commit, for the "
                          "deliberate case of re-landing after a failed push")
     args = ap.parse_args(argv)
+
+    if not args.dry_run:
+        why = auth_check()
+        if why:
+            print("cannot reach origin: %s\n"
+                  "Nothing was run, nothing staged, nothing committed. A landing that commits and "
+                  "then cannot push leaves a commit that is not on the remote, so the credential is "
+                  "checked before the sweep rather than after it. Fix the push credential (or set "
+                  "DANGLE_GIT_TOKEN_FILE) and run again." % why, file=sys.stderr)
+            return 1
 
     for guard in ("scripts/check_worktree_matches_index.py", "scripts/check_all.py"):
         # The sweep is resumable, and a land is the caller that needs it: a full sweep is close to
@@ -189,10 +244,22 @@ def main(argv=None) -> int:
         if guard.endswith("check_all.py"):
             args_for = ["--state", os.path.join(tempfile.gettempdir(), "dangle-land-guards.json"),
                         "--batch-seconds", "80"]
+        # A sweep is cut into batches and asks to be run again. Looping here is right for a person
+        # with time to spare and wrong for a caller with a command ceiling: the loop never returns, so
+        # the caller's timeout kills the landing between batches and the commit never happens. Measured
+        # 2026-12-31 - five attempts, each making real progress, none landing. So the loop keeps its
+        # convenience up to a budget and then hands control back the same way the sweep does: exit 75,
+        # which means "not a verdict, run me again", and the next run resumes from the recorded batch.
+        deadline = time.time() + args.budget_seconds
         for _attempt in range(6):
             result = run([sys.executable, guard] + args_for)
             if result.returncode != 75:
                 break
+            if time.time() >= deadline:
+                print("the sweep is not finished and this run has spent its %d seconds: nothing was "
+                      "staged, committed or pushed. Run the same command again to continue."
+                      % args.budget_seconds)
+                return 75
             print("  batch ended; continuing the sweep where it stopped")
         if result.returncode != 0 and guard.endswith("check_all.py"):
             # A page change invalidates the records measured from the page - a11y, page weight,
@@ -328,7 +395,7 @@ def main(argv=None) -> int:
         print("the commit carries %r, not %r: nothing pushed. Fix the identity (git commit --amend "
               "--reset-author) before landing." % (written, expected), file=sys.stderr)
         return 1
-    push = run(["git"] + QUIET + ["push", "-q", "origin", "main"])
+    push = run(["git"] + QUIET + credential_args() + ["push", "-q", "origin", "main"])
     if push.returncode != 0:
         print("the commit exists but the push failed; do not re-commit, re-run the push",
               file=sys.stderr)

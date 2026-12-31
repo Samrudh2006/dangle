@@ -150,10 +150,16 @@ def reap_orphans() -> int:
 def acquire_lock():
     """The lock file handle, or None when another live run holds it.
 
-    The holder is written into the file - pid, working directory, start time - so the next
-    person who meets it can see whether to wait or whether something died holding it. A lock
-    whose pid is gone is reclaimed and says so, because a lock nobody can clear is a lock that
-    teaches people to kill processes at random.
+    The holder is written into the file - pid, working directory, start time, and the kernel's start
+    time for that pid - so the next person who meets it can see whether to wait or whether something
+    died holding it. A lock whose pid is gone is reclaimed and says so, because a lock nobody can
+    clear is a lock that teaches people to kill processes at random.
+
+    Three things have to be true before a recorded pid is treated as the holder, and a pid on its own
+    answers only the first: the process exists, it is not a zombie (a zombie answers kill(0) forever,
+    so a lock holding one would block every later start silently), and its kernel start time is the
+    one written here (a reused pid is a different process wearing the holder's number). Measured
+    2026-12-31, when a land was killed mid-sweep and the sweep it started kept running.
     """
     if fcntl is None:
         print("note no fcntl on this platform, so the gate lock is not taken: two runs here can "
@@ -175,13 +181,26 @@ def acquire_lock():
                 # the process must still be a gate run, or the lock is stale whatever the pid says.
                 try:
                     with open("/proc/%s/stat" % pid, encoding="utf-8") as fh:
-                        state = fh.read().rsplit(") ", 1)[-1].split()[0]
+                        fields = fh.read().rsplit(") ", 1)[-1].split()
+                    state, started = fields[0], fields[19]  # field 3 and field 22 of /proc stat
                     with open("/proc/%s/cmdline" % pid, "rb") as fh:
                         cmd = fh.read().replace(b"\0", b" ").decode("utf-8", "replace")
+                    # A pid that was reused belongs to a different process wearing the holder's
+                    # number, and a zombie answers kill(0) forever. Both look alive on pid alone.
                     alive = state != "Z" and "check_all" in cmd
+                    recorded_start = held.split()[3] if len(held.split()) > 3 else ""
+                    if recorded_start and recorded_start != started:
+                        alive = False
                 except (OSError, IndexError):
                     alive = False
             print("REFUSED another gate run holds %s: %s" % (LOCK, held or "(no record)"))
+            if alive:
+                # A live holder is usually a sweep mid-batch, not a hang: check_all stops at its batch
+                # ceiling and asks to be run again, so a lock can be held for a couple of minutes by a
+                # run that is working. Measured 2026-12-31, when a land was killed mid-sweep and the
+                # sweep it started kept going, so the next land refused and read like a stuck gate.
+                print("REFUSED that holder is alive and is a gate run: a batch takes about two "
+                      "minutes, so wait for it rather than removing the lock")
             print("REFUSED nothing was started, so no browser of this run competes with it")
             if not alive:
                 # The kernel says the lock is held; the recorded holder does not look alive. Do not
@@ -193,7 +212,13 @@ def acquire_lock():
             return None
         fh.seek(0)
         fh.truncate()
-        fh.write("%d %s %s" % (os.getpid(), os.getcwd(), time.strftime("%Y-%m-%dT%H:%M:%S")))
+        try:
+            with open("/proc/self/stat", encoding="utf-8") as me:
+                own_start = me.read().rsplit(") ", 1)[-1].split()[19]
+        except (OSError, IndexError):
+            own_start = ""
+        fh.write("%d %s %s %s" % (os.getpid(), os.getcwd(),
+                                  time.strftime("%Y-%m-%dT%H:%M:%S"), own_start))
         fh.flush()
         return fh
     return None

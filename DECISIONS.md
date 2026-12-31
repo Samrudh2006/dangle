@@ -1048,3 +1048,29 @@ change kept the file's size - at that size a success and a no-op are indistingui
 the reporting; it deliberately does not claim to reproduce the skip, because whether plain `git add`
 catches a same-size edit depends on ctime and on git's racily-clean rule, so a case that asserted the
 skip would be a case that passes on some machines and not others.
+
+## D-46 - A landing asks whether it can push before it runs a single guard
+
+**Decision.** `scripts/land.py` runs `git push --dry-run origin main` before the sweep. If that fails it
+prints git's own words and exits, having staged nothing, committed nothing and run nothing. When a deploy
+token is available (`DANGLE_GIT_TOKEN_FILE`, defaulting to this box's vault entry) the probe and the real
+push carry a one-shot `credential.helper` that reads the token from the file, so the token never appears in
+an argument line and nothing is written into a config file.
+
+**Why.** Measured 2026-12-31: a landing ran all 42 guards, committed, and only then met
+`could not read Username for 'https://github.com'`. There is no credential helper, no ssh key and no stored
+credential in this environment, so `git push` could not authenticate at all - and the commit sat on disk
+and nowhere else, which is the state the landing script exists to prevent. The fault had never fired
+because earlier pushes had been made by hand with the token supplied on the command line.
+
+**The probe is a write probe.** The first version used `git ls-remote`, which passed with the token
+deliberately misdirected: reading a public repository's refs needs no credential, so a read answers a
+different question than a landing has. `git push --dry-run` performs the operation that needs the
+credential with the update suppressed. After the real push, `ls-remote` still decides whether the sha
+landed, because an exit status is a status line and the remote's ref is the blob.
+
+**The lock records the kernel's start time.** `scripts/check_all.py` now writes its own start time from
+`/proc/self/stat` field 22 into the gate lock and compares it before treating a recorded pid as the holder,
+alongside the existing zombie check. A pid alone answers only "does this process exist"; a zombie answers
+`kill(0)` forever, and a reused pid is a different process wearing the holder's number. Both look alive.
+
