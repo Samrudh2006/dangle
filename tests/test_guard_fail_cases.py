@@ -356,3 +356,45 @@ class GeneratedCommittedGuard(unittest.TestCase):
         finally:
             guard.ROOT = original
         self.assertEqual(code, 0)
+
+
+class ReadmeRowNumbersGuard(unittest.TestCase):
+    """check_readme_row_numbers.py must refuse a README row whose number its source does not carry.
+
+    A real repository with a real README and a real source file, because the guard's subject is the
+    text of a row against the file that row names: a case that handed it a parsed structure would
+    prove it reacts to a list rather than that it can read a table.
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        subprocess.run(["git", "init", "-q"], cwd=self.tmp, check=True)
+        os.makedirs(os.path.join(self.tmp, "bench", "results"), exist_ok=True)
+        with open(os.path.join(self.tmp, "bench", "results", "runner.json"), "w",
+                  encoding="utf-8") as fh:
+            fh.write('{"tests": 12}\n')
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def write_readme(self, value):
+        with open(os.path.join(self.tmp, "README.md"), "w", encoding="utf-8") as fh:
+            fh.write("## Figures\n\n"
+                     "| Figure | Value | Read from |\n"
+                     "|---|---|---|\n"
+                     "| Tests in the suite | %s | `bench/results/runner.json` |\n" % value)
+
+    def test_a_row_stating_a_number_its_source_lacks_is_reported(self):
+        guard = load("check_readme_row_numbers")
+        self.write_readme("999")
+        problems, checked, _notes = guard.check(self.tmp)
+        self.assertTrue(checked, "the guard found no rows at all, so this case proves nothing")
+        self.assertTrue(problems, "a row claiming 999 over a source that says 12 was accepted")
+        self.assertTrue(any("999" in p for p in problems), problems)
+
+    def test_a_row_that_matches_its_source_is_accepted(self):
+        # The other half: a guard that reports every row is a guard people switch off.
+        guard = load("check_readme_row_numbers")
+        self.write_readme("12")
+        problems, _checked, _notes = guard.check(self.tmp)
+        self.assertEqual([p for p in problems if "999" in p or "Tests in the suite" in p], [])
