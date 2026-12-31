@@ -1,0 +1,46 @@
+# How the guards behave
+
+Every `scripts/check_*.py` in this repository is run by `scripts/check_all.py`, which enumerates them
+by glob rather than by a list: a guard is run the day it is added, and the only exclusion is
+`check_all.py` itself, which is named in the code. `python3 scripts/check_all.py --self-test` proves
+the page guards fail on a broken number.
+
+## Exit codes
+
+| code | meaning |
+| --- | --- |
+| 0 | verified: the question was asked and the answer is good |
+| 1 | the thing is wrong, and the guard can name what |
+| 2 | usage error: bad flag or path. `argparse` returns this and nothing else does |
+| 3 | cannot decide: no credential, no network, an absent object, a missing fixture |
+
+A guard that cannot ask its question says so and returns 3. `check_nightly_freshness.py` is the
+example: without a token or a saved runs response it can measure how old the record is but not
+whether the scheduled run fired, so it prints `unverified:` and exits 3 rather than printing `ok` for
+half a question. The sweep bins 3 (and the older 77, which means the same thing here) as unexercised:
+those guards are printed with their reason, kept out of the count the green claim rests on, and
+counted as attempted for the floor, because the floor is about enumeration and not about verdicts.
+
+Two codes belong to the sweep itself and mean nothing outside it: 75 ("this batch ended, run the same
+command again") and 76 ("another run holds the gate lock").
+
+## What a check may write
+
+A check must not mutate its subject. `check_landing_numbers.py`'s self-test used to write a broken
+copy of `bench/data/discover-cost.json` into the real path and restore it in a `finally`; a `finally`
+covers a normal exit and an exception, and does not cover a kill, so a killed run could leave the tree
+corrupted for the next run to measure. It now passes the broken record in-process through an
+`OVERRIDES` map the record reader consults first. Where the subject is a tree rather than data, the
+equivalent is a scratch copy - the cases in `tests/` do that, never editing the tracked file.
+
+`check_all.py` writes `bench/results/runner.json`, and that is not the same thing: it is a report
+about the run, not a check mutating its subject. The distinction is whether the file is the thing
+being checked. The sweep fails when it has to rewrite that record, so the record is committed with
+the change that moved it.
+
+## What the census counts
+
+`check_self_tests.py` sorts every guard in the gate into four buckets - proved able to fail by a
+self-test that ran, proved by a unit test that ran, exempt with its evidence checked, and no case at
+all - and refuses when the buckets do not add to the gate. `NO_CASE_MAX` is the honest number of
+guards nobody has ever watched fail; it falls when a case lands and rises only with an argument.
