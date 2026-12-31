@@ -366,7 +366,13 @@ def main(argv=None) -> int:
                     if result.returncode != 75:
                         break
                     print("  batch ended; continuing the sweep where it stopped")
-        if result.returncode != 0:
+        if result.returncode == 3:
+            # Nothing failed and something could not be asked. The landing continues, because the
+            # alternative is a gate that is red for a known reason on every push - but it says so,
+            # and CI is where those guards find their instrument.
+            print("\nthe sweep could not decide every guard (exit 3): landing anyway, and CI decides "
+                  "the ones named above", file=sys.stderr)
+        elif result.returncode != 0:
             print("\n%s failed (exit %d): nothing staged, nothing committed, nothing pushed."
                   % (guard, result.returncode), file=sys.stderr)
             return 1

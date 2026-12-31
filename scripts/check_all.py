@@ -569,10 +569,24 @@ def run_all(verbose: bool = True, state_path: str | None = None,
                          {line[3:] for line in before.splitlines()})
         print("\nnote: running the guards rewrote %d file(s): %s"
               % (len(changed), ", ".join(changed[:5])), file=sys.stderr)
+    # An aggregate inherits the codes it aggregates. A known fault outranks an unknown one, so a run
+    # with both says 1; a run where nothing failed but something could not be asked says 3, and names
+    # it; only a run where every guard decided and agreed says 0. Flattening 3 into 1 is what makes a
+    # local gate red for a known reason on every push, and a gate that is red for a known reason is
+    # one people learn to ignore.
+    # guards_ran, not ran: `ran` is rebound later in this function to the test-count regex's match,
+    # so the obvious name silently makes this arithmetic a Match minus an int.
+    passed = guards_ran - failures
+    print("\n%d passed, %d failed, %d could not decide" % (passed, failures, len(unexercised)))
     if failures:
-        print("\n%d guard(s) failed" % failures, file=sys.stderr)
+        print("%d guard(s) failed" % failures, file=sys.stderr)
         return 1
-    print("\nall guards pass")
+    if unexercised:
+        print("cannot decide: %d guard(s) ran without the instrument they need (%s), so this run does "
+              "not prove the tree on its own" % (len(unexercised), ", ".join(sorted(unexercised))),
+              file=sys.stderr)
+        return 3
+    print("all guards pass")
     return 0
 
 

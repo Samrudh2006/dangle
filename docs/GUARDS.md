@@ -21,6 +21,12 @@ half a question. The sweep bins 3 (and the older 77, which means the same thing 
 those guards are printed with their reason, kept out of the count the green claim rests on, and
 counted as attempted for the floor, because the floor is about enumeration and not about verdicts.
 
+An aggregate inherits the codes it aggregates. `check_all.py` prints how many guards passed, failed and
+could not decide, and returns 1 when anything failed, 3 when nothing failed but something could not be
+asked, and 0 only when every guard decided and agreed. A known fault outranks an unknown one, so a run
+with both says 1. `land.py` accepts 3 and says so, because a gate that is red for a known reason on
+every push is a gate people learn to ignore; CI is where a guard without its instrument finds one.
+
 Two codes belong to the sweep itself and mean nothing outside it: 75 ("this batch ended, run the same
 command again") and 76 ("another run holds the gate lock").
 
