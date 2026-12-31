@@ -357,11 +357,29 @@ def load_state(path: str, key: str) -> set:
     return set(doc.get("green") or [])
 
 
-def save_state(path: str, key: str, green: set) -> None:
+def save_state(path: str, key: str, green: set, complete: bool = False) -> None:
+    """Record what has been measured on this tree, and whether the sweep reached the end.
+
+    `complete` is the difference between "these guards are green" and "every guard has a verdict".
+    A caller that treats a cut batch as a finished sweep lands on a record that never claimed to be
+    finished, which is the fault this flag exists to make impossible to make quietly.
+    """
     try:
-        atomic_io.write_json(path, {"tree": key, "green": sorted(green)}, indent=1)
+        atomic_io.write_json(path, {"tree": key, "green": sorted(green), "complete": complete},
+                             indent=1)
     except OSError as exc:
         print("could not record the batch state in %s: %s" % (path, exc), file=sys.stderr)
+
+
+def state_record(path: str) -> dict:
+    """The sweep record as written, or {} when there is none. Used by a caller that needs to know
+    whether a sweep finished and on which tree, without re-deriving it from the file's shape."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    return doc if isinstance(doc, dict) else {}
 
 
 def run_all(verbose: bool = True, state_path: str | None = None,
@@ -468,6 +486,10 @@ def run_all(verbose: bool = True, state_path: str | None = None,
               "enumerated, and a green run would prove less than it did" % (ran, floor),
               file=sys.stderr)
 
+    if state_path:
+        # The guard loop reached its end, so every guard now has a verdict on this tree. Recorded
+        # before the suite phase, because a failure there is a red gate, not an unfinished sweep.
+        save_state(state_path, key, green, complete=True)
     tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
                            cwd=ROOT, capture_output=True, text=True)
     ran = re.search(r"Ran (\d+) test", tests.stderr or "")

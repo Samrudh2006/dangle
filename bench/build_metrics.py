@@ -25,6 +25,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import atomic_io  # noqa: E402
+import stamp  # noqa: E402
 OUT = os.path.join(ROOT, "bench", "metrics.json")
 
 SOURCES = [
@@ -301,7 +302,9 @@ def build() -> dict:
     data = {name: load(rel) for name, rel in SOURCES}
     return {
         "schema": 1,
-        "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        # Derived from the inputs, not from the clock: a stamp that moves on every build makes this
+        # file different every build. scripts/stamp.py says why.
+        "built_at": stamp.source_time(ROOT, [rel for _, rel in SOURCES]),
         "note": "every figure the page states, with the committed file it came from in "
                 "`sources`; the documents themselves are embedded under `data` so one file "
                 "answers a question about any number on the page",

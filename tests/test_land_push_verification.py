@@ -69,6 +69,13 @@ class PushVerification(unittest.TestCase):
         self.assertTrue(all("--dry-run" in c for c in pushes), message + " (a push without --dry-run)")
         self.assertEqual(len(pushes), 1, "more than one push in a landing that refused: %r" % (pushes,))
     def setUp(self):
+        # These cases are about what a landing does once its guards are green, so the sweep record is
+        # not their subject: they hand land a record that passes rather than letting it read the real
+        # one on this box, which would make them depend on whether a sweep happens to be in progress.
+        # The record itself is tests/test_sweep_union.py's subject.
+        patcher = mock.patch.object(land, "sweep_record_problems", lambda path: [])
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.msg = os.path.join(ROOT, "tests", ".land-message.txt")
         with open(self.msg, "w", encoding="utf-8") as fh:
             fh.write("a message\n")

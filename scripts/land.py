@@ -26,6 +26,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import atomic_io  # noqa: E402
+import check_all  # noqa: E402
 
 # Git runs auto maintenance in the background after a commit, and a push that starts while the repack
 # is still writing can read a pack that is half written. On 2026-12-29 that printed
@@ -213,6 +214,40 @@ def _refresh_page_records() -> int:
     return len(done)
 
 
+# The sweep record a landing verifies itself against. One record, keyed to the tree: a second record
+# of the same facts (per-shard files, a cached verdict set) is a second way for the two to disagree,
+# and the disagreement would be found by a person, later, about a commit that already exists.
+GUARD_STATE = os.path.join(tempfile.gettempdir(), "dangle-land-guards.json")
+
+
+def sweep_record_problems(state_path: str) -> list:
+    """Why this landing's sweep does not cover the tree it is about to commit, or [] when it does.
+
+    Three questions, and each one has been a real fault in this repository or a neighbour's:
+    does a record exist at all, did the sweep reach the end of the guard list (a cut batch is not a
+    finished one), and was it measured on the tree in front of us. The third is the one that rots
+    quietly: regeneration after the sweep, or a file edited by hand, leaves verdicts about a tree
+    that no longer exists, and every one of them is green.
+    """
+    if not os.path.exists(state_path):
+        return ["there is no sweep record at %s, so nothing here says a sweep ever finished"
+                % state_path]
+    doc = check_all.state_record(state_path)
+    if not doc:
+        return ["the sweep record at %s is unreadable, which is not the same as empty" % state_path]
+    problems = []
+    if not doc.get("complete"):
+        problems.append("the sweep record at %s is not marked complete: the last run was cut at its "
+                        "batch ceiling. run the same command again to finish it." % state_path)
+    now = check_all.tree_key()
+    if doc.get("tree") != now:
+        problems.append("the sweep was measured on a different tree than the one about to be "
+                        "committed: recorded %s, now %s. The verdicts are void - run the same "
+                        "command again so the guards measure what is being landed."
+                        % (str(doc.get("tree"))[:12], str(now)[:12]))
+    return problems
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--message-file", required=True,
@@ -236,48 +271,14 @@ def main(argv=None) -> int:
                   "DANGLE_GIT_TOKEN_FILE) and run again." % why, file=sys.stderr)
             return 1
 
-    for guard in ("scripts/check_worktree_matches_index.py", "scripts/check_all.py"):
-        # The sweep is resumable, and a land is the caller that needs it: a full sweep is close to
-        # the ceiling a single command is allowed, and a cut sweep used to mean starting over. The
-        # state is keyed to the tree, so a resumed run never skips a guard over files that changed.
-        args_for = []
-        if guard.endswith("check_all.py"):
-            args_for = ["--state", os.path.join(tempfile.gettempdir(), "dangle-land-guards.json"),
-                        "--batch-seconds", "80"]
-        # A sweep is cut into batches and asks to be run again. Looping here is right for a person
-        # with time to spare and wrong for a caller with a command ceiling: the loop never returns, so
-        # the caller's timeout kills the landing between batches and the commit never happens. Measured
-        # 2026-12-31 - five attempts, each making real progress, none landing. So the loop keeps its
-        # convenience up to a budget and then hands control back the same way the sweep does: exit 75,
-        # which means "not a verdict, run me again", and the next run resumes from the recorded batch.
-        deadline = time.time() + args.budget_seconds
-        for _attempt in range(6):
-            result = run([sys.executable, guard] + args_for)
-            if result.returncode != 75:
-                break
-            if time.time() >= deadline:
-                print("the sweep is not finished and this run has spent its %d seconds: nothing was "
-                      "staged, committed or pushed. Run the same command again to continue."
-                      % args.budget_seconds)
-                return 75
-            print("  batch ended; continuing the sweep where it stopped")
-        if result.returncode != 0 and guard.endswith("check_all.py"):
-            # A page change invalidates the records measured from the page - a11y, page weight,
-            # contrast - and the sweep refuses on the first of them. Re-measure, then sweep once
-            # more: the re-check inside the refresh means a measurement that went out of bounds
-            # still fails, so this cannot turn a regression into a record.
-            refreshed = _refresh_page_records()
-            if refreshed:
-                for _attempt in range(6):
-                    result = run([sys.executable, guard] + args_for)
-                    if result.returncode != 75:
-                        break
-                    print("  batch ended; continuing the sweep where it stopped")
-        if result.returncode != 0:
-            print("\n%s failed (exit %d): nothing staged, nothing committed, nothing pushed."
-                  % (guard, result.returncode), file=sys.stderr)
-            return 1
-
+    # Regeneration runs before the sweep, not after it. It was after for a year of landings, on the
+    # reasoning that the sweep writes bench/results/runner.json and anything generated from it is a
+    # run behind. But generation is not idempotent in content - metrics and figures are rewritten
+    # with new content on every pass - so a sweep followed by regeneration measured one tree and the
+    # commit contained another, and the landing's own record check could never be satisfied: measured
+    # 2026-12-31, four refusals in a row each naming two different tree keys. Regenerating first means
+    # the guards measure the tree that will be committed; when the sweep rewrites runner.json the
+    # record check refuses once and says to run again, which is the honest cost of a real change.
     # The sweep writes bench/results/runner.json at the end of its run, so every record generated
     # from it is one run behind until the chain is re-run. That used to be a person remembering the
     # order - check_all, render, check_all - and on 2026-12-30 forgetting it published a test count
@@ -314,9 +315,60 @@ def main(argv=None) -> int:
                   "so nothing was staged, committed or pushed." % (guard, result.returncode),
                   file=sys.stderr)
             return 1
+
+    for guard in ("scripts/check_worktree_matches_index.py", "scripts/check_all.py"):
+        # The sweep is resumable, and a land is the caller that needs it: a full sweep is close to
+        # the ceiling a single command is allowed, and a cut sweep used to mean starting over. The
+        # state is keyed to the tree, so a resumed run never skips a guard over files that changed.
+        args_for = []
+        if guard.endswith("check_all.py"):
+            args_for = ["--state", GUARD_STATE,
+                        "--batch-seconds", "80"]
+        # A sweep is cut into batches and asks to be run again. Looping here is right for a person
+        # with time to spare and wrong for a caller with a command ceiling: the loop never returns, so
+        # the caller's timeout kills the landing between batches and the commit never happens. Measured
+        # 2026-12-31 - five attempts, each making real progress, none landing. So the loop keeps its
+        # convenience up to a budget and then hands control back the same way the sweep does: exit 75,
+        # which means "not a verdict, run me again", and the next run resumes from the recorded batch.
+        deadline = time.time() + args.budget_seconds
+        for _attempt in range(6):
+            result = run([sys.executable, guard] + args_for)
+            if result.returncode != 75:
+                break
+            if time.time() >= deadline:
+                print("the sweep is not finished and this run has spent its %d seconds: nothing was "
+                      "staged, committed or pushed. Run the same command again to continue."
+                      % args.budget_seconds)
+                return 75
+            print("  batch ended; continuing the sweep where it stopped")
+        if result.returncode != 0 and guard.endswith("check_all.py"):
+            # A page change invalidates the records measured from the page - a11y, page weight,
+            # contrast - and the sweep refuses on the first of them. Re-measure, then sweep once
+            # more: the re-check inside the refresh means a measurement that went out of bounds
+            # still fails, so this cannot turn a regression into a record.
+            refreshed = _refresh_page_records()
+            if refreshed:
+                for _attempt in range(6):
+                    result = run([sys.executable, guard] + args_for)
+                    if result.returncode != 75:
+                        break
+                    print("  batch ended; continuing the sweep where it stopped")
+        if result.returncode != 0:
+            print("\n%s failed (exit %d): nothing staged, nothing committed, nothing pushed."
+                  % (guard, result.returncode), file=sys.stderr)
+            return 1
+
     if args.dry_run:
         print("guards green; --dry-run, so nothing was committed")
         return 0
+
+    problems = sweep_record_problems(GUARD_STATE)
+    if problems:
+        for line in problems:
+            print(line, file=sys.stderr)
+        print("nothing was staged, committed or pushed: a landing is only proved by a sweep that "
+              "finished on the tree it is about to commit.", file=sys.stderr)
+        return 75 if any("run the same command again" in p for p in problems) else 1
 
     # Do the housekeeping now, while nothing else is reading, instead of letting git start it in the
     # background behind the commit and race the push.

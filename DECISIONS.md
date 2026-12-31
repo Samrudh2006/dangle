@@ -1074,3 +1074,41 @@ landed, because an exit status is a status line and the remote's ref is the blob
 alongside the existing zombie check. A pid alone answers only "does this process exist"; a zombie answers
 `kill(0)` forever, and a reused pid is a different process wearing the holder's number. Both look alive.
 
+## D-47 - One sweep record keyed to the tree, and a landing that refuses a record about another tree
+
+**Decision.** `scripts/check_all.py` writes one record - `{"tree": <key>, "green": [...], "complete":
+<bool>}` - and `scripts/land.py` refuses to stage anything unless that record is complete and was measured
+on the tree it is about to commit, naming the recorded key and the current one when they differ.
+`complete` is set when the guard loop reaches its end, before the suite phase, because a failure in the
+suite is a red gate and not an unfinished sweep.
+
+**Why one record and not one per shard.** A shard design was proposed: `sweep.py --shard N --of 4`, a
+result file per shard, the gate checking that the slices cover the guard set for one commit and one tree.
+The union check is the right idea and is kept. The per-shard files are not: the sweep already writes one
+record keyed to the tree, and a second record of the same facts is a second way for the two to disagree,
+with the disagreement found by a person, later, about a commit that already exists. Worse, the event that
+invalidates a shard's result - the index changing - is the event the landing itself causes when it stages,
+so the shards would be voided by the act they were meant to make safe.
+
+**What the third question catches.** The tree key covers HEAD, `git status --porcelain` and `git diff
+HEAD`. Regeneration runs after the sweep and can rewrite a page; a file can be edited by hand between the
+sweep and the commit. Every verdict then belongs to a tree that no longer exists, and every one of them is
+green. That is the fault the check exists for, and `tests/test_sweep_union.py` proves it refuses in each of
+the three shapes: no record, an unreadable one, a cut batch, and a record about another tree.
+
+**A landing that runs out of window exits 75.** `land.py` hands back after a 70-second sweep budget rather
+than looping until its caller's ceiling kills it, and says that nothing was staged, committed or pushed.
+A resumable exit is what makes a nine-attempt landing recoverable instead of corrupt.
+
+## D-48 - Open: the runner record is both generated and committed
+
+**The friction, named so it is not rediscovered.** `bench/results/runner.json` records the test count, the
+guard count and the floor. The gate rewrites it when the suite grows and then fails, correctly, until the
+rewritten record is committed - so adding a single test costs a whole extra landing attempt, and on
+2026-12-31 it cost one outright.
+
+**Not decided here.** Either the record belongs in the commit (and the gate should rewrite and continue in
+the same run) or it is generated at build time and not tracked (and then nothing can cite it without
+regenerating it first). The second is cleaner and changes what the README rows are allowed to cite, so it
+is a decision for a lane with time to move every citation with it, not a patch made while landing.
+
