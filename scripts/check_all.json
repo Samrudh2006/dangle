@@ -5,7 +5,9 @@
  "ci_parity_exceptions": {
   "dangle fingerprints --verify --only github-pages": "a live provider re-probe; the local runner does not spend a stranger's provider requests on every guard run, and the same check runs on every push in CI and nightly for all 66",
   "dangle fingerprints --verify --only github-pages heroku aws-s3 aws-s3-website netlify vercel azure-app-service cloudfront": "the same live re-probe over eight providers; it is CI's own coverage measurement, not a local guard",
-  "dangle fingerprints --verify --json > fingerprint-verify.json || true": "the nightly record the job writes for its step summary and artifact; it exists only where the job runs"
+  "dangle fingerprints --verify --json > fingerprint-verify.json || true": "the nightly record the job writes for its step summary and artifact; it exists only where the job runs",
+  "scripts/verify_summary.py": "writes the job summary and the text record from the verification JSON; it formats a result rather than checking one, and the exit code the job acts on is read from the JSON by the step above it",
+  "bench/vantage_annotate.py": "annotates the verification record with which drifts are the vantage blind spot; it changes no exit code and reads the record the step before it wrote"
  },
  "self_test_exempt": {
   "2": "the method diagram's 'two observations': the rule a finding has to satisfy, not a measurement",

@@ -36,7 +36,11 @@ CHECK_PATTERNS = (
     # itself as a guard would pass while proving nothing.
     (re.compile(r"\bpython3? +scripts/check_all\.py\b"), "runner"),
     (re.compile(r"\bpython3? +-m +pytest\b"), "tests"),
-    (re.compile(r"\bpython3? +scripts/(check_[A-Za-z0-9_]+\.py)\b"), "script"),
+    # Any script, not only one named check_*.py: on 2026-12-31 a fixture step running
+    # `python scripts/not_a_guard_at_all.py` was reported as "0 unaccounted", because the pattern
+    # only recognised the names this repository happens to use today. A check added under a new
+    # name would have been invisible in exactly the way this guard exists to catch.
+    (re.compile(r"\bpython3? +((?:scripts|bench)/[A-Za-z0-9_]+\.py)\b"), "script"),
     # The tool itself, run against the live web. A CLI smoke is a check; it is not a script the
     # runner can enumerate, so it is either covered by a test or declared.
     (re.compile(r"(^|[|;&]\s*)dangle +(check|fingerprints|explain|probe|scan)\b"), "cli"),
