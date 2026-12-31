@@ -1,49 +1,44 @@
-"""The workflow shell guard must fail on the case it was written for.
+"""The workflow shell guard must refuse what sh cannot run, and what it runs wrongly.
 
-On 2026-12-28 a CI step was written with a nested heredoc whose terminator was
-indented. sh ends such a heredoc at the end of the file and runs the body as
-commands; bash reports a warning and exits 0. A guard that only reads the exit
-code would pass that block, so the test pins both halves: the warning is a
-failure, and a clean block is not.
+check_workflow_shell.py exists because YAML accepts a run block that sh cannot execute, and because a
+heredoc whose terminator is indented ends at EOF: bash warns and exits 0, so a `bash -n` exit code alone
+passes it. Both faults are planted here against the real bash on the box, which is what the guard uses.
 
-Linux only. The guard shells out to bash; macOS ships bash 3.2 and the Windows
-runners do not put bash on the subprocess PATH, so on those legs a red test would
-be measuring the platform rather than the guard. The guards job runs check_all on
-ubuntu, which is where the guard itself is exercised.
+What these prove: a syntax error is refused, an indented heredoc terminator is refused even though bash
+exits 0 on it, and a block that is fine is accepted. What they do not prove: that every run block in
+the workflows is read - that is the parser's own business, and it is exercised by the guard running
+over the real files in the sweep.
 """
-import importlib.util
+from __future__ import annotations
+
 import os
-import shutil
 import sys
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SPEC = importlib.util.spec_from_file_location(
-    "check_workflow_shell", os.path.join(ROOT, "scripts", "check_workflow_shell.py"))
-GUARD = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(GUARD)
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
-LINUX_WITH_BASH = sys.platform.startswith("linux") and bool(shutil.which("bash"))
+import check_workflow_shell  # noqa: E402
 
 
-@unittest.skipUnless(LINUX_WITH_BASH, "the workflow shell guard runs on linux, where the guards job runs it")
-class WorkflowShellTest(unittest.TestCase):
-    def test_an_indented_heredoc_terminator_is_a_failure(self):
-        problems = GUARD.check("python - <<'EOF'\nimport json\n          EOF\n")
-        self.assertTrue(problems)
-        self.assertIn("heredoc terminator", problems[0])
+class WorkflowShell(unittest.TestCase):
+    def test_a_syntax_error_is_refused(self):
+        found = check_workflow_shell.check("if [ -z \"$X\" ; then echo hi\n")
+        self.assertTrue(found, "a block sh cannot parse was accepted")
+        self.assertIn("bash -n failed", found[0])
 
-    def test_a_clean_block_passes(self):
-        self.assertEqual(GUARD.check("echo hi\ndangle --version\n"), [])
+    def test_an_indented_heredoc_terminator_is_refused(self):
+        # bash exits 0 on this and prints a warning; a guard that trusted the exit code would pass it.
+        script = "cat <<EOF\nhello\n  EOF\necho after\n"
+        found = check_workflow_shell.check(script)
+        self.assertTrue(any("heredoc" in line for line in found), found)
 
-    def test_a_syntax_error_is_a_failure(self):
-        problems = GUARD.check("if [ 1 = 1 ]; then\n")
-        self.assertTrue(problems)
-        self.assertIn("bash -n failed", problems[0])
+    def test_a_well_formed_block_is_accepted(self):
+        self.assertEqual(check_workflow_shell.check("echo hello\nfor i in 1 2 3; do echo $i; done\n"), [])
 
-    def test_every_block_in_this_repository_passes(self):
-        for job, step, script in GUARD.run_blocks(os.path.join(ROOT, ".github", "workflows", "ci.yml")):
-            self.assertEqual(GUARD.check(script), [], "%s / %s" % (job, step))
+    def test_the_real_workflows_are_read(self):
+        blocks = check_workflow_shell.run_blocks(os.path.join(ROOT, ".github", "workflows", "ci.yml"))
+        self.assertTrue(blocks, "the parser found no run blocks in the repository's own workflow")
 
 
 if __name__ == "__main__":
