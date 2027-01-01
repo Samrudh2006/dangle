@@ -59,10 +59,12 @@ def cross_repo_paths(root: str) -> set[str]:
     return paths
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    # argv, like every other guard here: a case that cannot pass arguments has to run the script as a
+    # subprocess, and a case that runs a subprocess cannot hand it a tree it built in memory.
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     root = os.path.abspath(args.root)
 
     cited: dict[str, list[str]] = {}

@@ -42,7 +42,7 @@ FLAG = "--self-test"
 # and passes has never executed the code that prints FAIL, so its green means "no fault found", not
 # "this can find one". The number is the honest state on 2026-12-30 and the only acceptable change is a
 # smaller one: adding a guard with no case raises it and fails this run.
-ACCEPTANCE_ONLY_MAX = 5  # 2027-01-01: 14 measured. Guards whose chosen case asserts only that the
+ACCEPTANCE_ONLY_MAX = 4  # 2027-01-01: 14 measured. Guards whose chosen case asserts only that the
 # guard accepts a good input. They are exercised - the case runs and passes - but nothing has shown them
 # refuse, and the census used to print them as "proved able to fail by a unit test that ran here", which
 # was a stronger claim than the measurement. This number only goes down: writing a case that asserts a
