@@ -397,9 +397,17 @@ def main(argv: list[str] | None = None) -> int:
     name = os.path.basename(repo.rstrip("/"))
     try:
         problems, rows, checked = check(repo, args.ref)
-    except SystemExit as exc:
-        print("skip  %s: %s" % (name, exc))
-        return 0
+    except (SystemExit, FileNotFoundError, OSError) as exc:
+        # 3, not 0. What raises here is a git command failing or the file it names not being there, and
+        # without them this guard cannot read the rows it checks - it measured nothing. Returning 0
+        # made that a pass; a missing README used to leave a traceback and exit 1, which reads as a row
+        # verdict when nothing was read. Measured 2027-01-01: --repo on a directory with no README
+        # crashed, and a git failure inside the row checks reported UNOWNED problems rather than
+        # reaching this line, so the exit-0 path was latent rather than live - it is still the wrong
+        # answer for the state it describes.
+        print("  COULD NOT CHECK %s could not read the repository: %s" % (name, exc))
+        print("  COULD NOT CHECK this is not a row verdict - nothing was measured")
+        return 3
     # A unit note is not a defect: the row states the right number in the unit a reader wants,
     # and the file stores it in another. It is worth printing and not worth failing.
     notes = [p for p in problems if p.startswith("NOTE")]

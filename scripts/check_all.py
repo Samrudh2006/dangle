@@ -644,7 +644,15 @@ def run_all(verbose: bool = True, state_path: str | None = None,
     # guards_ran, not ran: `ran` is rebound later in this function to the test-count regex's match,
     # so the obvious name silently makes this arithmetic a Match minus an int.
     passed = guards_ran - failures
-    print("\n%d passed, %d failed, %d could not decide" % (passed, failures, len(unexercised)))
+    # A count that only lives in a declaration file is a count nobody reads. A repo where five guards
+    # are not swept should look weaker at a glance than one where none are, so the reasons are printed
+    # beside the decided line rather than left to be looked up.
+    for name in sorted(skipped_exempt):
+        print("not swept: %s - %s" % (name, exempt[name]))
+    for name in sorted(skipped_args):
+        print("not swept: %s - it needs arguments of its own" % name)
+    print("\n%d passed, %d failed, %d could not decide, %d not swept"
+          % (passed, failures, len(unexercised), len(skipped_exempt) + len(skipped_args)))
     # A caller cannot act on a name it has to parse back out of a sentence. land.py refuses to push
     # when a guard could not decide unless that guard is declared by name in land_skip.json, so the
     # names leave here as data. Written on every outcome, empty included: a caller that found a stale

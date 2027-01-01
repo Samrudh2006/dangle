@@ -30,9 +30,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + "/../bench")
 try:
     from console_inputs import Browser, free_port  # noqa: E402
 except ModuleNotFoundError as exc:
-    print("skip this guard drives the built page in headless Chrome and cannot import %r; "
+    # 3, not 0. This guard's whole question is what the built page computes in a browser; without the
+    # client it cannot open one, so it measured nothing. Exit 0 with a "skip" line is invisible to
+    # anything that reads exit codes, and the sweep bins 3 as cannot-decide and names it. Measured
+    # 2027-01-01, on a box where the import was made to fail: the guard exited 0 and reported green.
+    print("  COULD NOT CHECK this guard drives the built page in headless Chrome and cannot import %r; "
           "install websocket-client to run it" % exc.name)
-    sys.exit(0)
+    print("  COULD NOT CHECK this is not a verdict - nothing was measured")
+    sys.exit(3)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
