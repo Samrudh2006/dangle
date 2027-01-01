@@ -1,5 +1,5 @@
 {
- "commit": "83f3a2b761eddf88268ebbf387f3ffba1587baa7",
+ "commit": "a387dd5bc7d9e18e1b98afa4c102324402be30ee",
  "files": {
   "build.js": "2ecc409a95a70803b5ad3f8db86f0bdae1c9d9bb5680d00517da93aa80fabde7",
   "console.html": "0baf7968ae0d9295642ef46b0f83e22071a5e18bae8ca8635eac5cd40b88a694",
@@ -8,7 +8,7 @@
   "index.html": "199213f56007f4bf5acaa8e249136a3e87db08c5b6e6e64ea204bdb80bd8a6c8",
   "theme.css": "02c83f75fbbeeb5243a2b2e41c84f7c8e99ff6385899c15b0789e230fe984b19"
  },
- "generated": "2027-01-01T21:29:31Z",
+ "generated": "2027-01-01T22:43:59Z",
  "note": "The sha256 of each file this site is made of, so a checker can name the build it measured without access to the repository: fetch build.json, hash the page you got, compare. `commit` is the commit whose tree these pages were generated from - always the parent of the commit that carries this file, because the record is written before that commit exists. `generated` is when the record was written, UTC. `files` maps each served path to the sha256 of the bytes served. This file does not hash itself.",
  "schema": 1
 }
