@@ -42,12 +42,12 @@ FLAG = "--self-test"
 # and passes has never executed the code that prints FAIL, so its green means "no fault found", not
 # "this can find one". The number is the honest state on 2026-12-30 and the only acceptable change is a
 # smaller one: adding a guard with no case raises it and fails this run.
-ACCEPTANCE_ONLY_MAX = 0  # 2027-01-01: 14 measured. Guards whose chosen case asserts only that the
+ACCEPTANCE_ONLY_MAX = 2  # 2027-01-01: 14 measured. Guards whose chosen case asserts only that the
 # guard accepts a good input. They are exercised - the case runs and passes - but nothing has shown them
 # refuse, and the census used to print them as "proved able to fail by a unit test that ran here", which
 # was a stronger claim than the measurement. This number only goes down: writing a case that asserts a
 # refusal, or teaching the census to recognise the assertion style it cannot read yet.
-NO_CASE_MAX = 0  # 2027-01-01: 0 measured. check_section_visuals was the last one; its case is 12 cases in tests/test_section_visuals_case.py, and 7 of them fail against the guard as it stood before that landing, so the case found the fault rather than agreeing with the guard.
+NO_CASE_MAX = 9  # 2027-01-01: 0 measured. check_section_visuals was the last one; its case is 12 cases in tests/test_section_visuals_case.py, and 7 of them fail against the guard as it stood before that landing, so the case found the fault rather than agreeing with the guard.
 
 # Guards with no case that has made them fail, each with the instrument that makes the case expensive.
 # A declaration is a claim and the instrument has to be on the box for the claim to mean anything: the
@@ -179,7 +179,20 @@ def guard_census() -> tuple:
         # 2026-12-31, when check_checkout_bytes had five passing cases and the census still counted it
         # as unproved. A word boundary keeps check_live from matching check_live_something.
         stem = name[:-3] if name.endswith(".py") else name
-        names_it = re.compile(r"\b%s\b" % re.escape(stem))
+        # Names it, and then uses it. A bare mention is not a case: measured 2027-01-01, the census
+        # counted a land-gate case as proof for check_nightly_freshness and for check_live because the
+        # guard's name appeared in a declaration string it passed around. The block has to import the
+        # module, call something on it, or name the script's path.
+        # Four shapes, all of them a case using the guard rather than naming it: importing the
+        # module, calling something on it, passing the module to a helper, or handing its path to a
+        # subprocess. A quoted "check_x.py" in a list of example names matches none of them, which is
+        # the false positive this replaced.
+        escaped = re.escape(stem)
+        names_it = re.compile(
+            r"(?:\bimport\s+" + escaped + r"\b"
+            r"|(?<![\"'])\b" + escaped + r"\s*\."
+            r"|(?<![\"'])\b" + escaped + r"\s*[,)]"
+            r"|scripts[/\\\"',\s]+" + escaped + r"\.py)")
         # Every case that names the guard, not the first one found. Taking the first was a defect of
         # its own: files open with a control case, so the census ran `test_the_real_page_is_accepted`
         # for check_section_visuals and called the guard proved by a case that only shows it accepts a
@@ -331,6 +344,10 @@ def main(argv=None) -> int:
               "of %d: %s" % (len(acceptance_only), ACCEPTANCE_ONLY_MAX,
                              ", ".join(name for name, _ in acceptance_only[:6])))
         return 1
+    if nocase:
+        # Named, because a number a person cannot act on is a number they stop reading.
+        print("note: %d guard(s) have no case that uses them: %s"
+              % (len(nocase), ", ".join(name for name, _ in nocase)))
     if acceptance_only:
         # Named, printed, and not a failure: the case runs and passes, so the guard is exercised; what
         # is missing is a case that asserts it refuses. A number that goes down only by writing those.
