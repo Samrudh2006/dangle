@@ -21,13 +21,17 @@ Run it in a worktree, so the checkout you are working in is untouched:
     python3 scripts/probe_cases.py /tmp/probe /tmp/probe-below.json 100 below-main
     git worktree remove --force /tmp/probe
 
-Measured 2027-01-01 on 38 cases, main mode: 17 failed with main() neutered, so those are cases about
-the guard end to end. The other 21 are the population the below-main mutation exists for, and that
-mode's first numbers are not yet a verdict: 8 failed and 30 passed, and the 30 include guards whose
-case asserts on a list the mutation returns empty and guards whose case asserts on a code the mutation
-returns 0 for. Either the case is about a different function than the one this probe chose, or the
-mutation is not reaching what the case reads - telling those two apart is the next question, and until
-it is answered the below-main number should be read as a description of the mutation, not of the cases.
+Measured 2027-01-01 on 38 cases, both modes, after the tuple bug above was fixed:
+
+    main       17 of 38 fail - cases about the guard end to end
+    below-main 26 of 38 fail - cases about the function they call on the guard
+    either     26 of 38; the 12 that fail under neither are the worklist
+
+The 12: check_console_offline, check_contrast, check_engine_sync, check_flattened_scan,
+check_generated_committed, check_header_svg, check_metrics, check_nightly_freshness, check_page_weight,
+check_readme_row_numbers, check_theme_control, check_workflow_artifact_order. A case in that group is
+either about something the guard merely calls, or the probe is not reaching what it reads - which of the
+two is the next question, and it is a question about one case at a time.
 """
 from __future__ import annotations
 
@@ -49,8 +53,13 @@ NEUTER = "    return 0  # probe: a guard that always says everything is fine\n"
 # The mutation has to keep the return type or the number means nothing: a case that asserts
 # "assertNotEqual(code, 0)" passes when the function returns [], because [] != 0. Measured on the first
 # version of this mode - 30 of 38 "still passed", which was the mutation lying, not the cases.
+# The names are a tuple, not a comma-joined list: "for _probe_name in ('main')" iterates the string, so
+# _probe_name is 'm', 'a', 'i', 'n' and nothing is ever replaced. That is what the first version did, and
+# it made this mutation a no-op that reported 30 of 38 cases as "still passed" - a measurement of
+# nothing, dressed as a result. Found 2027-01-01 by running the mutation by hand and watching the case
+# fail where the probe said it passed.
 BELOW_MAIN = """
-for _probe_name in ({names}):
+for _probe_name in {names}:
     if _probe_name in globals():
         globals()[_probe_name] = (
             (lambda *a, **k: 0) if _probe_name in ("main", "check", "verify", "run", "audit")
@@ -94,7 +103,7 @@ def neuter_below(path: str, names: list):
         return None
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
-    block = BELOW_MAIN.format(names=", ".join(repr(name) for name in names))
+    block = BELOW_MAIN.format(names=repr(tuple(names)))
     return text, text + "\n" + block
 
 
