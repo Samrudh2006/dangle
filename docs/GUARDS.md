@@ -27,6 +27,16 @@ asked, and 0 only when every guard decided and agreed. A known fault outranks an
 with both says 1. `land.py` accepts 3 and says so, because a gate that is red for a known reason on
 every push is a gate people learn to ignore; CI is where a guard without its instrument finds one.
 
+A bin is where a guard stops running without stopping existing, and the unexercised ceiling is the
+same principle one level up. One guard that cannot decide is a refusal at the gate: the sweep returns 3
+and `land.py` refuses unless that guard is declared in `land_skip.json`. Three at once is a failure
+before the gate is reached, because the ceiling is one - measured 2027-01-01 by making the browser
+client absent, when three guards lost their instrument at the same moment, the ceiling tripped, and the
+landing refused with "3 guard(s) unexercised, over the ceiling of 1". Both are refusals; only the first
+is the exit-3 branch. And a declaration cannot be quietly removed to reach that branch: a case in the
+suite holds the nightly guard's declaration in place, so emptying `land_skip.json` fails the suite
+before the sweep can return 3.
+
 Two codes belong to the sweep itself and mean nothing outside it: 75 ("this batch ended, run the same
 command again") and 76 ("another run holds the gate lock").
 
