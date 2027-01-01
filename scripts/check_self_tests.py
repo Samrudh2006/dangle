@@ -56,12 +56,10 @@ NO_CASE_MAX = 0  # 2027-01-01: 0 measured. check_section_visuals was the last on
 # they found Chrome with /usr/bin stripped from PATH and CHROME_BIN pointed at nothing. What the rule
 # actually tests is that the browser exists, and what the exemption actually says is that a case for
 # these has to drive one - which is a worklist item, not an impossibility.
-EXEMPT = {
-    "check_console_offline.py": ("launches a headless browser", "google-chrome"),
-    "check_grid_display.py": ("launches a headless browser", "google-chrome"),
-    "check_theme_control.py": ("launches a headless browser", "google-chrome"),
-}
-EXEMPT_MAX = 3  # 2026-12-31: 29 measured, five guards given cases. Only down.
+EXEMPT = {}
+EXEMPT_MAX = 0  # 2027-01-01: the three browser guards have cases now - the layout and offline
+               # decisions are functions of the measurement, and the theme guard is driven against
+               # a palette with no control on it. Nothing is exempt from having a case.
 MARKER = "seen to fail on"
 
 # script -> the fault its self-test was seen to fail on. Every entry is a proof that was watched,

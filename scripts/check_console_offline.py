@@ -65,6 +65,32 @@ def examine(browser, url, pattern, named, not_named):
     }
 
 
+def scenario_failures(label, seen, named, not_named) -> list:
+    """What one offline scenario got wrong, in sentences.
+
+    A function rather than a block inside main(), so a case can hand it a console that left the run
+    button enabled without driving a browser. Measured 2027-01-01 - these were six inline branches and
+    the only way to reach them was a broken console in a real browser, which is why the guard had no
+    case.
+    """
+    out = []
+    if named not in seen["status"]:
+        out.append("%s: the status does not name what failed: %r" % (label, seen["status"][:140]))
+    if "Nothing was sent anywhere" not in seen["status"]:
+        out.append("%s: the status does not say that nothing was sent: %r" % (label, seen["status"][:140]))
+    if "pip install dangle" not in seen["status"]:
+        out.append("%s: the status does not point at the command line: %r"
+                   % (label, seen["status"][:140]))
+    if not_named in seen["status"]:
+        out.append("%s: the status blames something that did not fail (%r): %r"
+                   % (label, not_named, seen["status"][:140]))
+    if seen["disabled"] is not True:
+        out.append("%s: the run button is still enabled with nothing behind it" % label)
+    if not seen["out"]:
+        out.append("%s: the output pane is empty, so nothing is left for a reader to send on" % label)
+    return out
+
+
 def instrument_available() -> bool:
     """Whether the browser this guard measures with is on the box at all.
 
@@ -93,22 +119,7 @@ def main() -> int:
         for label, pattern, named, not_named in SCENARIOS:
             seen = examine(b, url, pattern, named, not_named)
             checks += 5
-            if named not in seen["status"]:
-                failures.append("%s: the status does not name what failed: %r" % (label, seen["status"][:140]))
-            if "Nothing was sent anywhere" not in seen["status"]:
-                failures.append("%s: the status does not say that nothing was sent: %r"
-                                % (label, seen["status"][:140]))
-            if "pip install dangle" not in seen["status"]:
-                failures.append("%s: the status does not point at the command line: %r"
-                                % (label, seen["status"][:140]))
-            if not_named in seen["status"]:
-                failures.append("%s: the status blames something that did not fail (%r): %r"
-                                % (label, not_named, seen["status"][:140]))
-            if seen["disabled"] is not True:
-                failures.append("%s: the run button is still enabled with nothing behind it" % label)
-            if not seen["out"]:
-                failures.append("%s: the output pane is empty, so nothing is left for a reader to send on"
-                                % label)
+            failures.extend(scenario_failures(label, seen, named, not_named))
     finally:
         srv.shutdown()
 

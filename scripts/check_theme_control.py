@@ -122,6 +122,14 @@ def main() -> int:
                 failures.append((page, "a stored light choice beats a dark system", s))
     finally:
         srv.shutdown()
+        # The browser too. It was never closed, so its socket was collected by whichever test ran
+        # next: a case that starts a browser and leaves it open turns a clean test into a
+        # ResourceWarning on stderr, which is how test_quiet_stays_quiet failed on 2027-01-01 while
+        # passing on its own. Measured from the case in tests/test_browser_guard_cases.py.
+        try:
+            b.close()
+        except Exception:  # noqa: BLE001 - a close that throws is not a measurement
+            pass
 
     for page, what, seen in failures:
         print("  FAIL %s: %s  %s" % (page, what, json.dumps(seen)))

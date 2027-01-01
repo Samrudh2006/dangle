@@ -99,6 +99,27 @@ def measure(url, width, height, js, settle, prepare=None, attempts=2):
     return None, last
 
 
+def layout_problems(out) -> list:
+    """What is wrong with the 1440 measurement, in sentences.
+
+    A function rather than a block inside main(), so a case can hand it a flattened grid without
+    driving a browser: the decision is what has to be proved, and the browser is only how the numbers
+    arrive. Measured 2027-01-01 - this was three inline branches and the only way to reach them was
+    a broken page in a real browser, which is why the guard had no case.
+    """
+    out = out or {}
+    rows, grids, flat = out.get("rows_checked", 0), out.get("grids", 0), out.get("flat", [])
+    problems = []
+    if grids == 0:
+        problems.append("no element computes to grid at 1440; the desktop layout is a single column")
+    if rows == 0:
+        problems.append("no grid or row container was found to check; this guard examined nothing")
+    for f in flat:
+        problems.append(".%s computes to display:block with %d children at 1440"
+                        % (f["cls"], f["children"]))
+    return problems
+
+
 def could_not_check(port, why) -> int:
     # 3, not 1. The two lines below say it in words - this is not a layout verdict, nothing about the
     # layout was measured - and the exit code said the opposite: a failure. A guard that reports a
@@ -130,16 +151,14 @@ def main() -> int:
         srv.terminate()
         return could_not_check(port, why)
     out = out or {}
-    rows, grids, flat = out.get("rows_checked", 0), out.get("grids", 0), out.get("flat", [])
-    if grids == 0:
-        print("  FAIL no element computes to grid at 1440; the desktop layout is a single column")
-        return 1
-    if rows == 0:
-        print("  FAIL no grid or row container was found to check; this guard examined nothing")
-        return 1
-    if flat:
-        for f in flat:
-            print("  FAIL .%s computes to display:block with %d children at 1440" % (f["cls"], f["children"]))
+    # Unpacked here as well as inside layout_problems: the ok line reports what was counted, and a
+    # report of a count the function no longer returns is how the NameError above got in.
+    rows, grids = out.get("rows_checked", 0), out.get("grids", 0)
+    problems = layout_problems(out)
+    if problems:
+        for p in problems:
+            print("  FAIL " + p)
+        srv.terminate()
         return 1
     # The second half: the named containers compute what the page says they compute.
     problems = []
