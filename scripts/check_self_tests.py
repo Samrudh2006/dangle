@@ -188,15 +188,30 @@ def guard_census() -> tuple:
         # subprocess. A quoted "check_x.py" in a list of example names matches none of them, which is
         # the false positive this replaced.
         escaped = re.escape(stem)
-        names_it = re.compile(
-            r"(?:\bimport\s+" + escaped + r"\b"
-            r"|(?<![\"'])\b" + escaped + r"\s*\."
+        # The shapes that use the guard: importing the module, calling something on it, passing the
+        # module to a helper, or handing a quoted bare module name to a function - the loader idiom,
+        # load("check_a11y"). Measured 2027-01-01, when six real cases in test_guard_fail_cases.py
+        # were invisible to the census.
+        #
+        # `check_x\.(?!py\b)` is not decoration. Without it the call shape matched the file name:
+        # check_nightly_freshness.py contains check_nightly_freshness followed by a dot, so any prose
+        # that mentioned the script counted as a call on the module.
+        use_shapes = (
+            r"\bimport\s+" + escaped + r"\b"
+            r"|(?<![\"'])\b" + escaped + r"\.(?!py\b)"
             r"|(?<![\"'])\b" + escaped + r"\s*[,)]"
-            r"|scripts[/\\\"',\s]+" + escaped + r"\.py"
-            # The loader idiom this repository uses: load("check_a11y"). A quoted bare module name
-            # handed to a function is a use; a quoted "check_x.py" in a list is a filename. Measured
-            # 2027-01-01, when six real cases in test_guard_fail_cases.py were invisible to the census.
-            r"|[\"']" + escaped + r"[\"']\s*\))")
+            r"|[\"']" + escaped + r"[\"']\s*\)")
+        # A fifth shape, naming the script's path, discovers cases but does not prove one. It cannot
+        # tell a subprocess from data: the land-gate case holds {"scripts/check_nightly_freshness.py"}
+        # and hands the same string to land.canon, which names the guard without ever running it, and
+        # it outranked the guard's own three cases. A path-shaped case is used only when no case uses
+        # the module itself.
+        # Composed rather than sliced: the first draft cut two characters off the end of use_shapes to
+        # splice the fifth shape in, which left the closing bracket escaped and made the whole pattern
+        # match nothing but an import - ten guards whose cases use the loader idiom lost their case.
+        # Measured 2027-01-01, and the census said "no case" for all ten.
+        strong_use = re.compile("(?:" + use_shapes + ")")
+        names_it = re.compile("(?:" + use_shapes + r"|scripts[/\\\"',\s]+" + escaped + r"\.py)")
         # Every case that names the guard, not the first one found. Taking the first was a defect of
         # its own: files open with a control case, so the census ran `test_the_real_page_is_accepted`
         # for check_section_visuals and called the guard proved by a case that only shows it accepts a
@@ -235,13 +250,18 @@ def guard_census() -> tuple:
                 rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
                 title = match.group(1)
                 case = "%s::%s::%s" % (rel, cls, title) if cls else "%s::%s" % (rel, title)
-                blocks.append((case, title, block))
+                blocks.append((case, title, block, bool(strong_use.search(context))))
         hit = ""
         if blocks:
             # The case that has to run is the one that asserts a refusal: a control case proves the
             # guard accepts a good input, which is not the claim the census prints. Refusal first,
             # by name and by assertion, and the control case only when there is nothing else.
-            scored = sorted(blocks, key=lambda b: (not REFUSAL_NAME.search(b[1]),
+            # A case that uses the module outranks one that only names its path, and within each
+            # group a refusal beats a control case. Measured 2027-01-01: the path-only land-gate case
+            # was chosen for check_nightly_freshness over the guard's own three cases, and the probe
+            # could not make the guard fail through it.
+            scored = sorted(blocks, key=lambda b: (not b[3],
+                                                  not REFUSAL_NAME.search(b[1]),
                                                   not REFUSAL_ASSERT.search(b[2])))
             hit = scored[0][0]
             if not REFUSAL_ASSERT.search(scored[0][2]):
