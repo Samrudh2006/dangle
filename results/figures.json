@@ -563,7 +563,7 @@
    "value": "84"
   },
   {
-   "computed": 601,
+   "computed": 607,
    "derivable": true,
    "file": "bench/results/runner.json",
    "keys": [
@@ -571,10 +571,10 @@
    ],
    "name": "Tests in the suite",
    "note": "collected and run by scripts/check_all.py, which writes this record after a green run",
-   "value": "601"
+   "value": "607"
   },
   {
-   "computed": 46,
+   "computed": 47,
    "derivable": true,
    "file": "bench/results/runner.json",
    "keys": [
@@ -582,10 +582,10 @@
    ],
    "name": "Guards in the runner",
    "note": "enumerated and run by scripts/check_all.py; the floor is recorded beside it",
-   "value": "46"
+   "value": "47"
   }
  ],
- "measurement_generated": "2027-01-01T04:53:57Z",
+ "measurement_generated": "2027-01-01T09:11:15Z",
  "measurement_generated_from": "the measurement's own time (ran_at in bench/results/runner.json)",
  "tool": "dangle",
  "version": "1.0.0"

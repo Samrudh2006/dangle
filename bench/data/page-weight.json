@@ -1,5 +1,5 @@
 {
- "measured_at": "2027-01-01T04:19:18Z",
+ "measured_at": "2027-01-01T09:06:28Z",
  "method": "file sizes of what this repository serves; the Pyodide runtime the console fetches from a CDN is not counted, because it is not ours to shrink",
  "rows": [
   {
@@ -43,7 +43,7 @@
    "path": "docs/theme.css",
    "files": 1,
    "expected_files": 1,
-   "bytes": 7271,
+   "bytes": 8435,
    "budget": 12000,
    "within_budget": true
   },
@@ -57,5 +57,5 @@
    "within_budget": true
   }
  ],
- "total_bytes": 330486
+ "total_bytes": 331650
 }
