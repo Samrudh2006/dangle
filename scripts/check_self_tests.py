@@ -42,7 +42,7 @@ FLAG = "--self-test"
 # and passes has never executed the code that prints FAIL, so its green means "no fault found", not
 # "this can find one". The number is the honest state on 2026-12-30 and the only acceptable change is a
 # smaller one: adding a guard with no case raises it and fails this run.
-ACCEPTANCE_ONLY_MAX = 2  # 2027-01-01: 14 measured. Guards whose chosen case asserts only that the
+ACCEPTANCE_ONLY_MAX = 1  # 2027-01-01: 14 measured. Guards whose chosen case asserts only that the
 # guard accepts a good input. They are exercised - the case runs and passes - but nothing has shown them
 # refuse, and the census used to print them as "proved able to fail by a unit test that ran here", which
 # was a stronger claim than the measurement. This number only goes down: writing a case that asserts a
@@ -212,11 +212,17 @@ def guard_census() -> tuple:
                 block_start = match.start()
                 block_end = text.find("\n    def ", block_start + 1)
                 block = text[block_start:block_end if block_end != -1 else len(text)]
-                if not names_it.search(block):
-                    continue
                 before = text[:block_start]
                 classes = list(re.finditer(r"\nclass (\w+)", before))
                 cls = classes[-1].group(1) if classes else ""
+                # The class counts as part of the case. A test class loads its guard in setUp and
+                # hands it to a helper, so the method body names nothing: measured 2027-01-01, the two
+                # page-weight refusal cases in tests/test_guard_fail_cases.py were invisible while the
+                # class docstring said which guard they were about. Assertions are still read from the
+                # method alone, so a sibling method's refusal cannot stand in for this one.
+                context = text[classes[-1].start():] if classes else block
+                if not names_it.search(context):
+                    continue
                 rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
                 title = match.group(1)
                 case = "%s::%s::%s" % (rel, cls, title) if cls else "%s::%s" % (rel, title)
