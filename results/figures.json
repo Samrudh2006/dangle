@@ -324,7 +324,7 @@
    "value": "0"
   },
   {
-   "computed": 1431,
+   "computed": 1588,
    "derivable": true,
    "file": "bench/data/console-inputs.json",
    "keys": [
@@ -332,10 +332,10 @@
    ],
    "name": "Console boot, warm",
    "note": "a warm boot: the runtime is already cached. The cold boot fetches it from a CDN and is recorded beside this one rather than averaged into it",
-   "value": "1,431"
+   "value": "1,588"
   },
   {
-   "computed": 2690,
+   "computed": 4285,
    "derivable": true,
    "file": "bench/data/console-inputs.json",
    "keys": [
@@ -343,7 +343,7 @@
    ],
    "name": "Console boot, cold",
    "note": "the first boot of a run, which fetches the runtime from a CDN",
-   "value": "2,690"
+   "value": "4,285"
   },
   {
    "computed": null,
