@@ -42,6 +42,11 @@ FLAG = "--self-test"
 # and passes has never executed the code that prints FAIL, so its green means "no fault found", not
 # "this can find one". The number is the honest state on 2026-12-30 and the only acceptable change is a
 # smaller one: adding a guard with no case raises it and fails this run.
+ACCEPTANCE_ONLY_MAX = 14  # 2027-01-01: 14 measured. Guards whose chosen case asserts only that the
+# guard accepts a good input. They are exercised - the case runs and passes - but nothing has shown them
+# refuse, and the census used to print them as "proved able to fail by a unit test that ran here", which
+# was a stronger claim than the measurement. This number only goes down: writing a case that asserts a
+# refusal, or teaching the census to recognise the assertion style it cannot read yet.
 NO_CASE_MAX = 0  # 2027-01-01: 0 measured. check_section_visuals was the last one; its case is 12 cases in tests/test_section_visuals_case.py, and 7 of them fail against the guard as it stood before that landing, so the case found the fault rather than agreeing with the guard.
 
 # Guards with no case that has made them fail, each with the instrument that makes the case expensive.
@@ -61,6 +66,15 @@ EXEMPT_MAX = 0  # 2027-01-01: the three browser guards have cases now - the layo
                # decisions are functions of the measurement, and the theme guard is driven against
                # a palette with no control on it. Nothing is exempt from having a case.
 MARKER = "seen to fail on"
+# A case that asserts a refusal. The census prints "proved able to fail by a unit test", and a case
+# that only asserts the guard accepts a good page has not proved that. This is a text match, so it is
+# a floor rather than a proof: a case can assert a refusal and still be wrong, but a case with none of
+# these cannot have seen the guard refuse anything.
+REFUSAL_ASSERT = re.compile(r"assertNotEqual\s*\(\s*[^)]*,\s*0|assertNotIn|assertRaises|"
+                            r"assertIn\s*\(\s*\"FAIL|assertGreater|assertTrue\s*\(\s*"
+                            r"(?:problems|failures|out|printed|lines|code\s*!=\s*0)")
+REFUSAL_NAME = re.compile(r"refus|reject|fail|broken|stale|missing|wrong|absent|empty|never|no_",
+                          re.I)
 
 # script -> the fault its self-test was seen to fail on. Every entry is a proof that was watched,
 # not a hope: the fault is named, and the guard's own output names it too.
@@ -140,7 +154,7 @@ def guard_census() -> tuple:
     import check_all
     tests = {path: open(path, encoding="utf-8").read()
              for path in glob.glob(os.path.join(ROOT, "tests", "*.py"))}
-    proved, named, nocase, exempt = [], [], [], []
+    proved, named, nocase, exempt, accepts_only = [], [], [], [], []
     for guard, _extra in check_all.guards():
         name = os.path.basename(guard)
         with open(guard, encoding="utf-8") as fh:
@@ -155,7 +169,11 @@ def guard_census() -> tuple:
         # as unproved. A word boundary keeps check_live from matching check_live_something.
         stem = name[:-3] if name.endswith(".py") else name
         names_it = re.compile(r"\b%s\b" % re.escape(stem))
-        hit = ""
+        # Every case that names the guard, not the first one found. Taking the first was a defect of
+        # its own: files open with a control case, so the census ran `test_the_real_page_is_accepted`
+        # for check_section_visuals and called the guard proved by a case that only shows it accepts a
+        # good page. Measured 2027-01-01.
+        blocks = []
         for path, text in tests.items():
             if not names_it.search(text):
                 continue
@@ -171,12 +189,20 @@ def guard_census() -> tuple:
                 before = text[:block_start]
                 classes = list(re.finditer(r"\nclass (\w+)", before))
                 cls = classes[-1].group(1) if classes else ""
-                title = match.group(1)
                 rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
-                hit = "%s::%s::%s" % (rel, cls, title) if cls else "%s::%s" % (rel, title)
-                break
-            if hit:
-                break
+                title = match.group(1)
+                case = "%s::%s::%s" % (rel, cls, title) if cls else "%s::%s" % (rel, title)
+                blocks.append((case, title, block))
+        hit = ""
+        if blocks:
+            # The case that has to run is the one that asserts a refusal: a control case proves the
+            # guard accepts a good input, which is not the claim the census prints. Refusal first,
+            # by name and by assertion, and the control case only when there is nothing else.
+            scored = sorted(blocks, key=lambda b: (not REFUSAL_NAME.search(b[1]),
+                                                  not REFUSAL_ASSERT.search(b[2])))
+            hit = scored[0][0]
+            if not REFUSAL_ASSERT.search(scored[0][2]):
+                accepts_only.append((name, hit))
         if name in EXEMPT:
             exempt.append((name, hit))
         else:
@@ -184,13 +210,15 @@ def guard_census() -> tuple:
     # The named group is run, not read: an assertion inside a helper is invisible to a text search, and
     # a case that exists but was never executed is the same decoration one level up. A case that fails
     # is reported as a failure rather than as a case.
-    proved_by_test, failing = [], []
+    proved_by_test, failing, acceptance_only = [], [], []
     for name, case in named:
         path, _, rest = case.partition("::")
         done = subprocess.run([sys.executable, "-m", "pytest", "%s::%s" % (path, rest), "-q"],
                               capture_output=True, text=True, cwd=ROOT, timeout=120)
         (proved_by_test if done.returncode == 0 else failing).append((name, case))
-    return proved, named, nocase, proved_by_test, failing, exempt
+    acceptance_only = [(name, case) for name, case in proved_by_test
+                       if any(n == name for n, _ in accepts_only)]
+    return proved, named, nocase, proved_by_test, failing, exempt, acceptance_only
 
 
 def run_problems(declared: dict) -> list:
@@ -255,7 +283,7 @@ def main(argv=None) -> int:
         return 1
     print("ok   %d guard(s) offer %s, every one is declared with the fault it was %s, and every one "
           "passes" % (len(found), FLAG, MARKER))
-    proved, named, nocase, proved_by_test, failing, exempt = guard_census()
+    proved, named, nocase, proved_by_test, failing, exempt, acceptance_only = guard_census()
     import shutil
     for name, (_why, evidence) in EXEMPT.items():
         if not shutil.which(evidence):
@@ -287,6 +315,17 @@ def main(argv=None) -> int:
               "arguing for the ceiling is how a worklist becomes a skip list"
               % (len(exempt), EXEMPT_MAX))
         return 1
+    if len(acceptance_only) > ACCEPTANCE_ONLY_MAX:
+        print("  FAIL %d guard(s) are proved only by a case that asserts acceptance, over the ceiling "
+              "of %d: %s" % (len(acceptance_only), ACCEPTANCE_ONLY_MAX,
+                             ", ".join(name for name, _ in acceptance_only[:6])))
+        return 1
+    if acceptance_only:
+        # Named, printed, and not a failure: the case runs and passes, so the guard is exercised; what
+        # is missing is a case that asserts it refuses. A number that goes down only by writing those.
+        print("note: %d guard(s) are proved by a case that asserts only that the guard accepts a good "
+              "input: %s" % (len(acceptance_only),
+                             ", ".join(name for name, _ in acceptance_only[:8])))
     if len(nocase) > NO_CASE_MAX:
         print("  FAIL %d guard(s) have no case that has ever made them fail, over the cap of %d: %s"
               % (len(nocase), NO_CASE_MAX, ", ".join(name for name, _ in nocase[:6])))
