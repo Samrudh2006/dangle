@@ -377,7 +377,8 @@ def tree_key() -> str:
     side of the index the change sits on.
     """
     parts = tree_parts()
-    return hashlib.sha256("\0".join(parts[name] for name in ("head", "diff")).encode("utf-8")).hexdigest()
+    return hashlib.sha256("\0".join(parts[name] for name in
+                                     ("head", "diff", "records")).encode("utf-8")).hexdigest()
 
 
 def tree_parts() -> dict:
@@ -402,7 +403,36 @@ def tree_parts() -> dict:
         except OSError:
             text = ""
         out[name] = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    # The regenerated records are out of the diff, so their content is hashed here instead, with the
+    # fields that move when the generator runs taken out. Leaving them out of the key entirely - which
+    # is what an exclusion alone does - makes the sweep blind to a hand edit of a figure: measured on
+    # this checkout, the excluded key held when a value in results/figures.json was changed.
+    out["records"] = hashlib.sha256(records_content().encode("utf-8")).hexdigest()
     return out
+
+
+def records_content() -> str:
+    """The regenerated records' content, normalised against the fields that move on their own.
+
+    Reported from this lane on 2027-01-01: each landing took five to seven land calls, because every
+    call re-renders these files and the sweep's key moved between calls. The key was right that the
+    bytes moved; what it could not say was that they moved because the generator had run, not because
+    anyone had changed the tree. Two fields do that - the commit a record was generated from, and the
+    time it was stamped with - and both are facts about the build rather than about the tree.
+    """
+    parts = []
+    for path in SWEEP_RECORDS:
+        full = os.path.join(ROOT, path)
+        try:
+            with open(full, encoding="utf-8") as fh:
+                body = fh.read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        body = re.sub(r'"generated_from_commit(_short)?":\s*"[^"]*"',
+                      r'"generated_from_commit\1": "<the commit it was generated from>"', body)
+        body = re.sub(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z?', '<stamp>', body)
+        parts.append(path + "\0" + body)
+    return "\0".join(parts)
 
 
 def load_state(path: str, key: str) -> set:
