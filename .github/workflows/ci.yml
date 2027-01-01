@@ -285,7 +285,7 @@ jobs:
       # two paths pointed at docs/, because soc-suite is parameterising that same file and one copy
       # in the fleet is the point.
       - name: the page meets its build record
-        run: node tools/build_reader_check.js
+        run: node tools/build_reader_check.js --page docs/index.html --record docs/build.json
       - name: every guard
         # A push deploys Pages while this job runs, so a page-changing commit would
         # otherwise fail on bytes the deploy had not replaced yet. The guard re-checks

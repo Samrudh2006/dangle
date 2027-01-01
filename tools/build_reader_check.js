@@ -17,6 +17,19 @@ files, lets every promise settle, and then checks the rendered text:
     node tools/build_reader_check.js <repo-dir>   check another checkout
     node tools/build_reader_check.js --verbose    also print the rendered text
 
+Generalised from ganana's copy, which assumed the page and the record are ROOT/app.js and
+ROOT/build.json. They are not, in most repositories: beaconhunter's console is docs/demo/app.js
+and its record is docs/build.json, and ioctrace's console loads six scripts in order where the
+reference loaded one. So the page and the record are parameters now, the defaults still work for
+a same-directory page, and a page given as .html has its own scripts run in the order it loads
+them:
+
+    node tools/build_reader_check.js --page docs/index.html --record docs/build.json
+    node tools/build_reader_check.js --page docs/demo/app.js --record docs/build.json
+
+The three assertions are unchanged: nothing renders undefined, NaN or [object Object]; the sha
+the record names appears in the rendered text; the scripts did not throw.
+
 Exit 0 clean, 1 defect, 3 nothing to check (no app.js or no build.json).
 */
 "use strict";
@@ -24,8 +37,17 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const dirArg = process.argv.slice(2).find((a) => !a.startsWith("--"));
+function flag(name, fallback) {
+  const at = process.argv.indexOf("--" + name);
+  return at >= 0 && process.argv[at + 1] ? process.argv[at + 1] : fallback;
+}
+const dirArg = process.argv.slice(2).find((a, i, all) => !a.startsWith("--") &&
+  !(i > 0 && all[i - 1] === "--page") && !(i > 0 && all[i - 1] === "--record"));
 const ROOT = dirArg ? path.resolve(dirArg) : path.join(__dirname, "..");
+// A page's fetches resolve against the page, not against the repository root: the console asks
+// for index.json and gets docs/demo/index.json. Assumed from ROOT, every fetch 404s and the page
+// "throws" on a console that works in a browser - the wall ioctrace hit from the other side.
+let FETCH_BASE = ROOT;
 const VERBOSE = process.argv.includes("--verbose");
 const sink = [];
 const listeners = {};
@@ -79,10 +101,7 @@ function localFetch(url) {
   pending++;
   lastFetchAt = Date.now();
   const rel = String(url).split("?")[0].replace(/^\.?\//, "");
-  // Relative to the page's own directory, because that is what a browser does: the page is served
-  // from /dangle/ and build.json is its sibling. Resolving against the repository root instead made
-  // the fetch 404 on a page that works, which is the failure ioctrace and beaconhunter hit.
-  const full = path.join(PAGE, rel);
+  const full = path.join(FETCH_BASE, rel);
   let body = null;
   try { body = fs.readFileSync(full, "utf8"); } catch (e) { missing.push(rel); }
   return new Promise((resolve) => {
@@ -101,7 +120,10 @@ function localFetch(url) {
 const sandbox = {
   console: { log() {}, warn() {}, error() {} },
   document, fetch: localFetch,
-  location: { href: "http://localhost/", hostname: "localhost", pathname: "/", search: "" },
+  // hash is not optional: a console reads the route out of it on boot, and a stub without one
+  // throws before anything renders - the same class of wall as a fetch based on the wrong dir.
+  location: { href: "http://localhost/", hostname: "localhost", pathname: "/", search: "",
+              hash: "", origin: "http://localhost", protocol: "http:", assign() {}, replace() {} },
   navigator: { userAgent: "build-reader-check" },
   localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
   sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
@@ -113,26 +135,69 @@ const sandbox = {
   performance: { now: () => Date.now() },
 };
 sandbox.window = sandbox; sandbox.globalThis = sandbox; sandbox.self = sandbox;
+// A console registers listeners on window at load; the stub has to answer that the way a browser
+// does, or every page that does it "throws" before rendering anything.
+sandbox.addEventListener = (k, fn) => (listeners[k] = listeners[k] || []).push(fn);
+sandbox.removeEventListener = () => {};
+sandbox.dispatchEvent = () => true;
+sandbox.getComputedStyle = () => ({ getPropertyValue: () => "" });
+sandbox.scrollTo = () => {};
+sandbox.innerWidth = 1280;
+sandbox.innerHeight = 900;
 
-// The two paths are this repository's, not the reference's: dangle's page script is docs/build.js and
-// its record is docs/build.json. Copied from ganana's tools/build_reader_check.js rather than written
-// again, with these two lines changed - soc-suite is parameterising the same file so one copy ends up
-// in the fleet instead of three that drift (soc-suite docs/land-gate-handoff.md at 54ba4f7).
-const PAGE = path.join(ROOT, "docs");
-const appPath = path.join(PAGE, "build.js");
-const buildPath = path.join(PAGE, "build.json");
-if (!fs.existsSync(appPath)) { console.error("NOTHING TO CHECK: there is no docs/build.js in this repository"); process.exit(3); }
-if (!fs.existsSync(buildPath)) { console.error("NOTHING TO CHECK: there is no docs/build.json, so the page cannot be meeting a build record"); process.exit(3); }
+const appPath = path.resolve(ROOT, flag("page", "app.js"));
+const buildPath = path.resolve(ROOT, flag("record", "build.json"));
+if (!fs.existsSync(appPath)) {
+  console.error("NOTHING TO CHECK: there is no " + flag("page", "app.js") + " in this repository");
+  process.exit(3);
+}
+if (!fs.existsSync(buildPath)) {
+  console.error("NOTHING TO CHECK: there is no " + flag("record", "build.json") +
+                ", so the page cannot be meeting a build record");
+  process.exit(3);
+}
 const build = JSON.parse(fs.readFileSync(buildPath, "utf8"));
-// The fleet spelling is `commit`, and the short sha is derived rather than stored: a second spelling
-// of one fact is how the six key names the sweep found happened.
-const sha = String(build.commit || build.sha || "");
+const sha = String(build.sha || build.commit || "");
 const short = String(build.short || sha.slice(0, 7));
 
 let thrown = null;
-try {
-  vm.runInNewContext(fs.readFileSync(appPath, "utf8"), sandbox, { filename: "app.js", timeout: 20000 });
-} catch (e) { thrown = e; }
+const scripts = [];
+if (/\.html?$/i.test(appPath)) {
+  // The page a reader lands on: its own text is rendered text, and its scripts run in the order
+  // the page loads them - a console that needs two scripts in order is a page this must read
+  // rather than an app.js it can assume.
+  const html = fs.readFileSync(appPath, "utf8");
+  const pageDir = path.dirname(appPath);
+  FETCH_BASE = pageDir;
+  const body = html.replace(/<script[\s\S]*?<\/script>/gi, " ");
+  const text = body.replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'").replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ");
+  sink.push(text);
+  for (const match of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const attrs = match[1] || "";
+    const type = /type\s*=\s*["']([^"']+)["']/i.exec(attrs);
+    if (type && !/javascript|module/i.test(type[1])) continue;   // JSON-LD and other data blocks
+    const src = /src\s*=\s*["']([^"']+)["']/i.exec(attrs);
+    if (src && !/^https?:/i.test(src[1])) {
+      const full = path.resolve(pageDir, src[1]);
+      if (fs.existsSync(full)) scripts.push({ name: src[1], code: fs.readFileSync(full, "utf8") });
+    } else if (!src && match[2].trim()) {
+      scripts.push({ name: "inline", code: match[2] });
+    }
+  }
+} else {
+  FETCH_BASE = path.dirname(appPath);
+  scripts.push({ name: path.basename(appPath), code: fs.readFileSync(appPath, "utf8") });
+}
+for (const script of scripts) {
+  if (thrown) break;
+  try {
+    vm.runInNewContext(script.code, sandbox, { filename: script.name, timeout: 20000 });
+  } catch (e) { thrown = e; }
+}
 ["DOMContentLoaded", "load"].forEach((k) => (listeners[k] || []).forEach((fn) => { try { fn({}); } catch (e) { thrown = thrown || e; } }));
 
 const started = Date.now();
