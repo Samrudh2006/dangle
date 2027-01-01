@@ -41,7 +41,7 @@ section p{max-width:74ch}
 .stats{display:flex;flex-wrap:wrap;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .stat{flex:1 1 200px;padding:14px 18px 14px 0;border-right:1px solid var(--line)}
 .stat:last-child{border-right:none}
-@media (max-width:900px){.hero{display:block}}
+@media (max-width:900px){section.hero{grid-template-columns:1fr}section.hero>div:first-child,section.hero .panel{grid-column:1 / -1}}
 @media (max-width:820px){section{grid-template-columns:1fr;gap:6px}.chain{flex-direction:column}.node{flex:0 0 auto;border-left:none;border-top:1px solid var(--line);padding:10px 0}.node:first-child{border-top:none}.node:after{content:none}}
 /* a chart earns the right half of a wide section, empty on a 1440 laptop */
 .chart{float:right;width:340px;margin:2px 0 20px 30px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:3px}
@@ -101,9 +101,13 @@ four figures stacked in a column instead of sitting in the row the stylesheet
 asks for. */
 section.stats{display:flex;flex-wrap:wrap}
 @media(min-width:901px){
-section.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,504px);gap:44px;
+section.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:44px;
 align-items:start;padding:52px 0 34px}
-section.hero .panel{margin-top:0}
+/* Twelve tracks, each block naming its span: prose seven, panel five, the screenshot all twelve.
+   Acceptance is the computed grid-template-columns: twelve at 1440, one at 390. */
+section.hero>div:first-child{grid-column:1 / span 7;grid-row:1}
+section.hero .panel{grid-column:8 / span 5;grid-row:1;margin-top:0}
+section.hero>figure{grid-column:1 / -1}
 }
 </style><style>
 /* --- mechanisms: one technique, one consequence, one proof --- */

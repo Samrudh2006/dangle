@@ -44,7 +44,11 @@ DOCS = os.path.join(ROOT, "docs")
 # asserted rather than inferred. The hero is a two-column grid on a desktop and one column below
 # 901px; a rule that flattens the desktop layout, or one that leaves the phone stacked layout out,
 # fails here at the width where it happened.
-EXPECTED = {1440: {".hero": "grid", ".stats": "flex"}, 390: {".hero": "block", ".stats": "flex"}}
+EXPECTED = {1440: {".hero": "grid", ".stats": "flex"}, 390: {".hero": "grid", ".stats": "flex"}}
+# The design standard: twelve resolved tracks at 1440 collapsing to one at 390, read from the
+# computed grid-template-columns rather than from the stylesheet - a rule that says repeat(12, ...)
+# inside a media query nobody reaches computes to one track, and the stylesheet still looks right.
+TRACKS = {1440: (".hero", 12), 390: (".hero", 1)}
 
 # A floated figure narrows every row beside it. On 29 December the mechanisms chart floated right
 # and squeezed its rows to about 105px of text with a hole either side, and no column measure could
@@ -125,6 +129,26 @@ def layout_problems(out) -> list:
     return problems
 
 
+def track_problems(got: dict, width: int) -> list:
+    """What is wrong with the track count at one width, in sentences.
+
+    Pure, so a case can hand it nine tracks at 1440 without driving a browser: the decision is what has
+    to be proved, and the browser is only how the number arrives.
+    """
+    selector, want = TRACKS[width]
+    # The measurement keys the columns apart from the display value: reading got[selector] here compared
+    # the number of tracks against the word "grid", which is a check that cannot fail for the reason it
+    # was written for.
+    value = (got or {}).get("tracks:" + selector)
+    if value is None:
+        return ["%s was not found at %d, so the track count was not measured" % (selector, width)]
+    tracks = [t for t in str(value).split() if t]
+    if len(tracks) != want:
+        return ["%s resolves to %d track(s) at %d and the standard says %d (%r)"
+                % (selector, len(tracks), width, want, value)]
+    return []
+
+
 def could_not_check(port, why) -> int:
     # 3, not 1. The two lines below say it in words - this is not a layout verdict, nothing about the
     # layout was measured - and the exit code said the opposite: a failure. A guard that reports a
@@ -177,6 +201,7 @@ def main() -> int:
               document.querySelectorAll('.hero, .stats').forEach(el => {
                 const k = '.' + (el.classList.contains('hero') ? 'hero' : 'stats');
                 out[k] = getComputedStyle(el).display;
+                out['tracks:' + k] = getComputedStyle(el).gridTemplateColumns;
               });
               return out;
             })()""", 1.5, prepare=prepare)
@@ -188,6 +213,7 @@ def main() -> int:
             if got.get(selector) != want:
                 problems.append("%s computes %r at %d, the page says %r"
                                 % (selector, got.get(selector), width, want))
+        problems.extend(track_problems(got, width))
     for width, (selector, floor) in MIN_ROW_TEXT.items():
         got, why = measure(url, width, 900, """(() => {
               const el = document.querySelector(%r);
@@ -207,7 +233,8 @@ def main() -> int:
             print("  FAIL " + p)
         return 1
     print("ok   %d grid(s) and %d row container(s) laid out side by side at 1440, none flattened; "
-          "and the hero and the counters compute what they declare at 1440 and 390" % (grids, rows))
+          "the hero resolves to %d track(s) at 1440 and %d at 390, and the counters compute what they "
+          "declare" % (grids, rows, TRACKS[1440][1], TRACKS[390][1]))
     return 0
 
 
