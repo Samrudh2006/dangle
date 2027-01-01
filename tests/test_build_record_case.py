@@ -72,5 +72,73 @@ class BuildRecord(unittest.TestCase):
         self.assertEqual(check_build_identity.commit_problems(old, os.path.join(ROOT, "docs")), [])
 
 
+
+HARNESS = r"""
+const fs = require("fs");
+const scriptPath = process.argv[2], mode = process.argv[3], recordPath = process.argv[4];
+const src = fs.readFileSync(scriptPath, "utf8");
+const el = { textContent: "SENTINEL-NOT-WRITTEN" };
+const document = { getElementById: function (id) { return id === "build-line" ? el : null; } };
+const record = mode === "ok" ? JSON.parse(fs.readFileSync(recordPath, "utf8")) : null;
+const fetch = function () {
+  if (mode === "ok") return Promise.resolve({ ok: true, json: function () { return Promise.resolve(record); } });
+  return Promise.reject(new Error("the record was blocked for this case"));
+};
+new Function("document", "fetch", src)(document, fetch);
+setTimeout(function () { console.log(JSON.stringify({ line: el.textContent })); }, 150);
+"""
+
+
+class BuildLineFallback(unittest.TestCase):
+    """What the page says when the record cannot be read.
+
+    Measured on the live page 2027-01-01: with the served build.js reloaded and fetch rejecting, the
+    element went from "build edae18f generated 2027-01-01T04:43:41Z, 6 files hashed" to "build record
+    unavailable", the sha was gone from the page text and no line matched the build-line shape. That
+    was a one-off in a browser; this is the same question asked every run, against the same script the
+    page loads.
+
+    The sentence is not the whole claim. "build  generated , 0 files hashed" would be a stamp a reader
+    skims as a build, so the case asserts the absence of the shape as well as the presence of the
+    words, and the control case below shows the harness really drives the script - a fallback that
+    passed because the script never ran would be the instrument agreeing with itself.
+    """
+
+    def setUp(self):
+        with open(RECORD, encoding="utf-8") as fh:
+            self.record = json.load(fh)
+
+    def run_script(self, mode):
+        import shutil, subprocess, tempfile
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not on this box; CI runs it on the runner")
+        with tempfile.TemporaryDirectory() as tmp:
+            harness = os.path.join(tmp, "harness.js")
+            with open(harness, "w", encoding="utf-8") as fh:
+                fh.write(HARNESS)
+            done = subprocess.run([node, harness, SCRIPT, mode, RECORD],
+                                  capture_output=True, text=True, timeout=60)
+        self.assertEqual(done.returncode, 0, "the harness did not run: %s" % done.stderr)
+        return json.loads(done.stdout.strip().splitlines()[-1])["line"]
+
+    def test_a_record_that_cannot_be_read_says_so_and_renders_no_build_line(self):
+        line = self.run_script("fail")
+        self.assertEqual(line, "build record unavailable",
+                         "a failed fetch rendered %r instead of saying the record is unavailable" % line)
+        short = self.record["commit"][:7]
+        self.assertNotIn(short, line, "the fallback line carries a sha it did not read")
+        self.assertIsNone(re.search(r"build \S+ generated \S+, \d+ files hashed", line),
+                          "the fallback reads as a build line: %r" % line)
+        self.assertNotIn("files hashed", line, "a half-filled stamp is worse than saying nothing")
+
+    def test_the_harness_drives_the_script_so_the_fallback_case_means_something(self):
+        line = self.run_script("ok")
+        self.assertTrue(line.startswith("build " + self.record["commit"][:7]),
+                        "with a good record the line was %r - the harness is not running the script"
+                        % line)
+        self.assertIn(" files hashed", line)
+
+
 if __name__ == "__main__":
     unittest.main()
