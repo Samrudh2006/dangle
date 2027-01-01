@@ -1145,3 +1145,27 @@ The rule is not "use a small number". It is that the budget must match the work 
 than the thing it times measures the cap, and a cap longer than the thing it times is spent somewhere the
 caller did not intend. A caller that knows its sweep is complete is asking a different question than one
 starting cold, and should say so with the number.
+
+---
+
+## D-51 - A page whose content is one table is not improved by twelve tracks
+
+**Decision.** The design standard's twelve-column grid applies to the landing page and to the console,
+where it aligns two things a reader compares - the claim against the verdict panel, the verdict against
+the terminal. It does not apply to `facts.html`, and that page keeps no grid.
+
+**Alternatives.** Add twelve tracks to every served page so the item scores everywhere. That is the
+tempting shape when a standard is scored by a count: the number moves, and nothing else does.
+
+**Why this one.** The grid earns its place by aligning what a reader compares. On `facts.html` the
+content is a single figures table that already runs the full width of the page; there is no second thing
+beside it, so twelve tracks would either leave empty ones or change nothing. A page that paints an empty
+column is worse than a page that does not claim a grid, which is the same fault as the console reserving
+four tracks for a verdict panel that does not exist until a check runs.
+
+**Measured 2026-01-02, on the built page, in headless Chrome at 1440 and 390, computed styles.** Landing
+page 12 tracks at 1440 collapsing to 1 at 390; console 0 grid containers before this decision and 12
+after, with the terminal taking all twelve at rest and the verdict's four only when a verdict exists;
+`facts.html` 0 grid containers, one table, no pair of elements a reader compares side by side. A
+measurement that produces no change is a result: the next reader should be able to tell "not measured"
+from "measured, and it should not change", and this entry is where that difference is recorded.
