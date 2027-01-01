@@ -5,27 +5,29 @@ check_self_tests.py reports guards "proved able to fail by a unit test that ran 
 about the case, and until this probe it was asserted rather than measured: the census shows the case
 runs and passes, which is not the same as the case being about the guard.
 
-This neuters each guard - a `return 0` at the top of main(), a guard that always says everything is
-fine - and runs the case the census chose for it. A case that still passes is not a case about the
-guard's verdict: either it calls an inner function (fine, and this probe cannot judge that one) or it
-was never about the guard at all.
+Two mutations, because a case can be about a guard in two places:
+
+  main   a `return 0` at the top of main() - a guard that always says everything is fine. A case that
+         still passes is not a case about the guard's verdict end to end.
+  below-main
+         the functions the case actually calls on the guard (compare, settle, problems,
+         scenario_failures, ...) answer with nothing. A case that still passes is not about that
+         function either; a case that fails is about the guard's logic one step under the entry point.
 
 Run it in a worktree, so the checkout you are working in is untouched:
 
     git worktree add -f /tmp/probe HEAD
-    python3 scripts/probe_cases.py /tmp/probe /tmp/probe-results.json
+    python3 scripts/probe_cases.py /tmp/probe /tmp/probe-main.json 100 main
+    python3 scripts/probe_cases.py /tmp/probe /tmp/probe-below.json 100 below-main
     git worktree remove --force /tmp/probe
 
-Measured 2027-01-01 on 38 cases, twice: 25 failed with the guard neutered under the census rule of the
-morning, and 17 under the rule of the evening, because the rule now prefers a case named and asserted
-as a refusal, and those reach an inner function - compare(), scenario_failures(), layout_problems(),
-problems() - instead of main(). The 21 that do not go through main() are not weak cases; they are cases
-about the guard's logic one step below the entry point, and telling them apart from cases about a
-helper the guard merely calls is the next question this probe cannot answer.
-
-The number is worth re-taking whenever the census rule changes, and the two groups it prints are the
-work: a case that stops being about its guard shows up here as a guard that moved into the second
-group.
+Measured 2027-01-01 on 38 cases, main mode: 17 failed with main() neutered, so those are cases about
+the guard end to end. The other 21 are the population the below-main mutation exists for, and that
+mode's first numbers are not yet a verdict: 8 failed and 30 passed, and the 30 include guards whose
+case asserts on a list the mutation returns empty and guards whose case asserts on a code the mutation
+returns 0 for. Either the case is about a different function than the one this probe chose, or the
+mutation is not reaching what the case reads - telling those two apart is the next question, and until
+it is answered the below-main number should be read as a description of the mutation, not of the cases.
 """
 from __future__ import annotations
 
@@ -39,19 +41,43 @@ import time
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 OUT = sys.argv[2] if len(sys.argv) > 2 else "/tmp/probe-results.json"
 BUDGET = float(sys.argv[3]) if len(sys.argv) > 3 else 100.0
+MODE = sys.argv[4] if len(sys.argv) > 4 else "main"
 
 NEUTER = "    return 0  # probe: a guard that always says everything is fine\n"
+
+# Appended to the guard's module: the functions the case calls answer with nothing.
+# The mutation has to keep the return type or the number means nothing: a case that asserts
+# "assertNotEqual(code, 0)" passes when the function returns [], because [] != 0. Measured on the first
+# version of this mode - 30 of 38 "still passed", which was the mutation lying, not the cases.
+BELOW_MAIN = """
+for _probe_name in ({names}):
+    if _probe_name in globals():
+        globals()[_probe_name] = (
+            (lambda *a, **k: 0) if _probe_name in ("main", "check", "verify", "run", "audit")
+            else (lambda *a, **k: []))
+"""
 
 
 def chosen_cases():
     """guard file -> case id, chosen by the census itself, so the probe measures the current rule."""
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import check_self_tests
-    _proved, _named, _nocase, proved_by_test, _failing, _exempt, _accepts = check_self_tests.guard_census()
+    _proved, _named, _nocase, proved_by_test, _failing, _exempt, _accepts = \
+        check_self_tests.guard_census()
     return dict(proved_by_test)
 
 
-def neuter(path: str):
+def called_on(guard: str, case: str) -> list:
+    """The attribute names the case calls on the guard, in source order."""
+    path = case.partition("::")[0]
+    with open(os.path.join(ROOT, path), encoding="utf-8") as fh:
+        text = fh.read()
+    stem = guard[:-3] if guard.endswith(".py") else guard
+    names = re.findall(r"\b(?:guard|%s)\s*\.\s*(\w+)\s*\(" % re.escape(stem), text)
+    return sorted(set(names))
+
+
+def neuter_main(path: str):
     """(original text, mutated text) with main() returning 0 immediately, or None when it has no main."""
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
@@ -62,6 +88,16 @@ def neuter(path: str):
     return text, text[:at] + NEUTER + text[at:]
 
 
+def neuter_below(path: str, names: list):
+    """(original text, mutated text) with the named functions answering with nothing."""
+    if not names:
+        return None
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    block = BELOW_MAIN.format(names=", ".join(repr(name) for name in names))
+    return text, text + "\n" + block
+
+
 def main() -> int:
     results = {}
     if os.path.exists(OUT):
@@ -70,7 +106,7 @@ def main() -> int:
     cases = chosen_cases()
     started = time.time()
     for guard, case in sorted(cases.items()):
-        if guard in results:
+        if guard in results and results[guard].get("mode") == MODE:
             continue
         if time.time() - started > BUDGET:
             print("budget spent; %d of %d measured" % (len(results), len(cases)))
@@ -78,9 +114,13 @@ def main() -> int:
         path = os.path.join(ROOT, "scripts", guard)
         if not os.path.exists(path):
             path = os.path.join(ROOT, "bench", guard)
-        made = neuter(path)
+        names = called_on(guard, case) if MODE == "below-main" else []
+        made = neuter_below(path, names) if MODE == "below-main" else neuter_main(path)
         if made is None:
-            results[guard] = {"case": case, "verdict": "no main to neuter"}
+            results[guard] = {"case": case, "mode": MODE, "neutered": names,
+                              "verdict": "nothing to neuter for this mode"}
+            with open(OUT, "w", encoding="utf-8") as fh:
+                json.dump(results, fh, indent=1, sort_keys=True)
             continue
         original, broken = made
         try:
@@ -89,21 +129,22 @@ def main() -> int:
             case_path, _, rest = case.partition("::")
             done = subprocess.run([sys.executable, "-m", "pytest", "%s::%s" % (case_path, rest), "-q"],
                                   cwd=ROOT, capture_output=True, text=True, timeout=90)
-            results[guard] = {"case": case,
+            results[guard] = {"case": case, "mode": MODE, "neutered": names,
                               "verdict": "case failed, so it is about the guard" if done.returncode != 0
                               else "CASE STILL PASSED with the guard neutered"}
         except subprocess.TimeoutExpired:
-            results[guard] = {"case": case, "verdict": "case timed out"}
+            results[guard] = {"case": case, "mode": MODE, "neutered": names,
+                              "verdict": "case timed out"}
         finally:
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(original)
             with open(OUT, "w", encoding="utf-8") as fh:
                 json.dump(results, fh, indent=1, sort_keys=True)
     weak = {g: r for g, r in results.items() if r["verdict"] != "case failed, so it is about the guard"}
-    print("measured %d of %d; %d did not fail when the guard was neutered"
-          % (len(results), len(cases), len(weak)))
+    print("mode %s: measured %d of %d; %d did not fail when the guard was neutered"
+          % (MODE, len(results), len(cases), len(weak)))
     for guard, row in sorted(weak.items()):
-        print("   %-32s %s" % (guard, row["verdict"]))
+        print("   %-32s %s %s" % (guard, row["verdict"], row.get("neutered") or ""))
     return 0
 
 
