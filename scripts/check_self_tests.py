@@ -42,7 +42,7 @@ FLAG = "--self-test"
 # and passes has never executed the code that prints FAIL, so its green means "no fault found", not
 # "this can find one". The number is the honest state on 2026-12-30 and the only acceptable change is a
 # smaller one: adding a guard with no case raises it and fails this run.
-ACCEPTANCE_ONLY_MAX = 3  # 2027-01-01: 14 measured. Guards whose chosen case asserts only that the
+ACCEPTANCE_ONLY_MAX = 2  # 2027-01-01: 14 measured. Guards whose chosen case asserts only that the
 # guard accepts a good input. They are exercised - the case runs and passes - but nothing has shown them
 # refuse, and the census used to print them as "proved able to fail by a unit test that ran here", which
 # was a stronger claim than the measurement. This number only goes down: writing a case that asserts a
@@ -78,13 +78,14 @@ MARKER = "seen to fail on"
 REFUSAL_ASSERT = re.compile(r"assertNotEqual\s*\(\s*[^)]*,\s*0|assertNotIn|assertRaises|"
                             r"assertIn\s*\(\s*[\"']FAIL|assertGreater|assertTrue\s*\(\s*"
                             r"(?:problems|failures|out|printed|lines|found|code\s*!=\s*0)|"
-                            r"assertEqual\s*\(\s*\w+\s*,\s*[1-9]|assertNotEqual\s*\(\s*\w+\s*,\s*0")
+                            r"assertEqual\s*\(\s*[^,]+,\s*[1-9]|assertNotEqual\s*\(\s*\w+\s*,\s*0|"
+                            r"expect_refusal")
 # Names that say the case expects a refusal. "no_" and "never" were here and were wrong: they match
 # "test_no_declarations_is_accepted", a control case, which then outranked the refusal cases in the same
 # file by sort order. Measured 2027-01-01 - check_land_skips was reported as acceptance-only while it
 # held nine cases, six of them refusals.
 REFUSAL_NAME = re.compile(r"refus|reject|fail|broken|stale|missing|wrong|absent|over_|under_|"
-                          r"too_|not_|without", re.I)
+                          r"too_|not_|without|is_red", re.I)
 
 # script -> the fault its self-test was seen to fail on. Every entry is a proof that was watched,
 # not a hope: the fault is named, and the guard's own output names it too.
