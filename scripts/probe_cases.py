@@ -16,9 +16,16 @@ Run it in a worktree, so the checkout you are working in is untouched:
     python3 scripts/probe_cases.py /tmp/probe /tmp/probe-results.json
     git worktree remove --force /tmp/probe
 
-Measured 2027-01-01 on 38 cases: 25 failed with the guard neutered, and the other 13 call an inner
-function directly - compare(), scenario_failures(), layout_problems(), problems() - which is a case
-about the guard's logic reached one step below main().
+Measured 2027-01-01 on 38 cases, twice: 25 failed with the guard neutered under the census rule of the
+morning, and 17 under the rule of the evening, because the rule now prefers a case named and asserted
+as a refusal, and those reach an inner function - compare(), scenario_failures(), layout_problems(),
+problems() - instead of main(). The 21 that do not go through main() are not weak cases; they are cases
+about the guard's logic one step below the entry point, and telling them apart from cases about a
+helper the guard merely calls is the next question this probe cannot answer.
+
+The number is worth re-taking whenever the census rule changes, and the two groups it prints are the
+work: a case that stops being about its guard shows up here as a guard that moved into the second
+group.
 """
 from __future__ import annotations
 
