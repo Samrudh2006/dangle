@@ -47,7 +47,7 @@ ACCEPTANCE_ONLY_MAX = 2  # 2027-01-01: 14 measured. Guards whose chosen case ass
 # refuse, and the census used to print them as "proved able to fail by a unit test that ran here", which
 # was a stronger claim than the measurement. This number only goes down: writing a case that asserts a
 # refusal, or teaching the census to recognise the assertion style it cannot read yet.
-NO_CASE_MAX = 9  # 2027-01-01: 0 measured. check_section_visuals was the last one; its case is 12 cases in tests/test_section_visuals_case.py, and 7 of them fail against the guard as it stood before that landing, so the case found the fault rather than agreeing with the guard.
+NO_CASE_MAX = 0  # 2027-01-01: 0 measured. check_section_visuals was the last one; its case is 12 cases in tests/test_section_visuals_case.py, and 7 of them fail against the guard as it stood before that landing, so the case found the fault rather than agreeing with the guard.
 
 # Guards with no case that has made them fail, each with the instrument that makes the case expensive.
 # A declaration is a claim and the instrument has to be on the box for the claim to mean anything: the
@@ -192,7 +192,11 @@ def guard_census() -> tuple:
             r"(?:\bimport\s+" + escaped + r"\b"
             r"|(?<![\"'])\b" + escaped + r"\s*\."
             r"|(?<![\"'])\b" + escaped + r"\s*[,)]"
-            r"|scripts[/\\\"',\s]+" + escaped + r"\.py)")
+            r"|scripts[/\\\"',\s]+" + escaped + r"\.py"
+            # The loader idiom this repository uses: load("check_a11y"). A quoted bare module name
+            # handed to a function is a use; a quoted "check_x.py" in a list is a filename. Measured
+            # 2027-01-01, when six real cases in test_guard_fail_cases.py were invisible to the census.
+            r"|[\"']" + escaped + r"[\"']\s*\))")
         # Every case that names the guard, not the first one found. Taking the first was a defect of
         # its own: files open with a control case, so the census ran `test_the_real_page_is_accepted`
         # for check_section_visuals and called the guard proved by a case that only shows it accepts a
