@@ -35,6 +35,10 @@ PAGE = os.path.join(ROOT, "docs", "index.html")
 # its own reading of the page; these are written here so the case breaks the page, not the guard.
 SECTION = re.compile(r"<section([^>]*)>(.*?)</section>", re.S)
 FIGURE = re.compile(r'<figure class="(chart|shot)[^"]*"[^>]*>(.*?)</figure>', re.S)
+# The hero's visual is not a figure any more: it is the provider-space stage, an image with a
+# canvas laid over it. The case that removes a section's visual has to remove the thing the page
+# actually carries, or it proves nothing about the guard.
+STAGE = re.compile(r'<div class="hero-stage">.*?</div>', re.S)
 BAR = re.compile(r'<span class="bar')
 
 
@@ -102,9 +106,9 @@ class SectionVisuals(unittest.TestCase):
     def test_a_section_that_lost_its_visual_is_refused(self):
         def strip_hero(text):
             body = body_of(text, "hero")
-            figure = FIGURE.search(body)
-            assert figure, "the hero section carries no figure to remove"
-            return with_body(text, "hero", body.replace(figure.group(0), "", 1))
+            visual = FIGURE.search(body) or STAGE.search(body)
+            assert visual, "the hero section carries no visual to remove"
+            return with_body(text, "hero", body.replace(visual.group(0), "", 1))
 
         code, printed = run(check_section_visuals, break_page(strip_hero))
         self.assertNotEqual(code, 0, "a hero with no capture was accepted: %s" % printed)

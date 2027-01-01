@@ -90,24 +90,18 @@ html.js .mo.in,html.js .mo-row.in,html.js .mo-w.in,html.js .mo-rule.in,html.js .
 }
 </style>
 <style>
-/* Two faults of the same kind.
-
-1. The hero. section.hero is display:block, so the claim and the verdict panel
-stacked and the claim sat alone in a narrow left column with the right half of
-the band empty. Claim left, panel right at the container edge, claim first in
-the DOM.
-2. The figures row. section.stats outranks .stats and sets display:block, so the
-four figures stacked in a column instead of sitting in the row the stylesheet
-asks for. */
+/* Both of these were display:block, which stacks what the stylesheet asked to sit side by side: the
+   claim and the verdict panel in the hero, the four figures in the row. Claim first in the DOM. */
 section.stats{display:flex;flex-wrap:wrap}
 @media(min-width:901px){
 section.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:44px;
 align-items:start;padding:52px 0 34px}
-/* Twelve tracks, each block naming its span: prose seven, panel five, the screenshot all twelve.
-   Acceptance is the computed grid-template-columns: twelve at 1440, one at 390. */
+/* Twelve tracks, each naming its span: prose seven, panel five, the hero visual all twelve. */
 section.hero>div:first-child{grid-column:1 / span 7;grid-row:1}
 section.hero .panel{grid-column:8 / span 5;grid-row:1;margin-top:0}
-section.hero>figure{grid-column:1 / -1}
+section.hero>.hero-stage{grid-column:1 / -1;position:relative;line-height:0}
+.hero-stage img,.hero-stage canvas{width:100%;height:auto;display:block}
+.hero-stage canvas{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}
 }
 </style><style>
 /* --- mechanisms: one technique, one consequence, one proof --- */
@@ -186,7 +180,7 @@ color: var(--ink); max-width: 34ch; }
 <div class="row"><div><b>false positives</b><div class="sub">of 388 real hosts, none dangling</div></div><div class="big">0</div></div>
 </div>
 </div>
-<figure class="shot hero-shot"><picture><source media="(max-width:640px)" srcset="img/dg-console-390.png"><img src="img/dg-console-1440.png" width="1440" height="1000" alt="A real capture of the console in this repository at 1440 pixels, after checking dangle-nfott6n9oi1u.herokuapp.com: verdict candidate, provider heroku, zone probed herokuapp.com, resolver cloudflare, and the line &quot;489 ms in this tab&quot; above the chain it followed."></picture><figcaption>The product: the repository's own package running in the reader's tab, the chain it followed, the verdict it supports. <a href="./console.html?run=1&amp;i=dangle-nfott6n9oi1u.herokuapp.com">Run this lookup yourself</a>.</figcaption></figure>
+<div class="hero-stage"><img id="hero-svg" src="hero.svg" width="940" height="620" alt="Provider fingerprints with the claimable ones marked, and the traced chain that reached one."><canvas id="hero-c" width="940" height="620" aria-hidden="true"></canvas></div>
 </section>
 
 <section class="stats">
@@ -302,7 +296,7 @@ python3 -m dangle scan example.com --format json --out report.json
 python3 -m dangle fingerprints --verify                    # re-probe every provider</pre>
 
 <figure class="shot"><picture><source media="(max-width:640px)" srcset="img/console-refusal-1-390.png"><img src="img/console-refusal-1.png" width="1440" height="1013" alt="The console at 1440 after the input -dash.com: it keeps the input and answers that a hostname label cannot begin or end with a hyphen, instead of guessing a hostname."></picture><figcaption>Real capture: the console refusing an input, driven at both widths by <span class="mono">bench/console_inputs.py</span>.</figcaption></figure>
-</div></section>
+</div><figure class="shot hero-shot"><picture><source media="(max-width:640px)" srcset="img/dg-console-390.png"><img src="img/dg-console-1440.png" width="1440" height="1000" alt="A real capture of the console after checking a herokuapp.com name: candidate, provider heroku, resolver cloudflare."></picture><figcaption>The product: the repository's own package running in the reader's tab. <a href="./console.html">Open the console</a>.</figcaption></figure></section>
 
 <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
 <p style="margin:0">dangle 1.0.0 &middot; MIT &middot; Python 3.9+ &middot; measured 2026-12-24</p>
@@ -367,4 +361,4 @@ if((e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))&&!panel.hasAttribute('op
 <script>/* An in-page jump has to clear the sticky header. Measure it rather than assume a
 number: several of these pages wrap the header to two rows on a narrow screen. */
 (function(){function f(){var b=0;document.querySelectorAll("body *").forEach(function(el){var c=getComputedStyle(el);if((c.position==="sticky"||c.position==="fixed")&&el.getBoundingClientRect().top<=2){var r=el.getBoundingClientRect();if(r.height>10&&r.bottom>b)b=r.bottom;}});document.documentElement.style.scrollPaddingTop=Math.round(b+12)+"px";}f();addEventListener("load",f);addEventListener("resize",f);})();</script>
-</body></html>
+<script src="hero.js" defer></script></body></html>
