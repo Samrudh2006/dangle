@@ -12,7 +12,13 @@ Three claims are checked, and each was written by a case that failed on it
 
   * the declared name is a guard in the gate, so the declaration is about something that runs;
   * the reason names where the question is answered, and a workflow in this repository runs the gate;
-  * a reason that says a token is what the guard needs is backed by a workflow that hands one over.
+  * a reason that says a token is what the guard needs is backed by the step that runs the gate
+    receiving that token.
+
+The third is checked on the step, not on the file. The first version of this looked for the token
+anywhere in the workflow and was satisfied by a token handed to some other job - which is the same
+mistake as a permission granted standing in for a credential delivered, one level in. A token that
+the gate step does not receive is not delivered to the guard that needed it.
 
     python3 scripts/check_land_skips.py
     python3 scripts/check_land_skips.py --skip-file /tmp/land_skip.json --workflows /tmp/wf
@@ -37,6 +43,7 @@ WHERE = re.compile(r"\bCI\b|workflow|GitHub Actions|scheduled run|nightly run", 
 TOKEN = re.compile(r"\btoken\b", re.I)
 HANDS_TOKEN = "GITHUB_TOKEN"
 RUNS_THE_GATE = "check_all.py"
+STEP = re.compile(r"^\s*-\s")
 
 
 def declared(path: str):
@@ -59,17 +66,42 @@ def declared(path: str):
     return out, []
 
 
-def workflow_text(directory: str) -> str:
-    """Every workflow in one string: the question is whether the place exists, not which file it is."""
+def workflow_files(directory: str) -> list:
+    """[(file name, text)] for every workflow, so a failure can name the file it read."""
+    out = []
     if not os.path.isdir(directory):
-        return ""
-    text = []
+        return out
     for name in sorted(os.listdir(directory)):
         if not name.endswith((".yml", ".yaml")):
             continue
         with open(os.path.join(directory, name), encoding="utf-8") as fh:
-            text.append(fh.read())
-    return "\n".join(text)
+            out.append((name, fh.read()))
+    return out
+
+
+def step_with(text: str, marker: str):
+    """The one list item (a step) that contains the marker line, or "" when nothing does.
+
+    A step is a YAML list item at one indent: it starts at the nearest `- ` line above the marker and
+    ends at the next `- ` line at that same indent. What the step carries is what the command in it
+    receives; a variable in a different step is a different process.
+    """
+    lines = text.splitlines()
+    at = next((i for i, line in enumerate(lines) if marker in line), None)
+    if at is None:
+        return ""
+    start = 0
+    for i in range(at, -1, -1):
+        if STEP.match(lines[i]):
+            start = i
+            break
+    indent = len(lines[start]) - len(lines[start].lstrip())
+    end = len(lines)
+    for j in range(start + 1, len(lines)):
+        if STEP.match(lines[j]) and len(lines[j]) - len(lines[j].lstrip()) == indent:
+            end = j
+            break
+    return "\n".join(lines[start:end])
 
 
 def check(skip_file: str = SKIP_FILE, workflows: str = WORKFLOWS):
@@ -80,7 +112,9 @@ def check(skip_file: str = SKIP_FILE, workflows: str = WORKFLOWS):
     import check_all
     gate = {os.path.relpath(path, ROOT).replace(os.sep, "/") for path, _ in check_all.guards()}
     gate |= {os.path.basename(name) for name in gate}
-    text = workflow_text(workflows)
+    files = workflow_files(workflows)
+    # The steps that actually run the gate: the only places a guard's question can be asked in CI.
+    gate_steps = [(name, step) for name, text in files for step in (step_with(text, RUNS_THE_GATE),) if step]
     for name, reason in sorted(declared_guards.items()):
         if name not in gate:
             problems.append("STALE %s is excused and is not a guard in the gate: a declaration about "
@@ -90,17 +124,20 @@ def check(skip_file: str = SKIP_FILE, workflows: str = WORKFLOWS):
             problems.append("UNANSWERED %s says it cannot decide here and does not say where the "
                             "question is answered instead" % name)
             continue
-        if not text:
+        if not files:
             problems.append("NO WORKFLOW %s is answered in CI and this repository has no workflow "
                             "that could run it" % name)
             continue
-        if RUNS_THE_GATE not in text:
+        if not gate_steps:
             problems.append("NO GATE %s is answered in CI and no workflow runs check_all.py, so the "
                             "gate that would ask the question never runs there" % name)
             continue
-        if TOKEN.search(reason) and HANDS_TOKEN not in text:
-            problems.append("NO TOKEN %s says it needs a token and no workflow hands one to the "
-                            "step: a permission granted is not a credential delivered" % name)
+        if TOKEN.search(reason):
+            holders = [where for where, step in gate_steps if HANDS_TOKEN in step]
+            if not holders:
+                problems.append("NO TOKEN %s says it needs a token and the step that runs the gate "
+                                "receives none: a permission granted is not a credential delivered"
+                                % name)
     return problems, len(declared_guards)
 
 

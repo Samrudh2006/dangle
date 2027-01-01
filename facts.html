@@ -148,7 +148,7 @@ it, row by row, with each host's target and both verdicts.</p>
 
 <h2>Fingerprint liveness</h2>
 <p><code>dangle fingerprints --verify</code> re-probes every provider with a fresh random label and compares the
-response to the stored fingerprint. Re-probed on 2026-12-30 against the table derived on 2026-12-24: <strong>66 of 67</strong>
+response to the stored fingerprint. Re-probed on 2026-12-31 against the table derived on 2026-12-24: <strong>66 of 67</strong>
 matched, 0 drifted, 1 unprobeable, 0 unreachable. The same command runs nightly in CI, on the schedule at the top of .github/workflows/ci.yml. How fresh
 this record is depends on push discipline as much as on the schedule: GitHub drops scheduled fires under
 queue pressure, and on 29 December this repository's own nightly was lost to nineteen pushes inside one

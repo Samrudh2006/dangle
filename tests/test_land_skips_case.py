@@ -29,8 +29,13 @@ PLAIN_REASON = ("the case that proves this guard fails runs in another lane, and
                 "lane is where the question is answered.")
 
 
-def workflow(hands_token=True, runs_the_gate=True) -> str:
-    body = "jobs:\n  guards:\n    steps:\n      - name: every guard\n"
+def workflow(hands_token=True, runs_the_gate=True, token_elsewhere=False) -> str:
+    """A workflow shaped like the one this repository ships: one step runs the gate."""
+    body = "jobs:\n  guards:\n    steps:\n      - name: checkout\n        uses: actions/checkout@v4\n"
+    if token_elsewhere:
+        # A token handed to some other step is not handed to the gate: a different process.
+        body += "      - name: something else\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        run: echo hi\n"
+    body += "      - name: every guard\n"
     if runs_the_gate:
         body += "        run: python scripts/check_all.py\n"
     if hands_token:
@@ -96,6 +101,14 @@ class Excuses(unittest.TestCase):
         skip, flows = build({"check_nightly_freshness.py": TOKEN_REASON}, hands_token=False)
         code, printed = run(skip, flows)
         self.assertNotEqual(code, 0, "a token was claimed and never handed over: %s" % printed)
+        self.assertIn("NO TOKEN", printed)
+
+    def test_a_token_handed_to_another_step_is_not_handed_to_the_gate(self):
+        """The first version of this guard read the file and was satisfied by exactly this."""
+        skip, flows = build({"check_nightly_freshness.py": TOKEN_REASON},
+                            hands_token=False, token_elsewhere=True)
+        code, printed = run(skip, flows)
+        self.assertNotEqual(code, 0, "a token in another step was accepted as delivered: %s" % printed)
         self.assertIn("NO TOKEN", printed)
 
     def test_a_file_that_is_not_an_object_is_refused(self):
