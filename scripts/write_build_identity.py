@@ -21,6 +21,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 
 import atomic_io  # noqa: E402  (scripts/ on sys.path)
 
@@ -30,7 +31,7 @@ DOCS = os.path.join(ROOT, "docs")
 # The files a reader actually receives, in the order the pages load them. Images are left out
 # on purpose: they are content the pages point at, not the page, and a capture can be
 # regenerated without the page changing.
-FILES = ("index.html", "facts.html", "console.html", "theme.css", "fonts/fonts.css")
+FILES = ("index.html", "facts.html", "console.html", "theme.css", "fonts/fonts.css", "build.js")
 
 
 def digest(path: str) -> str:
@@ -44,14 +45,15 @@ def fingerprint(docs: str = DOCS) -> dict:
         path = os.path.join(docs, name)
         if os.path.exists(path):
             pages[name] = digest(path)
-    return {"schema": 1, "note": NOTE, "pages": pages}
+    return {"schema": 1, "note": NOTE, "files": pages}
 
 
 NOTE = ("The sha256 of each file this site is made of, so a checker can name the build it "
         "measured without access to the repository: fetch build.json, hash the page you got, "
-        "compare. generated_from_commit is the commit whose tree these pages were generated from - "
-        "always the parent of the commit that carries this file, because the record is written "
-        "before that commit exists. This file does not hash itself.")
+        "compare. `commit` is the commit whose tree these pages were generated from - always the "
+        "parent of the commit that carries this file, because the record is written before that "
+        "commit exists. `generated` is when the record was written, UTC. `files` maps each served "
+        "path to the sha256 of the bytes served. This file does not hash itself.")
 
 
 def head_commit(root: str = ROOT) -> str:
@@ -71,16 +73,17 @@ def head_commit(root: str = ROOT) -> str:
 def main() -> int:
     data = fingerprint()
     commit = head_commit()
+    # The fleet standard, soc-suite docs/land-gate-handoff.md at 54ba4f7: `commit`, `generated`,
+    # `files` - one spelling, because the hub's live job reads every page uniformly. The short sha is
+    # not stored: it is the first seven characters of `commit`, and a second spelling of one fact is
+    # how the six key names the sweep found happened.
     if commit:
-        # Named for what it is. The record is written before the commit that will carry it exists, so
-        # this is always the parent: the tree the pages were generated from. Calling the field
-        # "commit" implied the commit a reader is looking at, which is one ahead of the truth.
-        data["generated_from_commit"] = commit
-        data["generated_from_commit_short"] = commit[:7]
+        data["commit"] = commit
+    data["generated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     out = os.path.join(DOCS, "build.json")
     atomic_io.write_json(out, data, sort_keys=True)
     print("wrote docs/build.json: %d file(s) hashed, commit %s"
-          % (len(data["pages"]), data.get("generated_from_commit_short", "(no repository)")))
+          % (len(data["files"]), (data.get("commit") or "(no repository)")[:7]))
     return 0
 
 

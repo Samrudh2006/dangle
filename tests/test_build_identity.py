@@ -88,8 +88,15 @@ class BuildIdentity(unittest.TestCase):
                             "clone", "-q", "--shared", ROOT, clone], check=True)
             # The clone is brought up to the working tree, because the subject is the code and the
             # record under test, not whatever happens to be committed while a change is in flight.
-            changed = subprocess.run(["git", "-C", ROOT, "diff", "--name-only", "HEAD"],
-                                     capture_output=True, text=True).stdout.split()
+            # Modified files and new ones. A file that the record lists but git does not have yet is
+            # part of the tree under test: on 2027-01-01 the record gained docs/build.js, the clone
+            # copied only tracked modifications, and this case failed with "build.js is listed in
+            # build.json and is not on disk" - true of the clone and false of the tree.
+            changed = (subprocess.run(["git", "-C", ROOT, "diff", "--name-only", "HEAD"],
+                                      capture_output=True, text=True).stdout.split()
+                       + subprocess.run(["git", "-C", ROOT, "ls-files", "--others",
+                                         "--exclude-standard"],
+                                        capture_output=True, text=True).stdout.split())
             for rel in changed:
                 source = os.path.join(ROOT, rel)
                 target = os.path.join(clone, rel)

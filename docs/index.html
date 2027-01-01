@@ -303,6 +303,7 @@ python3 -m dangle fingerprints --verify                    # re-probe every prov
 <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
 <p style="margin:0">dangle 1.0.0 &middot; MIT &middot; Python 3.9+ &middot; measured 2026-12-24</p>
 <p style="margin:0"><a href="facts.html">facts.html</a> &middot; <a href="https://github.com/Samrudh2006/dangle">github.com/Samrudh2006/dangle</a> &middot; <a href="https://samrudh2006.github.io/dangle/build.json">build identity</a> &middot; corpus and ground truth committed</p>
+<p style="margin:0" id="build-line">build record: loading</p>
 </div></footer>
 </main>
 <div class="syssearch" id="syssearch" role="dialog" aria-modal="true" aria-label="Search this page">
@@ -356,6 +357,7 @@ if((e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key==='k'))&&!panel.hasAttribute('op
 })();
 </script>
 
+<script src="build.js" defer></script>
 <script src="system.js" defer></script>
 <script src="mech.js" defer></script>
 <script>/* An in-page jump has to clear the sticky header. Measure it rather than assume a

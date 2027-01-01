@@ -48,8 +48,10 @@ def check(docs: str = DOCS) -> list:
         except json.JSONDecodeError as exc:
             return ["MISSING docs/build.json is not JSON: %s" % exc]
     problems = commit_problems(recorded, docs)
-    pages = recorded.get("pages") or {}
-    current = fingerprint(docs)["pages"]
+    # `files` is the fleet's spelling; `pages` is what this repository wrote before the rename, and
+    # a record written then is still checked rather than refused for having the older field name.
+    pages = recorded.get("files") or recorded.get("pages") or {}
+    current = fingerprint(docs)["files"]
     for name, want in pages.items():
         got = current.get(name)
         if got is None:
@@ -77,7 +79,7 @@ def commit_problems(recorded: dict, docs: str = DOCS) -> list:
     import subprocess
     # generated_from_commit is the honest name; "commit" is read too, so a record written before the
     # rename is still checked rather than refused for having the wrong field name.
-    commit = (recorded or {}).get("generated_from_commit") or (recorded or {}).get("commit")
+    commit = (recorded or {}).get("commit") or (recorded or {}).get("generated_from_commit")
     if not commit:
         return ["UNNAMED docs/build.json names no commit, so a reader cannot say which build the "
                 "page is: run python3 scripts/write_build_identity.py"]
@@ -142,7 +144,8 @@ def main() -> int:
         print("  run python3 scripts/write_build_identity.py and commit docs/build.json")
         return 1
     with open(os.path.join(args.docs, "build.json"), encoding="utf-8") as fh:
-        n = len(json.load(fh).get("pages") or {})
+        record = json.load(fh)
+        n = len(record.get("files") or record.get("pages") or {})
     print("ok   docs/build.json matches %d file(s) of the site" % n)
     return 0
 
