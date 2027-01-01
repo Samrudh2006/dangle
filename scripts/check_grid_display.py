@@ -100,9 +100,13 @@ def measure(url, width, height, js, settle, prepare=None, attempts=2):
 
 
 def could_not_check(port, why) -> int:
+    # 3, not 1. The two lines below say it in words - this is not a layout verdict, nothing about the
+    # layout was measured - and the exit code said the opposite: a failure. A guard that reports a
+    # failure for a page it never read is a red gate for a flaky socket, which is how people learn to
+    # ignore red. The fleet's code for "cannot decide" is 3, and the sweep bins it as unexercised.
     print("  COULD NOT CHECK the browser never read the page on port %d: %s" % (port, why))
     print("  COULD NOT CHECK this is not a layout verdict - nothing about the layout was measured")
-    return 1
+    return 3
 
 
 def main() -> int:

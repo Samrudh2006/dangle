@@ -19,6 +19,7 @@ import functools
 import http.server
 import json
 import os
+import shutil
 import sys
 import threading
 import time
@@ -47,7 +48,21 @@ def pages_with_palette():
     return out
 
 
+def instrument_available() -> bool:
+    """Whether the browser this guard measures with is on the box at all.
+
+    Without this the guard constructed a browser on a box that has none and died in a traceback:
+    a red gate for a missing instrument, which reads exactly like a red gate for a theme control
+    that ignores the system preference.
+    """
+    return shutil.which(os.environ.get("CHROME", "google-chrome")) is not None
+
+
 def main() -> int:
+    if not instrument_available():
+        print("UNEXERCISED no %s on this box, so the theme controls were not driven - install it to "
+              "exercise this guard" % os.environ.get("CHROME", "google-chrome"))
+        return 77
     pages = pages_with_palette()
     if not pages:
         print("  FAIL no page declares the dark palette, so this examined nothing")

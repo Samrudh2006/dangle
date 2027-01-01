@@ -44,11 +44,18 @@ FLAG = "--self-test"
 # smaller one: adding a guard with no case raises it and fails this run.
 NO_CASE_MAX = 0  # 2027-01-01: 0 measured. check_section_visuals was the last one; its case is 12 cases in tests/test_section_visuals_case.py, and 7 of them fail against the guard as it stood before that landing, so the case found the fault rather than agreeing with the guard.
 
-# Guards with no case because this environment cannot run what they need, each with the thing that must
-# exist for the reason to be true. A declaration is a claim: "needs a browser" is checked by finding the
-# browser the guard itself launches, and a reason whose evidence is missing fails the run rather than
-# excusing the guard. A false exemption is worse than a broken guard, because a broken guard fails and a
-# false exemption protects nothing while reading as honest.
+# Guards with no case that has made them fail, each with the instrument that makes the case expensive.
+# A declaration is a claim and the instrument has to be on the box for the claim to mean anything: the
+# browser the guard drives is looked for, and an exemption whose browser is missing fails the run rather
+# than excusing the guard. A false exemption is worse than a broken guard, because a broken guard fails
+# and a false exemption protects nothing while reading as honest.
+#
+# Corrected 2027-01-01. The comment here used to say these guards are excused "because this environment
+# cannot run what they need", and that was not true: all three ran green here in about 15 s each
+# (check_console_offline 3 scenarios, check_grid_display 40 grids, check_theme_control 20 behaviours), and
+# they found Chrome with /usr/bin stripped from PATH and CHROME_BIN pointed at nothing. What the rule
+# actually tests is that the browser exists, and what the exemption actually says is that a case for
+# these has to drive one - which is a worklist item, not an impossibility.
 EXEMPT = {
     "check_console_offline.py": ("launches a headless browser", "google-chrome"),
     "check_grid_display.py": ("launches a headless browser", "google-chrome"),

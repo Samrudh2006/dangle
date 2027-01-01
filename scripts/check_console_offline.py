@@ -22,6 +22,7 @@ from __future__ import annotations
 import functools
 import http.server
 import os
+import shutil
 import sys
 import threading
 import time
@@ -64,7 +65,20 @@ def examine(browser, url, pattern, named, not_named):
     }
 
 
+def instrument_available() -> bool:
+    """Whether the browser this guard measures with is on the box at all.
+
+    Without this the guard constructed a browser on a box that has none and died in a traceback:
+    a red gate for a missing instrument, which reads exactly like a red gate for a broken console.
+    """
+    return shutil.which(os.environ.get("CHROME", "google-chrome")) is not None
+
+
 def main() -> int:
+    if not instrument_available():
+        print("UNEXERCISED no %s on this box, so the console's offline behaviour was not driven - "
+              "install it to exercise this guard" % os.environ.get("CHROME", "google-chrome"))
+        return 77
     port = free_port()
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=os.path.join(ROOT, "docs"))
     handler.log_message = lambda *a, **k: None
