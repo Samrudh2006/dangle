@@ -220,7 +220,16 @@ def guard_census() -> tuple:
                 # page-weight refusal cases in tests/test_guard_fail_cases.py were invisible while the
                 # class docstring said which guard they were about. Assertions are still read from the
                 # method alone, so a sibling method's refusal cannot stand in for this one.
-                context = text[classes[-1].start():] if classes else block
+                # The class body, and only the class body: running to the end of the file made every
+                # class in a shared test module look like every other one, so the census attributed
+                # test_a_flattened_grid_is_refused (a layout case) to check_console_offline, because
+                # the module imports both guards. Measured 2027-01-01, from the probe naming the wrong
+                # case for a guard.
+                context = block
+                if classes:
+                    class_start = classes[-1].start()
+                    next_class = text.find("\nclass ", class_start + 1)
+                    context = text[class_start:next_class if next_class != -1 else len(text)]
                 if not names_it.search(context):
                     continue
                 rel = os.path.relpath(path, ROOT).replace(os.sep, "/")

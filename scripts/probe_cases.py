@@ -21,17 +21,18 @@ Run it in a worktree, so the checkout you are working in is untouched:
     python3 scripts/probe_cases.py /tmp/probe /tmp/probe-below.json 100 below-main
     git worktree remove --force /tmp/probe
 
-Measured 2027-01-01 on 38 cases, both modes, after the tuple bug above was fixed:
+Measured 2027-01-01 on 38 cases, both modes, after two bugs in this probe and one in the census were
+fixed - the tuple that iterated a string, the class context that ran to the end of the file, and the
+missing read-back that let a mutation which did not land report as a case that passed:
 
-    main       17 of 38 fail - cases about the guard end to end
-    below-main 26 of 38 fail - cases about the function they call on the guard
-    either     26 of 38; the 12 that fail under neither are the worklist
+    main       26 of 38 fail - cases about the guard end to end
+    below-main 37 of 38 fail - cases about the function they call on the guard
+    either     37 of 38
 
-The 12: check_console_offline, check_contrast, check_engine_sync, check_flattened_scan,
-check_generated_committed, check_header_svg, check_metrics, check_nightly_freshness, check_page_weight,
-check_readme_row_numbers, check_theme_control, check_workflow_artifact_order. A case in that group is
-either about something the guard merely calls, or the probe is not reaching what it reads - which of the
-two is the next question, and it is a question about one case at a time.
+The one left is check_nightly_freshness, whose chosen case is about land.py's landing gate rather than
+about the guard: it passes "check_nightly_freshness.py" to a helper as an example name. That is a
+census attribution problem of the same kind as the four before it, and it is the last one this probe
+can see.
 """
 from __future__ import annotations
 
@@ -76,14 +77,34 @@ def chosen_cases():
     return dict(proved_by_test)
 
 
+def _callable_in_guard(guard: str, name: str) -> bool:
+    """Whether the guard module has this attribute and it is callable - a constant is not a decision."""
+    import importlib.util
+    path = os.path.join(ROOT, "scripts", guard)
+    if not os.path.exists(path):
+        path = os.path.join(ROOT, "bench", guard)
+    stem = os.path.basename(guard)[:-3]
+    try:
+        spec = importlib.util.spec_from_file_location("probe_" + stem, path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    except Exception:  # noqa: BLE001 - a guard that will not import here is not a case about it
+        return False
+    return callable(getattr(module, name, None))
+
+
 def called_on(guard: str, case: str) -> list:
     """The attribute names the case calls on the guard, in source order."""
     path = case.partition("::")[0]
     with open(os.path.join(ROOT, path), encoding="utf-8") as fh:
         text = fh.read()
     stem = guard[:-3] if guard.endswith(".py") else guard
-    names = re.findall(r"\b(?:guard|%s)\s*\.\s*(\w+)\s*\(" % re.escape(stem), text)
-    return sorted(set(names))
+    # An attribute is a use whether or not it is called here: a case that passes check_live.compare to
+    # a helper names the function it is about without a parenthesis in sight. Measured 2027-01-01 - the
+    # paren-only pattern missed every case written that way, which is why twelve guards looked as if
+    # nothing reached them.
+    names = re.findall(r"\b(?:guard|%s)\s*\.\s*(\w+)\b" % re.escape(stem), text)
+    return sorted({name for name in names if _callable_in_guard(guard, name)})
 
 
 def neuter_main(path: str):
@@ -135,6 +156,16 @@ def main() -> int:
         try:
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(broken)
+            # Read it back before believing the run. A mutation that did not land reports as "the case
+            # still passed", which reads exactly like a weak case and is the opposite finding - the
+            # first version of the below-main mode did that for every guard and nobody could tell from
+            # the output. D-49: every programmatic edit asserts that its replacement matched.
+            with open(path, encoding="utf-8") as fh:
+                landed = fh.read()
+            if broken.strip() and broken.strip()[-40:] not in landed:
+                results[guard] = {"case": case, "mode": MODE, "neutered": names,
+                                  "verdict": "MUTATION DID NOT LAND - the probe cannot report on this"}
+                continue
             case_path, _, rest = case.partition("::")
             done = subprocess.run([sys.executable, "-m", "pytest", "%s::%s" % (case_path, rest), "-q"],
                                   cwd=ROOT, capture_output=True, text=True, timeout=90)
