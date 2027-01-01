@@ -59,47 +59,54 @@ def build(skip_doc, **workflow_kwargs):
     return skip, flows
 
 
-def run(skip_file, workflows):
+def run(guard, skip_file, workflows):
+    """Run the guard the case is about.
+
+    The guard is passed in rather than reached through the module name so that every case names it.
+    Measured 2027-01-01: the census finds a guard's cases by looking for its name inside the test
+    method, and a case that went through a bare helper named nothing, so nine cases with six refusals
+    in them counted as one acceptance case.
+    """
     out = io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-        code = check_land_skips.main(["--skip-file", skip_file, "--workflows", workflows])
+        code = guard.main(["--skip-file", skip_file, "--workflows", workflows])
     return code, out.getvalue()
 
 
 class Excuses(unittest.TestCase):
     def test_a_declaration_answered_by_a_workflow_with_the_token_is_accepted(self):
         skip, flows = build({"check_nightly_freshness.py": TOKEN_REASON})
-        code, printed = run(skip, flows)
+        code, printed = run(check_land_skips, skip, flows)
         self.assertEqual(code, 0, printed)
 
     def test_no_declarations_is_accepted(self):
         home = tempfile.mkdtemp()
-        code, printed = run(os.path.join(home, "absent.json"), os.path.join(home, "nope"))
+        code, printed = run(check_land_skips, os.path.join(home, "absent.json"), os.path.join(home, "nope"))
         self.assertEqual(code, 0, printed)
         self.assertIn("no guard is excused", printed)
 
     def test_a_declaration_about_a_guard_that_is_not_in_the_gate_is_refused(self):
         skip, flows = build({"check_that_never_existed.py": TOKEN_REASON})
-        code, printed = run(skip, flows)
+        code, printed = run(check_land_skips, skip, flows)
         self.assertNotEqual(code, 0, "a stale declaration was accepted: %s" % printed)
         self.assertIn("STALE", printed)
 
     def test_a_reason_that_does_not_say_where_the_question_is_answered_is_refused(self):
         skip, flows = build({"check_nightly_freshness.py": "it cannot run on this box, so it is skipped"})
-        code, printed = run(skip, flows)
+        code, printed = run(check_land_skips, skip, flows)
         self.assertNotEqual(code, 0, "an excuse with no destination was accepted: %s" % printed)
         self.assertIn("UNANSWERED", printed)
 
     def test_a_reason_naming_ci_where_no_workflow_runs_the_gate_is_refused(self):
         skip, flows = build({"check_nightly_freshness.py": PLAIN_REASON}, runs_the_gate=False)
-        code, printed = run(skip, flows)
+        code, printed = run(check_land_skips, skip, flows)
         self.assertNotEqual(code, 0, "CI was named and no workflow runs the gate: %s" % printed)
         self.assertIn("NO GATE", printed)
 
     def test_a_reason_that_needs_a_token_where_no_workflow_hands_one_is_refused(self):
         """A permission granted is not a credential delivered: the step has to receive it."""
         skip, flows = build({"check_nightly_freshness.py": TOKEN_REASON}, hands_token=False)
-        code, printed = run(skip, flows)
+        code, printed = run(check_land_skips, skip, flows)
         self.assertNotEqual(code, 0, "a token was claimed and never handed over: %s" % printed)
         self.assertIn("NO TOKEN", printed)
 
@@ -107,19 +114,19 @@ class Excuses(unittest.TestCase):
         """The first version of this guard read the file and was satisfied by exactly this."""
         skip, flows = build({"check_nightly_freshness.py": TOKEN_REASON},
                             hands_token=False, token_elsewhere=True)
-        code, printed = run(skip, flows)
+        code, printed = run(check_land_skips, skip, flows)
         self.assertNotEqual(code, 0, "a token in another step was accepted as delivered: %s" % printed)
         self.assertIn("NO TOKEN", printed)
 
     def test_a_file_that_is_not_an_object_is_refused(self):
         skip, flows = build(["check_nightly_freshness.py"])
-        code, printed = run(skip, flows)
+        code, printed = run(check_land_skips, skip, flows)
         self.assertNotEqual(code, 0, "a list was accepted as a declaration file: %s" % printed)
         self.assertIn("must be an object", printed)
 
     def test_the_shipped_file_is_answered_by_the_shipped_workflows(self):
         """The declaration this repository ships, against the workflows it ships: this is the claim."""
-        code, printed = run(check_land_skips.SKIP_FILE, check_land_skips.WORKFLOWS)
+        code, printed = run(check_land_skips, check_land_skips.SKIP_FILE, check_land_skips.WORKFLOWS)
         self.assertEqual(code, 0, printed)
         self.assertIn("excused from the local gate", printed)
 
