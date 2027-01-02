@@ -77,3 +77,13 @@ The rules the gate holds, written down where a reader of the repository can find
 guard's own docstring is not the only place a decision lives.
 
 FLEET-GATE-REFERENCE: docs/check-all-timings.md - the fleet reference for what a gate costs, what a green is worth, and the three outcomes (red, cannot-decide, green). Canonical copy: https://github.com/Samrudh2006/soc-suite/blob/main/docs/check-all-timings.md. This repository carries a pointer, not a copy.
+
+## Where the landing preamble skip lives
+
+scripts/land.py's `preamble_decision` skips the generator chain and the sweep when a sweep record is
+complete for the exact tree being landed, and prints which of the three outcomes each guard got
+("N decided, M undecided, K failed at <key>"). It landed in cadab0a with four cases in
+tests/test_land_reuse_sweep_case.py. Before it, a landing whose gate was already green still spent
+about a hundred seconds regenerating records and re-checking the sweep, which is why six land calls
+on 2 Jan were killed between the last guard and the commit; the first landing after it committed in
+33 seconds.

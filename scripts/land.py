@@ -347,9 +347,20 @@ def preamble_decision(state_path: str) -> tuple:
     if problems:
         return False, ["preamble runs: %s" % line for line in problems]
     doc = check_all.state_record(state_path) or {}
-    return True, ["preamble skipped: the sweep is complete for this key, decided %d of %d at %s"
-                  % (len(doc.get("green") or []), len(check_all.guards()),
-                     str(doc.get("tree"))[:12])]
+    decided = len(doc.get("green") or [])
+    total = len(check_all.guards())
+    undecided = 0
+    try:
+        with open(UNDECIDED, encoding="utf-8") as fh:
+            undecided = len([line for line in fh.read().splitlines() if line.strip()])
+    except OSError:
+        undecided = 0
+    failed = max(0, total - decided - undecided)
+    # "decided 48 of 50" read as a partial run, and the fleet rule is that a 3 is never called green.
+    # The record is complete when the sweep reached the end of the guard list; the guards that could
+    # not look are counted separately, so the line says which of the three outcomes each one got.
+    return True, ["preamble skipped: the sweep is complete for this key, %d decided, %d undecided, "
+                  "%d failed at %s" % (decided, undecided, failed, str(doc.get("tree"))[:12])]
 
 
 # Files this landing's own generators rewrite after the message is written: the site is rebuilt from the

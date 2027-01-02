@@ -161,6 +161,14 @@ def guard_census() -> tuple:
     sweep and the guard refused its planted fault. "Named" means a test exists that mentions the guard -
     it is a case, and it is not run here, so it is reported as existing rather than as proved. "No case"
     is the group that matters: nothing anywhere has ever made those guards fail.
+
+    Where this looks, and the one shape that hides a case from it.
+
+    It reads every tests/*.py, keeps the files whose text names the guard's module (import, attribute
+    use, or the script's path), and then requires the same name inside the class body that holds the
+    test method. A case that imports the guard under an alias - `import check_x as guard` - names
+    nothing the census can see, and was reported as "no case" on 2027-01-02 while sitting in the tree
+    passing five cases. Import the module under its own name.
     """
     import check_all
     tests = {path: open(path, encoding="utf-8").read()

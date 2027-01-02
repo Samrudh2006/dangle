@@ -25,10 +25,12 @@ import check_all  # noqa: E402
 import land  # noqa: E402
 
 
-def record(directory, *, complete=True, tree=None, green=3):
+def record(directory, *, complete=True, tree=None, green=None):
     path = os.path.join(directory, "guards.json")
     doc = {"tree": tree if tree is not None else check_all.tree_key(),
-           "parts": check_all.tree_parts(), "green": ["g%d" % i for i in range(green)],
+           "parts": check_all.tree_parts(),
+           "green": (green if green is not None
+                     else [os.path.relpath(p, ROOT) for p, _ in check_all.guards()]),
            "complete": complete}
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(doc, fh)
@@ -44,7 +46,9 @@ class ReuseSweep(unittest.TestCase):
         self.assertTrue(reuse, lines)
         self.assertEqual(len(lines), 1, lines)
         self.assertIn("preamble skipped", lines[0])
-        self.assertIn("decided 3 of", lines[0])
+        self.assertIn("%d decided" % len(check_all.guards()), lines[0])
+        self.assertIn("undecided", lines[0])
+        self.assertIn("0 failed", lines[0])
         self.assertIn(check_all.tree_key()[:12], lines[0])
 
     def test_an_incomplete_record_does_not_permit(self):
