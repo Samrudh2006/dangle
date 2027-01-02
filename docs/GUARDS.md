@@ -87,3 +87,26 @@ tests/test_land_reuse_sweep_case.py. Before it, a landing whose gate was already
 about a hundred seconds regenerating records and re-checking the sweep, which is why six land calls
 on 2 Jan were killed between the last guard and the commit; the first landing after it committed in
 33 seconds.
+
+## What the page-weight budget measures, and what it does not
+
+check_page_weight.py holds docs/index.html to 40,500 bytes. That budget is 7% of what a reader
+actually downloads. Measured 2027-01-02, at 40,782 bytes of HTML, from the browser's own resource
+timings on the built page:
+
+  png   343,873   (60%)   the section screenshots
+  fonts 134,640   (23%)
+  html   40,782   (7%)
+  js     28,072
+  css    20,899
+  svg     5,640
+  json    1,446
+  total 575,352 bytes over 15 requests
+
+And the load time that buys, measured with Chrome's network emulation rather than localhost:
+375 and 325 ms unthrottled, 6,601 and 6,634 ms at Regular 3G, 11,918 and 11,919 ms at Slow 3G.
+
+So the budget is a discipline on the page's own markup, not a load-time constraint: it stops the HTML
+growing sideways, and the reader's wait is set by the screenshots and the fonts. Any raise should be
+argued against these numbers - what the extra bytes buy, and what they cost on a slow phone - rather
+than against the headroom.
