@@ -437,7 +437,8 @@ def records_content() -> str:
         # and re-checking, none of it about the change. The commit a record names is a fact about the
         # build, like the stamp, and not content any guard reads: check_build_identity reads the
         # hashes in the same file, and those are still in the key below.
-        body = re.sub(r'"commit":\s*"[0-9a-f]{7,40}"', r'"commit": "<the commit it was generated from>"', body)
+        body = re.sub(r'"([a-z_]*commit[a-z_]*)":\s*"[0-9a-f]{7,40}"',
+                      r'"\1": "<the commit it was generated from>"', body)
         body = re.sub(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z?', '<stamp>', body)
         parts.append(path + "\0" + body)
     return "\0".join(parts)
