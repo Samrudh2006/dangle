@@ -17,6 +17,9 @@ jobs:
   fast-gate:
     name: fast gate (not the full gate)
     runs-on: ubuntu-latest
+    # This repository's check_workflow_shell refuses a job with no bound on it, and it is right to:
+    # a workflow that can hang is a workflow nobody can read a verdict from.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
