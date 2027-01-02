@@ -47,6 +47,13 @@ class TypeAhead(unittest.TestCase):
         self.assertTrue(found, "the page said nothing while booting and the guard agreed")
         self.assertIn("status pill", " ".join(found))
 
+    def test_a_disabled_field_is_refused(self):
+        """The affordance is the point: a reader who cannot type during the wait has three seconds of
+        nothing to do, and a field that looks live but refuses input is worse."""
+        found = check_console_typeahead.problems(dict(GOOD_BEFORE, field_disabled=True), GOOD_AFTER)
+        self.assertTrue(found, "the field was disabled during boot and the guard agreed")
+        self.assertIn("cannot type", " ".join(found))
+
     def test_a_missing_field_is_named(self):
         found = check_console_typeahead.problems({"error": "no #host field on the page"}, GOOD_AFTER)
         self.assertEqual(found, ["no #host field on the page"])

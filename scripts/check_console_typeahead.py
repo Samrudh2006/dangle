@@ -31,7 +31,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_grid_display import instrument_available  # noqa: E402
 
-TYPED = "typed-while-the-engine-was-starting.example"
+# A hostname the page accepts, not a placeholder: the page disables the run button for input it
+# cannot look up, so a guard that types nonsense and then demands an enabled button is testing
+# its own nonsense. Measured 2027-01-02.
+TYPED = "typed-while-the-engine-was-starting.example.com"
 
 TYPING_JS = """(() => {
   const el = document.getElementById('host');
@@ -41,7 +44,8 @@ TYPING_JS = """(() => {
   if (!el) return {error: 'no #host field on the page'};
   el.value = "%s";
   el.dispatchEvent(new Event('input', {bubbles: true}));
-  return {typed: el.value, status_before_ready: before, run_disabled_while_booting: !!run.disabled};
+  return {typed: el.value, status_before_ready: before, run_disabled_while_booting: !!run.disabled,
+          field_disabled: !!el.disabled};
 })()""" % TYPED
 
 AFTER_JS = """(() => {
@@ -60,6 +64,9 @@ def problems(before: dict, after: dict) -> list:
     out = []
     if before.get("typed") != TYPED:
         out.append("the field did not take the text typed during boot: %r" % before.get("typed"))
+    if before.get("field_disabled"):
+        out.append("the field is disabled while the engine starts, so the reader cannot type during "
+                   "the wait - which is most of the three seconds")
     if not before.get("run_disabled_while_booting"):
         out.append("the run button is enabled before the engine is ready, so a click during boot "
                    "would either fail silently or queue behind a runtime that is not there")
@@ -97,11 +104,22 @@ def main() -> int:
             before = browser.evaluate(TYPING_JS)
             deadline = time.time() + 60
             while time.time() < deadline:
+                # "engine ready", not "ready": the pill's own boot sentence says "the button enables
+                # when it is ready", so a substring test for "ready" matched the wait it was meant to
+                # wait out. Measured 2027-01-02, on the copy change that added that sentence.
                 now = browser.evaluate("(document.getElementById('status')||{}).textContent || ''")
-                if "ready" in now:
+                if "engine ready" in now:
                     break
                 time.sleep(0.1)
+            # The page flips the pill and enables the button in the same tick, but a guard that reads
+            # the instant it sees "ready" can catch the interval between them and call a working page
+            # broken. Measured 2027-01-02, on this guard's first run after the copy change. Two
+            # seconds is far longer than the gap and far shorter than a hang.
+            deadline = time.time() + 2.0
             after = browser.evaluate(AFTER_JS)
+            while time.time() < deadline and after.get("run_disabled"):
+                time.sleep(0.05)
+                after = browser.evaluate(AFTER_JS)
         except Exception as exc:  # noqa: BLE001 - a page that never loads is a verdict
             why = "%s: %s" % (type(exc).__name__, str(exc)[:160])
         finally:
