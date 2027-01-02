@@ -36,6 +36,10 @@ PAGE = os.path.join(ROOT, "docs", "index.html")
 # its own reading of the page; these are written here so the case breaks the page, not the guard.
 SECTION = re.compile(r"<section([^>]*)>(.*?)</section>", re.S)
 FIGURE = re.compile(r'<figure class="(chart|shot)[^"]*"[^>]*>(.*?)</figure>', re.S)
+# The src of whatever image the figure carries, named by its attribute rather than by the file it
+# happens to point at: the asset pipeline renames images (PNG to WebP was the first rename), and a
+# case pinned to a filename stops breaking the page and starts failing the build instead.
+SRC_ATTR = re.compile(r'\bsrc="[^"]*"', re.I)
 # The hero's visual is not a figure any more: it is the provider-space stage, an image with a
 # canvas laid over it. The case that removes a section's visual has to remove the thing the page
 # actually carries, or it proves nothing about the guard.
@@ -189,7 +193,8 @@ class SectionVisuals(unittest.TestCase):
             body = body_of(text, "run")
             figure = FIGURE.search(body)
             assert figure, "the run section carries no figure to break"
-            broken = replace_once(figure.group(0), "src=\"img/console-refusal-1.png\"", "src=\"\"")
+            broken, emptied = SRC_ATTR.subn('src=""', figure.group(0), count=1)
+            assert emptied == 1, "the run section's figure carries no src attribute to empty"
             return with_body(text, "run", body.replace(figure.group(0), broken, 1))
 
         code, printed = run(check_section_visuals, break_page(lose_src))
