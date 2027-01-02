@@ -18,9 +18,11 @@ import check_all  # noqa: E402
 
 
 class KeyIsCode(unittest.TestCase):
-    def test_the_key_is_built_from_code_diff_and_records(self):
+    def test_the_key_is_built_from_the_worktree_and_the_records(self):
+        """One component for the content, not two: a change sits in the diff before a commit and in
+        the blobs after it, and the pair of them moves across that boundary even when nothing changed."""
         parts = check_all.tree_parts()
-        self.assertEqual(sorted(parts), ["code", "diff", "records"])
+        self.assertEqual(sorted(parts), ["records", "worktree"])
         self.assertNotIn("head", parts,
                          "the key is keyed to HEAD again, so a record-only commit re-runs the sweep")
 
