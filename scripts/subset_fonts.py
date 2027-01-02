@@ -200,15 +200,22 @@ def check() -> tuple:
     # The record proves the files are the ones that were built; this proves they still cover every
     # character, by reading the cmap. It needs brotli to open woff2, so without it the answer is
     # "cannot decide" rather than a pass.
+    # Two instruments, asked for separately and named separately. They were one try/except until a
+    # runner without fontTools reported "no brotli", which sent a night's search after the wrong
+    # package: a cannot-decide has to say which thing it could not find.
+    # A known fault outranks an unknown one, so either branch still reports what is already wrong.
     try:
-        import brotli  # noqa: F401  the woff2 decoder needs it; without it this cannot look at all
-        from fontTools.ttLib import TTFont
+        import brotli  # noqa: F401  the woff2 payload is brotli-compressed
     except ImportError:
-        # A known fault outranks an unknown one: if something is already wrong, saying cannot-decide
-        # would hide it behind a missing tool.
         if problems:
             return 1, problems
-        return 3, ["cannot decide: no brotli, so the woff2 files cannot be opened to read their cmaps"]
+        return 3, ["cannot decide: no brotli, so a woff2 file cannot be decompressed"]
+    try:
+        from fontTools.ttLib import TTFont
+    except ImportError:
+        if problems:
+            return 1, problems
+        return 3, ["cannot decide: no fontTools, so a woff2 file's cmap cannot be read"]
     covered = set()
     for entry in record["files"]:
         try:

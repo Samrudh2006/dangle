@@ -144,6 +144,25 @@ class FontSubsets(unittest.TestCase):
         self.assertTrue(any("generic family" in line for line in lines),
                         "the refusal does not say why: %s" % lines)
 
+    def test_y_no_fonttools_means_cannot_decide_and_says_so(self):
+        """The two instruments are named separately: a missing fontTools is not a missing brotli."""
+        saved = sys.modules.get("fontTools", "absent")
+        sys.modules["fontTools"] = None
+        try:
+            code, lines = subset_fonts.check()
+        finally:
+            if saved == "absent":
+                sys.modules.pop("fontTools", None)
+            else:
+                sys.modules["fontTools"] = saved
+            import importlib
+            importlib.invalidate_caches()
+            import fontTools  # noqa: F401  it must be importable again after this case
+        self.assertIn(code, (1, 3), lines)
+        if code == 3:
+            self.assertTrue(any("fontTools" in line for line in lines),
+                            "a missing fontTools was reported as something else: %s" % lines)
+
     def test_z_no_brotli_means_cannot_decide_rather_than_wrong(self):
         """The answer that will happen on a runner, and the one that must not become a 1."""
         saved = sys.modules.get("brotli", "absent")
