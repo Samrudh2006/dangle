@@ -61,7 +61,15 @@ def calls_in(path: str) -> list:
     return sorted(found)
 
 
-def offenders(directory: str = TESTS) -> list:
+def offenders(directory: str = None) -> list:
+    """Every offending module under `directory`, which defaults to tests/.
+
+    The default is read here rather than bound in the signature: a default argument is fixed
+    when the function is defined, so `offenders()` could only ever look at the real tests/
+    directory and no case could point the guard at a tree it built. Measured 2027-01-02, when
+    the first case for this guard failed because the patch it applied changed nothing.
+    """
+    directory = TESTS if directory is None else directory
     found = []
     for name in sorted(os.listdir(directory)):
         if not name.endswith(".py") or name in ALLOWED:
