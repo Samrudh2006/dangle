@@ -324,7 +324,7 @@
    "value": "0"
   },
   {
-   "computed": 1588,
+   "computed": 1592,
    "derivable": true,
    "file": "bench/data/console-inputs.json",
    "keys": [
@@ -332,10 +332,10 @@
    ],
    "name": "Console boot, warm",
    "note": "a warm boot: the runtime is already cached. The cold boot fetches it from a CDN and is recorded beside this one rather than averaged into it",
-   "value": "1,588"
+   "value": "1,592"
   },
   {
-   "computed": 4285,
+   "computed": 3943,
    "derivable": true,
    "file": "bench/data/console-inputs.json",
    "keys": [
@@ -343,7 +343,7 @@
    ],
    "name": "Console boot, cold",
    "note": "the first boot of a run, which fetches the runtime from a CDN",
-   "value": "4,285"
+   "value": "3,943"
   },
   {
    "computed": null,
@@ -563,7 +563,7 @@
    "value": "84"
   },
   {
-   "computed": 620,
+   "computed": 625,
    "derivable": true,
    "file": "bench/results/runner.json",
    "keys": [
@@ -571,10 +571,10 @@
    ],
    "name": "Tests in the suite",
    "note": "collected and run by scripts/check_all.py, which writes this record after a green run",
-   "value": "620"
+   "value": "625"
   },
   {
-   "computed": 48,
+   "computed": 49,
    "derivable": true,
    "file": "bench/results/runner.json",
    "keys": [
@@ -582,10 +582,10 @@
    ],
    "name": "Guards in the runner",
    "note": "enumerated and run by scripts/check_all.py; the floor is recorded beside it",
-   "value": "48"
+   "value": "49"
   }
  ],
- "measurement_generated": "2027-01-01T18:24:38Z",
+ "measurement_generated": "2027-01-01T22:58:45Z",
  "measurement_generated_from": "the measurement's own time (ran_at in bench/results/runner.json)",
  "tool": "dangle",
  "version": "1.0.0"

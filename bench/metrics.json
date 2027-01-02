@@ -1,5 +1,5 @@
 {
- "built_at": "2027-01-01T21:05:15Z",
+ "built_at": "2027-01-01T22:49:03Z",
  "built_at_from": "the measurement's own time (measured_at in bench/data/console-inputs.json)",
  "data": {
   "claim_sources": {
@@ -757,28 +757,28 @@
   },
   "console": {
    "boot_ms": [
-    1527,
-    1588,
-    1615,
-    4285
+    1591,
+    1592,
+    1594,
+    3943
    ],
-   "boot_ms_cold": 4285,
+   "boot_ms_cold": 3943,
    "boot_ms_note": "the first boot is cold - the runtime is fetched from a CDN - and the rest are warm. A median over all four mixes the two, and its movement between runs is the spread, not the page.",
-   "boot_ms_spread_pct": 180.6,
-   "boot_ms_warm": 1588,
+   "boot_ms_spread_pct": 147.8,
+   "boot_ms_warm": 1592,
    "cli_agreement": {
     "agree_on_dns_only": 4,
     "all_agree_on_dns_only": true,
     "inputs": 4,
     "note": "the console decides on DNS alone because it has no cross-origin fetch, so it is compared with `dangle check --no-http`, which decides on the same evidence. The command line's full verdict is recorded beside it, and differs where the provider's own HTTP reply is what separates a candidate from a finding."
    },
-   "console_sha256": "0baf7968ae0d9295642ef46b0f83e22071a5e18bae8ca8635eac5cd40b88a694",
+   "console_sha256": "bbd87b69c67d3a7f5f728dab49464dbcfd30306b14164c113c96e529af30ed92",
    "distinct_verdicts": 2,
-   "engine_commit": "b01e767",
+   "engine_commit": "544001c",
    "inputs": [
     {
      "agrees_on_dns_only": true,
-     "boot_ms": 4285,
+     "boot_ms": 3943,
      "chain_only": null,
      "cli": {
       "decided_by": "fingerprint",
@@ -788,19 +788,19 @@
       "decided_by": "fingerprint",
       "verdict": "candidate"
      },
-     "console_output": "host      dangle-nfott6n9oi1u.herokuapp.com\nverdict   candidate\nreason    the chain points into herokuapp.com, which answers a name nobody registered, so DNS alone cannot confirm it; only the provider reply can decide a finding\nprovider  heroku (Heroku, claimable=True)\nzone      herokuapp.com\nresolver  cloudflare\nchain\n  dangle-nfott6n9oi1u.herokuapp.com  CNAME  -> va05.ingress.herokuapp.com\n  va05.ingress.herokuapp.com  NOERROR\nsecond observation\n  probe dgjrgoippn0w4n.ingress.herokuapp.com  NOERROR  \n  probe dgnc33ny0ba9oy.herokuapp.com  NOERROR  15.197.132.233,166.117.6.232,166.117.185.84,166.117.192.76\n\n{\n \"host\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n \"checked_at\": \"2027-01-01T21:04:12Z\",\n \"dns\": {\n  \"name\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n  \"hops\": [\n   {\n    \"name\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"va05.ingress.herokuapp.com\",\n    \"ttl\": 300,\n    \"resolver\": \"cloudflare\"\n   },\n   {\n    \"name\": \"va05.ingress.herokuapp.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"15.197.132.233\",\n     \"166.117.6.232\",\n     \"166.117.185.84\",\n     \"166.117.192.76\"\n    ],\n    \"resolver\": \"cloudflare\",\n    \"aaaa_answers\": 0\n   }\n  ],\n  \"target\": \"va05.ingress.herokuapp.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"15.197.132.233\",\n   \"166.117.6.232\",\n   \"166.117.185.84\",\n   \"166.117.192.76\"\n  ],\n  \"resolver\": \"cloudflare\",\n  \"answered\": true\n },\n \"verdict\": \"candidate\",\n \"reason\": \"dns_only_run\",\n \"provider\": {\n  \"id\": \"heroku\",\n  \"service\": \"Heroku\",\n  \"class\": \"confirming\",\n  \"claimable\": true,\n  \"claim_note\": \"app names are first-come; a new app takes the name\",\n  \"reference\": \"https://devcenter.heroku.com/articles/rename-app\",\n  \"matched_target\": \"va05.ingress.herokuapp.com\",\n  \"matched_on\": \"suffix:herokuapp.com\"\n },\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}",
+     "console_output": "host      dangle-nfott6n9oi1u.herokuapp.com\nverdict   candidate\nreason    the chain points into herokuapp.com, which answers a name nobody registered, so DNS alone cannot confirm it; only the provider reply can decide a finding\nprovider  heroku (Heroku, claimable=True)\nzone      herokuapp.com\nresolver  cloudflare\nchain\n  dangle-nfott6n9oi1u.herokuapp.com  CNAME  -> va06.ingress.herokuapp.com\n  va06.ingress.herokuapp.com  NOERROR\nsecond observation\n  probe dg1ied9vq8svb0.ingress.herokuapp.com  NOERROR  \n  probe dgoh1s5ywdk1ah.herokuapp.com  NOERROR  13.248.162.64,35.71.177.79,99.83.176.110,166.117.94.78\n\n{\n \"host\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n \"checked_at\": \"2027-01-01T22:47:59Z\",\n \"dns\": {\n  \"name\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n  \"hops\": [\n   {\n    \"name\": \"dangle-nfott6n9oi1u.herokuapp.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"va06.ingress.herokuapp.com\",\n    \"ttl\": 293,\n    \"resolver\": \"cloudflare\"\n   },\n   {\n    \"name\": \"va06.ingress.herokuapp.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"3.33.240.98\",\n     \"13.248.132.84\",\n     \"76.223.120.82\",\n     \"166.117.102.95\"\n    ],\n    \"resolver\": \"cloudflare\",\n    \"aaaa_answers\": 0\n   }\n  ],\n  \"target\": \"va06.ingress.herokuapp.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"3.33.240.98\",\n   \"13.248.132.84\",\n   \"76.223.120.82\",\n   \"166.117.102.95\"\n  ],\n  \"resolver\": \"cloudflare\",\n  \"answered\": true\n },\n \"verdict\": \"candidate\",\n \"reason\": \"dns_only_run\",\n \"provider\": {\n  \"id\": \"heroku\",\n  \"service\": \"Heroku\",\n  \"class\": \"confirming\",\n  \"claimable\": true,\n  \"claim_note\": \"app names are first-come; a new app takes the name\",\n  \"reference\": \"https://devcenter.heroku.com/articles/rename-app\",\n  \"matched_target\": \"va06.ingress.herokuapp.com\",\n  \"matched_on\": \"suffix:herokuapp.com\"\n },\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}",
      "host": "dangle-nfott6n9oi1u.herokuapp.com",
      "page_errors": [],
      "provider": "heroku (Heroku, claimable=True)",
      "reason": "the chain points into herokuapp.com, which answers a name nobody registered, so DNS alone cannot confirm it; only the provider reply can decide a finding",
      "screenshot": "docs/img/console-input-1.png",
-     "timing": "519 ms in this tab",
+     "timing": "468 ms in this tab",
      "verdict": "candidate",
      "zone": "herokuapp.com"
     },
     {
      "agrees_on_dns_only": true,
-     "boot_ms": 1615,
+     "boot_ms": 1594,
      "chain_only": null,
      "cli": {
       "decided_by": "fingerprint",
@@ -810,19 +810,19 @@
       "decided_by": "fingerprint",
       "verdict": "candidate"
      },
-     "console_output": "host      dangle-ii37ciu8cpku.s3.amazonaws.com\nverdict   candidate\nreason    dns_only_run\nprovider  aws-s3 (Amazon S3 bucket, claimable=True)\nzone      None\nresolver  cloudflare\nchain\n  dangle-ii37ciu8cpku.s3.amazonaws.com  CNAME  -> s3-1-w.amazonaws.com\n  s3-1-w.amazonaws.com  CNAME  -> s3-w.us-east-1.amazonaws.com\n  s3-w.us-east-1.amazonaws.com  NOERROR\nsecond observation\n  probe dg72l8z44bhc5y.us-east-1.amazonaws.com  NXDOMAIN  \n  probe dgzzwfuvrko6lf.amazonaws.com  NXDOMAIN  \n\n{\n \"host\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n \"checked_at\": \"2027-01-01T21:04:16Z\",\n \"dns\": {\n  \"name\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n  \"hops\": [\n   {\n    \"name\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"s3-1-w.amazonaws.com\",\n    \"ttl\": 42821,\n    \"resolver\": \"cloudflare\"\n   },\n   {\n    \"name\": \"s3-1-w.amazonaws.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"s3-w.us-east-1.amazonaws.com\",\n    \"ttl\": 293,\n    \"resolver\": \"cloudflare\"\n   },\n   {\n    \"name\": \"s3-w.us-east-1.amazonaws.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"52.217.90.48\",\n     \"16.15.247.141\",\n     \"52.216.36.114\",\n     \"16.15.252.46\",\n     \"16.15.170.250\",\n     \"54.231.228.98\",\n     \"16.15.236.46\",\n     \"16.15.174.150\"\n    ],\n    \"resolver\": \"cloudflare\",\n    \"aaaa_answers\": 0\n   }\n  ],\n  \"target\": \"s3-w.us-east-1.amazonaws.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"52.217.90.48\",\n   \"16.15.247.141\",\n   \"52.216.36.114\",\n   \"16.15.252.46\",\n   \"16.15.170.250\",\n   \"54.231.228.98\",\n   \"16.15.236.46\",\n   \"16.15.174.150\"\n  ],\n  \"resolver\": \"cloudflare\",\n  \"answered\": true\n },\n \"verdict\": \"candidate\",\n \"reason\": \"dns_only_run\",\n \"provider\": {\n  \"id\": \"aws-s3\",\n  \"service\": \"Amazon S3 bucket\",\n  \"class\": \"confirming\",\n  \"claimable\": true,\n  \"claim_note\": \"bucket names are globally unique; anyone can create the name in their own account\",\n  \"reference\": \"https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingBucket.html\",\n  \"matched_target\": \"s3-1-w.amazonaws.com\",\n  \"matched_on\": \"contains:s3-1-w\"\n },\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}",
+     "console_output": "host      dangle-ii37ciu8cpku.s3.amazonaws.com\nverdict   candidate\nreason    dns_only_run\nprovider  aws-s3 (Amazon S3 bucket, claimable=True)\nzone      None\nresolver  cloudflare\nchain\n  dangle-ii37ciu8cpku.s3.amazonaws.com  CNAME  -> s3-1-w.amazonaws.com\n  s3-1-w.amazonaws.com  CNAME  -> s3-w.us-east-1.amazonaws.com\n  s3-w.us-east-1.amazonaws.com  NOERROR\nsecond observation\n  probe dg52a7nbg5xytq.us-east-1.amazonaws.com  NXDOMAIN  \n  probe dgrgeg9qefvztp.amazonaws.com  NXDOMAIN  \n\n{\n \"host\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n \"checked_at\": \"2027-01-01T22:48:03Z\",\n \"dns\": {\n  \"name\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n  \"hops\": [\n   {\n    \"name\": \"dangle-ii37ciu8cpku.s3.amazonaws.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"s3-1-w.amazonaws.com\",\n    \"ttl\": 42821,\n    \"resolver\": \"cloudflare\"\n   },\n   {\n    \"name\": \"s3-1-w.amazonaws.com\",\n    \"status\": \"CNAME\",\n    \"target\": \"s3-w.us-east-1.amazonaws.com\",\n    \"ttl\": 224,\n    \"resolver\": \"cloudflare\"\n   },\n   {\n    \"name\": \"s3-w.us-east-1.amazonaws.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"16.15.229.145\",\n     \"16.15.162.222\",\n     \"52.217.233.138\",\n     \"16.15.164.204\",\n     \"52.216.214.122\",\n     \"52.217.137.122\",\n     \"54.231.200.122\",\n     \"16.15.207.169\"\n    ],\n    \"resolver\": \"cloudflare\",\n    \"aaaa_answers\": 0\n   }\n  ],\n  \"target\": \"s3-w.us-east-1.amazonaws.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"16.15.229.145\",\n   \"16.15.162.222\",\n   \"52.217.233.138\",\n   \"16.15.164.204\",\n   \"52.216.214.122\",\n   \"52.217.137.122\",\n   \"54.231.200.122\",\n   \"16.15.207.169\"\n  ],\n  \"resolver\": \"cloudflare\",\n  \"answered\": true\n },\n \"verdict\": \"candidate\",\n \"reason\": \"dns_only_run\",\n \"provider\": {\n  \"id\": \"aws-s3\",\n  \"service\": \"Amazon S3 bucket\",\n  \"class\": \"confirming\",\n  \"claimable\": true,\n  \"claim_note\": \"bucket names are globally unique; anyone can create the name in their own account\",\n  \"reference\": \"https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingBucket.html\",\n  \"matched_target\": \"s3-1-w.amazonaws.com\",\n  \"matched_on\": \"contains:s3-1-w\"\n },\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}",
      "host": "dangle-ii37ciu8cpku.s3.amazonaws.com",
      "page_errors": [],
      "provider": "aws-s3 (Amazon S3 bucket, claimable=True)",
      "reason": "dns_only_run",
      "screenshot": "docs/img/console-input-2.png",
-     "timing": "424 ms in this tab",
+     "timing": "381 ms in this tab",
      "verdict": "candidate",
      "zone": "None"
     },
     {
      "agrees_on_dns_only": true,
-     "boot_ms": 1588,
+     "boot_ms": 1591,
      "chain_only": null,
      "cli": {
       "decided_by": "fingerprint",
@@ -832,19 +832,19 @@
       "decided_by": "fingerprint",
       "verdict": "not_a_candidate"
      },
-     "console_output": "host      example.com\nverdict   not_a_candidate\nreason    no_cname_into_a_takeover_prone_provider\nprovider  None\nzone      None\nresolver  cloudflare\nchain\n  example.com  NOERROR\nsecond observation\n  probe dgqwjgyufou812.example.com  NOERROR  \n\n{\n \"host\": \"example.com\",\n \"checked_at\": \"2027-01-01T21:04:21Z\",\n \"dns\": {\n  \"name\": \"example.com\",\n  \"hops\": [\n   {\n    \"name\": \"example.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"172.66.147.243\",\n     \"104.20.23.154\",\n     \"2606:4700:10::ac42:93f3\",\n     \"2606:4700:10::6814:179a\"\n    ],\n    \"resolver\": \"cloudflare\",\n    \"aaaa_answers\": 2\n   }\n  ],\n  \"target\": \"example.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"172.66.147.243\",\n   \"104.20.23.154\",\n   \"2606:4700:10::ac42:93f3\",\n   \"2606:4700:10::6814:179a\"\n  ],\n  \"resolver\": \"cloudflare\",\n  \"answered\": true\n },\n \"verdict\": \"not_a_candidate\",\n \"reason\": \"no_cname_into_a_takeover_prone_provider\",\n \"provider\": null,\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}",
+     "console_output": "host      example.com\nverdict   not_a_candidate\nreason    no_cname_into_a_takeover_prone_provider\nprovider  None\nzone      None\nresolver  cloudflare\nchain\n  example.com  NOERROR\nsecond observation\n  probe dg4drthnl8npgt.example.com  NOERROR  \n\n{\n \"host\": \"example.com\",\n \"checked_at\": \"2027-01-01T22:48:07Z\",\n \"dns\": {\n  \"name\": \"example.com\",\n  \"hops\": [\n   {\n    \"name\": \"example.com\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"104.20.23.154\",\n     \"172.66.147.243\",\n     \"2606:4700:10::ac42:93f3\",\n     \"2606:4700:10::6814:179a\"\n    ],\n    \"resolver\": \"cloudflare\",\n    \"aaaa_answers\": 2\n   }\n  ],\n  \"target\": \"example.com\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"104.20.23.154\",\n   \"172.66.147.243\",\n   \"2606:4700:10::ac42:93f3\",\n   \"2606:4700:10::6814:179a\"\n  ],\n  \"resolver\": \"cloudflare\",\n  \"answered\": true\n },\n \"verdict\": \"not_a_candidate\",\n \"reason\": \"no_cname_into_a_takeover_prone_provider\",\n \"provider\": null,\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}",
      "host": "example.com",
      "page_errors": [],
      "provider": "None",
      "reason": "no_cname_into_a_takeover_prone_provider",
      "screenshot": "docs/img/console-input-3.png",
-     "timing": "313 ms in this tab",
+     "timing": "317 ms in this tab",
      "verdict": "not_a_candidate",
      "zone": "None"
     },
     {
      "agrees_on_dns_only": true,
-     "boot_ms": 1527,
+     "boot_ms": 1592,
      "chain_only": null,
      "cli": {
       "decided_by": "fingerprint",
@@ -854,13 +854,13 @@
       "decided_by": "fingerprint",
       "verdict": "not_a_candidate"
      },
-     "console_output": "host      xn--mnchen-3ya.de\nverdict   not_a_candidate\nreason    no_cname_into_a_takeover_prone_provider\nprovider  None\nzone      None\nresolver  cloudflare\nchain\n  xn--mnchen-3ya.de  NOERROR\nsecond observation\n  probe dg0o0vqbfvcjp3.xn--mnchen-3ya.de  NXDOMAIN  \n\n{\n \"host\": \"xn--mnchen-3ya.de\",\n \"checked_at\": \"2027-01-01T21:04:25Z\",\n \"dns\": {\n  \"name\": \"xn--mnchen-3ya.de\",\n  \"hops\": [\n   {\n    \"name\": \"xn--mnchen-3ya.de\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"194.246.166.100\",\n     \"2a00:1830:a001:f00a::100\"\n    ],\n    \"resolver\": \"cloudflare\",\n    \"aaaa_answers\": 1\n   }\n  ],\n  \"target\": \"xn--mnchen-3ya.de\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"194.246.166.100\",\n   \"2a00:1830:a001:f00a::100\"\n  ],\n  \"resolver\": \"cloudflare\",\n  \"answered\": true\n },\n \"verdict\": \"not_a_candidate\",\n \"reason\": \"no_cname_into_a_takeover_prone_provider\",\n \"provider\": null,\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}",
+     "console_output": "host      xn--mnchen-3ya.de\nverdict   not_a_candidate\nreason    no_cname_into_a_takeover_prone_provider\nprovider  None\nzone      None\nresolver  cloudflare\nchain\n  xn--mnchen-3ya.de  NOERROR\nsecond observation\n  probe dg73g4wk9z3co9.xn--mnchen-3ya.de  NXDOMAIN  \n\n{\n \"host\": \"xn--mnchen-3ya.de\",\n \"checked_at\": \"2027-01-01T22:48:12Z\",\n \"dns\": {\n  \"name\": \"xn--mnchen-3ya.de\",\n  \"hops\": [\n   {\n    \"name\": \"xn--mnchen-3ya.de\",\n    \"status\": \"NOERROR\",\n    \"addresses\": [\n     \"194.246.166.100\",\n     \"2a00:1830:a001:f00a::100\"\n    ],\n    \"resolver\": \"cloudflare\",\n    \"aaaa_answers\": 1\n   }\n  ],\n  \"target\": \"xn--mnchen-3ya.de\",\n  \"target_status\": \"NOERROR\",\n  \"addresses\": [\n   \"194.246.166.100\",\n   \"2a00:1830:a001:f00a::100\"\n  ],\n  \"resolver\": \"cloudflare\",\n  \"answered\": true\n },\n \"verdict\": \"not_a_candidate\",\n \"reason\": \"no_cname_into_a_takeover_prone_provider\",\n \"provider\": null,\n \"http\": null,\n \"evidence\": {},\n \"decided_by\": \"fingerprint\"\n}",
      "host": "m\u00fcnchen.de",
      "page_errors": [],
      "provider": "None",
      "reason": "no_cname_into_a_takeover_prone_provider",
      "screenshot": "docs/img/console-input-4.png",
-     "timing": "1138 ms in this tab",
+     "timing": "1532 ms in this tab",
      "verdict": "not_a_candidate",
      "zone": "None"
     }
@@ -871,7 +871,7 @@
     "status": "lookup finished",
     "typed": "example.org"
    },
-   "measured_at": "2027-01-01T21:05:15Z",
+   "measured_at": "2027-01-01T22:49:03Z",
    "method": "headless Chrome over the DevTools protocol: open the page, type the hostname into the input, press the button, wait for the verdict element, read the console output and the screenshot; a refusal is driven the same way and reads the status line instead of the verdict, because a refused input never gets a verdict",
    "normalizations": [
     {
@@ -929,7 +929,7 @@
      "typed": "\u4f8b\u5b50.com"
     }
    ],
-   "page": "http://127.0.0.1:40585/console.html",
+   "page": "http://127.0.0.1:57987/console.html",
    "page_errors": 0,
    "refusals": [
     {
@@ -1002,7 +1002,7 @@
    "served_from": "the working tree",
    "shipped_engine": {
     "all_match": true,
-    "base": "http://127.0.0.1:40585/engine/",
+    "base": "http://127.0.0.1:57987/engine/",
     "files": [
      {
       "file": "__init__.py",
@@ -29466,10 +29466,10 @@
   "console": {
    "boot_ms_after": null,
    "boot_ms_before": null,
-   "boot_ms_cold": 4285,
-   "boot_ms_median": 1601,
-   "boot_ms_spread_pct": 180.6,
-   "boot_ms_warm": 1588,
+   "boot_ms_cold": 3943,
+   "boot_ms_median": 1593,
+   "boot_ms_spread_pct": 147.8,
+   "boot_ms_warm": 1592,
    "distinct_verdicts": 2,
    "inputs": 4,
    "page_errors": 0
@@ -29629,7 +29629,7 @@
   },
   "console": {
    "path": "bench/data/console-inputs.json",
-   "sha256": "cb6f52b71962c1d825caf7ddbefd21543a0727841593e5e0256769573c2c0715"
+   "sha256": "1c8c58e5366f39cb63d8cb51aa12271665c4015f4782eed56d9bdc2b693cab95"
   },
   "control_experiment": {
    "path": "bench/data/control-experiment.json",

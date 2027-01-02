@@ -8,6 +8,9 @@
 <link rel="icon" href="favicon.svg">
 <style>
 :focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+/* Four sizes, one per role: headline 30 serif, prose 16 serif, reading 14 mono, caption 12 mono.
+   The brand stays 16 mono 700 and is deliberately NOT a step in this scale - a wordmark is a
+   mark, not a reading size, and folding it in would make a reader's hierarchy pay for a logo. */
 :root{--paper:#faf4ea;--ink:#2a211b;--soft:rgba(42,33,27,.78);--muted:rgba(42,33,27,.66);--line:#e3d3c0;--line2:#cdb69c;--hot:#8c2f14;--ok:#3f6b4a;--amber:#8a6417;--rust:#a8431f;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--serif:'Instrument Serif',Georgia,serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 var(--serif)}
@@ -15,10 +18,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 var(--seri
 header{border-bottom:1px solid var(--line)}
 .hrow{display:flex;align-items:center;gap:14px;padding:14px 0}
 .brand{font-family:var(--mono);font-weight:700;text-decoration:none;color:var(--ink);font-size:16px}
-.hrow .back{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line2)}
+.hrow .back{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line2)}
 h1{font:400 clamp(24px,3.6vw,30px)/1.1 var(--serif);letter-spacing:-.02em;margin:26px 0 10px}
 .lede{color:var(--soft);margin:0 0 8px;max-width:68ch}
-.status{display:inline-block;font-family:var(--mono);font-size:13px;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:var(--muted);margin:14px 0 0}
+.status{display:inline-block;font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:var(--muted);margin:14px 0 0}
 .status.ready{color:var(--ok);border-color:rgba(31,107,79,.4);background:rgba(31,107,79,.07)}
 .status.failed{color:var(--hot);border-color:rgba(155,44,34,.4);background:rgba(155,44,34,.06)}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 10px}
@@ -44,9 +47,9 @@ button:disabled{opacity:.45;cursor:default}
 .verdict .good b{color:var(--ok)}
 .term{border:1px solid var(--line2);border-radius:4px;overflow:hidden;background:#14140f;margin:0 0 34px}
 .term .bar{display:flex;gap:10px;align-items:center;padding:8px 14px;background:#1d1d15;border-bottom:1px solid rgba(255,255,255,.07);font-family:var(--mono);font-size:12px;color:rgba(250,247,240,.62)}
-.term pre{margin:0;padding:16px 18px;font:13px/1.6 var(--mono);color:#e8e4da;white-space:pre-wrap;max-height:60vh;overflow:auto}
+.term pre{margin:0;padding:16px 18px;font:14px/1.6 var(--mono);color:#e8e4da;white-space:pre-wrap;max-height:60vh;overflow:auto}
 .limits{border-left:2px solid var(--amber);padding:4px 0 4px 14px;margin:0 0 30px}
-.limits h2{font-family:var(--mono);font-size:13px;color:var(--amber);margin:0 0 6px}
+.limits h2{font-family:var(--mono);font-size:12px;color:var(--amber);margin:0 0 6px}
 .limits ul{margin:0;padding-left:18px;font-size:14px;color:var(--soft)}
 .limits li{margin-bottom:5px}
 footer{border-top:1px solid var(--line);padding:16px 0 40px;font-family:var(--mono);font-size:12px;color:var(--muted)}
