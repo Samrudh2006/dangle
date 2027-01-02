@@ -1,14 +1,14 @@
 {
- "commit": "c91fc858bf6ee8b9f981d3b17b22d21dcb81e11b",
+ "commit": "26e5eb65882ec40e55ae9455d8ad24f973005ad6",
  "files": {
   "build.js": "2ecc409a95a70803b5ad3f8db86f0bdae1c9d9bb5680d00517da93aa80fabde7",
   "console.html": "002431f654c6639ca298198d191fa2789816c097c148947c66695be80557e2cc",
-  "facts.html": "00815ad0039ace1da410e2df1fd48468ae0495cf134297736fa2d701bcf10836",
+  "facts.html": "3703fde59673810ca8b9881ce380ebbbf1dedaa8cefa8edcd47113ab87e8f142",
   "fonts/fonts.css": "575ac3a97835186b117a352d0c97fdb89087de757e3145e0df6c9095ac826e91",
   "index.html": "4668527c1cbfe7d415437245483ccc50c8c5d5917f6dc471032bdd04026ea46c",
   "theme.css": "749df3adb567dc480e72b6202c5c947899dde314f86583ac9e708464c355ca36"
  },
- "generated": "2027-01-02T10:53:40Z",
+ "generated": "2027-01-02T12:25:44Z",
  "note": "The sha256 of each file this site is made of, so a checker can name the build it measured without access to the repository: fetch build.json, hash the page you got, compare. `commit` is the commit whose tree these pages were generated from - always the parent of the commit that carries this file, because the record is written before that commit exists. `generated` is when the record was written, UTC. `files` maps each served path to the sha256 of the bytes served. This file does not hash itself.",
  "schema": 1
 }

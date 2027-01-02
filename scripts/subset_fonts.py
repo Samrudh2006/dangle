@@ -100,7 +100,7 @@ def subset(source: str, target: str, chars: str) -> None:
     finally:
         os.unlink(text_file)
     if run.returncode != 0:
-        raise SystemExit("pyftsubset refused %s: %s" % (os.path.basename(source), run.stderr.strip()))
+        raise RuntimeError("pyftsubset refused %s: %s" % (os.path.basename(source), run.stderr.strip()))
 
 
 def build(outdir: str) -> dict:
@@ -202,35 +202,49 @@ def check() -> tuple:
     # character, by reading the cmap. It needs brotli to open woff2, so without it the answer is
     # "cannot decide" rather than a pass.
     try:
+        import brotli  # noqa: F401  the woff2 decoder needs it; without it this cannot look at all
         from fontTools.ttLib import TTFont
-        covered = set()
-        for entry in record["files"]:
+    except ImportError:
+        return 3, ["cannot decide: no brotli, so the woff2 files cannot be opened to read their cmaps"]
+    covered = set()
+    for entry in record["files"]:
+        try:
             font = TTFont(os.path.join(FONTS, entry["name"]))
             for table in font["cmap"].tables:
                 covered |= set(table.cmap.keys())
-        # What must hold is that the page can draw what it draws. A character the page never draws
-        # and the files do not carry is not a fault: the fallback stack renders it, which is what
-        # that stack is for. The count is printed so the gap is a number rather than a silence.
-        now = "".join(sorted(c for c in drawn if ord(c) not in covered))
-        if now != record.get("falls_back", ""):
-            problems.append("the page draws characters that fall back differently from the record: "
-                            "recorded %r, now %r"
-                            % (record.get("falls_back", "").encode("unicode-escape").decode(),
-                               now.encode("unicode-escape").decode()))
-        notes.append("%d of %d characters the page draws have a glyph in the subsets; %s falls back "
-                     "to the stack, as it did before the subset"
-                     % (len(drawn) - len(now), len(drawn),
-                        now.encode("unicode-escape").decode() or "nothing"))
-    except ImportError:
-        return 3, ["cannot decide: no brotli, so the woff2 files cannot be opened to read their cmaps"]
-    # Strongest form: build again into a temp dir and compare byte for byte.
-    with tempfile.TemporaryDirectory() as tmp:
-        fresh = build(tmp)
-        for entry in fresh["files"]:
-            if entry["sha256"] != next(e["sha256"] for e in record["files"] if e["name"] == entry["name"]):
-                problems.append("%s does not rebuild to the same bytes; the record is stale" % entry["name"])
-        if fresh["css_bytes"] != record["css_bytes"]:
-            problems.append("fonts.css does not rebuild to the same bytes; the record is stale")
+        except Exception as exc:  # a file the record named and the decoder cannot read is a fault
+            problems.append("%s cannot be opened as a woff2 (%s): the file is corrupt or the record "
+                            "is stale" % (entry["name"], type(exc).__name__))
+    # What must hold is that the page can draw what it draws. A character the page never draws
+    # and the files do not carry is not a fault: the fallback stack renders it, which is what
+    # that stack is for. The count is printed so the gap is a number rather than a silence.
+    now = "".join(sorted(c for c in drawn if ord(c) not in covered))
+    if now != record.get("falls_back", ""):
+        problems.append("the page draws characters that fall back differently from the record: "
+                        "recorded %r, now %r"
+                        % (record.get("falls_back", "").encode("unicode-escape").decode(),
+                           now.encode("unicode-escape").decode()))
+    notes.append("%d of %d characters the page draws have a glyph in the subsets; %s falls back "
+                 "to the stack, as it did before the subset"
+                 % (len(drawn) - len(now), len(drawn),
+                    now.encode("unicode-escape").decode() or "nothing"))
+    # Strongest form: build again into a temp dir and compare byte for byte. A tree already known
+    # to be wrong is not rebuilt - a corrupt file would fail here for the second time, and the first
+    # refusal is the one that names it.
+    if not problems:
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                fresh = build(tmp)
+        except Exception as exc:
+            problems.append("the subsets do not rebuild from the source files (%s)" % exc)
+        else:
+            for entry in fresh["files"]:
+                if entry["sha256"] != next(e["sha256"] for e in record["files"]
+                                           if e["name"] == entry["name"]):
+                    problems.append("%s does not rebuild to the same bytes; the record is stale"
+                                    % entry["name"])
+            if fresh["css_bytes"] != record["css_bytes"]:
+                problems.append("fonts.css does not rebuild to the same bytes; the record is stale")
     if problems:
         return 1, problems
     total = sum(e["bytes"] for e in record["files"])

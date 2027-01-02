@@ -110,3 +110,23 @@ So the budget is a discipline on the page's own markup, not a load-time constrai
 growing sideways, and the reader's wait is set by the screenshots and the fonts. Any raise should be
 argued against these numbers - what the extra bytes buy, and what they cost on a slow phone - rather
 than against the headroom.
+
+## A --check nothing invokes is a note, not a guard
+
+`scripts/subset_fonts.py --check` answers whether the three woff2 files on disk are the ones the
+record describes, whether the page can still draw its text, and what falls back. It could fail from
+the day it landed and nothing asked it: this runner enumerates `check_*.py`, and that file is not one.
+
+A note that cannot fail is decoration. A check that can fail and is never invoked is the same failure
+one level out, because the work is done, the answer exists, and no pipeline ever sees it. That is
+harder to notice than either: it looks like coverage.
+
+`scripts/check_font_subsets.py` is the pipeline asking. It carries the script's three answers through
+unchanged, and the third is the one that actually happens: reading a woff2 needs brotli, and a runner
+without it has not found the fonts wrong, it has failed to look. Returning 1 there would turn a
+missing tool into a font fault, so the guard returns 3, the sweep bins it as unexercised with its
+reason, and `tests/test_font_subsets_case.py` proves all three directions - a font file whose bytes
+the record does not know, a page that starts drawing a character outside the record's fallback list,
+and no brotli at all.
+
+The question to ask of any `--check` is not whether it works. It is who calls it.
