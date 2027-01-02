@@ -17,7 +17,8 @@ import os
 import re
 import shutil
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,7 +29,7 @@ import check_page_claims  # noqa: E402
 
 def fixture(change=None, page="docs/facts.html"):
     """A root holding the real pages and the record they cite, with one page changed."""
-    root = tempfile.mkdtemp()
+    root = mkcase()
     shutil.copy(os.path.join(ROOT, "README.md"), os.path.join(root, "README.md"))
     os.makedirs(os.path.join(root, "docs"))
     for name in ("facts.html", "index.html", "console.html"):

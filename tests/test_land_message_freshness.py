@@ -13,7 +13,8 @@ from __future__ import annotations
 
 import os
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import time
 import unittest
 
@@ -29,7 +30,7 @@ def touched_after(path, when):
 
 class MessageFreshness(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.mkdtemp()
+        self.dir = mkcase()
         self.message = os.path.join(self.dir, "msg.txt")
         with open(self.message, "w", encoding="utf-8", newline="") as fh:
             fh.write("a message\n")

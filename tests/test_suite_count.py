@@ -14,7 +14,8 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,7 +36,7 @@ def git(root, *args):
 class SuiteCount(unittest.TestCase):
     def repo(self, second=None, reasons=None):
         """A repository whose first commit has three tests and whose second commit is `second`."""
-        root = tempfile.mkdtemp()
+        root = mkcase()
         os.makedirs(os.path.join(root, "tests"))
         os.makedirs(os.path.join(root, "bench", "data"))
         git(root, "init", "-q")
@@ -83,7 +84,7 @@ class SuiteCount(unittest.TestCase):
         self.assertEqual(deltas, [("tests/test_a.py", 1)])
 
     def test_no_history_is_cannot_decide_rather_than_a_pass(self):
-        root = tempfile.mkdtemp()
+        root = mkcase()
         os.makedirs(os.path.join(root, "tests"))
         git(root, "init", "-q")
         with self.assertRaises(check_suite_count.Undecidable):

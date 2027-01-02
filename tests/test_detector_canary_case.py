@@ -17,7 +17,8 @@ import io
 import json
 import os
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 import unittest.mock as mock
 
@@ -50,7 +51,7 @@ def run(guard, path, fake):
 
 class DetectorCanary(unittest.TestCase):
     def setUp(self):
-        self.record = os.path.join(tempfile.mkdtemp(), "detector-canary.json")
+        self.record = os.path.join(mkcase(), "detector-canary.json")
 
     def test_a_canary_still_found_is_accepted(self):
         verdicts = [(host, "dangling") for host in check_detector_canary.CANARIES]

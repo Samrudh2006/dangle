@@ -15,7 +15,8 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,7 +27,7 @@ import land  # noqa: E402
 
 class UntrackedFiles(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.mkdtemp()
+        self.tmp = mkcase()
         subprocess.run(["git", "init", "-q"], cwd=self.tmp, check=True)
         with open(os.path.join(self.tmp, "known.txt"), "w", encoding="utf-8") as fh:
             fh.write("known\n")

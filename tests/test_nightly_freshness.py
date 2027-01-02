@@ -14,7 +14,8 @@ import io
 import json
 import os
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,7 +26,7 @@ import check_nightly_freshness  # noqa: E402
 
 class NightlyFreshness(unittest.TestCase):
     def record(self, started):
-        tmp = tempfile.mkdtemp()
+        tmp = mkcase()
         path = os.path.join(tmp, "record.json")
         with open(path, "w", encoding="utf-8") as fh:
             json.dump({"started_at": started}, fh)
@@ -55,7 +56,7 @@ class NightlyFreshness(unittest.TestCase):
 
     def test_a_saved_runs_response_answers_the_question_and_passes(self):
         path = self.record("2026-12-31T00:00:00Z")
-        tmp = tempfile.mkdtemp()
+        tmp = mkcase()
         runs = os.path.join(tmp, "runs.json")
         with open(runs, "w", encoding="utf-8") as fh:
             json.dump({"workflow_runs": [{"created_at": "2026-12-31T02:00:00Z", "id": 1}]}, fh)

@@ -18,7 +18,8 @@ import json
 import os
 import shutil
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,7 +32,7 @@ RECORD = os.path.join(ROOT, "bench", "data", "console-inputs.json")
 
 def copy(changer=None):
     """The real record, copied, with one thing changed."""
-    path = os.path.join(tempfile.mkdtemp(), "console-inputs.json")
+    path = os.path.join(mkcase(), "console-inputs.json")
     shutil.copy(RECORD, path)
     if changer:
         with open(path, encoding="utf-8") as fh:
@@ -55,7 +56,7 @@ class ConsoleInputs(unittest.TestCase):
         self.assertEqual(code, 0, printed)
 
     def test_a_missing_record_is_refused(self):
-        code, printed = run(check_console_inputs, os.path.join(tempfile.mkdtemp(), "absent.json"))
+        code, printed = run(check_console_inputs, os.path.join(mkcase(), "absent.json"))
         self.assertNotEqual(code, 0, "a missing record was accepted: %s" % printed)
 
     def test_one_input_is_refused(self):

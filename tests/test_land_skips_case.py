@@ -15,7 +15,8 @@ import io
 import json
 import os
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,7 +46,7 @@ def workflow(hands_token=True, runs_the_gate=True, token_elsewhere=False) -> str
 
 def build(skip_doc, **workflow_kwargs):
     """A skip file and a workflows directory, both in temp, with one thing changed."""
-    home = tempfile.mkdtemp()
+    home = mkcase()
     skip = os.path.join(home, "land_skip.json")
     with open(skip, "w", encoding="utf-8") as fh:
         if isinstance(skip_doc, str):
@@ -80,7 +81,7 @@ class Excuses(unittest.TestCase):
         self.assertEqual(code, 0, printed)
 
     def test_no_declarations_is_accepted(self):
-        home = tempfile.mkdtemp()
+        home = mkcase()
         code, printed = run(check_land_skips, os.path.join(home, "absent.json"), os.path.join(home, "nope"))
         self.assertEqual(code, 0, printed)
         self.assertIn("no guard is excused", printed)

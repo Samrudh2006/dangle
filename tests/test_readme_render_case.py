@@ -14,7 +14,8 @@ import contextlib
 import io
 import os
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,7 +34,7 @@ An image: ![chart](chart.png)
 
 
 def write(text, with_image=True):
-    folder = tempfile.mkdtemp()
+    folder = mkcase()
     path = os.path.join(folder, "README.md")
     with open(path, "w", encoding="utf-8", newline="") as fh:
         fh.write(text)
@@ -78,7 +79,7 @@ class ReadmeRender(unittest.TestCase):
         self.assertNotEqual(code, 0, "a row cut loose by a blank line was accepted: %s" % printed)
 
     def test_a_missing_readme_is_refused(self):
-        code, printed = run(check_readme_render, os.path.join(tempfile.mkdtemp(), "README.md"))
+        code, printed = run(check_readme_render, os.path.join(mkcase(), "README.md"))
         self.assertNotEqual(code, 0, "a missing README was accepted: %s" % printed)
 
 

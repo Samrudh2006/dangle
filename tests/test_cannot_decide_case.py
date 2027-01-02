@@ -16,7 +16,8 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,7 +35,7 @@ def run_guard(name, *args, path_prefix=None):
 
 class CannotDecide(unittest.TestCase):
     def setUp(self):
-        self.stub = tempfile.mkdtemp()
+        self.stub = mkcase()
         with open(os.path.join(self.stub, "websocket.py"), "w", encoding="utf-8") as fh:
             fh.write('raise ModuleNotFoundError("No module named %s", name="websocket")\n' % "'websocket'")
 
@@ -53,7 +54,7 @@ class CannotDecide(unittest.TestCase):
         self.assertIn("websocket", done.stdout, "the line does not name what was absent")
 
     def test_the_readme_guard_cannot_decide_without_a_repository(self):
-        empty = tempfile.mkdtemp()
+        empty = mkcase()
         done = run_guard("check_readme_row_numbers.py", "--repo", empty)
         self.assertEqual(done.returncode, 3,
                          "a missing README left exit %d and a traceback, which reads as a verdict: %s"

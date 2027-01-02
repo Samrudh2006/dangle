@@ -19,6 +19,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -309,7 +311,7 @@ class GeneratedCommittedGuard(unittest.TestCase):
     """
 
     def setUp(self):
-        self.tmp = tempfile.mkdtemp()
+        self.tmp = mkcase()
         subprocess.run(["git", "init", "-q"], cwd=self.tmp, check=True)
         for rel in ("facts.html", "site/index.html", "docs/facts.html"):
             path = os.path.join(self.tmp, rel)
@@ -367,7 +369,7 @@ class ReadmeRowNumbersGuard(unittest.TestCase):
     """
 
     def setUp(self):
-        self.tmp = tempfile.mkdtemp()
+        self.tmp = mkcase()
         subprocess.run(["git", "init", "-q"], cwd=self.tmp, check=True)
         os.makedirs(os.path.join(self.tmp, "bench", "results"), exist_ok=True)
         with open(os.path.join(self.tmp, "bench", "results", "runner.json"), "w",
@@ -433,7 +435,7 @@ class CommitIdentityRefusal(unittest.TestCase):
     """
 
     def setUp(self):
-        self.tmp = tempfile.mkdtemp()
+        self.tmp = mkcase()
         self.source = os.path.join(self.tmp, "source")
         os.makedirs(self.source)
         subprocess.run(["git", "init", "-q"], cwd=self.source, check=True)

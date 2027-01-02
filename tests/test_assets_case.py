@@ -15,7 +15,8 @@ import io
 import os
 import subprocess
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,7 +29,7 @@ PAGE = '<!doctype html><html><head><link rel="stylesheet" href="%s"></head><body
 
 def build(href, with_asset=True, tracked=True):
     """A repository with one page that asks for `href`, and optionally the file it asks for."""
-    root = tempfile.mkdtemp()
+    root = mkcase()
     with open(os.path.join(root, "index.html"), "w", encoding="utf-8", newline="") as fh:
         fh.write(PAGE % href)
     if with_asset:
@@ -82,7 +83,7 @@ class Assets(unittest.TestCase):
         self.assertEqual(code, 0, printed)
 
     def test_no_pages_at_all_is_a_refusal_not_a_pass(self):
-        empty = tempfile.mkdtemp()
+        empty = mkcase()
         subprocess.run(["git", "init", "-q"], cwd=empty, capture_output=True, text=True)
         code, printed = run(check_assets, empty)
         self.assertNotEqual(code, 0, "a repository with no pages was accepted: %s" % printed)

@@ -14,7 +14,8 @@ import json
 import os
 import shutil
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 from unittest import mock
 
@@ -28,7 +29,7 @@ SPEC.loader.exec_module(field_cnames)
 
 class ThinRunTest(unittest.TestCase):
     def setUp(self):
-        self.dir = tempfile.mkdtemp()
+        self.dir = mkcase()
         self.out = os.path.join(self.dir, "field-cnames.json")
         self.before = {
             "measured_at": "2026-12-28T02:56:30Z",

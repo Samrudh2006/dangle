@@ -17,7 +17,8 @@ import io
 import os
 import subprocess
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,7 +33,7 @@ def git(root, *args):
 
 def build():
     """A repository with one committed file."""
-    root = tempfile.mkdtemp()
+    root = mkcase()
     with open(os.path.join(root, "page.html"), "w", encoding="utf-8", newline="") as fh:
         fh.write("A")
     for args in (("init", "-q"), ("config", "user.name", "A"), ("config", "user.email", "a@example.invalid"),

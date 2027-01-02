@@ -18,7 +18,8 @@ import io
 import json
 import os
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -47,7 +48,7 @@ def page_with_a_moved_figure() -> str:
     assert shown in page, "the figure the guard looks for is not on the shipped page"
     moved = page.replace(shown, wrong, 1)
     assert wrong in moved and shown not in moved, "the mutation did not land"
-    path = os.path.join(tempfile.mkdtemp(), "index.html")
+    path = os.path.join(mkcase(), "index.html")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(moved)
     return path

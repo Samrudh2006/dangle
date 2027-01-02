@@ -16,7 +16,8 @@ import json
 import os
 import shutil
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,7 +31,7 @@ PAGE = os.path.join(ROOT, "docs", "facts.html")
 
 def fixture(record_change=None, page_change=None):
     """(page path, record path) copied from the real ones, with one of them changed."""
-    folder = tempfile.mkdtemp()
+    folder = mkcase()
     page = os.path.join(folder, "facts.html")
     record = os.path.join(folder, "negative-retake.json")
     shutil.copy(PAGE, page)
@@ -90,7 +91,7 @@ class RetakeProse(unittest.TestCase):
             self.assertEqual(check_retake_prose.show("C:\\temp\\record.json"), "C:\\temp\\record.json")
 
     def test_a_missing_record_is_refused(self):
-        code, printed = run(check_retake_prose, PAGE, os.path.join(tempfile.mkdtemp(), "absent.json"))
+        code, printed = run(check_retake_prose, PAGE, os.path.join(mkcase(), "absent.json"))
         self.assertNotEqual(code, 0, "a missing record was accepted: %s" % printed)
 
 

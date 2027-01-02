@@ -23,7 +23,8 @@ import io
 import os
 import shutil
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 import unittest.mock
 
@@ -102,7 +103,7 @@ class ThemeControl(unittest.TestCase):
         """The one case here that drives Chrome: a page with the dark palette and nothing to click."""
         if not shutil.which(os.environ.get("CHROME", "google-chrome")):
             self.skipTest("no headless Chrome on this box")
-        home = tempfile.mkdtemp()
+        home = mkcase()
         with open(os.path.join(home, "bare.html"), "w", encoding="utf-8") as fh:
             fh.write("<!doctype html><html data-theme=\"dark\"><body><p>no control here</p>"
                      "</body></html>")

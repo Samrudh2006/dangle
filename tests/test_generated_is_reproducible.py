@@ -19,7 +19,8 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import time
 import unittest
 
@@ -126,7 +127,7 @@ class GeneratedIsReproducible(unittest.TestCase):
         # tree each, not a repository each.
         digests = []
         for _ in range(2):
-            clone = tempfile.mkdtemp()
+            clone = mkcase()
             try:
                 # autocrlf off: the metrics hash the input files' bytes, so a checkout that
                 # rewrites line endings measures different files and the two clones disagree for a

@@ -14,6 +14,8 @@ import json
 import os
 import sys
 import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from unittest import mock
@@ -313,7 +315,7 @@ class FileAndStdinTests(unittest.TestCase):
         self.assertIn("cannot read", err)
 
     def test_an_unwritable_report_path_says_write_and_fails(self):
-        missing = os.path.join(tempfile.mkdtemp(), "no-such-dir", "report.json")
+        missing = os.path.join(mkcase(), "no-such-dir", "report.json")
         code, out, err = self.run_cli(["check", "blog.example.com", "--out", missing, "--format", "json"])
         self.assertEqual(code, 2)
         self.assertIn("cannot write %s" % missing, err)
@@ -322,7 +324,7 @@ class FileAndStdinTests(unittest.TestCase):
     def test_out_writes_instead_of_printing_for_every_format(self):
         # It depended on the format before: text and csv printed as well, json did not.
         for fmt in ("text", "csv", "json"):
-            path = os.path.join(tempfile.mkdtemp(), "report.out")
+            path = os.path.join(mkcase(), "report.out")
             code, out, err = self.run_cli(["check", "blog.example.com", "--out", path,
                                            "--format", fmt, "--quiet"])
             self.assertEqual(code, 0, err)
@@ -331,7 +333,7 @@ class FileAndStdinTests(unittest.TestCase):
 
     def test_print_report_asks_for_both(self):
         for fmt in ("text", "json"):
-            path = os.path.join(tempfile.mkdtemp(), "report.out")
+            path = os.path.join(mkcase(), "report.out")
             code, out, err = self.run_cli(["check", "blog.example.com", "--out", path,
                                            "--format", fmt, "--print-report", "--quiet"])
             self.assertEqual(code, 0, err)
@@ -339,7 +341,7 @@ class FileAndStdinTests(unittest.TestCase):
             self.assertGreater(os.path.getsize(path), 0, fmt)
 
     def test_a_report_that_can_be_written_is_written(self):
-        path = os.path.join(tempfile.mkdtemp(), "report.json")
+        path = os.path.join(mkcase(), "report.json")
         code, out, err = self.run_cli(["check", "blog.example.com", "--out", path, "--format", "json", "--quiet"])
         self.assertEqual(code, 0, err)
         self.assertEqual(json.load(open(path))["results"][0]["host"], "blog.example.com")

@@ -18,7 +18,8 @@ from __future__ import annotations
 import json
 import os
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,7 +32,7 @@ REASON = ("needs a GITHUB_TOKEN this box does not have; CI runs it on a runner t
 
 
 def skip_file(doc) -> str:
-    path = os.path.join(tempfile.mkdtemp(), "land_skip.json")
+    path = os.path.join(mkcase(), "land_skip.json")
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(doc, fh) if not isinstance(doc, str) else fh.write(doc)
     return path
@@ -55,7 +56,7 @@ class Undecided(unittest.TestCase):
 
 class Declarations(unittest.TestCase):
     def test_a_missing_file_declares_nothing_and_is_not_itself_a_problem(self):
-        declared, problems = land.land_skips(os.path.join(tempfile.mkdtemp(), "absent.json"))
+        declared, problems = land.land_skips(os.path.join(mkcase(), "absent.json"))
         self.assertEqual((declared, problems), ({}, []))
 
     def test_a_file_name_is_the_same_guard_as_its_path_from_the_root(self):

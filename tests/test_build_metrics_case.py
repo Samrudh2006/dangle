@@ -15,7 +15,8 @@ import contextlib
 import io
 import os
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 from unittest import mock
 
@@ -55,7 +56,7 @@ class MetricsCheck(unittest.TestCase):
         self.assertIn("moved-by-the-case", printed)
 
     def test_a_missing_metrics_file_is_refused_with_the_command_to_run(self):
-        missing = os.path.join(tempfile.mkdtemp(), "metrics.json")
+        missing = os.path.join(mkcase(), "metrics.json")
         with mock.patch.object(build_metrics, "OUT", missing):
             code, printed = check()
         self.assertNotEqual(code, 0, "a missing metrics file was accepted: %s" % printed)

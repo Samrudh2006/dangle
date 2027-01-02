@@ -21,7 +21,8 @@ import io
 import os
 import re
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -85,7 +86,7 @@ def replace_once(text: str, old: str, new: str) -> str:
 def break_page(changer) -> str:
     """The real page, written to a temp file with one thing changed."""
     text = changer(page_text())
-    path = os.path.join(tempfile.mkdtemp(), "index.html")
+    path = os.path.join(mkcase(), "index.html")
     with open(path, "w", encoding="utf-8", newline="") as fh:
         fh.write(text)
     return path
@@ -152,7 +153,7 @@ class SectionVisuals(unittest.TestCase):
         self.assertIn("GONE section 'measured'", printed)
 
     def test_a_page_that_is_not_there_is_refused_with_a_sentence(self):
-        code, printed = run(check_section_visuals, os.path.join(tempfile.mkdtemp(), "absent.html"))
+        code, printed = run(check_section_visuals, os.path.join(mkcase(), "absent.html"))
         self.assertNotEqual(code, 0, "a missing page was accepted: %s" % printed)
         self.assertIn("MISSING there is no page at", printed)
 

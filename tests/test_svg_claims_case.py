@@ -14,7 +14,8 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,7 +29,7 @@ SVG = ('<svg xmlns="http://www.w3.org/2000/svg"><g><text>HOSTS CHECKED</text>'
 
 def build(drawn, figure=388, claim=None):
     """A repository whose figures.json says 388 and whose drawing says whatever is passed."""
-    root = tempfile.mkdtemp()
+    root = mkcase()
     os.makedirs(os.path.join(root, "results"))
     os.makedirs(os.path.join(root, "docs"))
     with open(os.path.join(root, "results", "figures.json"), "w", encoding="utf-8", newline="") as fh:

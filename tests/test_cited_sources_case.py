@@ -17,7 +17,8 @@ import contextlib
 import io
 import os
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,7 +31,7 @@ CITED = "results/no-such-figure.json"
 
 def root_with_a_dangling_citation() -> str:
     """A checkout whose README cites a result file that is not in it."""
-    root = tempfile.mkdtemp()
+    root = mkcase()
     page = os.path.join(root, "README.md")
     with open(page, "w", encoding="utf-8") as fh:
         fh.write("# a page\n\nEvery host is counted in %s, which produced the figure above.\n" % CITED)
@@ -59,7 +60,7 @@ class CitedSources(unittest.TestCase):
 
     def test_a_page_the_guard_cannot_read_is_refused(self):
         """The other branch: a page listed in PAGES that the checkout does not carry."""
-        home = tempfile.mkdtemp()
+        home = mkcase()
         code, printed = run(check_cited_sources, home)
         self.assertNotEqual(code, 0, "a checkout with no pages was accepted: %s" % printed)
         self.assertIn("does not carry it", printed)

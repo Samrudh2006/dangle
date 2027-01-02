@@ -60,3 +60,13 @@ the change that moved it.
 self-test that ran, proved by a unit test that ran, exempt with its evidence checked, and no case at
 all - and refuses when the buckets do not add to the gate. `NO_CASE_MAX` is the honest number of
 guards nobody has ever watched fail; it falls when a case lands and rises only with an argument.
+
+## A long test night that dies with "Too many links"
+
+A test run that fails with `cannot create directory '/tmp/...': Too many links`, or any `mkdtemp`
+error in that shape, is /tmp exhaustion and not the change under test: enough directories were
+created and never removed that the next command cannot start at all. The suite avoids it by making
+one temporary root per run (`tests/temp_root.py`, `_RUN_ROOT`) and one numbered directory per case
+under it, removed once when the process exits - so a case that calls `tempfile.mkdtemp()` directly
+is the thing to fix, not the machine. Measured on 2 Jan: a 625-test run leaves three entries in
+/tmp, all from the browser and a `delete=False` temp file, and none from the cases.

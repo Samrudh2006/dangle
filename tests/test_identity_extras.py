@@ -14,7 +14,8 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,7 +35,7 @@ def git(root, *args, ident=HIS):
 
 def build(trailer=None, tag=None, tagger=HIS):
     """A repository whose one commit is his, optionally with a trailer and an annotated tag."""
-    root = tempfile.mkdtemp()
+    root = mkcase()
     git(root, "init", "-q")
     with open(os.path.join(root, "f.txt"), "w", encoding="utf-8", newline="") as fh:
         fh.write("x\n")

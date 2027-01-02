@@ -17,7 +17,8 @@ from __future__ import annotations
 import os
 import shutil
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,7 +29,7 @@ import check_checkout_bytes  # noqa: E402
 
 class CheckoutBytes(unittest.TestCase):
     def copy_tree(self):
-        tmp = tempfile.mkdtemp()
+        tmp = mkcase()
         repo = os.path.join(tmp, "repo")
         os.makedirs(repo)
         # newline="" because this file is the subject: a text-mode write on Windows turns its LF

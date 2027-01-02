@@ -17,7 +17,8 @@ import os
 import shutil
 import subprocess
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,7 +38,7 @@ class BuildIdentity(unittest.TestCase):
         may be shallow: CI checks out with fetch-depth 1, and an absent commit there is the third
         answer (unverifiable) rather than a failure. Measured 2026-12-31 - both bogus-commit cases
         passed here on a full clone and failed on all six CI legs for exactly that reason."""
-        tmp = tempfile.mkdtemp()
+        tmp = mkcase()
         repo = os.path.join(tmp, "repo")
         os.makedirs(os.path.join(repo, "docs"))
         subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
@@ -59,7 +60,7 @@ class BuildIdentity(unittest.TestCase):
 
     def test_a_wrong_hash_for_one_served_file_is_refused_and_the_file_is_named(self):
         guard = load("check_build_identity")
-        tmp = tempfile.mkdtemp()
+        tmp = mkcase()
         try:
             docs = os.path.join(tmp, "docs")
             shutil.copytree(os.path.join(ROOT, "docs"), docs)
@@ -77,7 +78,7 @@ class BuildIdentity(unittest.TestCase):
         # In a clone at HEAD, not in the working tree: a check that passes only where it was written
         # is describing a session rather than a repository.
         guard = load("check_build_identity")
-        tmp = tempfile.mkdtemp()
+        tmp = mkcase()
         try:
             clone = os.path.join(tmp, "clone")
             # autocrlf off, because the record hashes bytes: a Windows checkout that rewrites LF to

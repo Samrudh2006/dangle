@@ -13,6 +13,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 import check_worktree_matches_index  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 
 
 class WorktreeGuardTest(unittest.TestCase):
@@ -91,8 +93,7 @@ class WorktreeGuardExitCode(unittest.TestCase):
     def make_repo(self):
         import shutil
         import subprocess
-        import tempfile
-        tmp = tempfile.mkdtemp()
+        tmp = mkcase()
         repo = os.path.join(tmp, "repo")
         os.makedirs(os.path.join(repo, "scripts"))
         shutil.copy2(os.path.join(ROOT, "scripts", "check_worktree_matches_index.py"),

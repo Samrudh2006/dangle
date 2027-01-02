@@ -17,7 +17,8 @@ import io
 import os
 import shutil
 import sys
-import tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from temp_root import mkcase  # noqa: E402
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,7 +40,7 @@ jobs:
 
 def fixture(extra_command=None, step="a step"):
     """The real workflows, plus a workflow carrying one command under test."""
-    folder = tempfile.mkdtemp()
+    folder = mkcase()
     for path in glob.glob(os.path.join(ROOT, ".github", "workflows", "*.yml")):
         shutil.copy(path, os.path.join(folder, os.path.basename(path)))
     if extra_command:
@@ -71,7 +72,7 @@ class CiParity(unittest.TestCase):
         self.assertEqual(code, 0, printed)
 
     def test_no_workflow_at_all_is_a_refusal_not_a_pass(self):
-        code, printed = run(check_ci_parity, tempfile.mkdtemp())
+        code, printed = run(check_ci_parity, mkcase())
         self.assertNotEqual(code, 0, "a folder with no workflows was accepted: %s" % printed)
 
 
