@@ -161,8 +161,21 @@ def compare():
             # difference that survives committing is a problem.
             in_head = head_bytes(rel)
             if in_head is not None and served.encode() == in_head:
-                unverified.append("%s serves what HEAD holds; this checkout has uncommitted "
-                                  "changes to %s" % (url, rel))
+                # Ask git rather than assuming. This branch fired on a clean tree and said the
+                # checkout had uncommitted changes to a file git reported as clean: the served
+                # copy equalled HEAD's blob while the copy on disk did not, which is a checkout
+                # filter or a line-ending difference, not an edit. The message has to be true
+                # or the next reader looks for an edit that is not there.
+                edited = subprocess.run(["git", "-C", ROOT, "diff", "--quiet", "--", rel],
+                                        capture_output=True).returncode != 0
+                if edited:
+                    unverified.append("%s serves what HEAD holds; this checkout has uncommitted "
+                                      "changes to %s" % (url, rel))
+                else:
+                    unverified.append("%s serves what HEAD holds; the copy on disk differs from "
+                                      "that blob in a way git calls clean (a checkout filter or "
+                                      "line endings), so this compared the served bytes with "
+                                      "HEAD, not with the worktree" % url)
                 continue
             before = previous_bytes(rel)
             if before is not None and served.encode() == before:
@@ -213,6 +226,15 @@ def main(argv=None) -> int:
                                   " (still different after waiting %g s for the deploy)"
                                   % args.wait), file=sys.stderr)
         return 1
+    if unverified:
+        # The guard's question is "does the site serve HEAD", and for these the answer is yes -
+        # the served bytes are HEAD's blob - even though the copy on disk is not byte-identical
+        # to it. Saying "every one identical" hid which comparison answered, so the line names
+        # both counts instead.
+        print("%d served artefacts checked; %d identical to the copy on disk and %d identical to "
+              "HEAD's blob while the copy on disk differs from it in a way git calls clean"
+              % (len(targets()), len(targets()) - len(unverified), len(unverified)))
+        return 0
     print("%d served artefacts checked against the committed copies, every one identical"
           % len(targets()))
     return 0
