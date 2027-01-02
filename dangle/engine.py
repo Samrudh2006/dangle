@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import json
 import os
+import random
+import string
 import time
 from importlib import resources
 
@@ -38,6 +40,32 @@ VERDICT_ORDER = [FINDING, CANDIDATE, UNVERIFIABLE, DEAD, CLAIMED, NOT_A_CANDIDAT
 # would have changed. A verdict built on the first attempt is the attempt's luck.
 SECOND_ATTEMPT_DELAY = 1.0
 
+
+def _absent_name_control(host: str, zone: str, timeout: float = 8.0) -> dict:
+    """Ask the same zone about a label nobody would have registered, and say what came back.
+
+    The signal this supports is "the name is absent in a live provider zone". Without the control a
+    wildcarded zone produces that signal for every name inside it, which would turn a provider that
+    answers everything into a list of findings. Three outcomes, and the third is not a no:
+    the control is absent too (the zone answers absent names normally), the control resolves (the
+    zone is wildcarded, so this name's absence says something specific), or the control did not get
+    an answer (cannot decide, and the caller must not read it as "not a candidate").
+    """
+    label = "".join(random.choice(string.ascii_lowercase + string.digits) for _ in range(12))
+    name = "%s.%s" % (label, zone)
+    asked = dns.query(name, 1, timeout=min(timeout, 8.0), fresh=True)
+    answered = bool(asked.get("answered"))
+    records = asked.get("records") or []
+    return {
+        "queried": name,
+        "answered": answered,
+        "status": asked.get("status"),
+        "addresses": [r.get("data") for r in records][:4],
+        "resolvers_asked": asked.get("resolvers_asked"),
+        "agreeing_resolvers": asked.get("agreeing_resolvers"),
+        "absent_too": bool(answered and not records and asked.get("status") == "NXDOMAIN"),
+        "wildcarded": bool(answered and records),
+    }
 
 def _second_attempt(name: str, expected: str, timeout: float = 8.0) -> dict:
     """Ask the same question again, past the cache, and say whether the negative still stands.
@@ -319,6 +347,44 @@ def _fingerprint_check(host: str, fpdb: dict, do_http: bool = True, timeout: flo
                                     "same way on a second attempt (%s), so whether the name exists is "
                                     "unknown" % (second.get("status") or "no answer"))
                 return record
+            # A name that is itself inside a claimable provider zone has no CNAME to follow: the
+            # host IS the provider's own name for a resource, so the CNAME path cannot see it at
+            # all. Measured 2027-01-02: 19 of the 29 positives dangle missed were this shape, and
+            # 16 of them are absent in a live zone whose random labels are absent too. The evidence
+            # is DNS-level and the page has to say so - it is not the provider's own page telling
+            # us the resource is unclaimed.
+            in_zone = _match_host_as_target(record["host"], fpdb)
+            if (in_zone is not None and in_zone.get("claimable")
+                    and not in_zone.get("matched_the_zone_itself")):
+                zone = (in_zone.get("matched_on") or "").split(":", 1)[-1]
+                control = _absent_name_control(record["host"], zone, timeout)
+                control["zone_apex"] = dns.query(zone, 1, timeout=min(timeout, 8.0), fresh=True).get(
+                    "status")
+                record["evidence"]["direct_name_control"] = control
+                if not control["answered"]:
+                    record["verdict"] = UNVERIFIABLE
+                    record["reason"] = ("%s is absent in the %s zone, but the control label in that "
+                                        "zone did not answer, so whether the zone answers absent "
+                                        "names normally is unknown"
+                                        % (record["host"], in_zone.get("id")))
+                    return record
+                if control["absent_too"] and control["zone_apex"] == "NOERROR":
+                    record["provider"] = {k: in_zone.get(k) for k in
+                                          ("id", "service", "class", "claimable", "claim_note",
+                                           "reference", "matched_target", "matched_on")}
+                    record["verdict"] = CANDIDATE
+                    record["reason"] = ("the name is absent in a live provider zone, and a random "
+                                        "label in the same zone is absent too, so the zone answers "
+                                        "absent names normally")
+                    record["evidence"]["dns_note"] = (
+                        "DNS-level evidence only: the name does not resolve in %s's zone while the "
+                        "zone itself answers and its absent names are absent. This is not the "
+                        "provider's own page saying the resource is unclaimed."
+                        % in_zone.get("id"))
+                    return record
+                record["evidence"]["dns_note"] = (
+                    "the name is absent but the zone did not answer the way this rule needs: control "
+                    "%r, apex %r" % (control.get("status"), control.get("zone_apex")))
             record["verdict"] = NOT_A_CANDIDATE
             record["reason"] = "host_does_not_exist"
             record["evidence"]["dns_note"] = ("the resolver answered NXDOMAIN for %s itself, so there "
