@@ -144,17 +144,24 @@ class FontSubsets(unittest.TestCase):
         self.assertTrue(any("generic family" in line for line in lines),
                         "the refusal does not say why: %s" % lines)
 
-    def test_no_brotli_means_cannot_decide_rather_than_wrong(self):
+    def test_z_no_brotli_means_cannot_decide_rather_than_wrong(self):
         """The answer that will happen on a runner, and the one that must not become a 1."""
         saved = sys.modules.get("brotli", "absent")
         sys.modules["brotli"] = None
         try:
             code, lines = subset_fonts.check()
         finally:
+            # Restore whatever this process had, and make sure a real install is importable again:
+            # leaving a None in sys.modules would turn every later case in this process into a
+            # spurious cannot-decide, which is how this case broke the two that followed it in CI.
             if saved == "absent":
                 sys.modules.pop("brotli", None)
             else:
                 sys.modules["brotli"] = saved
+            import importlib
+            importlib.invalidate_caches()
+            if CAN_LOOK:
+                import brotli  # noqa: F401  it must be importable again after this case
         self.assertEqual(code, 3, "without brotli the check did not say it cannot decide: %s" % lines)
         self.assertTrue(any("cannot decide" in line for line in lines),
                         "the third answer is not explained: %s" % lines)
