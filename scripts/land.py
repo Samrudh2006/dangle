@@ -222,13 +222,14 @@ UNDECIDED = os.path.join(tempfile.gettempdir(), "dangle-land-undecided.txt")
 SKIP_FILE = os.path.join(ROOT, "land_skip.json")
 
 
-def land_skips(path: str = SKIP_FILE):
+def land_skips(path: str = None):
     """(declared, problems): guard -> the reason it cannot be decided on this box.
 
     A guard this environment knowingly cannot run is declared here by name, with the reason and with
     the place the question is answered instead. The file is a declaration, not a switch: a name that
     is not a guard in the gate, or a reason too thin to check, is a problem rather than a pass.
     """
+    path = path or SKIP_FILE
     if not os.path.exists(path):
         return {}, []
     try:
@@ -289,7 +290,7 @@ def undecided_verdict(undecided: list, declared: dict) -> list:
     return [name for name in undecided if name not in declared]
 
 
-def untracked(root: str = ROOT) -> list:
+def untracked(root: str = None) -> list:
     """Files in the tree that no commit would carry.
 
     A staging routine that derives its list from a diff against HEAD cannot see a file HEAD does not
@@ -298,6 +299,7 @@ def untracked(root: str = ROOT) -> list:
     was nothing to commit. The strong sentence printed over a gap is the worst kind of reassurance.
     So the untracked set is asked for separately, from git, after staging rather than before.
     """
+    root = root or ROOT
     result = run(["git", "-C", root, "status", "--porcelain"], capture_output=True, text=True)
     return [line[3:].strip() for line in result.stdout.splitlines() if line.startswith("??")]
 

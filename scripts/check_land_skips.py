@@ -104,7 +104,9 @@ def step_with(text: str, marker: str):
     return "\n".join(lines[start:end])
 
 
-def check(skip_file: str = SKIP_FILE, workflows: str = WORKFLOWS):
+def check(skip_file: str = None, workflows: str = None):
+    skip_file = skip_file or SKIP_FILE
+    workflows = workflows or WORKFLOWS
     """(problems, number of guards excused) for the declaration file as it stands."""
     declared_guards, problems = declared(skip_file)
     if not declared_guards:

@@ -28,7 +28,8 @@ EXPECTED = "* -text"
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".pytest_cache"}
 
 
-def tracked(root: str = ROOT) -> list:
+def tracked(root: str = None) -> list:
+    root = root or ROOT
     """Every file the repository carries, or every file in the tree when there is no repository."""
     result = subprocess.run(["git", "-C", root, "ls-files", "-z"], capture_output=True, text=True)
     if result.returncode == 0 and result.stdout:
@@ -57,7 +58,8 @@ def is_text(path: str) -> bool:
     return True
 
 
-def problems(root: str = ROOT) -> list:
+def problems(root: str = None) -> list:
+    root = root or ROOT
     found = []
     attributes = os.path.join(root, ".gitattributes")
     try:

@@ -38,7 +38,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from write_build_identity import DOCS, FILES, fingerprint  # noqa: E402
 
 
-def check(docs: str = DOCS) -> list:
+def check(docs: str = None) -> list:
+    docs = docs or DOCS
     path = os.path.join(docs, "build.json")
     if not os.path.exists(path):
         return ["MISSING docs/build.json: run python3 scripts/write_build_identity.py"]
@@ -65,7 +66,8 @@ def check(docs: str = DOCS) -> list:
     return problems
 
 
-def commit_problems(recorded: dict, docs: str = DOCS) -> list:
+def commit_problems(recorded: dict, docs: str = None) -> list:
+    docs = docs or DOCS
     """Problems with the commit label, in three answers rather than two.
 
     A build record names the commit it was built from. The label is checked, not trusted: a record
