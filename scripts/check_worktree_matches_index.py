@@ -138,22 +138,21 @@ class CorruptObject(Exception):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true",
-                    help="compare every tracked file, including the ones git reports as "
-                         "modified. This is how the guard is proved to fail: the practical "
-                         "mode skips those files, so a test that edits a file and runs the "
-                         "default mode proves nothing.")
+                    help="kept for the scripts that call it; every mode now compares every "
+                         "tracked file, because the split this flag used to make was the defect")
     args = ap.parse_args(argv)
     blobs = index_blobs()
-    # A file git reports as modified is expected to differ: that is the normal state
-    # between an edit and the commit. The lie this guard looks for is the opposite - a
-    # file git calls clean whose bytes are not the blob it holds.
-    changed = set() if args.strict else git_calls_changed()
+    # Every tracked path is compared, including the ones git reports as modified. This guard used
+    # to skip those, on the reasoning that a file git is complaining about is visible and therefore
+    # not its business. That reasoning is wrong for the state it runs in: the build record is
+    # generated from the worktree and the commit carries the index, so a worktree edit at landing
+    # time produces a record describing bytes the commit does not contain. Measured 2027-01-02: an
+    # edit git reports left this guard green, which is the hazard it exists for.
+    changed = git_calls_changed()
     missing = []
     differ = []
     suspects = {}
     for path, blob in blobs.items():
-        if path in changed:
-            continue
         try:
             here = worktree_blob(path)
             if here != blob:
@@ -178,14 +177,32 @@ def main(argv=None) -> int:
             if normalised.get(blob) != worktree_blob(path):
                 differ.append(path)
     if differ:
-        print("FAIL git calls these files clean but their content is not the blob in the index:")
-        for path in differ[:20]:
-            print("     %s" % path)
-        print("     the stat cache skipped them; run git update-index --refresh and commit again")
+        reported = sorted(set(differ) & changed)
+        if reported:
+            print("FAIL the worktree differs from the index at %d path(s); this guard runs on a "
+                  "clean tree at landing time" % len(reported))
+            for path in reported[:20]:
+                print("     %s (git reports it modified; the index still holds the old bytes)"
+                      % path)
+            print("     to satisfy it: commit the edit (git add <path> and commit), or revert it "
+                  "(git checkout -- <path>), then run this again. A landing needs the worktree "
+                  "and the index to be the same bytes.", file=sys.stderr)
+        hidden = sorted(set(differ) - changed)
+        if hidden:
+            print("FAIL git calls these files clean but their content is not the blob in the index:")
+            for path in hidden[:20]:
+                print("     %s" % path)
+            print("     the stat cache skipped them; run git update-index --refresh and commit again",
+                  file=sys.stderr)
         return 1
-    print("%d tracked files hashed%s; every one git calls clean is the blob in the index"
-          % (len(blobs) - len(missing) - len(changed & set(blobs)),
-             " (strict: every tracked file)" if args.strict else ""))
+    if missing:
+        # A path the index lists and the worktree does not is a file that cannot be read, so the
+        # population does not balance: the commit would delete it and nothing here verified that
+        # is what was meant. This used to pass, which made "could not read" read as "fine".
+        print("FAIL %d path(s) are in the index and not in the worktree: %s - a commit now would "
+              "delete them" % (len(missing), ", ".join(missing[:10])))
+        return 1
+    print("%d tracked files hashed; every one is the blob in the index" % len(blobs))
     return 0
 
 
