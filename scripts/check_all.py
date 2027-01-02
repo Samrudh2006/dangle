@@ -485,6 +485,15 @@ def run_all(verbose: bool = True, state_path: str | None = None,
     before = _tree_state()
     ran = 0
     exempt = _exempt_guards()
+    # The record the sweep itself writes must be written before the tree is hashed. runner.json
+    # carries the test count and is part of the records hash, so a sweep that writes it afterwards
+    # moves the key it has just recorded and the next batch starts from zero - measured 2027-01-02,
+    # twice in one night, at five command windows per landing.
+    if state_path:
+        _now = collected_tests()
+        if _now is not None and _write_runner_record(_now, len(guards()), _guard_floor()):
+            print("note: bench/results/runner.json was rewritten with the collected test count "
+                  "before the tree was hashed, so the sweep's own write cannot move its key")
     key = tree_key() if state_path else ""
     green = load_state(state_path, key) if state_path else set()
     started = time.time()
@@ -707,6 +716,31 @@ def _write_undecided(path: str | None, names) -> None:
     with open(path, "w", encoding="utf-8") as fh:
         for name in sorted(names):
             fh.write(name + "\n")
+
+
+def collected_tests():
+    """How many tests the suite collects, without running them.
+
+    The sweep writes bench/results/runner.json, and that file is part of the records hash. Written at
+    the end of a run, the write moves the key the sweep has just recorded, so the next batch finds a
+    different tree and starts over: measured 2027-01-02, every landing needed a second full sweep for
+    exactly this. Collecting is fast and side-effect free; the executed count is compared against it
+    at the end of the run, so a suite that collects more than it runs is still a failure.
+    """
+    try:
+        result = subprocess.run(
+            [sys.executable, "-c",
+             "import sys, unittest; sys.path.insert(0, 'tests');"
+             " print(unittest.TestLoader().discover('tests', 'test_*.py').countTestCases())"],
+            cwd=ROOT, capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if result.returncode != 0:
+        return None
+    try:
+        return int((result.stdout or "").strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return None
 
 
 def _write_runner_record(tests, guards, floor) -> bool:

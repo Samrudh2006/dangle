@@ -1,14 +1,14 @@
 {
- "commit": "1f6c266fcd7c5ce49939614595ad319c726ccc2f",
+ "commit": "e007cd1fe52ea4fd0492107b10aebf4b3a01d1b1",
  "files": {
   "build.js": "2ecc409a95a70803b5ad3f8db86f0bdae1c9d9bb5680d00517da93aa80fabde7",
   "console.html": "bbd87b69c67d3a7f5f728dab49464dbcfd30306b14164c113c96e529af30ed92",
-  "facts.html": "f8a2f5ad04f881437166a35d494f399a7103d205985779696733e62da91613fd",
+  "facts.html": "00815ad0039ace1da410e2df1fd48468ae0495cf134297736fa2d701bcf10836",
   "fonts/fonts.css": "ac05500df7915e71e67dc63a2692542a7946210023fc153ee6fcf01b4ce7219a",
-  "index.html": "199213f56007f4bf5acaa8e249136a3e87db08c5b6e6e64ea204bdb80bd8a6c8",
-  "theme.css": "02c83f75fbbeeb5243a2b2e41c84f7c8e99ff6385899c15b0789e230fe984b19"
+  "index.html": "38467489702bb20b4a2d2a4c916db731b485e632ee98d70b568cc5b1b33d36dc",
+  "theme.css": "749df3adb567dc480e72b6202c5c947899dde314f86583ac9e708464c355ca36"
  },
- "generated": "2027-01-02T01:45:05Z",
+ "generated": "2027-01-02T03:32:21Z",
  "note": "The sha256 of each file this site is made of, so a checker can name the build it measured without access to the repository: fetch build.json, hash the page you got, compare. `commit` is the commit whose tree these pages were generated from - always the parent of the commit that carries this file, because the record is written before that commit exists. `generated` is when the record was written, UTC. `files` maps each served path to the sha256 of the bytes served. This file does not hash itself.",
  "schema": 1
 }
