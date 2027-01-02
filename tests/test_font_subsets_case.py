@@ -27,6 +27,25 @@ import check_font_subsets  # noqa: E402
 import subset_fonts  # noqa: E402
 
 
+def can_open_a_woff2() -> bool:
+    """Whether this machine can look inside the fonts at all.
+
+    Reading a woff2 needs brotli. Where it is absent the guard's honest answer is 3, cannot decide,
+    and a case that asserted 0 or 1 there would be asserting a verdict the machine cannot reach -
+    the same defect as a guard returning 0 when it could not check, one level out. CI installs
+    brotli on every leg so the verdicts are asserted for real; this keeps a laptop without it from
+    failing a case that is only saying what it cannot see.
+    """
+    try:
+        import brotli  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+CAN_LOOK = can_open_a_woff2()
+
+
 class FontSubsets(unittest.TestCase):
     def setUp(self):
         self.dir = mkcase()
@@ -51,11 +70,23 @@ class FontSubsets(unittest.TestCase):
     def tearDown(self):
         subset_fonts.DOCS, subset_fonts.FONTS, subset_fonts.RECORD = self.saved
 
+    def verdict(self, code, expected, lines):
+        """The verdict this machine can reach: the expected one, or cannot-decide without brotli."""
+        if CAN_LOOK:
+            self.assertEqual(code, expected, lines)
+            return
+        # Without brotli some of these faults are still decidable - a missing record is missing
+        # whatever the decoder can do - so the case accepts the verdict it asked for, or the honest
+        # cannot-decide, and never demands a verdict this machine cannot reach.
+        self.assertIn(code, (expected, 3),
+                      "expected %d, or 3 on a machine that cannot open the fonts: %s" % (expected, lines))
+
     def test_the_real_tree_verifies(self):
         code, lines = subset_fonts.check()
-        self.assertEqual(code, 0, "the shipped subset did not verify: %s" % lines)
-        self.assertTrue(any("falls back" in line for line in lines),
-                        "the check no longer says what falls back: %s" % lines)
+        self.verdict(code, 0, "the shipped subset did not verify: %s" % lines)
+        if CAN_LOOK:
+            self.assertTrue(any("falls back" in line for line in lines),
+                            "the check no longer says what falls back: %s" % lines)
 
     def test_a_font_file_the_record_does_not_know_is_refused(self):
         record = json.load(open(self.record, encoding="utf-8"))
@@ -65,15 +96,16 @@ class FontSubsets(unittest.TestCase):
             fh.seek(200)
             fh.write(b"\x00\x00\x00\x00")
         code, lines = subset_fonts.check()
-        self.assertEqual(code, 1, "a font file changed under the record was accepted: %s" % lines)
-        self.assertTrue(any(name in line for line in lines),
-                        "the refusal does not name the file: %s" % lines)
+        self.verdict(code, 1, "a font file changed under the record was accepted: %s" % lines)
+        if CAN_LOOK:
+            self.assertTrue(any(name in line for line in lines),
+                            "the refusal does not name the file: %s" % lines)
 
     def test_the_guard_carries_the_answer_out_unchanged(self):
         """The guard is what the sweep runs, so the three answers have to survive it."""
         import contextlib
         import io
-        self.assertEqual(check_font_subsets.main(), 0)
+        self.verdict(check_font_subsets.main(), 0, "the guard did not pass the check's answer out")
         os.unlink(self.record)
         printed = io.StringIO()
         with contextlib.redirect_stdout(printed):
@@ -83,7 +115,7 @@ class FontSubsets(unittest.TestCase):
     def test_a_missing_record_is_refused(self):
         os.unlink(self.record)
         code, lines = subset_fonts.check()
-        self.assertEqual(code, 1, "a tree with no record was accepted: %s" % lines)
+        self.verdict(code, 1, "a tree with no record was accepted: %s" % lines)
         self.assertTrue(any("subset_fonts.py" in line for line in lines),
                         "the refusal does not say how to make one: %s" % lines)
 
@@ -95,9 +127,10 @@ class FontSubsets(unittest.TestCase):
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(page.replace("</body>", "<p>Ω</p></body>", 1))
         code, lines = subset_fonts.check()
-        self.assertEqual(code, 1, "a page drawing a new character was accepted: %s" % lines)
-        self.assertTrue(any("fall back differently" in line for line in lines),
-                        "the refusal does not say the fallback list moved: %s" % lines)
+        self.verdict(code, 1, "a page drawing a new character was accepted: %s" % lines)
+        if CAN_LOOK:
+            self.assertTrue(any("fall back differently" in line for line in lines),
+                            "the refusal does not say the fallback list moved: %s" % lines)
 
     def test_a_stack_that_ends_somewhere_unchosen_is_refused(self):
         path = os.path.join(self.docs, "theme.css")
@@ -107,7 +140,7 @@ class FontSubsets(unittest.TestCase):
             fh.write(css.replace("--mono:'JetBrains Mono',ui-monospace,monospace",
                                  "--mono:'JetBrains Mono'", 1))
         code, lines = subset_fonts.check()
-        self.assertEqual(code, 1, "a stack with no generic family was accepted: %s" % lines)
+        self.verdict(code, 1, "a stack with no generic family was accepted: %s" % lines)
         self.assertTrue(any("generic family" in line for line in lines),
                         "the refusal does not say why: %s" % lines)
 

@@ -205,6 +205,10 @@ def check() -> tuple:
         import brotli  # noqa: F401  the woff2 decoder needs it; without it this cannot look at all
         from fontTools.ttLib import TTFont
     except ImportError:
+        # A known fault outranks an unknown one: if something is already wrong, saying cannot-decide
+        # would hide it behind a missing tool.
+        if problems:
+            return 1, problems
         return 3, ["cannot decide: no brotli, so the woff2 files cannot be opened to read their cmaps"]
     covered = set()
     for entry in record["files"]:
