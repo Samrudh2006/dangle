@@ -378,7 +378,7 @@ def tree_key() -> str:
     """
     parts = tree_parts()
     return hashlib.sha256("\0".join(parts[name] for name in
-                                     ("head", "diff", "records")).encode("utf-8")).hexdigest()
+                                     ("code", "diff", "records")).encode("utf-8")).hexdigest()
 
 
 def tree_parts() -> dict:
@@ -395,13 +395,22 @@ def tree_parts() -> dict:
     # not match, and a proven batch reset to zero - measured 2026-12-31, repeatedly. Untracked files are
     # not something a guard measures; land.py refuses to commit with any in the tree, which is where they
     # are actually caught.
-    for name, cmd in (("head", ["git", "rev-parse", "HEAD"]),
+    # "code" is the tracked content's blob hashes with the records left out, not HEAD's name. A record
+    # that names a commit is an output, and a commit that changes only records moves HEAD without
+    # changing a byte any guard measures - measured 2027-01-02: stamping a record still re-ran all
+    # fifty guards, because the key hashed HEAD and HEAD had moved. The blobs are the code, so the code
+    # is what the key is keyed to; a code commit changes them and the sweep re-runs, which is the
+    # property that has to survive.
+    for name, cmd in (("code", ["git", "ls-tree", "-r", "HEAD"]),
                       ("diff", ["git", "diff", "HEAD", "--binary", "--", "."]
                        + [":(exclude)%s" % path for path in SWEEP_RECORDS] + ["--"])):
         try:
             text = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout
         except OSError:
             text = ""
+        if name == "code":
+            text = "\n".join(line for line in text.splitlines()
+                              if line.split("\t")[-1] not in SWEEP_RECORDS)
         out[name] = hashlib.sha256(text.encode("utf-8")).hexdigest()
     # The regenerated records are out of the diff, so their content is hashed here instead, with the
     # fields that move when the generator runs taken out. Leaving them out of the key entirely - which
@@ -453,7 +462,8 @@ def load_state(path: str, key: str) -> set:
     if doc.get("tree") != key:
         print("the recorded batch was measured on a different tree, so its green guards are void")
         was, now = doc.get("parts") or {}, tree_parts()
-        moved = [name for name in ("head", "diff") if was.get(name) != now.get(name)]
+        moved = [name for name in ("code", "diff", "records")
+                 if was.get(name) != now.get(name)]
         if moved:
             print("  which part moved: %s" % ", ".join(
                 "%s (%s -> %s)" % (name, (was.get(name) or "?")[:8], now[name][:8]) for name in moved))
