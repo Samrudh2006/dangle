@@ -563,7 +563,7 @@
    "value": "84"
   },
   {
-   "computed": 672,
+   "computed": 674,
    "derivable": true,
    "file": "bench/results/runner.json",
    "keys": [
@@ -571,7 +571,7 @@
    ],
    "name": "Tests in the suite",
    "note": "collected and run by scripts/check_all.py, which writes this record after a green run",
-   "value": "672"
+   "value": "674"
   },
   {
    "computed": 54,
@@ -585,7 +585,7 @@
    "value": "54"
   }
  ],
- "measurement_generated": "2027-01-02T12:20:32Z",
+ "measurement_generated": "2027-01-02T13:58:29Z",
  "measurement_generated_from": "the measurement's own time (ran_at in bench/results/runner.json)",
  "tool": "dangle",
  "version": "1.0.0"
