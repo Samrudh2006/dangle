@@ -381,6 +381,29 @@ def tree_key() -> str:
                                      ("worktree", "records")).encode("utf-8")).hexdigest()
 
 
+def worktree_content() -> str:
+    """Every tracked file's bytes, records excluded, as one string: path and sha256, sorted.
+
+    The key is what the guards measure. Reading the worktree rather than HEAD is the point: a commit
+    does not change a file's bytes, so it must not change this.
+    """
+    try:
+        listed = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout
+    except OSError:
+        return ""
+    lines = []
+    for path in sorted(line for line in listed.splitlines() if line.strip()):
+        if path in SWEEP_RECORDS:
+            continue
+        full = os.path.join(ROOT, path)
+        try:
+            with open(full, "rb") as fh:
+                lines.append("%s\0%s" % (path, hashlib.sha256(fh.read()).hexdigest()))
+        except OSError:
+            lines.append("%s\0missing" % path)
+    return "\n".join(lines)
+
+
 def tree_parts() -> dict:
     """The key's components, hashed apart, so a key that moves names which part moved.
 
@@ -395,26 +418,13 @@ def tree_parts() -> dict:
     # not match, and a proven batch reset to zero - measured 2026-12-31, repeatedly. Untracked files are
     # not something a guard measures; land.py refuses to commit with any in the tree, which is where they
     # are actually caught.
-    # "worktree" is the content the guards actually measure: the tracked blobs with the records left
-    # out, plus the diff against HEAD. It is one component rather than two because the pair changes
-    # across a commit even when the content does not - before the commit the change sits in the diff
-    # and after it sits in the blobs - and that is exactly the boundary a record-only landing crosses.
-    # Keyed this way a stamp leaves the key alone; a code change, staged or committed, moves it.
-    # Measured 2027-01-02: keyed to HEAD's name, a record commit re-ran all fifty guards; keyed to the
-    # blobs alone, it still did, because the blobs move when the change is committed.
-    pieces = []
-    for cmd in (["git", "ls-tree", "-r", "HEAD"],
-                ["git", "diff", "HEAD", "--binary", "--", "."]
-                + [":(exclude)%s" % path for path in SWEEP_RECORDS] + ["--"]):
-        try:
-            text = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True).stdout
-        except OSError:
-            text = ""
-        if cmd[1] == "ls-tree":
-            text = "\n".join(line for line in text.splitlines()
-                              if line.split("\t")[-1] not in SWEEP_RECORDS)
-        pieces.append(text)
-    out["worktree"] = hashlib.sha256("\0".join(pieces).encode("utf-8")).hexdigest()
+    # "worktree" is the content the guards actually measure, hashed from the files on disk with the
+    # records left out. Not HEAD's name, and not the blobs plus the diff: a change sits in the diff
+    # before it is committed and in the blobs after, so either of those moves across the commit
+    # boundary even when not one byte changed - measured 2027-01-02, twice, on record commits that
+    # re-ran all fifty guards. The bytes on disk are the same before and after a commit, which is the
+    # property a key needs.
+    out["worktree"] = hashlib.sha256(worktree_content().encode("utf-8")).hexdigest()
     # The regenerated records are out of the diff, so their content is hashed here instead, with the
     # fields that move when the generator runs taken out. Leaving them out of the key entirely - which
     # is what an exclusion alone does - makes the sweep blind to a hand edit of a figure: measured on
