@@ -70,3 +70,10 @@ one temporary root per run (`tests/temp_root.py`, `_RUN_ROOT`) and one numbered 
 under it, removed once when the process exits - so a case that calls `tempfile.mkdtemp()` directly
 is the thing to fix, not the machine. Measured on 2 Jan: a 625-test run leaves three entries in
 /tmp, all from the browser and a `delete=False` temp file, and none from the cases.
+
+## What this file is for
+
+The rules the gate holds, written down where a reader of the repository can find them, and where a
+guard's own docstring is not the only place a decision lives.
+
+FLEET-GATE-REFERENCE: docs/check-all-timings.md - the fleet reference for what a gate costs, what a green is worth, and the three outcomes (red, cannot-decide, green). Canonical copy: https://github.com/Samrudh2006/soc-suite/blob/main/docs/check-all-timings.md. This repository carries a pointer, not a copy.

@@ -599,9 +599,13 @@ def main(argv=None):
         "boot_ms_spread_pct": (round(100.0 * (max(r["boot_ms"] for r in rows)
                                               - min(r["boot_ms"] for r in rows))
                                      / max(1, min(r["boot_ms"] for r in rows)), 1) if rows else None),
-        "boot_ms_note": ("the first boot is cold - the runtime is fetched from a CDN - and the rest "
-                         "are warm. A median over all four mixes the two, and its movement between "
-                         "runs is the spread, not the page."),
+        "boot_ms_note": ("boot_ms is the reader's wait, not the lookup: it runs from navigation to "
+                         "the status pill saying 'engine ready', and the first verdict comes later. "
+                         "The first boot is cold - the runtime is fetched from a CDN - and the rest "
+                         "are warm; a median over all four mixes the two, and its movement between "
+                         "runs is the spread, not the page. Measured 2027-01-02 by polling the pill: "
+                         "about 3.2 s on a browser's first load and about 1.5 s on the next one in "
+                         "the same browser."),
     }
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     atomic_io.write_json(args.out, doc, indent=1)

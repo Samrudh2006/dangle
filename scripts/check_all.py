@@ -430,6 +430,14 @@ def records_content() -> str:
             continue
         body = re.sub(r'"generated_from_commit(_short)?":\s*"[^"]*"',
                       r'"generated_from_commit\1": "<the commit it was generated from>"', body)
+        # docs/build.json names its build as "commit", not "generated_from_commit", so the line above
+        # never matched it: every stamp moved the records hash, and with it the sweep's key, so a
+        # landing that changed only the stamp re-ran all 50 guards over a tree whose code had not
+        # changed - measured 2027-01-02, four land calls of 95 seconds each, all of it regeneration
+        # and re-checking, none of it about the change. The commit a record names is a fact about the
+        # build, like the stamp, and not content any guard reads: check_build_identity reads the
+        # hashes in the same file, and those are still in the key below.
+        body = re.sub(r'"commit":\s*"[0-9a-f]{7,40}"', r'"commit": "<the commit it was generated from>"', body)
         body = re.sub(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z?', '<stamp>', body)
         parts.append(path + "\0" + body)
     return "\0".join(parts)

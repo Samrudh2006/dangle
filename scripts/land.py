@@ -330,6 +330,28 @@ def sweep_record_problems(state_path: str) -> list:
     return problems
 
 
+def preamble_decision(state_path: str) -> tuple:
+    """Whether this landing may skip the generator chain and the sweep, and what to say about it.
+
+    A complete sweep record for the exact tree in front of us has already proved what the preamble
+    would prove again, and re-proving it costs about a hundred seconds - which is why six land calls
+    on 2027-01-02 were killed between the last guard and the commit, every one of them after "48
+    passed, 0 failed". The skip is only permitted on all three of sweep_record_problems' conditions:
+    a record exists, it is complete, and its key is this tree. Anything else runs the whole preamble,
+    and says which condition failed so nobody has to guess why the landing got slower.
+
+    Returns (reuse, lines to print). A mode that quietly does less work is the shape of the faults
+    this repository has spent the night fixing, so the skip prints its own line every time.
+    """
+    problems = sweep_record_problems(state_path)
+    if problems:
+        return False, ["preamble runs: %s" % line for line in problems]
+    doc = check_all.state_record(state_path) or {}
+    return True, ["preamble skipped: the sweep is complete for this key, decided %d of %d at %s"
+                  % (len(doc.get("green") or []), len(check_all.guards()),
+                     str(doc.get("tree"))[:12])]
+
+
 # Files this landing's own generators rewrite after the message is written: the site is rebuilt from the
 # measurement records, so their mtime is always newer than a message written before the run. They are
 # excluded from the check below and named in its output, because an exclusion nobody can see is how a
@@ -418,9 +440,20 @@ def main(argv=None) -> int:
     # sync_engine first: the page ships its own copy of the engine and the fingerprint database, so
     # a change to either leaves the page running older code than the repository - which is what
     # check_engine_sync caught when a provider was added.
-    for step in ("scripts/sync_engine.py", "bench/score.py", "bench/build_metrics.py",
-                 "scripts/render_figures.py",
-                 "bench/render_docs.py", "scripts/write_build_identity.py"):
+    # A sweep record that is complete for this exact key has already proved what the preamble would
+    # prove again. Re-proving it is not free: the generator chain plus the sweep check take about a
+    # hundred seconds, and a caller with a command ceiling is killed between the last guard and the
+    # commit - measured 2027-01-02, six land calls in one window, every one of them after "48 passed,
+    # 0 failed", none of them committed. So the preamble is skipped, loudly, when the record is
+    # complete and its key is the tree in front of us; a partial record, a record about another tree,
+    # or no record at all runs the whole thing as before.
+    reuse_preamble, preamble_lines = preamble_decision(GUARD_STATE)
+    for line in preamble_lines:
+        print(line)
+    for step in (() if reuse_preamble else
+                 ("scripts/sync_engine.py", "bench/score.py", "bench/build_metrics.py",
+                  "scripts/render_figures.py",
+                  "bench/render_docs.py", "scripts/write_build_identity.py")):
         if not os.path.exists(os.path.join(ROOT, step)):
             continue
         result = run([sys.executable, step])
@@ -439,7 +472,8 @@ def main(argv=None) -> int:
                   file=sys.stderr)
             return 1
 
-    for guard in ("scripts/check_worktree_matches_index.py", "scripts/check_all.py"):
+    for guard in (("scripts/check_worktree_matches_index.py",) if reuse_preamble
+                  else ("scripts/check_worktree_matches_index.py", "scripts/check_all.py")):
         # The sweep is resumable, and a land is the caller that needs it: a full sweep is close to
         # the ceiling a single command is allowed, and a cut sweep used to mean starting over. The
         # state is keyed to the tree, so a resumed run never skips a guard over files that changed.
