@@ -1,7 +1,7 @@
 {
  "repository": "dangle",
- "fast_gate_version": "1.3",
- "measured_on": "2027-01-02, this box, each guard run on its own with the arguments check_all passes",
+ "fast_gate_version": "1.5",
+ "measured_on": "this box",
  "budget_seconds": 30,
  "note": "The fast gate is what a lane runs before pushing. A guard is in it because it catches a mistake a lane is likely to make, not because it is quick; the slow browser guards stay in the full gate and are named here with their cost.",
  "guards": [
@@ -77,10 +77,10 @@
   },
   {
    "guard": "scripts/check_staged.py",
-   "cost_seconds": 3.55,
+   "cost_seconds": 0.3,
    "reference_machine": "this box, 2027-01-02",
    "fast": true,
-   "why_fast": "the same check against the index, which is what a commit carries"
+   "why_fast": "two git calls instead of one per file: one ls-files -s for the index and one hash-object --stdin-paths for the working tree, with a named fallback for a path the batch cannot carry. Declared 0.3s, above both measurements rather than below one: 0.062-0.065s here on 453 tracked files, and the sakshi lane's 0.27s for the two batch calls on the same tree. The 3.55s it declared before was 910 git invocations - a tree-size artefact, not work that moved"
   },
   {
    "guard": "scripts/check_live.py",
@@ -370,5 +370,17 @@
    "why_not": "not chosen: it catches no mistake a lane is likely to make"
   }
  ],
- "fast_total_seconds": 4.5
+ "fast_total_seconds": 4.5,
+ "machine_factors": {
+  "ubuntu-latest": {
+   "factor": 1.59,
+   "recorded_from": "sakshi's lane measured the same guard on the same day: 0.562-0.597s on the authoring box where 0.58s was declared, 0.92s on ubuntu-latest where the gate enforces it, same 13 inputs at both ends",
+   "recorded_on": "2027-01-02"
+  },
+  "this box": {
+   "factor": 1.0,
+   "recorded_from": "the machine these costs were measured on, so it is the unit the numbers are in",
+   "recorded_on": "2027-01-02"
+  }
+ }
 }
